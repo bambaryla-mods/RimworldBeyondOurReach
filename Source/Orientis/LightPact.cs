@@ -317,6 +317,13 @@ public class CompLightPact : ThingComp
         QuestPart_LightPact? active = LightPacts.Active;
         if (active == null)
         {
+            // The next pact made asks for the chosen deed, if its guard lets it.
+            yield return new Command_Action
+            {
+                defaultLabel = "DEV: next light pact deed" + (QuestNode_Root_LightPact.forcedObjective is { } forced ? ": " + forced : ""),
+                action = () => Find.WindowStack.Add(new FloatMenu(((LightPactObjective[])Enum.GetValues(typeof(LightPactObjective)))
+                    .Select(o => new FloatMenuOption(o.ToString(), () => QuestNode_Root_LightPact.forcedObjective = o)).ToList()))
+            };
             yield break;
         }
         yield return new Command_Action { defaultLabel = "DEV: complete light pact", action = () => active.Succeed() };

@@ -1,8 +1,11 @@
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
+using HarmonyLib;
 using RimWorld;
 using RimWorld.Planet;
 using RimWorld.QuestGen;
+using UnityEngine;
 using Verse;
 
 namespace BeyondOurReach;
@@ -406,6 +409,228 @@ public class QuestPart_LightPact : QuestPartActivable
         {
             tended ??= new List<int>();
             objectiveText ??= "";
+        }
+    }
+}
+
+// The good deeds a pact of the light counts. Each hook only acts while a pact with its deed is under way.
+// Patched via the assembly-wide PatchAll in SettingsWindowPatch.
+public static class LightPactDeeds
+{
+    private static QuestPart_LightPact? PactFor(LightPactObjective objective) =>
+        LightPacts.Active is { } pact && pact.objective == objective ? pact : null;
+
+    private static bool OfColony(Pawn? p) => p != null && p.Faction == Faction.OfPlayer;
+
+    private static int Silver(float marketValue) => Mathf.Max(0, Mathf.RoundToInt(marketValue));
+
+    private static bool IsAid(ThingDef def) => def.IsNutritionGivingIngestible || def.IsMedicine;
+
+    // Tending an enemy: someone of a faction hostile to the colony. A prisoner keeps their faction, so they count.
+    // Each enemy counts once.
+    [HarmonyPatch(typeof(TendUtility), nameof(TendUtility.DoTend))]
+    public static class TendUtility_DoTend_Patch
+    {
+        public static void Prefix(Pawn patient, out bool __state) => __state = patient?.health != null && patient.health.HasHediffsNeedingTend();
+
+        public static void Postfix(Pawn doctor, Pawn patient, bool __state)
+        {
+            if (!__state || !OfColony(doctor) || PactFor(LightPactObjective.TendEnemies) is not { } pact)
+            {
+                return;
+            }
+            if (patient.RaceProps.Humanlike && patient.Faction != null && patient.Faction.HostileTo(Faction.OfPlayer)
+                && !pact.tended.Contains(patient.thingIDNumber))
+            {
+                pact.tended.Add(patient.thingIDNumber);
+                pact.Count();
+            }
+        }
+    }
+
+    // A prisoner of the colony let go.
+    [HarmonyPatch(typeof(GenGuest), nameof(GenGuest.PrisonerRelease))]
+    public static class GenGuest_PrisonerRelease_Patch
+    {
+        public static void Prefix(Pawn p, out bool __state) => __state = p != null && p.RaceProps.Humanlike && p.IsPrisonerOfColony;
+
+        public static void Postfix(bool __state)
+        {
+            if (__state)
+            {
+                PactFor(LightPactObjective.ReleasePrisoners)?.Count();
+            }
+        }
+    }
+
+    // A slave of the colony set free: the named one, or any when the pact names none.
+    [HarmonyPatch(typeof(GenGuest), nameof(GenGuest.EmancipateSlave))]
+    public static class GenGuest_EmancipateSlave_Patch
+    {
+        public static void Prefix(Pawn slave, out bool __state) => __state = slave != null && slave.IsSlaveOfColony;
+
+        public static void Postfix(Pawn slave, bool __state)
+        {
+            if (__state && PactFor(LightPactObjective.FreeSlave) is { } pact && (pact.target == null || pact.target == slave))
+            {
+                pact.Count();
+            }
+        }
+    }
+
+    // Gifts handed over in a trade window: from a caravan at a settlement, or to a visiting trader. The value is read
+    // before the trade resolves, as the things are gone afterwards. Food and medicine given at the pact's settlement
+    // pay an aid pact; anything given to anyone pays a gift pact.
+    [HarmonyPatch(typeof(FactionGiftUtility), nameof(FactionGiftUtility.GiveGift), typeof(List<Tradeable>), typeof(Faction), typeof(GlobalTargetInfo))]
+    public static class FactionGiftUtility_GiveGift_Tradeables_Patch
+    {
+        public static void Prefix(List<Tradeable> tradeables, GlobalTargetInfo lookTarget, out int __state)
+        {
+            __state = 0;
+            QuestPart_LightPact? pact = LightPacts.Active;
+            if (pact == null || tradeables == null || !pact.CountedInSilver)
+            {
+                return;
+            }
+            bool aid = pact.objective == LightPactObjective.AidAlly;
+            if (aid && (pact.settlement == null || (TradeSession.trader as Settlement ?? lookTarget.WorldObject as Settlement) != pact.settlement))
+            {
+                return;
+            }
+            float value = 0f;
+            foreach (Tradeable t in tradeables)
+            {
+                if (t.ActionToDo == TradeAction.PlayerSells && t.AnyThing != null && (!aid || IsAid(t.ThingDef)))
+                {
+                    value += t.AnyThing.MarketValue * Mathf.Abs(t.CountToTransfer);
+                }
+            }
+            __state = Silver(value);
+        }
+
+        public static void Postfix(int __state)
+        {
+            if (__state > 0)
+            {
+                LightPacts.Active?.Count(__state);
+            }
+        }
+    }
+
+    // Gifts sent by transport pod to a settlement.
+    [HarmonyPatch(typeof(FactionGiftUtility), nameof(FactionGiftUtility.GiveGift), typeof(List<ActiveTransporterInfo>), typeof(Settlement))]
+    public static class FactionGiftUtility_GiveGift_Pods_Patch
+    {
+        public static void Prefix(List<ActiveTransporterInfo> pods, Settlement giveTo, out int __state)
+        {
+            __state = 0;
+            QuestPart_LightPact? pact = LightPacts.Active;
+            if (pact == null || pods == null || !pact.CountedInSilver)
+            {
+                return;
+            }
+            bool aid = pact.objective == LightPactObjective.AidAlly;
+            if (aid && (pact.settlement == null || giveTo != pact.settlement))
+            {
+                return;
+            }
+            float value = 0f;
+            foreach (ActiveTransporterInfo pod in pods)
+            {
+                foreach (Thing thing in pod.innerContainer)
+                {
+                    if (!aid || IsAid(thing.def))
+                    {
+                        value += thing.MarketValue * thing.stackCount;
+                    }
+                }
+            }
+            __state = Silver(value);
+        }
+
+        public static void Postfix(int __state)
+        {
+            if (__state > 0)
+            {
+                LightPacts.Active?.Count(__state);
+            }
+        }
+    }
+
+    // A wild animal tamed by the colony. Recruiting people goes through the same method and does not count.
+    [HarmonyPatch(typeof(InteractionWorker_RecruitAttempt), nameof(InteractionWorker_RecruitAttempt.DoRecruit),
+        new[] { typeof(Pawn), typeof(Pawn), typeof(string), typeof(string), typeof(bool), typeof(bool) },
+        new[] { ArgumentType.Normal, ArgumentType.Normal, ArgumentType.Out, ArgumentType.Out, ArgumentType.Normal, ArgumentType.Normal })]
+    public static class InteractionWorker_RecruitAttempt_DoRecruit_Patch
+    {
+        public static void Prefix(Pawn recruitee, out bool __state) => __state = recruitee != null && recruitee.RaceProps.Animal && recruitee.Faction == null;
+
+        public static void Postfix(Pawn recruiter, Pawn recruitee, bool __state)
+        {
+            if (__state && OfColony(recruiter) && recruitee.Faction == Faction.OfPlayer)
+            {
+                PactFor(LightPactObjective.TameAnimals)?.Count();
+            }
+        }
+    }
+
+    // An organ, prosthetic or implant given to someone who is not of the colony, by the colony's own doctor. The part is
+    // looked at before and after, so a botched surgery does not count.
+    [HarmonyPatch]
+    public static class Recipe_Install_Patch
+    {
+        public static IEnumerable<MethodBase> TargetMethods()
+        {
+            yield return AccessTools.Method(typeof(Recipe_InstallArtificialBodyPart), nameof(RecipeWorker.ApplyOnPawn));
+            yield return AccessTools.Method(typeof(Recipe_InstallNaturalBodyPart), nameof(RecipeWorker.ApplyOnPawn));
+            yield return AccessTools.Method(typeof(Recipe_InstallImplant), nameof(RecipeWorker.ApplyOnPawn));
+        }
+
+        private static int Count(Pawn pawn, BodyPartRecord part, HediffDef def) =>
+            pawn.health.hediffSet.hediffs.Count(h => h.def == def && h.Part == part);
+
+        // A natural part in place: not missing and not covered by an added part.
+        private static bool Natural(Pawn pawn, BodyPartRecord part) =>
+            !pawn.health.hediffSet.PartIsMissing(part) && !pawn.health.hediffSet.PartOrAnyAncestorHasDirectlyAddedParts(part);
+
+        // -1 when this surgery cannot count; otherwise what the part looked like before it.
+        public static void Prefix(RecipeWorker __instance, Pawn pawn, BodyPartRecord part, Pawn billDoer, out int __state)
+        {
+            __state = -1;
+            if (pawn == null || part == null || !OfColony(billDoer) || !pawn.RaceProps.Humanlike || pawn.Faction == Faction.OfPlayer
+                || PactFor(LightPactObjective.HealOutsiders) == null)
+            {
+                return;
+            }
+            HediffDef? adds = __instance.recipe?.addsHediff;
+            __state = adds != null ? Count(pawn, part, adds) : Natural(pawn, part) ? 1 : 0;
+        }
+
+        public static void Postfix(RecipeWorker __instance, Pawn pawn, BodyPartRecord part, int __state)
+        {
+            if (__state < 0 || pawn.Dead)
+            {
+                return;
+            }
+            HediffDef? adds = __instance.recipe?.addsHediff;
+            bool installed = adds != null ? Count(pawn, part, adds) > __state : __state == 0 && Natural(pawn, part);
+            if (installed)
+            {
+                PactFor(LightPactObjective.HealOutsiders)?.Count();
+            }
+        }
+    }
+
+    // A dead person laid in one of the colony's graves or sarcophagi.
+    [HarmonyPatch(typeof(Building_Grave), nameof(Building_Grave.TryAcceptThing))]
+    public static class Building_Grave_TryAcceptThing_Patch
+    {
+        public static void Postfix(Building_Grave __instance, Thing thing, bool __result)
+        {
+            if (__result && __instance.Faction == Faction.OfPlayer && thing is Corpse { InnerPawn: not null } corpse && corpse.InnerPawn.RaceProps.Humanlike)
+            {
+                PactFor(LightPactObjective.BuryDead)?.Count();
+            }
         }
     }
 }
