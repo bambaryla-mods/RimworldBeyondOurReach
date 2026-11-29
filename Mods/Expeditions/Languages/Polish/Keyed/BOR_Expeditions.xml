@@ -8,4 +8,7 @@
 	<BOR_Exp_PactPaid>Lustro wzięło swoje: {0} na poczet paktu.</BOR_Exp_PactPaid>
 	<BOR_Exp_PactGone>Pakt już się skończył. Lustra nie obchodzi, czego dokonali.</BOR_Exp_PactGone>
 	<BOR_Exp_DarkBurned>Mroczne rzeczy, które znaleźli, spłonęły tam, gdzie leżały.</BOR_Exp_DarkBurned>
+	<BOR_Exp_LightPactPaid>Światło widziało spełniony uczynek: {0} na poczet paktu.</BOR_Exp_LightPactPaid>
+	<BOR_Exp_LightPactPaidSilver>Światło widziało spełniony uczynek: {0} srebra na poczet paktu.</BOR_Exp_LightPactPaidSilver>
+	<BOR_Exp_LightPactGone>Pakt już się skończył. Uczynek i tak został spełniony, lecz światło go nie policzy.</BOR_Exp_LightPactGone>
 </LanguageData>

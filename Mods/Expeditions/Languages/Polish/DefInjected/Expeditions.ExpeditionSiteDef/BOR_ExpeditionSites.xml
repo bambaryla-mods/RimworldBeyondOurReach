@@ -37,4 +37,28 @@
 	<BOR_Exp_PactHunt.label>pakt: wielkie łowy</BOR_Exp_PactHunt.label>
 	<BOR_Exp_PactHunt.description>Lustro chce krwi i nie wybrzydza, czyjej. Tutejsze stada wystarczą.</BOR_Exp_PactHunt.description>
 
+	<BOR_Exp_LightMercy.label>pakt: miłosierdzie</BOR_Exp_LightMercy.label>
+	<BOR_Exp_LightMercy.description>Światło prosi o miłosierdzie. Twoi wrogowie mają tam obóz pełen rannych, których nie potrafią opatrzyć. Idź i opatrz ich.</BOR_Exp_LightMercy.description>
+
+	<BOR_Exp_LightLaborCamp.label>pakt: uwolnić obóz pracy</BOR_Exp_LightLaborCamp.label>
+	<BOR_Exp_LightLaborCamp.description>Światło prosi o wolność dla więźniów. Tamtejszy obóz pracy trzyma ich więcej niż ty kiedykolwiek. Otwórz bramy i pozwól im wrócić do domu.</BOR_Exp_LightLaborCamp.description>
+
+	<BOR_Exp_LightLabor.label>pakt: praca dla sąsiada</BOR_Exp_LightLabor.label>
+	<BOR_Exp_LightLabor.description>Światło prosi o dar. Sąsiad potrzebuje rąk bardziej niż srebra: pracujcie na jego polach i murach, nie biorąc nic w zamian.</BOR_Exp_LightLabor.description>
+
+	<BOR_Exp_LightHerd.label>pakt: łagodne stado</BOR_Exp_LightHerd.label>
+	<BOR_Exp_LightHerd.description>Światło prosi o oswojenie dzikich stworzeń. W zasięgu pasie się stado, które nigdy nie zaznało życzliwej ręki.</BOR_Exp_LightHerd.description>
+
+	<BOR_Exp_LightHospital.label>pakt: szpital polowy</BOR_Exp_LightHospital.label>
+	<BOR_Exp_LightHospital.description>Światło prosi o uzdrowienie dane za darmo. Zaprzyjaźniony obóz ma chorych, których nie potrafi leczyć. Przynieście lekarstwa i pewne ręce.</BOR_Exp_LightHospital.description>
+
+	<BOR_Exp_LightBurial.label>pakt: pochować poległych</BOR_Exp_LightBurial.label>
+	<BOR_Exp_LightBurial.description>Światło prosi o spoczynek dla zmarłych. Dawne pole bitwy leży niepogrzebane. Wykopcie groby, których nigdy nie dostało.</BOR_Exp_LightBurial.description>
+
+	<BOR_Exp_LightRelief.label>pakt: kolumna z pomocą</BOR_Exp_LightRelief.label>
+	<BOR_Exp_LightRelief.description>Światło wskazało osadę w potrzebie. Zawieźcie żywność i lekarstwa pod jej bramy i tam je zostawcie.</BOR_Exp_LightRelief.description>
+
+	<BOR_Exp_LightSlaveCamp.label>pakt: wyzwolić obóz niewolników</BOR_Exp_LightSlaveCamp.label>
+	<BOR_Exp_LightSlaveCamp.description>Światło prosi o wolność dla niewolnika. Jest tam obóz, w którym kupuje się i sprzedaje ludzi. Rozbijcie go i puśćcie ich wolno.</BOR_Exp_LightSlaveCamp.description>
+
 </LanguageData>

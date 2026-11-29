@@ -29,3 +29,20 @@ public class SiteGate_PactObjective : SiteGate
         if (objectives.Count == 0) yield return "SiteGate_PactObjective lists no objectives";
     }
 }
+
+// Open while a pact of the light is under way with one of these deeds. The offer goes when the pact does.
+public class SiteGate_LightPactObjective : SiteGate
+{
+    public List<LightPactObjective> objectives = new();
+
+    public override bool Open() => LightPacts.Active is { } pact && objectives.Contains(pact.objective);
+
+    public override int? DeadlineTick => LightPacts.Active is { } pact ? Verse.Find.TickManager.TicksGame + pact.TicksLeft : null;
+
+    public override string? ClosedReason => "no light pact with this deed";
+
+    public override IEnumerable<string> ConfigErrors()
+    {
+        if (objectives.Count == 0) yield return "SiteGate_LightPactObjective lists no objectives";
+    }
+}

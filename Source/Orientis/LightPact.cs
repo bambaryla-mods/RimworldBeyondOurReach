@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
+using RimWorld.Planet;
 using RimWorld.QuestGen;
 using UnityEngine;
 using Verse;
@@ -39,13 +40,14 @@ public static class LightPacts
     public static readonly Color Gold = new(1f, 0.8f, 0.25f);
 
     // Set by the Expeditions compat assembly, null without it: the label of an expedition site that can do this deed
-    // right now, or null when none can. The core never references Expeditions itself.
-    public static Func<LightPactObjective, string?>? ExpeditionSite;
+    // right now, or null when none can. The settlement is the one an aid pact names, when there is one. The core never
+    // references Expeditions itself.
+    public static Func<LightPactObjective, Settlement?, string?>? ExpeditionSite;
 
     private static bool siteErrorLogged;
 
     // ExpeditionSite, safe to ask: a broken hook reads as "no expedition", once logged.
-    public static string? SiteFor(LightPactObjective objective)
+    public static string? SiteFor(LightPactObjective objective, Settlement? settlement = null)
     {
         if (ExpeditionSite == null)
         {
@@ -53,7 +55,7 @@ public static class LightPacts
         }
         try
         {
-            return ExpeditionSite(objective);
+            return ExpeditionSite(objective, settlement);
         }
         catch (Exception e)
         {

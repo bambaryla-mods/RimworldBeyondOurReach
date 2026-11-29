@@ -178,3 +178,47 @@ public class SettlementLinkWorker_Pact : SettlementLinkWorker
 
     public override bool StillWanted(Opportunity o) => o.linkedSettlement != null && o.linkedSettlement == PactSettlement;
 }
+
+// Pays the pact of the light under way: all that is still owed on a win, half of it on a partial win. Only a pact with
+// one of these deeds counts: a squad sent for one pact never pays a different one made while it was away.
+public class OutcomeEffect_LightPactProgress : OutcomeEffect
+{
+    public List<LightPactObjective> objectives = new();
+
+    public OutcomeEffect_LightPactProgress() => outcomes = new() { Outcome.Success, Outcome.Partial };
+
+    public override IEnumerable<string> ConfigErrors()
+    {
+        if (objectives.Count == 0) yield return "OutcomeEffect_LightPactProgress lists no objectives";
+    }
+
+    public override void Apply(Expedition e, Outcome outcome, ExpeditionReport report)
+    {
+        if (LightPacts.Active is not { } pact || !objectives.Contains(pact.objective))
+        {
+            report.effectLines.Add("BOR_Exp_LightPactGone".Translate());
+            return;
+        }
+        int owed = pact.Remaining;
+        int paid = outcome == Outcome.Success ? owed : (owed + 1) / 2;
+        report.effectLines.Add((pact.CountedInSilver ? "BOR_Exp_LightPactPaidSilver" : "BOR_Exp_LightPactPaid").Translate(paid));
+        pact.AddProgress(paid);
+    }
+}
+
+// The settlement a pact of the light asks the colony to aid, and only that one. The squad turns back if the pact ends.
+// A relief column threatens nobody, so the offer shows no threat line.
+public class SettlementLinkWorker_LightPact : SettlementLinkWorker
+{
+    private static Settlement? PactSettlement =>
+        LightPacts.Active is { objective: LightPactObjective.AidAlly } pact ? pact.settlement : null;
+
+    public override bool CanOffer(Settlement s) => s == PactSettlement;
+
+    public override bool StillWanted(Opportunity o) => o.linkedSettlement != null && o.linkedSettlement == PactSettlement;
+
+    public override IEnumerable<TaggedString> InfoLines(Opportunity o)
+    {
+        yield break;
+    }
+}

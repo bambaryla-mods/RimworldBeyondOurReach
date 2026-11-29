@@ -137,7 +137,7 @@ public class QuestNode_Root_LightPact : QuestNode
 
         string reward = part.RewardLabel;
         string description = "BOR_LightPact_QuestDescription".Translate(pawn.LabelShortCap, reward, part.objectiveText, DurationLabel).Resolve();
-        if (LightPacts.SiteFor(part.objective) is string site)
+        if (LightPacts.SiteFor(part.objective, part.settlement) is string site)
         {
             description += "\n\n" + "BOR_LightPact_ExpeditionHint".Translate(site).Resolve();
         }

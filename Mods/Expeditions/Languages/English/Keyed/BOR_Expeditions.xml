@@ -8,4 +8,7 @@
 	<BOR_Exp_PactPaid>The mirror took its due: {0} toward the pact.</BOR_Exp_PactPaid>
 	<BOR_Exp_PactGone>The pact had already ended. The mirror no longer cares what they did.</BOR_Exp_PactGone>
 	<BOR_Exp_DarkBurned>The dark things they found were burned where they lay.</BOR_Exp_DarkBurned>
+	<BOR_Exp_LightPactPaid>The light saw the deed done: {0} toward the pact.</BOR_Exp_LightPactPaid>
+	<BOR_Exp_LightPactPaidSilver>The light saw the deed done: {0} silver toward the pact.</BOR_Exp_LightPactPaidSilver>
+	<BOR_Exp_LightPactGone>The pact had already ended. The deed was done all the same, and the light keeps no count of it.</BOR_Exp_LightPactGone>
 </LanguageData>

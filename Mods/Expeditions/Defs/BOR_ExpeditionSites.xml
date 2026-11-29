@@ -322,4 +322,208 @@
 		<findChanceBase>1</findChanceBase>
 	</Expeditions.ExpeditionSiteDef>
 
+	<!-- Pacts of the light: offered the moment the pact opens, gone when it ends. Each pays the deed its pact asks for:
+	     all that is owed on a success, half on a partial success. Nobody freed here joins the colony. -->
+
+	<Expeditions.ExpeditionSiteDef ParentName="Exp_SiteHarsh">
+		<defName>BOR_Exp_LightMercy</defName>
+		<label>pact: mercy</label>
+		<description>The light asked for mercy. Your enemies keep a camp out there, full of wounded they cannot tend. Go and tend them.</description>
+		<color>(1, 0.8, 0.25)</color>
+		<immediate>true</immediate>
+		<needsFaction>Hostile</needsFaction>
+		<gates>
+			<li Class="BeyondOurReach.SiteGate_LightPactObjective"><objectives><li>TendEnemies</li></objectives></li>
+		</gates>
+		<challenges>
+			<li><challenge>Exp_Endure</challenge><weight>1.5</weight><requirement>100</requirement></li>
+			<li><challenge>Exp_Stealth</challenge><weight>1</weight><requirement>100</requirement></li>
+		</challenges>
+		<supplies>
+			<medicine>5</medicine>
+		</supplies>
+		<outcomeEffects>
+			<li Class="BeyondOurReach.OutcomeEffect_LightPactProgress"><objectives><li>TendEnemies</li></objectives></li>
+		</outcomeEffects>
+		<daysOnSite>1</daysOnSite>
+		<squadSize>1~4</squadSize>
+		<openness>1</openness>
+		<findChanceBase>1</findChanceBase>
+	</Expeditions.ExpeditionSiteDef>
+
+	<Expeditions.ExpeditionSiteDef ParentName="Exp_SiteHarsh">
+		<defName>BOR_Exp_LightLaborCamp</defName>
+		<label>pact: free the labor camp</label>
+		<description>The light asked for prisoners set free. A labor camp out there holds more than you ever did. Open its gates and let them walk home.</description>
+		<color>(1, 0.8, 0.25)</color>
+		<immediate>true</immediate>
+		<needsFaction>Hostile</needsFaction>
+		<gates>
+			<li Class="BeyondOurReach.SiteGate_LightPactObjective"><objectives><li>ReleasePrisoners</li></objectives></li>
+		</gates>
+		<challenges>
+			<li><challenge>Exp_Fight</challenge><weight>1.5</weight><requirement>250</requirement></li>
+			<li><challenge>Exp_Stealth</challenge><weight>1.5</weight><requirement>100</requirement></li>
+		</challenges>
+		<outcomeEffects>
+			<li Class="BeyondOurReach.OutcomeEffect_LightPactProgress"><objectives><li>ReleasePrisoners</li></objectives></li>
+		</outcomeEffects>
+		<daysOnSite>0.5</daysOnSite>
+		<squadSize>2~6</squadSize>
+		<openness>1</openness>
+		<findChanceBase>1</findChanceBase>
+	</Expeditions.ExpeditionSiteDef>
+
+	<Expeditions.ExpeditionSiteDef ParentName="Exp_SiteGentle">
+		<defName>BOR_Exp_LightLabor</defName>
+		<label>pact: labor for a neighbor</label>
+		<description>The light asked for a gift. A neighbor needs hands more than silver: work their fields and walls, and take nothing for it.</description>
+		<color>(1, 0.8, 0.25)</color>
+		<immediate>true</immediate>
+		<needsFaction>Friendly</needsFaction>
+		<gates>
+			<li Class="BeyondOurReach.SiteGate_LightPactObjective"><objectives><li>GiftFaction</li></objectives></li>
+		</gates>
+		<challenges>
+			<li><challenge>Exp_Haul</challenge><weight>1</weight><requirement>100</requirement></li>
+			<li><challenge>Exp_Build</challenge><weight>1</weight><requirement>100</requirement></li>
+			<li><challenge>Exp_Farm</challenge><weight>1</weight><requirement>100</requirement></li>
+		</challenges>
+		<outcomeEffects>
+			<li Class="BeyondOurReach.OutcomeEffect_LightPactProgress"><objectives><li>GiftFaction</li></objectives></li>
+		</outcomeEffects>
+		<goodwillReward>8</goodwillReward>
+		<daysOnSite>2</daysOnSite>
+		<squadSize>2~6</squadSize>
+		<openness>1</openness>
+		<findChanceBase>1</findChanceBase>
+	</Expeditions.ExpeditionSiteDef>
+
+	<Expeditions.ExpeditionSiteDef ParentName="Exp_SiteGentle">
+		<defName>BOR_Exp_LightHerd</defName>
+		<label>pact: the gentle herd</label>
+		<description>The light asked for wild things gentled. A herd grazes within reach that has never known a kind hand.</description>
+		<color>(1, 0.8, 0.25)</color>
+		<immediate>true</immediate>
+		<gates>
+			<li Class="BeyondOurReach.SiteGate_LightPactObjective"><objectives><li>TameAnimals</li></objectives></li>
+		</gates>
+		<challenges>
+			<li><challenge>Exp_Tame</challenge><weight>2</weight><requirement>100</requirement></li>
+			<li><challenge>Exp_Endure</challenge><weight>1</weight><requirement>100</requirement></li>
+		</challenges>
+		<outcomeEffects>
+			<li Class="BeyondOurReach.OutcomeEffect_LightPactProgress"><objectives><li>TameAnimals</li></objectives></li>
+		</outcomeEffects>
+		<daysOnSite>1</daysOnSite>
+		<squadSize>1~4</squadSize>
+		<openness>1</openness>
+		<findChanceBase>1</findChanceBase>
+	</Expeditions.ExpeditionSiteDef>
+
+	<Expeditions.ExpeditionSiteDef ParentName="Exp_SiteGentle">
+		<defName>BOR_Exp_LightHospital</defName>
+		<label>pact: field hospital</label>
+		<description>The light asked for healing given away. A friendly camp has sick it cannot treat. Bring medicine and steady hands.</description>
+		<color>(1, 0.8, 0.25)</color>
+		<immediate>true</immediate>
+		<needsFaction>Friendly</needsFaction>
+		<gates>
+			<li Class="BeyondOurReach.SiteGate_LightPactObjective"><objectives><li>HealOutsiders</li></objectives></li>
+		</gates>
+		<challenges>
+			<li><challenge>Exp_Endure</challenge><weight>1.5</weight><requirement>100</requirement></li>
+			<li><challenge>Exp_Teach</challenge><weight>0.5</weight><requirement>100</requirement></li>
+		</challenges>
+		<supplies>
+			<medicine>10</medicine>
+		</supplies>
+		<outcomeEffects>
+			<li Class="BeyondOurReach.OutcomeEffect_LightPactProgress"><objectives><li>HealOutsiders</li></objectives></li>
+		</outcomeEffects>
+		<daysOnSite>1</daysOnSite>
+		<squadSize>1~4</squadSize>
+		<openness>1</openness>
+		<findChanceBase>1</findChanceBase>
+	</Expeditions.ExpeditionSiteDef>
+
+	<Expeditions.ExpeditionSiteDef ParentName="Exp_SiteGentle">
+		<defName>BOR_Exp_LightBurial</defName>
+		<label>pact: bury the fallen</label>
+		<description>The light asked for the dead laid to rest. An old battlefield lies unburied. Dig the graves it never got.</description>
+		<color>(1, 0.8, 0.25)</color>
+		<immediate>true</immediate>
+		<gates>
+			<li Class="BeyondOurReach.SiteGate_LightPactObjective"><objectives><li>BuryDead</li></objectives></li>
+		</gates>
+		<challenges>
+			<li><challenge>Exp_SearchDig</challenge><weight>1</weight><requirement>100</requirement></li>
+			<li><challenge>Exp_Endure</challenge><weight>1</weight><requirement>100</requirement></li>
+		</challenges>
+		<outcomeEffects>
+			<li Class="BeyondOurReach.OutcomeEffect_LightPactProgress"><objectives><li>BuryDead</li></objectives></li>
+		</outcomeEffects>
+		<daysOnSite>1</daysOnSite>
+		<squadSize>1~4</squadSize>
+		<openness>1</openness>
+		<findChanceBase>1</findChanceBase>
+	</Expeditions.ExpeditionSiteDef>
+
+	<Expeditions.ExpeditionSiteDef ParentName="Exp_SiteGentle">
+		<defName>BOR_Exp_LightRelief</defName>
+		<label>pact: relief column</label>
+		<description>The light named a settlement in need. Carry food and medicine to its gates and leave them there.</description>
+		<color>(1, 0.8, 0.25)</color>
+		<immediate>true</immediate>
+		<settlementLink>
+			<workerClass>BeyondOurReach.SettlementLinkWorker_LightPact</workerClass>
+			<need>Friendly</need>
+			<onSuccess>Nothing</onSuccess>
+			<onPartial>Nothing</onPartial>
+			<raidCredit>false</raidCredit>
+			<affectRelations>false</affectRelations>
+		</settlementLink>
+		<gates>
+			<li Class="BeyondOurReach.SiteGate_LightPactObjective"><objectives><li>AidAlly</li></objectives></li>
+		</gates>
+		<challenges>
+			<li><challenge>Exp_Haul</challenge><weight>1.5</weight><requirement>150</requirement></li>
+			<li><challenge>Exp_Endure</challenge><weight>1</weight><requirement>100</requirement></li>
+		</challenges>
+		<supplies>
+			<nutrition>25</nutrition>
+			<medicine>5</medicine>
+		</supplies>
+		<outcomeEffects>
+			<li Class="BeyondOurReach.OutcomeEffect_LightPactProgress"><objectives><li>AidAlly</li></objectives></li>
+		</outcomeEffects>
+		<daysOnSite>0.5</daysOnSite>
+		<squadSize>1~6</squadSize>
+		<openness>1</openness>
+		<findChanceBase>1</findChanceBase>
+	</Expeditions.ExpeditionSiteDef>
+
+	<Expeditions.ExpeditionSiteDef ParentName="Exp_SiteHarsh">
+		<defName>BOR_Exp_LightSlaveCamp</defName>
+		<label>pact: liberate the slave camp</label>
+		<description>The light asked for a slave set free. There is a camp out there where people are bought and sold. Break it, and let them go.</description>
+		<color>(1, 0.8, 0.25)</color>
+		<immediate>true</immediate>
+		<needsFaction>Hostile</needsFaction>
+		<gates>
+			<li Class="BeyondOurReach.SiteGate_LightPactObjective"><objectives><li>FreeSlave</li></objectives></li>
+		</gates>
+		<challenges>
+			<li><challenge>Exp_Fight</challenge><weight>2</weight><requirement>300</requirement></li>
+			<li><challenge>Exp_Stealth</challenge><weight>1</weight><requirement>120</requirement></li>
+		</challenges>
+		<outcomeEffects>
+			<li Class="BeyondOurReach.OutcomeEffect_LightPactProgress"><objectives><li>FreeSlave</li></objectives></li>
+		</outcomeEffects>
+		<daysOnSite>1</daysOnSite>
+		<squadSize>2~6</squadSize>
+		<openness>1</openness>
+		<findChanceBase>1</findChanceBase>
+	</Expeditions.ExpeditionSiteDef>
+
 </Defs>
