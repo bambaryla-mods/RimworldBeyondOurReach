@@ -190,6 +190,8 @@ public class QuestPart_LightPact : QuestPartActivable
     public Settlement? settlement;
     // Enemies already tended: each counts once.
     public List<int> tended = new();
+    // The dead already buried: each counts once, however often they are dug up and laid down again.
+    public List<int> buried = new();
 
     public int TicksLeft => State == QuestPartState.Enabled ? enableTick + durationTicks - Find.TickManager.TicksGame : 0;
 
@@ -416,9 +418,11 @@ public class QuestPart_LightPact : QuestPartActivable
         Scribe_References.Look(ref bench, "bench");
         Scribe_References.Look(ref settlement, "settlement");
         Scribe_Collections.Look(ref tended, "tended", LookMode.Value);
+        Scribe_Collections.Look(ref buried, "buried", LookMode.Value);
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
             tended ??= new List<int>();
+            buried ??= new List<int>();
             objectiveText ??= "";
         }
     }
@@ -459,11 +463,13 @@ public static class LightPactDeeds
         }
     }
 
-    // A prisoner of the colony let go.
+    // A prisoner of the colony let go, back to their own people. One of the colony's own, arrested and let out again,
+    // is not a prisoner set free.
     [HarmonyPatch(typeof(GenGuest), nameof(GenGuest.PrisonerRelease))]
     public static class GenGuest_PrisonerRelease_Patch
     {
-        public static void Prefix(Pawn p, out bool __state) => __state = p != null && p.RaceProps.Humanlike && p.IsPrisonerOfColony;
+        public static void Prefix(Pawn p, out bool __state) =>
+            __state = p != null && p.RaceProps.Humanlike && p.IsPrisonerOfColony && p.Faction != Faction.OfPlayer;
 
         public static void Postfix(bool __state)
         {
@@ -604,6 +610,10 @@ public static class LightPactDeeds
         private static bool Natural(Pawn pawn, BodyPartRecord part) =>
             !pawn.health.hediffSet.PartIsMissing(part) && !pawn.health.hediffSet.PartOrAnyAncestorHasDirectlyAddedParts(part);
 
+        // A natural part with nothing wrong with it.
+        private static bool Healthy(Pawn pawn, BodyPartRecord part) =>
+            Natural(pawn, part) && pawn.health.hediffSet.GetPartHealth(part) >= Orientis.MaxHealth(part, pawn) - 0.01f;
+
         // -1 when this surgery cannot count; otherwise what the part looked like before it.
         public static void Prefix(RecipeWorker __instance, Pawn pawn, BodyPartRecord part, Pawn billDoer, out int __state)
         {
@@ -614,6 +624,12 @@ public static class LightPactDeeds
                 return;
             }
             HediffDef? adds = __instance.recipe?.addsHediff;
+            // A healthy limb cut off for a part no better than it is harm, not healing. Implants, and parts better
+            // than nature, are gifts wherever they go.
+            if (__instance is Recipe_InstallArtificialBodyPart && Healthy(pawn, part) && !(adds?.addedPartProps?.betterThanNatural ?? false))
+            {
+                return;
+            }
             __state = adds != null ? Count(pawn, part, adds) : Natural(pawn, part) ? 1 : 0;
         }
 
@@ -638,9 +654,11 @@ public static class LightPactDeeds
     {
         public static void Postfix(Building_Grave __instance, Thing thing, bool __result)
         {
-            if (__result && __instance.Faction == Faction.OfPlayer && thing is Corpse { InnerPawn: not null } corpse && corpse.InnerPawn.RaceProps.Humanlike)
+            if (__result && __instance.Faction == Faction.OfPlayer && thing is Corpse { InnerPawn: not null } corpse && corpse.InnerPawn.RaceProps.Humanlike
+                && PactFor(LightPactObjective.BuryDead) is { } pact && !pact.buried.Contains(corpse.InnerPawn.thingIDNumber))
             {
-                PactFor(LightPactObjective.BuryDead)?.Count();
+                pact.buried.Add(corpse.InnerPawn.thingIDNumber);
+                pact.Count();
             }
         }
     }

@@ -48,7 +48,7 @@
   <BOR_OrientisPodHealOption>Lie down in the pod to heal</BOR_OrientisPodHealOption>
   <BOR_OrientisPodOrientisOnly>only Orientis pawns can be healed here</BOR_OrientisPodOrientisOnly>
   <BOR_OrientisPodOccupied>{0} is being healed inside</BOR_OrientisPodOccupied>
-  <BOR_OrientisPodNoPower>no meditation power stored</BOR_OrientisPodNoPower>
+  <BOR_OrientisPodNoPower>not enough meditation power stored (needs {0})</BOR_OrientisPodNoPower>
   <BOR_OrientisPodNothingToHeal>{0} has nothing to heal</BOR_OrientisPodNothingToHeal>
   <BOR_OrientisPodPowerOut>The meditation power ran out. {0} was put out of the pod before the healing was done.</BOR_OrientisPodPowerOut>
   <BOR_OrientisPodDone>{0} is healed and has left the meditation pod.</BOR_OrientisPodDone>

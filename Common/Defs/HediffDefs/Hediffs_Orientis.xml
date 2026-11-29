@@ -202,7 +202,7 @@
 		<defName>BOR_GoldenScar</defName>
 		<label>golden wound</label>
 		<labelNoun>a golden scar</labelNoun>
-		<description>Where a tenebral part was torn away by the light, the flesh grew back marked with gold.</description>
+		<description>Flesh the light gave back, marked with gold: where it tore a tenebral part away, or where a lost part grew again in a meditation pod.</description>
 		<comps>
 			<li Class="HediffCompProperties_TendDuration">
 				<labelTendedWell>bandaged</labelTendedWell>

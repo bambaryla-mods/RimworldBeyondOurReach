@@ -44,10 +44,19 @@ public static class LightPactSites
         {
             return null;
         }
+        // Before a pact opens, the site must be free to appear the moment it does: Expeditions holds an immediate site
+        // back while a squad is still out on it (from an earlier pact), and a settlement while another offer or squad
+        // has it. Once the pact runs, a squad out on the site is the pact being paid, so this is not asked again.
+        bool pactOpen = LightPacts.Active != null;
+        if (!pactOpen && ExpeditionsGame.Instance.active.Any(e => e.opp.site == site))
+        {
+            return null;
+        }
         if (site.settlementLink != null)
         {
             return settlement is { Spawned: true, HasMap: false } && settlement.Tile.Layer == home.Tile.Layer
-                && WorldArea.InRange(home.Tile, settlement.Tile, ExpeditionsMod.Settings.range) ? site.label : null;
+                && WorldArea.InRange(home.Tile, settlement.Tile, ExpeditionsMod.Settings.range)
+                && (pactOpen || !SettlementLinks.Held(settlement)) ? site.label : null;
         }
         return OfferGenerator.TryMake(site, home.Tile, null) != null ? site.label : null;
     }

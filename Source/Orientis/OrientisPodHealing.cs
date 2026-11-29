@@ -61,14 +61,21 @@ public class CompOrientisPodHealing : ThingComp, IThingHolder
     public static IEnumerable<BodyPartRecord> MissingParts(Pawn pawn) =>
         pawn.health.hediffSet.GetMissingPartsCommonAncestors().Select(h => h.Part).OrderByDescending(p => Orientis.MaxHealth(p, pawn));
 
-    private static bool Heals(Hediff_Injury injury) => injury.CanHealNaturally() || injury.Bleeding;
+    // An injury healed to nothing is only cleared by the pawn's own health tick, which does not run inside the pod.
+    private static bool Heals(Hediff_Injury injury) => !injury.ShouldRemove && (injury.CanHealNaturally() || injury.Bleeding);
 
     public static bool NeedsHealing(Pawn pawn)
     {
         List<Hediff_Injury> injuries = new();
         pawn.health.hediffSet.GetHediffs(ref injuries, Heals);
-        return injuries.Count > 0 || MissingParts(pawn).Any();
+        return injuries.Count > 0 || MissingParts(pawn).Any() || pawn.health.hediffSet.HasHediff(HediffDefOf.BloodLoss);
     }
+
+    // What one healing step draws from the caches.
+    private float DrawPerStep => Props.powerPerDay * HealInterval / GenDate.TicksPerDay;
+
+    // Stored power a pawn needs to be let in: an hour of healing, so nobody walks in only to be put straight back out.
+    private float MinPowerToEnter => Props.powerPerDay / GenDate.HoursPerDay;
 
     public AcceptanceReport CanAccept(Pawn pawn)
     {
@@ -80,9 +87,9 @@ public class CompOrientisPodHealing : ThingComp, IThingHolder
         {
             return "BOR_OrientisPodOccupied".Translate(Patient.LabelShortCap);
         }
-        if (!parent.Spawned || MapComponent_MeditationPower.Of(parent.Map).Stored <= 0f)
+        if (!parent.Spawned || MapComponent_MeditationPower.Of(parent.Map).Stored < MinPowerToEnter)
         {
-            return "BOR_OrientisPodNoPower".Translate();
+            return "BOR_OrientisPodNoPower".Translate(MinPowerToEnter.ToString("F0"));
         }
         if (!NeedsHealing(pawn))
         {
@@ -174,7 +181,7 @@ public class CompOrientisPodHealing : ThingComp, IThingHolder
         {
             return;
         }
-        if (!MapComponent_MeditationPower.Of(parent.Map).TryDraw(Props.powerPerDay * HealInterval / GenDate.TicksPerDay))
+        if (!MapComponent_MeditationPower.Of(parent.Map).TryDraw(DrawPerStep))
         {
             Eject();
             Messages.Message("BOR_OrientisPodPowerOut".Translate(pawn.LabelShortCap), pawn, MessageTypeDefOf.NegativeEvent);
@@ -189,7 +196,12 @@ public class CompOrientisPodHealing : ThingComp, IThingHolder
         }
     }
 
-    // Each injury heals at the multiplied natural rate, so more injuries heal more in total.
+    // Blood loss recovers this much a day on its own when the def does not say.
+    private const float BloodLossRecoveryPerDay = 0.33f;
+
+    // Each injury heals at the multiplied natural rate, so more injuries heal more in total. The pawn does not tick in
+    // here, so what its own health tick would do is done by hand: healed injuries are cleared, and lost blood comes
+    // back at the same multiplied rate once nothing bleeds.
     private void Heal(Pawn pawn)
     {
         List<Hediff_Injury> injuries = new();
@@ -202,6 +214,20 @@ public class CompOrientisPodHealing : ThingComp, IThingHolder
                 injury.Tended(1f, 1f);
             }
             injury.Heal(amount);
+            if (injury.ShouldRemove)
+            {
+                pawn.health.RemoveHediff(injury);
+            }
+        }
+        Hediff? bloodLoss = pawn.health.hediffSet.GetFirstHediffOfDef(HediffDefOf.BloodLoss);
+        if (bloodLoss != null && pawn.health.hediffSet.BleedRateTotal <= 0f)
+        {
+            float perDay = Mathf.Abs(HediffDefOf.BloodLoss.CompProps<HediffCompProperties_SeverityPerDay>()?.severityPerDay ?? BloodLossRecoveryPerDay);
+            bloodLoss.Severity -= perDay * Props.healingMultiplier * HealInterval / GenDate.TicksPerDay;
+            if (bloodLoss.ShouldRemove)
+            {
+                pawn.health.RemoveHediff(bloodLoss);
+            }
         }
     }
 
@@ -291,17 +317,25 @@ public class CompOrientisPodHealing : ThingComp, IThingHolder
         && (job.def == BOR_OrientisDefOf.BOR_EnterOrientisPod && job.targetA.Thing == parent
             || job.def == BOR_OrientisDefOf.BOR_CarryToOrientisPod && job.targetB.Thing == parent);
 
+    private bool MeditatingHere(Pawn? p) =>
+        p != null && p.CurJobDef == BOR_OrientisDefOf.BOR_OrientisMeditate && p.CurJob.targetA.Thing == parent;
+
     // Whoever is meditating here, or on the way to, stands up: a patient ordered in comes first.
     private void EndMeditation()
     {
         foreach (Pawn p in parent.Map.mapPawns.SpawnedPawnsInFaction(Faction.OfPlayer).ToList())
         {
-            if (p.CurJobDef == BOR_OrientisDefOf.BOR_OrientisMeditate && p.CurJob.targetA.Thing == parent)
+            if (MeditatingHere(p))
             {
                 p.jobs.EndCurrentJob(JobCondition.InterruptForced);
             }
         }
     }
+
+    // Whether this pawn could reserve the pod once the meditators have stood up. Checked before anyone is disturbed, so
+    // an order that cannot go through leaves the meditation alone.
+    private bool PodFreeFor(Pawn actor) =>
+        actor.CanReserve(parent) || MeditatingHere(parent.Map.reservationManager.FirstRespectedReserver(parent, actor));
 
     // Sends the pawn in: walking, or carried by a colonist when they are a prisoner or cannot walk. Returns the reason
     // when the order cannot be placed.
@@ -323,12 +357,17 @@ public class CompOrientisPodHealing : ThingComp, IThingHolder
         {
             carrier = patient.Map.mapPawns.FreeColonistsSpawned
                 .Where(c => c != patient && !c.IsSlave && !c.Downed && c.health.capacities.CapableOf(PawnCapacityDefOf.Manipulation)
-                    && c.CanReserveAndReach(patient, PathEndMode.OnCell, Danger.Deadly) && c.CanReach(parent, PathEndMode.InteractionCell, Danger.Deadly))
+                    && c.CanReserveAndReach(patient, PathEndMode.OnCell, Danger.Deadly) && c.CanReach(parent, PathEndMode.InteractionCell, Danger.Deadly)
+                    && PodFreeFor(c))
                 .OrderBy(c => c.Position.DistanceToSquared(patient.Position)).FirstOrDefault();
             if (carrier == null)
             {
                 return "BOR_OrientisPodNobodyToCarry".Translate(patient.LabelShortCap);
             }
+        }
+        else if (!PodFreeFor(patient))
+        {
+            return "BOR_PodOrderRefused".Translate(patient.LabelShortCap);
         }
         ordering = true;
         try

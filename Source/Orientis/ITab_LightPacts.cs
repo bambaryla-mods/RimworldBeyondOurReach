@@ -136,9 +136,11 @@ public class ITab_LightPacts : BorTab
         Rect outer = area.ContractedBy(4f);
         Rect view = new(0f, 0f, outer.width - 16f, rows.Count * RowHeight);
         Widgets.BeginScrollView(outer, ref scroll, view);
+        // Scans the quests, so once per draw and not once per row.
+        QuestPart_LightPact? active = LightPacts.Active;
         for (int i = 0; i < rows.Count; i++)
         {
-            DrawRow(new Rect(0f, i * RowHeight, view.width, RowHeight), rows[i].research, rows[i].blocked, bench, i);
+            DrawRow(new Rect(0f, i * RowHeight, view.width, RowHeight), rows[i].research, rows[i].blocked, bench, active, i);
         }
         Widgets.EndScrollView();
     }
@@ -164,11 +166,10 @@ public class ITab_LightPacts : BorTab
         return DefDatabase<ThingDef>.GetNamedSilentFail(grant != null && grant.cacheBonus > 0f ? "BOR_Orientis_MeditationCache" : "BOR_Orientis_OfferingsBench");
     }
 
-    private static void DrawRow(Rect row, ResearchProjectDef? research, string? blocked, CompLightPact bench, int index)
+    private static void DrawRow(Rect row, ResearchProjectDef? research, string? blocked, CompLightPact bench, QuestPart_LightPact? active, int index)
     {
         BorSkin skin = BorSkin.Current;
         bool granted = research?.IsFinished ?? false;
-        QuestPart_LightPact? active = LightPacts.Active;
         bool underWay = active != null && (research != null ? active.research == research : active.isTouch);
         skin.Row(row, false, hoverable: true, alternate: index % 2 == 1);
 

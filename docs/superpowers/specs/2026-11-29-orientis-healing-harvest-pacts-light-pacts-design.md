@@ -243,6 +243,15 @@ From the whole-branch review:
 - **A squad pays only the pact it left for**, matched by the pact's end tick, not a later pact with the same deed.
 - **A free-slave pact with no slave named ends quietly** when its camp is withdrawn and Ideology is not active.
 
+From the minor findings, fixed afterwards:
+
+- **The pod does the pawn's health upkeep itself.** A patient does not tick inside the pod, so the comp clears healed injuries and brings lost blood back at 5 times the natural rate. Without the first, a patient would never have come out on their own.
+- **A pawn needs an hour of healing in stored power (50) to be let in.**
+- **An order that would be refused leaves meditators alone**, and a carrier who cannot get the pod is skipped for the next.
+- **Each of the dead counts once** toward a burial pact; **a colony's own arrested colonist** does not count as a released prisoner; **a prosthetic no better than nature over a healthy part** does not count as healing an outsider.
+- **The expedition hint** stays silent while a squad is still out on that site from an earlier pact.
+- **The golden scar's description** covers regrown parts.
+
 ## Open questions
 
 None. Builder's calls above stay open to the user.

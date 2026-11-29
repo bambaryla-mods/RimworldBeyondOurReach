@@ -149,9 +149,9 @@ The meditation pod SHALL be the place where Orientis pawns meditate to generate 
 ### Requirement: Meditation pod healing
 A meditation pod SHALL also heal Orientis pawns (`CompOrientisPodHealing`). The patient is held in the comp, not the building, so pods built before this existed gain it on load.
 
-- Only Orientis pawns SHALL be accepted, and only one at a time, while the map has stored meditation power and the pawn has something to heal.
-- The player SHALL order a patient in from the pod's **Heal** window or the pod's right-click menu. A pawn who can walk walks in; a downed pawn or a prisoner SHALL be carried in by the nearest able colonist. An order SHALL stand up anyone meditating in that pod.
-- Injuries SHALL heal at 5 times the natural rate, and untended ones are tended.
+- Only Orientis pawns SHALL be accepted, and only one at a time, while the map has at least an hour of healing in stored meditation power (50) and the pawn has something to heal.
+- The player SHALL order a patient in from the pod's **Heal** window or the pod's right-click menu. A pawn who can walk walks in; a downed pawn or a prisoner SHALL be carried in by the nearest able colonist. An order SHALL stand up anyone meditating in that pod, but only an order that can go through: one that would be refused leaves the meditation alone.
+- Injuries SHALL heal at 5 times the natural rate, and untended ones are tended. Blood loss SHALL recover at 5 times its natural rate once nothing bleeds. The patient does not tick inside the pod, so the comp clears healed injuries itself.
 - Missing parts SHALL regrow one at a time, largest first, 2 days each, at the same time as the injuries heal. A missing part is one entry as the health tab lists it: a lost arm is one part. Each regrown part SHALL get a permanent golden scar taking 25% of its health, as the Path of Light leaves.
 - While a patient is inside, the pod SHALL draw 1,200 meditation power a day. Nobody SHALL meditate in it, so it makes no power and its shield is down.
 - The patient SHALL come out when nothing is left to heal or regrow, when the stored power runs out (with a message), on **Eject**, and when the pod is destroyed, deconstructed or minified. A pod carried off by a gravship SHALL keep its patient inside.
@@ -213,11 +213,11 @@ Deeds, rolled from those whose guard passes when the pact is made. Counts are tu
 | Deed | Count | Guard | Counts when |
 | --- | --- | --- | --- |
 | Tend enemies | 5 different pawns | always | a colonist tends a humanlike of a faction hostile to the colony; prisoners count |
-| Release prisoners | 2 | the colony holds a prisoner | a prisoner of the colony is released |
+| Release prisoners | 2 | the colony holds a prisoner | a prisoner of the colony who is not one of its own is released |
 | Gift to a faction | 1,500 silver of market value | a non-hostile humanlike faction exists | goods are gifted, in a trade window or by transport pod |
 | Tame wild animals | 5 | always | a colonist tames a wild animal |
-| Heal outsiders | 2 | always | a colonist installs an organ, prosthetic or implant in a humanlike who is not of the colony, and the surgery succeeds |
-| Bury the dead | 10 | always | a humanlike corpse goes into one of the colony's graves or sarcophagi |
+| Heal outsiders | 2 | always | a colonist installs an organ, prosthetic or implant in a humanlike who is not of the colony, and the surgery succeeds. A prosthetic no better than nature put over a healthy part does not count |
+| Bury the dead | 10 | always | a humanlike corpse goes into one of the colony's graves or sarcophagi; each of the dead counts once |
 | Aid an ally | 1,000 silver of food and medicine | a non-hostile settlement within 25 tiles of a home map | food or medicine is gifted to that settlement |
 | Free a slave | 1, a named slave | Ideology is active and a slave of the colony is on a home map | that slave is emancipated |
 

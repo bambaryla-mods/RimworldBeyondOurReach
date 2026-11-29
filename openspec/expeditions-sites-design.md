@@ -144,7 +144,7 @@ Added with the pacts of the light (`docs/superpowers/specs/2026-11-29-orientis-h
 | Pact: liberate the slave camp | `FreeSlave` | Hostile | Fight (2, 300), Stealth (1, 120) | none | harsh |
 
 - Nobody freed at a site joins the colony, and no site has loot.
-- `LightPactSites` fills in the core's `LightPacts.ExpeditionSite` hook: for a deed, the label of the site that can be offered right now. A settlement site answers when the pact's settlement is within expedition range; any other site is tried with `OfferGenerator.TryMake` and the trial offer discarded (it only uses up an offer id).
+- `LightPactSites` fills in the core's `LightPacts.ExpeditionSite` hook: for a deed, the label of the site that can be offered right now. A settlement site answers when the pact's settlement is within expedition range; any other site is tried with `OfferGenerator.TryMake` and the trial offer discarded (it only uses up an offer id). Before a pact opens, it answers nothing while a squad is still out on that site or the settlement is held, since Expeditions would not offer the site yet.
 - The pact root uses the hook to let "release prisoners" and "free a slave" come up past their guards, and to name the expedition in the pact letter.
 
 ## Data for generic sites
