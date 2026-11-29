@@ -44,4 +44,15 @@
   <BOR_BlessingAlready>już pobłogosławione</BOR_BlessingAlready>
   <BOR_BlessingBegin>Zacznij medytować</BOR_BlessingBegin>
   <BOR_BlessingDone>{0}: medytacja zakończona. Pobłogosławione części: {1}.</BOR_BlessingDone>
+  <!-- Meditation pod healing -->
+  <BOR_OrientisPodHealOption>Połóż się w kapsule, by się uleczyć</BOR_OrientisPodHealOption>
+  <BOR_OrientisPodOrientisOnly>leczyć można tu tylko pionki Orientis</BOR_OrientisPodOrientisOnly>
+  <BOR_OrientisPodOccupied>w środku leczy się {0}</BOR_OrientisPodOccupied>
+  <BOR_OrientisPodNoPower>brak zgromadzonej mocy medytacji</BOR_OrientisPodNoPower>
+  <BOR_OrientisPodNothingToHeal>{0} nie ma czego leczyć</BOR_OrientisPodNothingToHeal>
+  <BOR_OrientisPodPowerOut>Skończyła się moc medytacji. {0} opuszcza kapsułę przed końcem leczenia.</BOR_OrientisPodPowerOut>
+  <BOR_OrientisPodDone>{0}: leczenie zakończone, kapsuła medytacyjna opuszczona.</BOR_OrientisPodDone>
+  <BOR_OrientisPodRegrown>{0}: odrosła część ciała ({1}), naznaczona złotem.</BOR_OrientisPodRegrown>
+  <BOR_OrientisPodPatient>Leczy: {0}. Pobiera {1} mocy medytacji dziennie</BOR_OrientisPodPatient>
+  <BOR_OrientisPodRegrowing>Odrasta: {0} ({1})</BOR_OrientisPodRegrowing>
 </LanguageData>

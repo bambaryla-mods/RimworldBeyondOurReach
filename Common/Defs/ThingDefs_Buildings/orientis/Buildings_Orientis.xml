@@ -25,7 +25,7 @@
 	<ThingDef ParentName="BOR_OrientisBuildingBase">
 		<defName>BOR_Orientis_MeditationPod</defName>
 		<label>meditation pod</label>
-		<description>Orientis pawns meditate at this pod to generate meditation power, which they load into the meditation caches. It needs a cache somewhere on the map. An Orientis pawn can also raise its shield. It stops projectiles and bombardments, solar flares do not reach the buildings under it, and tenebral and Umbral pawns inside it burn. The shield runs on stored meditation power.</description>
+		<description>Orientis pawns meditate at this pod to generate meditation power, which they load into the meditation caches. It needs a cache somewhere on the map. An Orientis pawn can also raise its shield. It stops projectiles and bombardments, solar flares do not reach the buildings under it, and tenebral and Umbral pawns inside it burn. The shield runs on stored meditation power. An Orientis pawn can also be laid in it to heal: wounds close five times faster and lost parts grow back golden-scarred, at a heavy cost in meditation power.</description>
 		<graphicData>
 			<texPath>BOR/Things/Building/orientis/meditation_pod/meditation_pod</texPath>
 			<graphicClass>Graphic_Multi</graphicClass>
@@ -54,6 +54,11 @@
 			</li>
 			<li Class="BeyondOurReach.CompProperties_MeditationShield">
 				<powerPerDay>400</powerPerDay>
+			</li>
+			<li Class="BeyondOurReach.CompProperties_OrientisPodHealing">
+				<powerPerDay>1200</powerPerDay>
+				<healingMultiplier>5</healingMultiplier>
+				<regrowTicks>120000</regrowTicks>
 			</li>
 			<li Class="CompProperties_ProjectileInterceptor">
 				<radius>25</radius>

@@ -44,4 +44,15 @@
   <BOR_BlessingAlready>already blessed</BOR_BlessingAlready>
   <BOR_BlessingBegin>Begin meditating</BOR_BlessingBegin>
   <BOR_BlessingDone>{0} finished meditating. Parts blessed: {1}.</BOR_BlessingDone>
+  <!-- Meditation pod healing -->
+  <BOR_OrientisPodHealOption>Lie down in the pod to heal</BOR_OrientisPodHealOption>
+  <BOR_OrientisPodOrientisOnly>only Orientis pawns can be healed here</BOR_OrientisPodOrientisOnly>
+  <BOR_OrientisPodOccupied>{0} is being healed inside</BOR_OrientisPodOccupied>
+  <BOR_OrientisPodNoPower>no meditation power stored</BOR_OrientisPodNoPower>
+  <BOR_OrientisPodNothingToHeal>{0} has nothing to heal</BOR_OrientisPodNothingToHeal>
+  <BOR_OrientisPodPowerOut>The meditation power ran out. {0} was put out of the pod before the healing was done.</BOR_OrientisPodPowerOut>
+  <BOR_OrientisPodDone>{0} is healed and has left the meditation pod.</BOR_OrientisPodDone>
+  <BOR_OrientisPodRegrown>{0}'s {1} has grown back, marked with gold.</BOR_OrientisPodRegrown>
+  <BOR_OrientisPodPatient>Healing {0}: draws {1} meditation power per day</BOR_OrientisPodPatient>
+  <BOR_OrientisPodRegrowing>Regrowing: {0} ({1})</BOR_OrientisPodRegrowing>
 </LanguageData>

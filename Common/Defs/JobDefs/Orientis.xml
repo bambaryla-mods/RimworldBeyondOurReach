@@ -14,6 +14,14 @@
 		<casualInterruptible>false</casualInterruptible>
 	</JobDef>
 
+	<!-- An Orientis pawn lies down in the meditation pod to be healed -->
+	<JobDef>
+		<defName>BOR_EnterOrientisPod</defName>
+		<driverClass>BeyondOurReach.JobDriver_EnterOrientisPod</driverClass>
+		<reportString>entering TargetA.</reportString>
+		<casualInterruptible>false</casualInterruptible>
+	</JobDef>
+
 	<WorkTypeDef>
 		<defName>BOR_Meditate</defName>
 		<labelShort>meditate</labelShort>
