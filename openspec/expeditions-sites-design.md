@@ -129,6 +129,24 @@ For the pact sites:
 - Reaping and an open `KillPeople` pact: see *Reaping: decided after review*.
 - The other pact objectives (execution, kinslayer, burning, betrayal, organs, ossuary) need the colony itself and get no site.
 
+### Pacts of the light
+Added with the pacts of the light (`docs/superpowers/specs/2026-11-29-orientis-healing-harvest-pacts-light-pacts-design.md`, section 4). Every deed has a site, immediate like the dark pact sites, gold-colored, gated by `SiteGate_LightPactObjective` and paid by `OutcomeEffect_LightPactProgress` (everything owed on Success, half rounded up on Partial; nothing if the pact has ended or asks for a different deed).
+
+| Site | Deed | Needs | Challenges | Supplies | Risk |
+| --- | --- | --- | --- | --- | --- |
+| Pact: mercy | `TendEnemies` | `needsFaction` Hostile | Endure (1.5, 100), Stealth (1, 100) | medicine 5 | harsh |
+| Pact: free the labor camp | `ReleasePrisoners` | Hostile | Fight (1.5, 250), Stealth (1.5, 100) | none | harsh |
+| Pact: labor for a neighbor | `GiftFaction` | Friendly; goodwill +8, no silver | Haul (1, 100), Build (1, 100), Farm (1, 100) | none | gentle |
+| Pact: the gentle herd | `TameAnimals` | none | Tame (2, 100), Endure (1, 100) | none | gentle |
+| Pact: field hospital | `HealOutsiders` | Friendly | Endure (1.5, 100), Teach (0.5, 100) | medicine 10 | gentle |
+| Pact: bury the fallen | `BuryDead` | none | Search dig (1, 100), Endure (1, 100) | none | gentle |
+| Pact: relief column | `AidAlly` | `settlementLink` on the pact's settlement (`SettlementLinkWorker_LightPact`), `need` Friendly, Nothing on any outcome, no raid credit, relations untouched | Haul (1.5, 150), Endure (1, 100) | nutrition 25, medicine 5 | gentle |
+| Pact: liberate the slave camp | `FreeSlave` | Hostile | Fight (2, 300), Stealth (1, 120) | none | harsh |
+
+- Nobody freed at a site joins the colony, and no site has loot.
+- `LightPactSites` fills in the core's `LightPacts.ExpeditionSite` hook: for a deed, the label of the site that can be offered right now. A settlement site answers when the pact's settlement is within expedition range; any other site is tried with `OfferGenerator.TryMake` and the trial offer discarded (it only uses up an offer id).
+- The pact root uses the hook to let "release prisoners" and "free a slave" come up past their guards, and to name the expedition in the pact letter.
+
 ## Data for generic sites
 `ExpeditionFactionDef`s and patches in `Mods/Expeditions`:
 

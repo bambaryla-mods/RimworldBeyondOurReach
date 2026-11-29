@@ -34,7 +34,10 @@ On ordering, the system SHALL re-validate (menus can be stale): table/pawn spawn
 - The job fails if the corpse is no longer fresh/healthy enough, or the picocluster or corpse leaves the table.
 
 ### Requirement: Finish effects
-On completion, if all participants are still present, the system SHALL destroy one picocluster and the corpse, spawn `componentCount` (10) `BOR_ComponentIII` near the table's interaction cell, add a burst of filth (40 splatters), start the cooldown, and apply thoughts. If anything vanished, the job ends incompletable and nothing is consumed.
+On completion, if all participants are still present, the system SHALL destroy one picocluster and the corpse, spawn the current yield of `BOR_ComponentIII` (`componentCount`, 10, plus the harvest yield pacts) near the table's interaction cell, add a burst of filth (40 splatters), start the cooldown, and apply thoughts. If anything vanished, the job ends incompletable and nothing is consumed.
+
+### Requirement: Harvest yield pacts
+Three dark pacts (`BOR_Research_HarvestYield_I`, `_II`, `_III`) SHALL each add 5 components to every harvest: 15, 20, 25. Each carries `DefModExtension_HarvestYield`, each needs the one before, and the first needs `BOR_Research_Analyzer_III`. They are optional: the umbral gate does not need them. The harvest gizmo's description SHALL show the current yield. Righteous Slaughter is not affected.
 
 ### Requirement: Mood and opinion thoughts
 After a harvest the operator SHALL gain `BOR_MutilatedBody`; if they already hold it, the new memory starts one stage higher, capped at the last stage. Every other free colonist on the map SHALL gain `BOR_MutilatedBodySocial` with the operator as the other pawn.

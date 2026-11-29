@@ -76,6 +76,16 @@ It draws {{ value("ThingDef", "BOR_Orientis_MeditationPod", "comps/li[@Class='Be
 
 {{ screenshot("orientis-shield", "A meditation shield holding off a raid") }}
 
+### Healing in the pod
+
+A meditation pod also heals. Choose **Heal** on the pod and pick an Orientis colonist: they walk in, or a colonist carries them in if they can't walk. Only Orientis pawns can be healed this way.
+
+- Wounds close five times faster than they would on their own.
+- Lost parts grow back, one at a time, about two days each. Every regrown part carries a permanent golden scar.
+- Old scars and diseases are left as they are.
+
+Healing is costly: the pod draws {{ value("ThingDef", "BOR_Orientis_MeditationPod", "comps/li[@Class='BeyondOurReach.CompProperties_OrientisPodHealing']/powerPerDay") }} meditation power a day while someone is inside. Nobody meditates in that pod meanwhile, and its shield is down. If the caches run dry, the patient is put out, and a part that was still growing is lost.
+
 ### Holy forge and offerings bench
 
 The **holy forge** is a [forge](materials.html#forges) that runs itself on meditation power, with a {{ value("ThingDef", "BOR_Orientis_HolyForge", "comps/li[@Class='BeyondOurReach.CompProperties_Forge']/gridWidth") }}×{{ value("ThingDef", "BOR_Orientis_HolyForge", "comps/li[@Class='BeyondOurReach.CompProperties_Forge']/gridHeight") }} grid. Teaching it a new item is still done by hand.
@@ -94,6 +104,31 @@ Orientis colonists have no bionics. Instead, a colonist meditates at the **bless
 - With Elite Bionics Framework loaded, a blessed part also has three times its hit points.
 
 {{ screenshot("orientis-blessing", "Choosing parts at the blessing bench") }}
+
+## Pacts of the light
+
+The blessing bench has a **Pacts** tab. An Orientis colonist communes there, and the light names a good deed to be done within 15 days. One pact runs at a time.
+
+What the light grants:
+
+- **Touch of the holy**: one body part of the colonist who asked, of their choosing, is blessed for good. Each colonist can carry one.
+- **Cache capacity**, three steps: every meditation cache holds 1,500, then 2,000, then 2,500.
+- **Offering quality**, four steps: the offerings bench makes its weapons and armor at good, then excellent, masterwork and legendary quality.
+
+What it asks for, one of:
+
+- tend the wounds of 5 enemies (your prisoners count);
+- release 2 prisoners;
+- give other factions gifts worth 1,500 silver;
+- tame 5 wild animals;
+- give 2 organs, prosthetics or implants to people who aren't yours;
+- bury 10 dead in graves or sarcophagi;
+- bring food and medicine worth 1,000 silver to a named friendly settlement;
+- free a named slave (only if you keep one).
+
+Break a pact, or abandon it, and a golden beam strikes every meditation cache on the map and empties it. If the deed becomes impossible through no fault of yours, the pact simply ends.
+
+With the Expeditions mod, each deed also has an expedition that can do it for you, and the pact letter names it.
 
 ## Weapons
 

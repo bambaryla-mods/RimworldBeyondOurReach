@@ -18,7 +18,7 @@ Tenebral technology has its own buildings:
 
 - The **dark mirror** is where tenebral research is bargained for, through [dark pacts](research.html#dark-pacts). It is also the tenebral pod: once you have tenebral medicine, it heals tenebral pawns ten times faster than normal, holds them in stasis, and installs their parts.
 - The **dark archotech altar** makes tenebral guns, apparel and parts, but only a pawn in tenebral psychosis can work it. Working it drains bloodlust, and the altar favors the far gone: the emptier a pawn's bloodlust, the deeper their psychosis and the more dark parts they carry, the faster they work. Their skills and work speed don't matter there, and neither does who works it: its weapons and apparel come out at normal quality. Four optional [dark pacts](research.html#dark-pacts), each needing the one before, raise that for every altar to good, excellent, masterwork and finally legendary.
-- **Crystalline joints**, the component every tenebral recipe needs, are harvested at a butcher table from a fresh human corpse and a picocluster. Your colonists will not feel good about it.
+- **Crystalline joints**, the component every tenebral recipe needs, are harvested at a butcher table from a fresh human corpse and a picocluster. Your colonists will not feel good about it. A body gives 10 joints, and three optional dark pacts raise that to 15, 20 and 25.
 
 {{ things("BOR_ComponentIII") }}
 

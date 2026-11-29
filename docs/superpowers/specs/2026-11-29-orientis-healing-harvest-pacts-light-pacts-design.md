@@ -1,6 +1,6 @@
 # Orientis pod healing, harvest pacts, pacts of the light
 
-Status: awaiting approval. Nothing here is built. Numbers are starting points unless marked as the user's.
+Status: built on branch `orientis-healing-harvest-light-pacts`. The in-game checks in the plan have not been run yet.
 
 Three independent features and one compat layer, in build order:
 
@@ -223,6 +223,18 @@ All are immediate, always found, gold-colored like the Orientis shield, and gate
 
 - Requirements, days on site, squad sizes and risk tables, modeled on the nearest existing site.
 - Site descriptions, report lines, and the Polish texts (`Mods/Expeditions/Languages/`).
+
+## Calls made while building
+
+- **The pod holds its patient in a comp** (`CompOrientisPodHealing`, with its own enter and carry jobs), not by changing the pod's thing class, so pods in existing saves gain healing on load.
+- **An order beats meditation:** ordering a patient in stands up whoever is meditating in that pod.
+- **The light research names the blessing bench** as its research building, and its cost reads "Pact of the Light".
+- **Harvest yield pacts** show the crystalline joint as their icon in the mirror's Pacts tab.
+- **Gifts by transport pod count** for gift and aid pacts, as well as gifts in a trade window.
+- **A transplanted natural organ counts** as healing an outsider only when the part was missing or artificial before.
+- **Burials** are counted when a corpse is accepted by a grave or sarcophagus of the colony.
+- **The expedition hook takes the pact's settlement**, because Expeditions only offers a settlement site within its own range setting, which can be shorter than the 25 tiles the pact picks by.
+- **The relief column** gives no raid credit and shows no threat line.
 
 ## Open questions
 
