@@ -1,0 +1,174 @@
+# Test plan: Orientis pod healing, harvest pacts, pacts of the light
+
+Nothing in this list has been run yet. The code builds, but none of it has been played. Tick each box as you confirm it in the game.
+
+- Design: `docs/superpowers/specs/2026-11-29-orientis-healing-harvest-pacts-light-pacts-design.md`
+- Plan: `docs/superpowers/plans/2026-11-29-orientis-healing-harvest-pacts-light-pacts.md`
+
+## Setup
+
+- Turn on dev mode and god mode.
+- Make a pawn Orientis: debug actions, Pawns, **Make Orientis**.
+- Build a meditation pod, a meditation cache, a blessing bench and an offerings bench.
+- Fill the cache: select it and press **DEV: Fill**.
+- Hurt a pawn with the debug tools **Damage** and **Remove body part**.
+
+Dev buttons added for these tests:
+
+| Where | Button | What it does |
+|---|---|---|
+| Meditation pod, while a part regrows | DEV: finish regrowing part | Finishes the part now |
+| Blessing bench, no pact running | DEV: next light pact deed | Picks the deed the next pact asks for |
+| Blessing bench, pact running | DEV: complete light pact | Keeps the pact |
+| Blessing bench, pact running | DEV: fail light pact | Breaks the pact |
+| Blessing bench, pact running | DEV: 100 ticks left | Lets the pact expire |
+| Pacts tab, dev gizmos shown | DEV: Complete pact / Expire pact | Same as above |
+
+## 1. Pod healing
+
+- [ ] Load a save made before this update that already has a meditation pod. The pod has the **Heal** button and heals.
+- [ ] Right-click the pod with a hurt Orientis pawn and choose to heal. The pawn walks in and is no longer drawn.
+- [ ] Right-click with a pawn who is not Orientis. The option is greyed out and says only Orientis pawns can be healed.
+- [ ] Right-click with a healthy Orientis pawn. The option is greyed out and says there is nothing to heal.
+- [ ] With less than 50 meditation power stored, the option is greyed out and says how much is needed.
+- [ ] While a pawn is inside, the stored power drops by about 1,200 a day and the pod's inspect text shows the patient.
+- [ ] Wounds close much faster than outside the pod (5 times).
+- [ ] A pawn with only wounds comes out on their own once they are healed. This is the bug fixed late: before the fix they would have stayed in forever.
+- [ ] A pawn downed by blood loss stays in until the blood loss is gone, then comes out on their feet.
+- [ ] Remove a hand and an arm. The arm regrows first. The inspect text shows the part and its progress.
+- [ ] Press **DEV: finish regrowing part**. The part is back, with a permanent golden scar, and a message says so.
+- [ ] Without the dev button, a part takes about 2 days.
+- [ ] The pawn comes out when nothing is left to heal or regrow, with a message.
+- [ ] Empty the caches while a pawn is inside. The pawn is put out with the power message.
+- [ ] Press **Eject** while a pawn is inside. The pawn steps out.
+- [ ] Deconstruct the pod with a pawn inside. The pawn lands on the map, alive.
+- [ ] Destroy the pod with a pawn inside (debug **Destroy**). Same result.
+- [ ] Uninstall the pod with a pawn inside. Same result.
+- [ ] Old scars and diseases are not healed.
+
+## 2. Ordering and carrying
+
+- [ ] Press **Heal** on the pod. The window lists the Orientis pawns on the map, with their wounds and missing parts.
+- [ ] Press **Heal** on a pawn who can walk. They walk in and the window closes.
+- [ ] Down an Orientis pawn and order them in. A colonist carries them to the pod and lays them in it.
+- [ ] With no colonist able to carry, the order is refused with a message.
+- [ ] Let an Orientis pawn meditate in the pod, then order a patient in. The meditator stands up and the patient goes in.
+- [ ] While the pod holds a patient, nobody starts meditating in it and its shield is down.
+- [ ] After the patient leaves, pawns meditate in the pod again and the shield can be raised.
+- [ ] Save and load with a patient inside, mid-regrowth. The patient is still inside and the progress is kept.
+
+## 3. Harvest pacts
+
+- [ ] The dark mirror's Pacts tab lists **harvest yield I**, **II** and **III**, with the crystalline joint as their icon.
+- [ ] They show in the research tree and overlap nothing.
+- [ ] **II** needs **I**, and **III** needs **II**.
+- [ ] Without any of them, a harvest gives 10 crystalline joints.
+- [ ] Finish **I** (debug **Finish research**). The harvest button's description says 15 and a harvest gives 15.
+- [ ] Finish **II**, then **III**. 20, then 25.
+- [ ] The umbral research gate does not list them as needed.
+- [ ] Righteous Slaughter is unchanged.
+
+## 4. Light research rewards
+
+- [ ] The research tree shows three **cache capacity** and four **offering quality** projects, with "Pact of the Light" as their cost, overlapping nothing.
+- [ ] With a blessing bench standing, they show no missing-bench warning.
+- [ ] They do not show in the dark mirror's Pacts tab.
+- [ ] Finish **cache capacity I**. Each cache holds 1,500. Then **II** and **III**: 2,000, then 2,500.
+- [ ] A cache built before finishing them also grows.
+- [ ] Finish **offering quality: good**. The offerings bench's next weapon is good quality. Check armor too.
+- [ ] Finish up to **legendary**. The bench makes legendary items.
+
+## 5. Making and ending a light pact
+
+- [ ] The blessing bench has a **Pacts** tab. A bench that is not yours does not.
+- [ ] With no pact running, the tab says so and lists **Touch of the holy** first, then the research.
+- [ ] **Make pact** on a research opens a list of Orientis colonists. Downed or unreachable ones are greyed out with the reason.
+- [ ] With no Orientis colonist on the map, the list says so.
+- [ ] Confirm. The pawn walks to the bench and communes with gold flashes and a progress bar.
+- [ ] A pawn can be blessed at the same bench while another communes.
+- [ ] When the communion ends, a letter names the deed and the 15-day limit, and the quest shows in the quests tab.
+- [ ] The tab now shows the pact, its deed, a progress bar, the time left and **Abandon pact**.
+- [ ] While a pact runs, every other row is greyed out with "already under way".
+- [ ] A dark pact at the mirror can run at the same time.
+- [ ] Press **DEV: complete light pact** on a cache pact. The research finishes and a letter says so.
+- [ ] **Touch of the holy**: pick a pawn, then one of their body parts. Complete the pact. That part has the lasting blessing.
+- [ ] A pawn who already has the touch is greyed out in the list.
+- [ ] Press **DEV: fail light pact**. A golden beam strikes every cache on the map, each is emptied, nothing is damaged, and a letter names the reason.
+- [ ] Press **DEV: 100 ticks left** and wait. The pact expires the same way.
+- [ ] **Abandon pact** asks to confirm, then fires the beam.
+- [ ] Destroy the blessing bench, then fail a pact. The caches on every home map are struck.
+- [ ] Fail a pact with no cache built. The letter says there was no cache to strike.
+- [ ] Kill the pawn of a touch pact. The pact ends quietly: no reward, no beam.
+- [ ] Give the pawn of a touch pact a bionic over the chosen part. The pact ends quietly.
+- [ ] Send the pawn of a touch pact away in a caravan. The pact keeps running.
+- [ ] Save and load with a pact running. The pact, its progress and its time left are kept.
+
+## 6. Counting the deeds
+
+Pick each deed with **DEV: next light pact deed**, make a pact, then do the deed.
+
+- [ ] **Tend enemies:** tend a captured raider. The count goes up by one. Tending the same raider again adds nothing. Five different enemies keep the pact.
+- [ ] **Tend enemies:** tending a colonist or a friendly guest adds nothing.
+- [ ] **Release prisoners:** release a prisoner. The count goes up. Two keep the pact.
+- [ ] **Release prisoners:** arrest one of your own colonists and release them. Nothing is added.
+- [ ] **Gift to a faction:** gift silver from the comms console or a caravan. The count rises by the value given. 1,500 keeps the pact.
+- [ ] **Gift to a faction:** a gift by transport pod counts too.
+- [ ] **Tame animals:** tame a wild animal. The count goes up. Recruiting a prisoner adds nothing.
+- [ ] **Heal outsiders:** install a bionic on a prisoner. The count goes up.
+- [ ] **Heal outsiders:** a failed surgery adds nothing.
+- [ ] **Heal outsiders:** a peg leg over a prisoner's healthy leg adds nothing. An implant counts.
+- [ ] **Heal outsiders:** a bionic on one of your own colonists adds nothing.
+- [ ] **Bury the dead:** bury a human corpse in a grave. The count goes up. A sarcophagus counts too.
+- [ ] **Bury the dead:** dig the same corpse up and bury it again. Nothing is added.
+- [ ] **Bury the dead:** an animal corpse adds nothing.
+- [ ] **Aid an ally:** the pact names a friendly settlement. Gift food and medicine there by caravan. The count rises by their value.
+- [ ] **Aid an ally:** silver or weapons given there add nothing. Food given to a different settlement adds nothing.
+- [ ] **Free a slave** (Ideology, with a slave): the pact names the slave. Emancipate them. The pact is kept.
+- [ ] **Free a slave:** emancipating a different slave does nothing.
+- [ ] **Free a slave:** kill the named slave. Without Expeditions, the pact ends quietly.
+- [ ] With no prisoner in the colony and without Expeditions, **release prisoners** never comes up.
+- [ ] Without Ideology or without a slave, and without Expeditions, **free a slave** never comes up.
+
+## 7. Expeditions
+
+Load the Expeditions mod for these.
+
+- [ ] For each of the eight deeds, the matching "pact:" site is on the expeditions board the moment the pact opens, with the pact's time left as its deadline.
+- [ ] The pact letter names that expedition.
+- [ ] The site goes when the pact ends.
+- [ ] A successful expedition keeps the pact.
+- [ ] A partial success pays half of what is owed.
+- [ ] For gift and aid pacts, the report line counts in silver.
+- [ ] With no prisoner in the colony, **release prisoners** can come up, and the labor camp site is offered.
+- [ ] With no slave, and even without Ideology, **free a slave** can come up. It reads "Free a slave" with no name, and the slave camp site is offered.
+- [ ] With a slave named, kill them. The pact carries on as "Free a slave" and the camp still pays it.
+- [ ] The relief column is only offered for the pact's named settlement, and that settlement's relations are unchanged afterwards.
+- [ ] Nobody freed at the labor camp or slave camp joins the colony.
+- [ ] Send the pawn of a touch pact out with a squad. The pact keeps running.
+- [ ] Abandon a pact while a squad is out on its site. On return the report says the pact had ended, and nothing is paid.
+- [ ] Do the same, then make a new pact with the same deed before the squad returns. The squad does not pay the new pact.
+- [ ] A pawn who gets the touch from an expedition during their own touch pact: the pact ends quietly.
+- [ ] Without the Expeditions mod, no letter mentions an expedition and the game loads with no errors.
+
+## 8. Fixes from the code review
+
+- [ ] **Gravship (Odyssey):** put a patient in a pod on a gravship and launch. The patient travels with the ship, still inside the pod, and healing carries on after landing.
+- [ ] **Last colonist:** with one free colonist in the colony, put them in the pod. No "everyone is gone" letter arrives while they heal.
+- [ ] **Order refused:** let a pawn meditate in the pod, then order in a patient who cannot get there. The meditator is not disturbed.
+
+## 9. Things that must still work
+
+- [ ] Dark pacts: make one, complete one, fail one. The mirror's Pacts tab looks the same apart from the three new rows.
+- [ ] Umbral pacts still work.
+- [ ] Blessings at the blessing bench still work.
+- [ ] Meditating, the meditation shield, the holy forge and the offerings bench still work.
+- [ ] The dark pact expedition sites still appear and pay.
+- [ ] The game loads with no red errors, with and without Ideology, Biotech and Expeditions.
+
+## 10. One thing to check in the tenebral pod
+
+This is existing behavior, not part of this update, and the code was not changed.
+
+- [ ] Put a hurt tenebral pawn in the dark mirror's pod in healing mode and wait for the wounds to heal. The pawn should be put out on their own.
+
+If they stay inside after every wound is healed, the tenebral pod has the bug that was fixed in the Orientis pod: a pawn inside a pod doesn't clear healed wounds on their own, so the pod never sees them as healed. The same small fix applies.
