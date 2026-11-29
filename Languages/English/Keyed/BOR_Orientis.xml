@@ -55,4 +55,14 @@
   <BOR_OrientisPodRegrown>{0}'s {1} has grown back, marked with gold.</BOR_OrientisPodRegrown>
   <BOR_OrientisPodPatient>Healing {0}: draws {1} meditation power per day</BOR_OrientisPodPatient>
   <BOR_OrientisPodRegrowing>Regrowing: {0} ({1})</BOR_OrientisPodRegrowing>
+  <BOR_OrientisPodNobodyToCarry>No colonist can carry {0} to the pod.</BOR_OrientisPodNobodyToCarry>
+  <BOR_OrientisPodHealGizmo>Heal</BOR_OrientisPodHealGizmo>
+  <BOR_OrientisPodHealGizmoDesc>Choose an Orientis pawn to lay in the pod. Their wounds heal five times faster and their lost parts grow back, each marked with a golden scar. While someone is healing, the pod draws {0} meditation power per day, nobody meditates in it and its shield is down.</BOR_OrientisPodHealGizmoDesc>
+  <BOR_OrientisPodEject>Eject</BOR_OrientisPodEject>
+  <BOR_OrientisPodEjectDesc>Put the pawn out of the pod now. A part that has not finished growing back is lost.</BOR_OrientisPodEjectDesc>
+  <BOR_OrientisPodWindowTitle>Meditation pod: healing</BOR_OrientisPodWindowTitle>
+  <BOR_OrientisPodNoPawns>No Orientis pawns on this map.</BOR_OrientisPodNoPawns>
+  <BOR_OrientisPodRowInjuries>Injuries: {0}</BOR_OrientisPodRowInjuries>
+  <BOR_OrientisPodRowMissing>Missing parts: {0} (about {1} days)</BOR_OrientisPodRowMissing>
+  <BOR_OrientisPodHealButton>Heal</BOR_OrientisPodHealButton>
 </LanguageData>

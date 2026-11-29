@@ -22,6 +22,14 @@
 		<casualInterruptible>false</casualInterruptible>
 	</JobDef>
 
+	<!-- A colonist carries an Orientis pawn to the meditation pod to be healed -->
+	<JobDef>
+		<defName>BOR_CarryToOrientisPod</defName>
+		<driverClass>BeyondOurReach.JobDriver_CarryToOrientisPod</driverClass>
+		<reportString>carrying TargetA to TargetB.</reportString>
+		<casualInterruptible>false</casualInterruptible>
+	</JobDef>
+
 	<WorkTypeDef>
 		<defName>BOR_Meditate</defName>
 		<labelShort>meditate</labelShort>

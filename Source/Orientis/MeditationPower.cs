@@ -236,6 +236,11 @@ public class WorkGiver_OrientisMeditate : WorkGiver_Scanner
         {
             return null;
         }
+        // A pod healing someone, or waiting for a patient on the way, is not free to meditate in.
+        if (t.TryGetComp<CompOrientisPodHealing>() is { } healing && (healing.Patient != null || healing.Expecting))
+        {
+            return null;
+        }
         if (!MapComponent_MeditationPower.Of(t.Map).HasRoom)
         {
             JobFailReason.Is("BOR_MeditationNoCache".Translate());

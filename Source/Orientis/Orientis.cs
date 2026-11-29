@@ -41,6 +41,7 @@ public static class BOR_OrientisDefOf
     public static JobDef BOR_OrientisMeditate = null!;
     public static JobDef BOR_OrientisBless = null!;
     public static JobDef BOR_EnterOrientisPod = null!;
+    public static JobDef BOR_CarryToOrientisPod = null!;
     public static WorkTypeDef BOR_Meditate = null!;
 
     [MayRequireBiotech]

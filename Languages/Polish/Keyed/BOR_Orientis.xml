@@ -55,4 +55,14 @@
   <BOR_OrientisPodRegrown>{0}: odrosła część ciała ({1}), naznaczona złotem.</BOR_OrientisPodRegrown>
   <BOR_OrientisPodPatient>Leczy: {0}. Pobiera {1} mocy medytacji dziennie</BOR_OrientisPodPatient>
   <BOR_OrientisPodRegrowing>Odrasta: {0} ({1})</BOR_OrientisPodRegrowing>
+  <BOR_OrientisPodNobodyToCarry>Żaden kolonista nie może zanieść pionka do kapsuły: {0}.</BOR_OrientisPodNobodyToCarry>
+  <BOR_OrientisPodHealGizmo>Lecz</BOR_OrientisPodHealGizmo>
+  <BOR_OrientisPodHealGizmoDesc>Wybierz pionka Orientis, który położy się w kapsule. Jego rany goją się pięć razy szybciej, a utracone części odrastają, każda ze złotą blizną. Gdy ktoś się leczy, kapsuła pobiera {0} mocy medytacji dziennie, nikt w niej nie medytuje, a jej tarcza jest opuszczona.</BOR_OrientisPodHealGizmoDesc>
+  <BOR_OrientisPodEject>Wypuść</BOR_OrientisPodEject>
+  <BOR_OrientisPodEjectDesc>Wypuść pionka z kapsuły już teraz. Część, która nie zdążyła odrosnąć, przepada.</BOR_OrientisPodEjectDesc>
+  <BOR_OrientisPodWindowTitle>Kapsuła medytacyjna: leczenie</BOR_OrientisPodWindowTitle>
+  <BOR_OrientisPodNoPawns>Na tej mapie nie ma pionków Orientis.</BOR_OrientisPodNoPawns>
+  <BOR_OrientisPodRowInjuries>Rany: {0}</BOR_OrientisPodRowInjuries>
+  <BOR_OrientisPodRowMissing>Brakujące części: {0} (około {1} dni)</BOR_OrientisPodRowMissing>
+  <BOR_OrientisPodHealButton>Lecz</BOR_OrientisPodHealButton>
 </LanguageData>

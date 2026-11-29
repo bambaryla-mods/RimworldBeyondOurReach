@@ -222,9 +222,112 @@ public class CompOrientisPodHealing : ThingComp, IThingHolder
             yield return new FloatMenuOption("BOR_OrientisPodHealOption".Translate() + ": " + "NoPath".Translate().CapitalizeFirst(), null);
             yield break;
         }
-        yield return new FloatMenuOption("BOR_OrientisPodHealOption".Translate(),
-            () => selPawn.jobs.TryTakeOrderedJob(JobMaker.MakeJob(BOR_OrientisDefOf.BOR_EnterOrientisPod, parent), JobTag.Misc),
-            BorIcons.OrientisMeditate, Color.white);
+        yield return new FloatMenuOption("BOR_OrientisPodHealOption".Translate(), () => OrderOrExplain(selPawn), BorIcons.OrientisMeditate, Color.white);
+    }
+
+    public void OrderOrExplain(Pawn patient)
+    {
+        string? refused = Order(patient);
+        if (refused != null)
+        {
+            Messages.Message(refused, parent, MessageTypeDefOf.RejectInput, false);
+        }
+    }
+
+    // True while an order is being placed, so a meditator stood up by it does not sit straight back down.
+    private bool ordering;
+
+    // A player pawn walking in, or carrying someone in. Ordered jobs are queued first, so the queue counts too.
+    public bool Expecting
+    {
+        get
+        {
+            if (ordering)
+            {
+                return true;
+            }
+            if (!parent.Spawned)
+            {
+                return false;
+            }
+            foreach (Pawn p in parent.Map.mapPawns.SpawnedPawnsInFaction(Faction.OfPlayer))
+            {
+                if (HeadsHere(p.CurJob) || p.jobs?.jobQueue != null && p.jobs.jobQueue.Any(q => HeadsHere(q.job)))
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
+    }
+
+    private bool HeadsHere(Job? job) =>
+        job != null
+        && (job.def == BOR_OrientisDefOf.BOR_EnterOrientisPod && job.targetA.Thing == parent
+            || job.def == BOR_OrientisDefOf.BOR_CarryToOrientisPod && job.targetB.Thing == parent);
+
+    // Whoever is meditating here, or on the way to, stands up: a patient ordered in comes first.
+    private void EndMeditation()
+    {
+        foreach (Pawn p in parent.Map.mapPawns.SpawnedPawnsInFaction(Faction.OfPlayer).ToList())
+        {
+            if (p.CurJobDef == BOR_OrientisDefOf.BOR_OrientisMeditate && p.CurJob.targetA.Thing == parent)
+            {
+                p.jobs.EndCurrentJob(JobCondition.InterruptForced);
+            }
+        }
+    }
+
+    // Sends the pawn in: walking, or carried by a colonist when they are a prisoner or cannot walk. Returns the reason
+    // when the order cannot be placed.
+    public string? Order(Pawn patient)
+    {
+        AcceptanceReport report = CanAccept(patient);
+        if (!report.Accepted)
+        {
+            return report.Reason.CapitalizeFirst();
+        }
+        if (!patient.Spawned || patient.Map != parent.Map)
+        {
+            return "BOR_PodOrderRefused".Translate(patient.LabelShortCap);
+        }
+        bool walks = !patient.IsPrisonerOfColony && !patient.Downed
+            && patient.health.capacities.CapableOf(PawnCapacityDefOf.Moving) && patient.CanReach(parent, PathEndMode.InteractionCell, Danger.Deadly);
+        Pawn? carrier = null;
+        if (!walks)
+        {
+            carrier = patient.Map.mapPawns.FreeColonistsSpawned
+                .Where(c => c != patient && !c.IsSlave && !c.Downed && c.health.capacities.CapableOf(PawnCapacityDefOf.Manipulation)
+                    && c.CanReserveAndReach(patient, PathEndMode.OnCell, Danger.Deadly) && c.CanReach(parent, PathEndMode.InteractionCell, Danger.Deadly))
+                .OrderBy(c => c.Position.DistanceToSquared(patient.Position)).FirstOrDefault();
+            if (carrier == null)
+            {
+                return "BOR_OrientisPodNobodyToCarry".Translate(patient.LabelShortCap);
+            }
+        }
+        ordering = true;
+        try
+        {
+            EndMeditation();
+            Pawn actor = carrier ?? patient;
+            if (!actor.CanReserve(parent))
+            {
+                return "BOR_PodOrderRefused".Translate(actor.LabelShortCap);
+            }
+            Job job = carrier != null
+                ? JobMaker.MakeJob(BOR_OrientisDefOf.BOR_CarryToOrientisPod, patient, parent)
+                : JobMaker.MakeJob(BOR_OrientisDefOf.BOR_EnterOrientisPod, parent);
+            job.count = 1;
+            if (!actor.jobs.TryTakeOrderedJob(job, JobTag.Misc))
+            {
+                return "BOR_PodOrderRefused".Translate(actor.LabelShortCap);
+            }
+        }
+        finally
+        {
+            ordering = false;
+        }
+        return null;
     }
 
     public override IEnumerable<Gizmo> CompGetGizmosExtra()
@@ -232,6 +335,31 @@ public class CompOrientisPodHealing : ThingComp, IThingHolder
         foreach (Gizmo gizmo in base.CompGetGizmosExtra())
         {
             yield return gizmo;
+        }
+        if (parent.Faction == Faction.OfPlayer)
+        {
+            Command_Action heal = new()
+            {
+                defaultLabel = "BOR_OrientisPodHealGizmo".Translate(),
+                defaultDesc = "BOR_OrientisPodHealGizmoDesc".Translate(Props.powerPerDay.ToString("F0")),
+                icon = BorIcons.Pod(TenebralPodMode.Healing),
+                action = () => Find.WindowStack.Add(new Window_OrientisPod(this))
+            };
+            if (Patient != null)
+            {
+                heal.Disable("BOR_OrientisPodOccupied".Translate(Patient.LabelShortCap).CapitalizeFirst());
+            }
+            yield return heal;
+            if (Patient != null)
+            {
+                yield return new Command_Action
+                {
+                    defaultLabel = "BOR_OrientisPodEject".Translate(),
+                    defaultDesc = "BOR_OrientisPodEjectDesc".Translate(),
+                    icon = ContentFinder<Texture2D>.Get("UI/Commands/PodEject"),
+                    action = Eject
+                };
+            }
         }
         if (DebugSettings.godMode && Regrowing != null)
         {
@@ -290,5 +418,51 @@ public class JobDriver_EnterOrientisPod : JobDriver
         enter.initAction = () => Comp.TryAccept(pawn);
         enter.defaultCompleteMode = ToilCompleteMode.Instant;
         yield return enter;
+    }
+}
+
+// A colonist carries an Orientis pawn who cannot walk, or a prisoner, to the pod and lays them in it.
+public class JobDriver_CarryToOrientisPod : JobDriver
+{
+    private const TargetIndex TakeeInd = TargetIndex.A;
+    private const TargetIndex PodInd = TargetIndex.B;
+    private const int EnterTicks = 60;
+
+    private Pawn Takee => (Pawn)job.GetTarget(TakeeInd).Thing;
+
+    private CompOrientisPodHealing Comp => job.GetTarget(PodInd).Thing.TryGetComp<CompOrientisPodHealing>();
+
+    public override bool TryMakePreToilReservations(bool errorOnFailed) =>
+        pawn.Reserve(Takee, job, 1, -1, null, errorOnFailed) && pawn.Reserve(job.GetTarget(PodInd), job, 1, -1, null, errorOnFailed);
+
+    protected override IEnumerable<Toil> MakeNewToils()
+    {
+        this.FailOnDestroyedOrNull(TakeeInd);
+        this.FailOnDespawnedNullOrForbidden(PodInd);
+        this.FailOnAggroMentalState(TakeeInd);
+        this.FailOn(() => !Comp.CanAccept(Takee).Accepted);
+        Toil goToTakee = Toils_Goto.GotoThing(TakeeInd, PathEndMode.OnCell).FailOnDestroyedNullOrForbidden(TakeeInd)
+            .FailOn(() => !pawn.CanReach(Takee, PathEndMode.OnCell, Danger.Deadly))
+            .FailOnSomeonePhysicallyInteracting(TakeeInd);
+        Toil startCarrying = Toils_Haul.StartCarryThing(TakeeInd);
+        Toil goToPod = Toils_Goto.GotoThing(PodInd, PathEndMode.InteractionCell);
+        yield return Toils_Jump.JumpIf(goToPod, () => pawn.IsCarryingPawn(Takee));
+        yield return goToTakee;
+        yield return startCarrying;
+        yield return goToPod;
+        Toil wait = Toils_General.Wait(EnterTicks, PodInd);
+        wait.FailOnCannotTouch(PodInd, PathEndMode.InteractionCell);
+        wait.WithProgressBarToilDelay(PodInd);
+        yield return wait;
+        Toil lay = ToilMaker.MakeToil("CarryToOrientisPod");
+        lay.initAction = () =>
+        {
+            if (!Comp.TryAccept(Takee) && pawn.carryTracker.CarriedThing != null)
+            {
+                pawn.carryTracker.TryDropCarriedThing(pawn.Position, ThingPlaceMode.Near, out _);
+            }
+        };
+        lay.defaultCompleteMode = ToilCompleteMode.Instant;
+        yield return lay;
     }
 }
