@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<!-- Light pact research cannot be finished at a bench: a pact of the light at the blessing bench unlocks it.
+	     ResearchBenchSubstitutes counts a standing blessing bench as its research building.
+	     The parent carries no DefModExtension_LightPact: each project brings its own (see the class). -->
+	<ResearchProjectDef Name="BOR_Research_Base_LightPact" ParentName="BOR_Research_Base_II" Abstract="True">
+		<baseCost>1E+15</baseCost>
+		<requiredResearchBuilding>BOR_Orientis_BlessingBench</requiredResearchBuilding>
+		<requiredResearchFacilities Inherit="False" />
+		<modExtensions>
+			<li Class="BeyondOurReach.DefModExtension_InfiniteCostDisplay">
+				<textKey>BOR_LightPactCostDisplay</textKey>
+			</li>
+		</modExtensions>
+	</ResearchProjectDef>
+
+	<!-- Cache capacity pacts: each adds 500 to every meditation cache (1000 without them, then 1500, 2000, 2500).
+	     Each needs the one before. See BeyondOurReach.LightPacts.CacheBonus. -->
+	<ResearchProjectDef ParentName="BOR_Research_Base_LightPact">
+		<defName>BOR_Research_LightCache_I</defName>
+		<label>cache capacity I</label>
+		<description>The light widens every meditation cache. Each holds 1,500 meditation power instead of 1,000.</description>
+		<techLevel>Ultra</techLevel>
+		<researchViewX>9.00</researchViewX>
+		<researchViewY>9.80</researchViewY>
+		<modExtensions>
+			<li Class="BeyondOurReach.DefModExtension_LightPact">
+				<cacheBonus>500</cacheBonus>
+			</li>
+		</modExtensions>
+	</ResearchProjectDef>
+	<ResearchProjectDef ParentName="BOR_Research_Base_LightPact">
+		<defName>BOR_Research_LightCache_II</defName>
+		<label>cache capacity II</label>
+		<description>The light widens every meditation cache further. Each holds 2,000 meditation power instead of 1,500.</description>
+		<techLevel>Ultra</techLevel>
+		<prerequisites>
+			<li>BOR_Research_LightCache_I</li>
+		</prerequisites>
+		<researchViewX>10.00</researchViewX>
+		<researchViewY>9.80</researchViewY>
+		<modExtensions>
+			<li Class="BeyondOurReach.DefModExtension_LightPact">
+				<cacheBonus>500</cacheBonus>
+			</li>
+		</modExtensions>
+	</ResearchProjectDef>
+	<ResearchProjectDef ParentName="BOR_Research_Base_LightPact">
+		<defName>BOR_Research_LightCache_III</defName>
+		<label>cache capacity III</label>
+		<description>The light fills every meditation cache to its brim. Each holds 2,500 meditation power instead of 2,000.</description>
+		<techLevel>Ultra</techLevel>
+		<prerequisites>
+			<li>BOR_Research_LightCache_II</li>
+		</prerequisites>
+		<researchViewX>11.00</researchViewX>
+		<researchViewY>9.80</researchViewY>
+		<modExtensions>
+			<li Class="BeyondOurReach.DefModExtension_LightPact">
+				<cacheBonus>500</cacheBonus>
+			</li>
+		</modExtensions>
+	</ResearchProjectDef>
+
+	<!-- Offering quality pacts: each raises the quality of the weapons and armor every offerings bench makes.
+	     Without them the bench makes normal quality. Each needs the one before. See BeyondOurReach.LightPacts.OfferingQuality. -->
+	<ResearchProjectDef ParentName="BOR_Research_Base_LightPact">
+		<defName>BOR_Research_LightQuality_Good</defName>
+		<label>offering quality: good</label>
+		<description>The light steadies the offerings bench. Every bench makes its weapons and armor at good quality instead of normal.</description>
+		<techLevel>Ultra</techLevel>
+		<researchViewX>9.00</researchViewX>
+		<researchViewY>10.50</researchViewY>
+		<modExtensions>
+			<li Class="BeyondOurReach.DefModExtension_LightPact">
+				<offeringQuality>Good</offeringQuality>
+			</li>
+		</modExtensions>
+	</ResearchProjectDef>
+	<ResearchProjectDef ParentName="BOR_Research_Base_LightPact">
+		<defName>BOR_Research_LightQuality_Excellent</defName>
+		<label>offering quality: excellent</label>
+		<description>The light guides the offerings bench more closely. Every bench makes its weapons and armor at excellent quality instead of good.</description>
+		<techLevel>Ultra</techLevel>
+		<prerequisites>
+			<li>BOR_Research_LightQuality_Good</li>
+		</prerequisites>
+		<researchViewX>10.00</researchViewX>
+		<researchViewY>10.50</researchViewY>
+		<modExtensions>
+			<li Class="BeyondOurReach.DefModExtension_LightPact">
+				<offeringQuality>Excellent</offeringQuality>
+			</li>
+		</modExtensions>
+	</ResearchProjectDef>
+	<ResearchProjectDef ParentName="BOR_Research_Base_LightPact">
+		<defName>BOR_Research_LightQuality_Masterwork</defName>
+		<label>offering quality: masterwork</label>
+		<description>The light all but works the offerings bench itself. Every bench makes its weapons and armor at masterwork quality instead of excellent.</description>
+		<techLevel>Ultra</techLevel>
+		<prerequisites>
+			<li>BOR_Research_LightQuality_Excellent</li>
+		</prerequisites>
+		<researchViewX>11.00</researchViewX>
+		<researchViewY>10.50</researchViewY>
+		<modExtensions>
+			<li Class="BeyondOurReach.DefModExtension_LightPact">
+				<offeringQuality>Masterwork</offeringQuality>
+			</li>
+		</modExtensions>
+	</ResearchProjectDef>
+	<ResearchProjectDef ParentName="BOR_Research_Base_LightPact">
+		<defName>BOR_Research_LightQuality_Legendary</defName>
+		<label>offering quality: legendary</label>
+		<description>The light pours itself into the offerings bench. Every bench makes its weapons and armor at legendary quality instead of masterwork.</description>
+		<techLevel>Ultra</techLevel>
+		<prerequisites>
+			<li>BOR_Research_LightQuality_Masterwork</li>
+		</prerequisites>
+		<researchViewX>12.00</researchViewX>
+		<researchViewY>10.50</researchViewY>
+		<modExtensions>
+			<li Class="BeyondOurReach.DefModExtension_LightPact">
+				<offeringQuality>Legendary</offeringQuality>
+			</li>
+		</modExtensions>
+	</ResearchProjectDef>
+</Defs>

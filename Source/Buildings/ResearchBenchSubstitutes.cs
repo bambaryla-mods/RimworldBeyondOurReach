@@ -114,13 +114,20 @@ public static class ResearchBenchSubstitutePatches
     {
         public static void Postfix(ResearchProjectDef __instance, ref bool __result)
         {
-            if (__result || !__instance.HasModExtension<DefModExtension_DarkPact>())
+            if (__result)
+            {
+                return;
+            }
+            bool dark = __instance.HasModExtension<DefModExtension_DarkPact>();
+            // Light pact research names the blessing bench the same way.
+            bool light = __instance.HasModExtension<DefModExtension_LightPact>();
+            if (!dark && !light)
             {
                 return;
             }
             foreach (Map map in Find.Maps)
             {
-                if (DarkPacts.MirrorsOn(map).Any())
+                if (dark ? DarkPacts.MirrorsOn(map).Any() : LightPacts.BenchesOn(map).Any())
                 {
                     __result = true;
                     return;

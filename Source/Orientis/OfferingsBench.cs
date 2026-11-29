@@ -86,7 +86,7 @@ public class CompOfferingsBench : ThingComp, IGlowSource
         {
             Thing thing = ThingMaker.MakeThing(product.thingDef, GenStuff.DefaultStuffFor(product.thingDef));
             thing.stackCount = product.count;
-            thing.TryGetComp<CompQuality>()?.SetQuality(QualityCategory.Normal, ArtGenerationContext.Colony);
+            thing.TryGetComp<CompQuality>()?.SetQuality(LightPacts.OfferingQuality, ArtGenerationContext.Colony);
             GenPlace.TryPlaceThing(thing, parent.InteractionCell, parent.Map, ThingPlaceMode.Near);
         }
         bill.Notify_IterationCompleted(null, new System.Collections.Generic.List<Thing>());

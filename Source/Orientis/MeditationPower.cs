@@ -27,7 +27,7 @@ public class MapComponent_MeditationPower : MapComponent
 
     public float Stored => caches.Sum(c => c.Stored);
 
-    public float Capacity => caches.Sum(c => c.Props.capacity);
+    public float Capacity => caches.Sum(c => c.Capacity);
 
     public void Register(CompMeditationCache cache) => caches.Add(cache);
 
@@ -89,12 +89,15 @@ public class CompMeditationCache : ThingComp
 
     public float Stored => stored;
 
-    public bool Full => stored >= Props.capacity;
+    // The cache's own size plus what the light's cache pacts add to every cache.
+    public float Capacity => Props.capacity + LightPacts.CacheBonus;
+
+    public bool Full => stored >= Capacity;
 
     // Returns what it could actually take.
     public float Add(float amount)
     {
-        float added = Mathf.Min(Props.capacity - stored, amount);
+        float added = Mathf.Max(0f, Mathf.Min(Capacity - stored, amount));
         stored += added;
         return added;
     }
@@ -131,7 +134,7 @@ public class CompMeditationCache : ThingComp
             yield return new Command_Action
             {
                 defaultLabel = "DEV: Fill",
-                action = () => stored = Props.capacity
+                action = () => stored = Capacity
             };
         }
     }

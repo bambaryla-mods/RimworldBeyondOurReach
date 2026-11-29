@@ -65,4 +65,7 @@
   <BOR_OrientisPodRowInjuries>Rany: {0}</BOR_OrientisPodRowInjuries>
   <BOR_OrientisPodRowMissing>Brakujące części: {0} (około {1} dni)</BOR_OrientisPodRowMissing>
   <BOR_OrientisPodHealButton>Lecz</BOR_OrientisPodHealButton>
+
+  <!-- Pacts of the light -->
+  <BOR_LightPactCostDisplay>Pakt Światła</BOR_LightPactCostDisplay>
 </LanguageData>

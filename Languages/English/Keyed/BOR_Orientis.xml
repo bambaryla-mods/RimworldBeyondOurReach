@@ -65,4 +65,7 @@
   <BOR_OrientisPodRowInjuries>Injuries: {0}</BOR_OrientisPodRowInjuries>
   <BOR_OrientisPodRowMissing>Missing parts: {0} (about {1} days)</BOR_OrientisPodRowMissing>
   <BOR_OrientisPodHealButton>Heal</BOR_OrientisPodHealButton>
+
+  <!-- Pacts of the light -->
+  <BOR_LightPactCostDisplay>Pact of the Light</BOR_LightPactCostDisplay>
 </LanguageData>
