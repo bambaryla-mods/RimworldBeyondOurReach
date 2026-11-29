@@ -55,4 +55,5 @@
   <BOR_LightPact_TouchTip>Touch of the holy\n\nThe pawn who communes chooses one of their body parts. When the deed is done, that part is blessed for good: it works far better than nature made it, and the blessing never fades. A pawn can carry only one touch.\n\nThe deed must be done within {0}, or a golden beam empties every meditation cache.</BOR_LightPact_TouchTip>
   <BOR_LightPact_NoOrientis>No Orientis pawn of the colony is on this map.</BOR_LightPact_NoOrientis>
   <BOR_LightPact_Confirm>{0} will commune with the light and ask for {1}. The light will name a good deed, to be done within {2}. If it is not done, a golden beam will strike every meditation cache and empty it.\n\nMake the pact?</BOR_LightPact_Confirm>
+  <BOR_LightPact_Reason_NoSlaveToFree>there is no longer anyone you could set free.</BOR_LightPact_Reason_NoSlaveToFree>
 </LanguageData>

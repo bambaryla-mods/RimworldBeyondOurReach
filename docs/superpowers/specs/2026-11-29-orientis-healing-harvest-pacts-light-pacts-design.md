@@ -236,6 +236,13 @@ All are immediate, always found, gold-colored like the Orientis shield, and gate
 - **The expedition hook takes the pact's settlement**, because Expeditions only offers a settlement site within its own range setting, which can be shorter than the 25 tiles the pact picks by.
 - **The relief column** gives no raid credit and shows no threat line.
 
+From the whole-branch review:
+
+- **A gravship keeps the pod's patient inside.** The pod only puts its patient out when it is really removed, not when a gravship lifts it.
+- **A patient counts as a colonist of the map**, so a colony whose only free colonist is healing does not get the game-over letter.
+- **A squad pays only the pact it left for**, matched by the pact's end tick, not a later pact with the same deed.
+- **A free-slave pact with no slave named ends quietly** when its camp is withdrawn and Ideology is not active.
+
 ## Open questions
 
 None. Builder's calls above stay open to the user.

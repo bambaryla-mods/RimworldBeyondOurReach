@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using HarmonyLib;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -133,13 +134,37 @@ public class CompOrientisPodHealing : ThingComp, IThingHolder
         regrowTicksDone = 0;
     }
 
-    // Destroyed, deconstructed or minified: whoever is inside steps out where the pod stood.
+    // Destroyed, deconstructed or minified: whoever is inside steps out where the pod stood. A pod that is only being
+    // moved (a gravship taking off despawns its buildings with WillReplace) keeps its patient, who travels inside it
+    // like a pawn in any vanilla pod; put out here, they would be left behind on the old map.
     public override void PostDeSpawn(Map map, DestroyMode mode = DestroyMode.Vanish)
     {
+        if (mode != DestroyMode.WillReplace)
+        {
+            DropAt(map);
+        }
+        base.PostDeSpawn(map, mode);
+    }
+
+    // A pod destroyed while still holding someone (replaced outright) puts them out on the map it stood on.
+    public override void PostDestroy(DestroyMode mode, Map previousMap)
+    {
+        if (previousMap != null)
+        {
+            DropAt(previousMap);
+        }
+        base.PostDestroy(mode, previousMap);
+    }
+
+    private void DropAt(Map map)
+    {
+        if (innerContainer.Count == 0)
+        {
+            return;
+        }
         innerContainer.TryDropAll(parent.Position, map, ThingPlaceMode.Near);
         regrowPart = null;
         regrowTicksDone = 0;
-        base.PostDeSpawn(map, mode);
     }
 
     public override void CompTick()
@@ -464,5 +489,21 @@ public class JobDriver_CarryToOrientisPod : JobDriver
         };
         lay.defaultCompleteMode = ToilCompleteMode.Instant;
         yield return lay;
+    }
+}
+
+// Vanilla counts colonists inside pods it knows (caskets, transporters, biosculpters) as still present. The meditation
+// pod's patient sits in a comp it does not know, so a colony whose only free colonist is healing would get the
+// "everyone is gone" letter, and the map could be removed from under them.
+// Patched via the assembly-wide PatchAll in SettingsWindowPatch.
+[HarmonyPatch(typeof(MapPawns), "PlayerEjectablePodHolder")]
+public static class MapPawns_PlayerEjectablePodHolder_Patch
+{
+    public static void Postfix(Thing thing, ref IThingHolder __result)
+    {
+        if (__result == null && thing.TryGetComp<CompOrientisPodHealing>() is { } pod)
+        {
+            __result = pod;
+        }
     }
 }

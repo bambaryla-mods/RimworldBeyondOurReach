@@ -193,6 +193,10 @@ public class QuestPart_LightPact : QuestPartActivable
 
     public int TicksLeft => State == QuestPartState.Enabled ? enableTick + durationTicks - Find.TickManager.TicksGame : 0;
 
+    // The tick this pact runs out on. An expedition offered for the pact carries it as its deadline, which is how a
+    // returning squad is matched to the pact it left for.
+    public int EndTick => enableTick + durationTicks;
+
     // Gifts and aid are counted in silver.
     public bool CountedInSilver => objective == LightPactObjective.GiftFaction || objective == LightPactObjective.AidAlly;
 
@@ -258,6 +262,13 @@ public class QuestPart_LightPact : QuestPartActivable
         if (objective == LightPactObjective.FreeSlave && target != null && (target.Dead || target.Destroyed || !target.IsSlaveOfColony))
         {
             ReleaseNamedSlave();
+        }
+        // Rolled past its guard for an expedition's camp, and the camp is no longer on offer. Without Ideology the
+        // colony can never hold a slave, so nothing is left that could pay: no reward, and no beam.
+        else if (objective == LightPactObjective.FreeSlave && target == null && !ModsConfig.IdeologyActive
+            && LightPacts.SiteFor(LightPactObjective.FreeSlave) == null)
+        {
+            EndQuietly("BOR_LightPact_Reason_NoSlaveToFree".Translate());
         }
     }
 

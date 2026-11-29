@@ -55,4 +55,5 @@
   <BOR_LightPact_TouchTip>Dotyk świętości\n\nPionek, który łączy się ze światłem, wybiera jedną ze swoich części ciała. Gdy uczynek zostanie spełniony, ta część jest pobłogosławiona na zawsze: działa znacznie lepiej, niż stworzyła ją natura, a błogosławieństwo nigdy nie gaśnie. Pionek może nosić tylko jeden dotyk.\n\nUczynek trzeba spełnić w ciągu: {0}. Inaczej złoty promień opróżni każdy magazyn medytacji.</BOR_LightPact_TouchTip>
   <BOR_LightPact_NoOrientis>Na tej mapie nie ma żadnego pionka Orientis z kolonii.</BOR_LightPact_NoOrientis>
   <BOR_LightPact_Confirm>{0} połączy się ze światłem i poprosi o: {1}. Światło wskaże dobry uczynek, który trzeba spełnić w ciągu: {2}. Jeśli nie zostanie spełniony, złoty promień uderzy w każdy magazyn medytacji i go opróżni.\n\nZawrzeć pakt?</BOR_LightPact_Confirm>
+  <BOR_LightPact_Reason_NoSlaveToFree>nie ma już nikogo, kogo dałoby się wyzwolić.</BOR_LightPact_Reason_NoSlaveToFree>
 </LanguageData>

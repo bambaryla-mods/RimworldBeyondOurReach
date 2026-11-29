@@ -37,7 +37,8 @@ public class SiteGate_LightPactObjective : SiteGate
 
     public override bool Open() => LightPacts.Active is { } pact && objectives.Contains(pact.objective);
 
-    public override int? DeadlineTick => LightPacts.Active is { } pact ? Verse.Find.TickManager.TicksGame + pact.TicksLeft : null;
+    // The pact's own end tick, exactly: OutcomeEffect_LightPactProgress matches a returning squad to its pact by it.
+    public override int? DeadlineTick => LightPacts.Active?.EndTick;
 
     public override string? ClosedReason => "no light pact with this deed";
 

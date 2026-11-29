@@ -154,7 +154,8 @@ A meditation pod SHALL also heal Orientis pawns (`CompOrientisPodHealing`). The 
 - Injuries SHALL heal at 5 times the natural rate, and untended ones are tended.
 - Missing parts SHALL regrow one at a time, largest first, 2 days each, at the same time as the injuries heal. A missing part is one entry as the health tab lists it: a lost arm is one part. Each regrown part SHALL get a permanent golden scar taking 25% of its health, as the Path of Light leaves.
 - While a patient is inside, the pod SHALL draw 1,200 meditation power a day. Nobody SHALL meditate in it, so it makes no power and its shield is down.
-- The patient SHALL come out when nothing is left to heal or regrow, when the stored power runs out (with a message), on **Eject**, and when the pod is destroyed, deconstructed or minified.
+- The patient SHALL come out when nothing is left to heal or regrow, when the stored power runs out (with a message), on **Eject**, and when the pod is destroyed, deconstructed or minified. A pod carried off by a gravship SHALL keep its patient inside.
+- A patient in the pod SHALL count as a colonist of the map, like a pawn in a vanilla pod: a colony whose only free colonist is healing is not over.
 - Permanent scars and diseases SHALL NOT be treated.
 
 #### Scenario: Regrowing an arm
@@ -240,6 +241,8 @@ With the Expeditions mod loaded (`Mods/Expeditions`), every deed SHALL have an e
 - The core never references Expeditions. It asks through `LightPacts.ExpeditionSite`, which the compat assembly fills in at startup (`LightPactSites`).
 - "Release prisoners" and "free a slave" MAY then come up past their guards, but only when their site can be offered at that moment. A free-slave pact rolled that way names no slave.
 - A free-slave pact whose named slave is lost SHALL carry on for any slave while its site can still be offered.
+- A free-slave pact that names no slave SHALL end quietly if its site is withdrawn and Ideology is not active, since nothing could pay it any more.
+- A squad SHALL pay only the pact it was sent for, matched by the pact's end tick, never a later pact that asks for the same deed.
 - The pact letter SHALL name the expedition whenever one can do the deed.
 - Nobody freed at a site joins the colony.
 

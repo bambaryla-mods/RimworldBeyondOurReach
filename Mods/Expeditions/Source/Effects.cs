@@ -179,8 +179,9 @@ public class SettlementLinkWorker_Pact : SettlementLinkWorker
     public override bool StillWanted(Opportunity o) => o.linkedSettlement != null && o.linkedSettlement == PactSettlement;
 }
 
-// Pays the pact of the light under way: all that is still owed on a win, half of it on a partial win. Only a pact with
-// one of these deeds counts: a squad sent for one pact never pays a different one made while it was away.
+// Pays the pact of the light under way: all that is still owed on a win, half of it on a partial win. Only the pact
+// the squad was sent for counts, known by its end tick, which the offer took as its deadline: a squad never pays a
+// different pact made while it was away, even one that asks for the same deed.
 public class OutcomeEffect_LightPactProgress : OutcomeEffect
 {
     public List<LightPactObjective> objectives = new();
@@ -194,7 +195,7 @@ public class OutcomeEffect_LightPactProgress : OutcomeEffect
 
     public override void Apply(Expedition e, Outcome outcome, ExpeditionReport report)
     {
-        if (LightPacts.Active is not { } pact || !objectives.Contains(pact.objective))
+        if (LightPacts.Active is not { } pact || !objectives.Contains(pact.objective) || e.opp.expiresTick != pact.EndTick)
         {
             report.effectLines.Add("BOR_Exp_LightPactGone".Translate());
             return;
