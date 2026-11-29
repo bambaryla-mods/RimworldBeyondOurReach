@@ -252,7 +252,7 @@
 	<ThingDef ParentName="BOR_OrientisBuildingBase">
 		<defName>BOR_Orientis_BlessingBench</defName>
 		<label>blessing bench</label>
-		<description>An Orientis pawn meditating here can bless chosen body parts. Each blessing enhances the part like a bionic for one quadrum, without replacing it.</description>
+		<description>An Orientis pawn meditating here can bless chosen body parts. Each blessing enhances the part like a bionic for one quadrum, without replacing it. Pacts of the light are made here too: an Orientis pawn communes, and the light names a good deed as its price.</description>
 		<graphicData>
 			<texPath>BOR/Things/Building/orientis/blessing_bench</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
@@ -275,6 +275,7 @@
 			<li Class="BeyondOurReach.CompProperties_GlowOverlay">
 				<glowTexPath>BOR/Things/Building/orientis/blessing_bench_glow</glowTexPath>
 			</li>
+			<li Class="BeyondOurReach.CompProperties_LightPact" />
 			<li Class="BeyondOurReach.CompProperties_BlessingBench">
 				<ticksPerPart>1250</ticksPerPart>
 				<blessableParts>

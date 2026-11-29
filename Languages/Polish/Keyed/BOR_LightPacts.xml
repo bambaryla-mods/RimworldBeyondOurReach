@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Pacts of the light, made at the blessing bench -->
+  <BOR_LightPact_Touch>dotyk świętości</BOR_LightPact_Touch>
+  <BOR_LightPact_TouchFor>dotyk świętości ({0}: {1})</BOR_LightPact_TouchFor>
+  <BOR_LightPact_QuestName>Pakt światła: {0}</BOR_LightPact_QuestName>
+  <BOR_LightPact_QuestDescription>{0} łączy się ze światłem przy ławie błogosławieństw i prosi o: {1}. Światło odpowiedziało, wskazując uczynek:\n\n{2}\n\nMasz na to {3}. Jeśli uczynek nie zostanie spełniony, złoty promień uderzy w każdy magazyn medytacji i go opróżni.</BOR_LightPact_QuestDescription>
+  <BOR_LightPact_ExpeditionHint>Ten uczynek może spełnić ekspedycja: „{0}” jest dostępna, dopóki trwa pakt.</BOR_LightPact_ExpeditionHint>
+  <BOR_LightPact_Progress>Postęp: {0} / {1}</BOR_LightPact_Progress>
+  <BOR_LightPact_ProgressSilver>Postęp: {0} / {1} srebra</BOR_LightPact_ProgressSilver>
+  <BOR_LightPact_TimeLeft>Pozostały czas: {0}</BOR_LightPact_TimeLeft>
+  <BOR_LightPact_Obj_TendEnemies>Opatrz rany {0} różnych wrogów: ludzi z wrogiej ci frakcji. Twoi więźniowie się liczą.</BOR_LightPact_Obj_TendEnemies>
+  <BOR_LightPact_Obj_ReleasePrisoners>Wypuść {0} więźniów i pozwól im wrócić do domu.</BOR_LightPact_Obj_ReleasePrisoners>
+  <BOR_LightPact_Obj_GiftFaction>Podaruj innym frakcjom dary warte {0} srebra.</BOR_LightPact_Obj_GiftFaction>
+  <BOR_LightPact_Obj_TameAnimals>Oswój {0} dzikich zwierząt.</BOR_LightPact_Obj_TameAnimals>
+  <BOR_LightPact_Obj_HealOutsiders>Wszczep {0} organów, protez lub implantów ludziom spoza kolonii: gościom lub więźniom.</BOR_LightPact_Obj_HealOutsiders>
+  <BOR_LightPact_Obj_BuryDead>Pochowaj {0} zmarłych ludzi w grobach lub sarkofagach.</BOR_LightPact_Obj_BuryDead>
+  <BOR_LightPact_Obj_AidAlly>Zawieź żywność i lekarstwa warte {0} srebra do osady {1} (frakcja: {2}) i je tam podaruj.</BOR_LightPact_Obj_AidAlly>
+  <BOR_LightPact_Obj_FreeSlave>Wyzwól niewolnika: {0}.</BOR_LightPact_Obj_FreeSlave>
+  <BOR_LightPact_Obj_FreeSlaveAny>Wyzwól niewolnika.</BOR_LightPact_Obj_FreeSlaveAny>
+  <BOR_LightPact_SuccessLabel>Pakt dotrzymany</BOR_LightPact_SuccessLabel>
+  <BOR_LightPact_SuccessText>Uczynek spełniony. Światło daruje: {0}.</BOR_LightPact_SuccessText>
+  <BOR_LightPact_FailedLabel>Pakt złamany</BOR_LightPact_FailedLabel>
+  <BOR_LightPact_FailedText>Pakt światła ({0}) został złamany: {1}\n\nZłoty promień uderzył w każdy magazyn medytacji i go opróżnił.</BOR_LightPact_FailedText>
+  <BOR_LightPact_FailedTextNoCache>Pakt światła ({0}) został złamany: {1}\n\nŚwiatło nie znalazło żadnego magazynu medytacji, w który mogłoby uderzyć. Tym razem.</BOR_LightPact_FailedTextNoCache>
+  <BOR_LightPact_EndedLabel>Pakt rozwiązany</BOR_LightPact_EndedLabel>
+  <BOR_LightPact_EndedText>Pakt światła ({0}) dobiegł końca: {1}\n\nŚwiatło o nic więcej nie prosi i niczego nie zabiera.</BOR_LightPact_EndedText>
+  <BOR_LightPact_Reason_Expired>uczynek nie został spełniony na czas.</BOR_LightPact_Reason_Expired>
+  <BOR_LightPact_Reason_Abandoned>pakt został porzucony.</BOR_LightPact_Reason_Abandoned>
+  <BOR_LightPact_Reason_MakerLost>{0} już nie należy do kolonii, a dotyk był przeznaczony właśnie dla tej osoby.</BOR_LightPact_Reason_MakerLost>
+  <BOR_LightPact_Reason_PartLost>{0}: nie ma już części ciała, której światło miało dotknąć.</BOR_LightPact_Reason_PartLost>
+  <BOR_LightPact_Reason_AlreadyTouched>{0}: dotyk świętości przyszedł skądinąd, a pionek może nosić tylko jeden.</BOR_LightPact_Reason_AlreadyTouched>
+  <BOR_LightPact_Reason_SlaveLost>{0}: tego niewolnika nie da się już wyzwolić.</BOR_LightPact_Reason_SlaveLost>
+  <BOR_LightPact_Active>Pakt światła już trwa: {0}.</BOR_LightPact_Active>
+  <BOR_LightPact_Communing>Ktoś już łączy się ze światłem.</BOR_LightPact_Communing>
+  <BOR_LightPact_NeedsPact>Najpierw potrzeba: {0}.</BOR_LightPact_NeedsPact>
+  <BOR_LightPact_OrientisOnly>ze światłem mogą łączyć się tylko pionki Orientis</BOR_LightPact_OrientisOnly>
+  <BOR_LightPact_AlreadyTouched>nosi już dotyk świętości</BOR_LightPact_AlreadyTouched>
+  <BOR_LightPact_NoPart>nie ma części, której światło mogłoby dotknąć</BOR_LightPact_NoPart>
+  <BOR_LightPact_AbandonConfirm>Porzucić pakt światła? Złoty promień uderzy w każdy magazyn medytacji i go opróżni.</BOR_LightPact_AbandonConfirm>
+  <BOR_LightPact_Inspect>Pakt światła ({0}): {1}\nPozostały czas: {2}</BOR_LightPact_Inspect>
+</LanguageData>

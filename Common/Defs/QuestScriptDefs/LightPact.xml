@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Started only from the blessing bench (rootSelectionWeight 0). The root rolls the deed; its fields tune the counts.
+       giftValue and aidValue are market value in silver. -->
+  <QuestScriptDef>
+    <defName>BOR_LightPact</defName>
+    <autoAccept>true</autoAccept>
+    <questAvailableLetterDef>PositiveEvent</questAvailableLetterDef>
+    <questAvailableLetterTextIsDescription>true</questAvailableLetterTextIsDescription>
+    <root Class="BeyondOurReach.QuestNode_Root_LightPact">
+      <enemies>5</enemies>
+      <prisoners>2</prisoners>
+      <giftValue>1500</giftValue>
+      <animals>5</animals>
+      <installs>2</installs>
+      <burials>10</burials>
+      <aidValue>1000</aidValue>
+      <durationDays>15</durationDays>
+      <maxSettlementDistance>25</maxSettlementDistance>
+    </root>
+  </QuestScriptDef>
+</Defs>

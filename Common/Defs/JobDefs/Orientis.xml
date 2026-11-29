@@ -30,6 +30,14 @@
 		<casualInterruptible>false</casualInterruptible>
 	</JobDef>
 
+	<!-- An Orientis pawn communes with the light at the blessing bench to make a pact of the light -->
+	<JobDef>
+		<defName>BOR_LightPactCommune</defName>
+		<driverClass>BeyondOurReach.JobDriver_LightPactCommune</driverClass>
+		<reportString>communing with the light at TargetA.</reportString>
+		<casualInterruptible>false</casualInterruptible>
+	</JobDef>
+
 	<WorkTypeDef>
 		<defName>BOR_Meditate</defName>
 		<labelShort>meditate</labelShort>

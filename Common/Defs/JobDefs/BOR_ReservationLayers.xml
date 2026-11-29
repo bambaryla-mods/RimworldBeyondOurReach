@@ -6,4 +6,9 @@
     <defName>BOR_DarkMirrorCommune</defName>
   </ReservationLayerDef>
 
+  <!-- Light pact communion reserves the blessing bench on its own layer, so it never blocks a blessing. -->
+  <ReservationLayerDef>
+    <defName>BOR_BlessingBenchCommune</defName>
+  </ReservationLayerDef>
+
 </Defs>

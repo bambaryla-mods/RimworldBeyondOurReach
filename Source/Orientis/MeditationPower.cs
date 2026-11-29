@@ -29,6 +29,8 @@ public class MapComponent_MeditationPower : MapComponent
 
     public float Capacity => caches.Sum(c => c.Capacity);
 
+    public IReadOnlyList<CompMeditationCache> Caches => caches;
+
     public void Register(CompMeditationCache cache) => caches.Add(cache);
 
     public void Unregister(CompMeditationCache cache) => caches.Remove(cache);
@@ -101,6 +103,8 @@ public class CompMeditationCache : ThingComp
         stored += added;
         return added;
     }
+
+    public void Empty() => stored = 0f;
 
     // Returns what it could actually give.
     public float Draw(float amount)

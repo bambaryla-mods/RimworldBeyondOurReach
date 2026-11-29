@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Pacts of the light, made at the blessing bench -->
+  <BOR_LightPact_Touch>the touch of the holy</BOR_LightPact_Touch>
+  <BOR_LightPact_TouchFor>the touch of the holy on {0}'s {1}</BOR_LightPact_TouchFor>
+  <BOR_LightPact_QuestName>Pact of the light: {0}</BOR_LightPact_QuestName>
+  <BOR_LightPact_QuestDescription>{0} communed at the blessing bench and asked the light for {1}. The light answered with a deed:\n\n{2}\n\nYou have {3}. If the deed is not done, a golden beam will strike every meditation cache and empty it.</BOR_LightPact_QuestDescription>
+  <BOR_LightPact_ExpeditionHint>An expedition can do this deed: "{0}" is on offer for as long as the pact lasts.</BOR_LightPact_ExpeditionHint>
+  <BOR_LightPact_Progress>Progress: {0} / {1}</BOR_LightPact_Progress>
+  <BOR_LightPact_ProgressSilver>Progress: {0} / {1} silver</BOR_LightPact_ProgressSilver>
+  <BOR_LightPact_TimeLeft>Time left: {0}</BOR_LightPact_TimeLeft>
+  <BOR_LightPact_Obj_TendEnemies>Tend the wounds of {0} different enemies: people of a faction hostile to you. Your prisoners count.</BOR_LightPact_Obj_TendEnemies>
+  <BOR_LightPact_Obj_ReleasePrisoners>Release {0} prisoners and let them go home.</BOR_LightPact_Obj_ReleasePrisoners>
+  <BOR_LightPact_Obj_GiftFaction>Give other factions gifts worth {0} silver.</BOR_LightPact_Obj_GiftFaction>
+  <BOR_LightPact_Obj_TameAnimals>Tame {0} wild animals.</BOR_LightPact_Obj_TameAnimals>
+  <BOR_LightPact_Obj_HealOutsiders>Give {0} organs, prosthetics or implants to people who are not of your colony: guests or prisoners.</BOR_LightPact_Obj_HealOutsiders>
+  <BOR_LightPact_Obj_BuryDead>Bury {0} dead people in graves or sarcophagi.</BOR_LightPact_Obj_BuryDead>
+  <BOR_LightPact_Obj_AidAlly>Carry food and medicine worth {0} silver to {1}, a settlement of {2}, and give it to them.</BOR_LightPact_Obj_AidAlly>
+  <BOR_LightPact_Obj_FreeSlave>Set {0} free.</BOR_LightPact_Obj_FreeSlave>
+  <BOR_LightPact_Obj_FreeSlaveAny>Free a slave.</BOR_LightPact_Obj_FreeSlaveAny>
+  <BOR_LightPact_SuccessLabel>Pact kept</BOR_LightPact_SuccessLabel>
+  <BOR_LightPact_SuccessText>The deed is done. The light grants {0}.</BOR_LightPact_SuccessText>
+  <BOR_LightPact_FailedLabel>Pact broken</BOR_LightPact_FailedLabel>
+  <BOR_LightPact_FailedText>The pact of the light for {0} is broken: {1}\n\nA golden beam struck every meditation cache and emptied it.</BOR_LightPact_FailedText>
+  <BOR_LightPact_FailedTextNoCache>The pact of the light for {0} is broken: {1}\n\nThere was no meditation cache for the light to strike. This time.</BOR_LightPact_FailedTextNoCache>
+  <BOR_LightPact_EndedLabel>Pact released</BOR_LightPact_EndedLabel>
+  <BOR_LightPact_EndedText>The pact of the light for {0} has ended: {1}\n\nThe light asks nothing more, and takes nothing.</BOR_LightPact_EndedText>
+  <BOR_LightPact_Reason_Expired>the deed was not done in time.</BOR_LightPact_Reason_Expired>
+  <BOR_LightPact_Reason_Abandoned>you abandoned it.</BOR_LightPact_Reason_Abandoned>
+  <BOR_LightPact_Reason_MakerLost>{0} is gone, and the touch was meant for them.</BOR_LightPact_Reason_MakerLost>
+  <BOR_LightPact_Reason_PartLost>{0} no longer has a part the light can touch where it was asked to.</BOR_LightPact_Reason_PartLost>
+  <BOR_LightPact_Reason_AlreadyTouched>{0} was touched by the holy elsewhere, and a pawn carries only one touch.</BOR_LightPact_Reason_AlreadyTouched>
+  <BOR_LightPact_Reason_SlaveLost>{0} can no longer be set free.</BOR_LightPact_Reason_SlaveLost>
+  <BOR_LightPact_Active>A pact of the light is already under way, for {0}.</BOR_LightPact_Active>
+  <BOR_LightPact_Communing>A pawn is already communing with the light.</BOR_LightPact_Communing>
+  <BOR_LightPact_NeedsPact>Needs first: {0}.</BOR_LightPact_NeedsPact>
+  <BOR_LightPact_OrientisOnly>only Orientis pawns can commune with the light</BOR_LightPact_OrientisOnly>
+  <BOR_LightPact_AlreadyTouched>already touched by the holy</BOR_LightPact_AlreadyTouched>
+  <BOR_LightPact_NoPart>has no part the light can touch</BOR_LightPact_NoPart>
+  <BOR_LightPact_AbandonConfirm>Abandon the pact of the light? A golden beam will strike every meditation cache and empty it.</BOR_LightPact_AbandonConfirm>
+  <BOR_LightPact_Inspect>Pact of the light for {0}: {1}\nTime left: {2}</BOR_LightPact_Inspect>
+</LanguageData>
