@@ -177,7 +177,7 @@ public class JobDriver_HarvestComponents : JobDriver
         corpse.Destroy();
 
         Thing components = ThingMaker.MakeThing(BOR_HarvestDefOf.BOR_ComponentIII);
-        components.stackCount = comp?.Props.componentCount ?? 10;
+        components.stackCount = comp?.Yield ?? 10;
         GenPlace.TryPlaceThing(components, pos, map, ThingPlaceMode.Near);
 
         for (int i = 0; i < 40; i++)

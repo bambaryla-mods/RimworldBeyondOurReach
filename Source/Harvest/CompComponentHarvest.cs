@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -19,8 +20,39 @@ public class CompProperties_ComponentHarvest : CompProperties
     }
 }
 
+// Set on a harvest yield pact (BOR_Research_HarvestYield_*): once the research is finished, every harvest gives this
+// many more components.
+public class DefModExtension_HarvestYield : DefModExtension
+{
+    public int bonus = 5;
+}
+
 public class CompComponentHarvest : ThingComp
 {
+    private static List<(ResearchProjectDef research, int bonus)>? yieldPacts;
+
+    // In DefDatabase order; built once, as the harvest gizmo asks every frame.
+    private static List<(ResearchProjectDef research, int bonus)> YieldPacts => yieldPacts ??= DefDatabase<ResearchProjectDef>.AllDefsListForReading
+        .Where(r => r.HasModExtension<DefModExtension_HarvestYield>())
+        .Select(r => (r, r.GetModExtension<DefModExtension_HarvestYield>().bonus)).ToList();
+
+    // Components per body: the table's own count plus what the finished harvest yield pacts add.
+    public int Yield
+    {
+        get
+        {
+            int total = Props.componentCount;
+            foreach ((ResearchProjectDef research, int bonus) in YieldPacts)
+            {
+                if (research.IsFinished)
+                {
+                    total += bonus;
+                }
+            }
+            return total;
+        }
+    }
+
     private int nextAllowedTick;
     private int slaughterNextAllowedTick;
 
@@ -63,7 +95,7 @@ public class CompComponentHarvest : ThingComp
         Command_Action cmd = new Command_Action
         {
             defaultLabel = "BOR_Harvest_Label".Translate(),
-            defaultDesc = "BOR_Harvest_Desc".Translate(Props.componentCount),
+            defaultDesc = "BOR_Harvest_Desc".Translate(Yield),
             icon = BorIcons.ComponentHarvest,
             action = () => OpenPawnMenu(false)
         };

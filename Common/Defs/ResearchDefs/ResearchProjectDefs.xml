@@ -944,7 +944,7 @@
 		<description>The ultimate pact. The Dark Archotechs show how to raise an umbral spire, where umbral research begins.</description>
 		<techLevel>Archotech</techLevel>
 		<!-- Needs every other tenebral pact; the last of each branch is listed. Mechtech is left out (it needs a mechanitor),
-		     and so are the altar quality pacts, which are optional. -->
+		     and so are the altar quality and harvest yield pacts, which are optional. -->
 		<prerequisites>
 			<li>BOR_Research_Bionics_III</li>
 			<li>BOR_Research_Core_Drill_III</li>
@@ -1255,6 +1255,57 @@
 		<modExtensions>
 			<li Class="BeyondOurReach.DefModExtension_AltarQuality">
 				<quality>Legendary</quality>
+			</li>
+		</modExtensions>
+	</ResearchProjectDef>
+
+	<!-- Harvest yield pacts: each adds 5 crystalline joints to every component harvest (10 without them, then 15, 20, 25).
+	     Each needs the one before. The umbral gate does not need them. See BeyondOurReach.CompComponentHarvest.Yield. -->
+	<ResearchProjectDef ParentName="BOR_Research_Base_III_Pact">
+		<defName>BOR_Research_HarvestYield_I</defName>
+		<label>harvest yield I</label>
+		<description>The Dark Archotechs show the butcher where else to cut. Component harvest turns every body into 15 crystalline joints instead of 10.</description>
+		<techLevel>Archotech</techLevel>
+		<prerequisites>
+			<li>BOR_Research_Analyzer_III</li>
+		</prerequisites>
+		<researchViewX>16.00</researchViewX>
+		<researchViewY>5.00</researchViewY>
+		<modExtensions>
+			<li Class="BeyondOurReach.DefModExtension_HarvestYield">
+				<bonus>5</bonus>
+			</li>
+		</modExtensions>
+	</ResearchProjectDef>
+	<ResearchProjectDef ParentName="BOR_Research_Base_III_Pact">
+		<defName>BOR_Research_HarvestYield_II</defName>
+		<label>harvest yield II</label>
+		<description>The Dark Archotechs show the butcher where else to cut. Component harvest turns every body into 20 crystalline joints instead of 15.</description>
+		<techLevel>Archotech</techLevel>
+		<prerequisites>
+			<li>BOR_Research_HarvestYield_I</li>
+		</prerequisites>
+		<researchViewX>17.00</researchViewX>
+		<researchViewY>5.00</researchViewY>
+		<modExtensions>
+			<li Class="BeyondOurReach.DefModExtension_HarvestYield">
+				<bonus>5</bonus>
+			</li>
+		</modExtensions>
+	</ResearchProjectDef>
+	<ResearchProjectDef ParentName="BOR_Research_Base_III_Pact">
+		<defName>BOR_Research_HarvestYield_III</defName>
+		<label>harvest yield III</label>
+		<description>The Dark Archotechs show the butcher where else to cut. Component harvest turns every body into 25 crystalline joints instead of 20.</description>
+		<techLevel>Archotech</techLevel>
+		<prerequisites>
+			<li>BOR_Research_HarvestYield_II</li>
+		</prerequisites>
+		<researchViewX>18.00</researchViewX>
+		<researchViewY>5.00</researchViewY>
+		<modExtensions>
+			<li Class="BeyondOurReach.DefModExtension_HarvestYield">
+				<bonus>5</bonus>
 			</li>
 		</modExtensions>
 	</ResearchProjectDef>
