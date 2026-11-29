@@ -39,4 +39,20 @@
   <BOR_LightPact_NoPart>has no part the light can touch</BOR_LightPact_NoPart>
   <BOR_LightPact_AbandonConfirm>Abandon the pact of the light? A golden beam will strike every meditation cache and empty it.</BOR_LightPact_AbandonConfirm>
   <BOR_LightPact_Inspect>Pact of the light for {0}: {1}\nTime left: {2}</BOR_LightPact_Inspect>
+
+  <!-- Pacts tab -->
+  <BOR_TabLightPacts>Pacts</BOR_TabLightPacts>
+  <BOR_LightPact_TabIdle>No pact of the light is under way. Choose one below: an Orientis pawn will commune here, and the light will name a good deed as its price.</BOR_LightPact_TabIdle>
+  <BOR_LightPact_TabActive>Pact for {0}</BOR_LightPact_TabActive>
+  <BOR_LightPact_MakePact>Make pact</BOR_LightPact_MakePact>
+  <BOR_LightPact_Granted>Granted</BOR_LightPact_Granted>
+  <BOR_LightPact_UnderWay>Under way</BOR_LightPact_UnderWay>
+  <BOR_LightPact_Abandon>Abandon pact</BOR_LightPact_Abandon>
+  <BOR_LightPact_AbandonDesc>Give up on the pact of the light under way. It counts as broken: a golden beam empties every meditation cache.</BOR_LightPact_AbandonDesc>
+  <BOR_LightPact_TouchRow>Touch of the holy</BOR_LightPact_TouchRow>
+  <BOR_LightPact_TouchRowSub>a lasting blessing for the pawn who asks, once each</BOR_LightPact_TouchRowSub>
+  <BOR_LightPact_RowTip>{0}\n\n{1}\n\nThe deed must be done within {2}, or a golden beam empties every meditation cache.</BOR_LightPact_RowTip>
+  <BOR_LightPact_TouchTip>Touch of the holy\n\nThe pawn who communes chooses one of their body parts. When the deed is done, that part is blessed for good: it works far better than nature made it, and the blessing never fades. A pawn can carry only one touch.\n\nThe deed must be done within {0}, or a golden beam empties every meditation cache.</BOR_LightPact_TouchTip>
+  <BOR_LightPact_NoOrientis>No Orientis pawn of the colony is on this map.</BOR_LightPact_NoOrientis>
+  <BOR_LightPact_Confirm>{0} will commune with the light and ask for {1}. The light will name a good deed, to be done within {2}. If it is not done, a golden beam will strike every meditation cache and empty it.\n\nMake the pact?</BOR_LightPact_Confirm>
 </LanguageData>

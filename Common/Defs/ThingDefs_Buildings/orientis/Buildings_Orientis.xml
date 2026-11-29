@@ -263,6 +263,9 @@
 		<drawerType>MapMeshAndRealTime</drawerType>
 		<hasInteractionCell>true</hasInteractionCell>
 		<interactionCellOffset>(0,0,-3)</interactionCellOffset>
+		<inspectorTabs>
+			<li>BeyondOurReach.ITab_LightPacts</li>
+		</inspectorTabs>
 		<placeWorkers>
 			<li>PlaceWorker_PreventInteractionSpotOverlap</li>
 		</placeWorkers>
