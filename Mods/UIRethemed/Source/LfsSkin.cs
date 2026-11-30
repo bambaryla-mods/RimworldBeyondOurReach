@@ -31,54 +31,12 @@ public static class UIRethemedCompat
 				prefix: new HarmonyMethod(typeof(UIRethemedCompat), nameof(ImmediateWindowPrefix)));
 			BorSkin.Use(new LfsSkin());
 			Log.Message("[BOR] UI Rethemed detected: BOR windows and tabs use its theme.");
-			HookCustomTiles(harmony);
 			HookBills(harmony);
 		}
 		catch (Exception e)
 		{
 			Log.Warning($"[BOR] Could not hook into UI Rethemed, BOR windows keep the vanilla look: {e}");
 		}
-	}
-
-	// Every pattern the theme draws (title bars, slots, toggles, hatching) asks its internal Patterns class for the
-	// tile texture and size; while a scheme with its own texture is pushed, these answer with ours instead.
-	private static void HookCustomTiles(Harmony harmony)
-	{
-		try
-		{
-			Type patterns = AccessTools.TypeByName("UIRethemed.Core.Patterns") ?? throw new MissingMemberException("UIRethemed.Core.Patterns");
-			harmony.Patch(AccessTools.Method(patterns, "Tile") ?? throw new MissingMethodException("Patterns", "Tile"),
-				prefix: new HarmonyMethod(typeof(UIRethemedCompat), nameof(TilePrefix)));
-			harmony.Patch(AccessTools.Method(patterns, "TileSize") ?? throw new MissingMethodException("Patterns", "TileSize"),
-				prefix: new HarmonyMethod(typeof(UIRethemedCompat), nameof(TileSizePrefix)));
-			LfsSkin.CustomTilesHooked = true;
-		}
-		catch (Exception e)
-		{
-			Log.Warning($"[BOR] Could not hook UI Rethemed's patterns, schemes use its own patterns only: {e}");
-		}
-	}
-
-	private static bool TilePrefix(ref Texture2D __result)
-	{
-		if (LfsSkin.CustomTiles is { Length: > 0 } tiles)
-		{
-			// An animated pattern plays its frames (rising flames); with the theme's animations off it holds the first.
-			int frame = tiles.Length > 1 && ThemeMotion.On ? (int)(Time.realtimeSinceStartup * LfsSkin.CustomFps) % tiles.Length : 0;
-			__result = tiles[frame];
-			return false;
-		}
-		return true;
-	}
-
-	private static bool TileSizePrefix(ref Vector2 __result)
-	{
-		if (LfsSkin.CustomTiles != null)
-		{
-			__result = LfsSkin.CustomTileSize;
-			return false;
-		}
-		return true;
 	}
 
 	// ---- Inspector tabs ----
@@ -265,39 +223,29 @@ public class LfsSkin : BorSkin
 	public override bool IsThemed => true;
 
 	// ---- Colour schemes ----
-	// UI Rethemed keeps one palette (internal ThemeLook.current) that every widget reads. While a BOR tab or window with
+	// UI Rethemed keeps one palette (internal ThemeLook.active) that every widget reads. While a BOR tab or window with
 	// a BorUISchemeDef draws, that field holds a copy recoloured with the scheme; the player's palette goes back right
 	// after. These are internals, so anything missing just switches schemes off; the theme itself keeps working.
 
 	private static readonly Type? themeLook = AccessTools.TypeByName("UIRethemed.Core.ThemeLook");
-	private static readonly FieldInfo? currentPalette = themeLook == null ? null : AccessTools.Field(themeLook, "current");
+	private static readonly FieldInfo? currentPalette = themeLook == null ? null : AccessTools.Field(themeLook, "active");
 	private static readonly PropertyInfo? builtPalette = themeLook == null ? null : AccessTools.Property(themeLook, "Current");
 	private static readonly MethodInfo? textFor = themeLook == null ? null : AccessTools.Method(themeLook, "TextFor");
-	// The pattern the theme draws is Previewing ?? the player's (its settings page previews a style through it).
+	// Every pattern the theme draws (title bars, slots, toggles, hatching, every surface) is the PatternDef in Previewing
+	// when one is set, else the player's (its settings page previews a pattern through it).
 	private static readonly FieldInfo? previewingPattern = themeLook == null ? null : AccessTools.Field(themeLook, "Previewing");
-
-	// A scheme's own pattern texture, handed to the theme by UIRethemedCompat's patches on its pattern lookup
-	// (Patterns.Tile / TileSize) while the scheme is pushed. Null: the theme's own tiles.
-	internal static Texture2D[]? CustomTiles;
-	internal static Vector2 CustomTileSize;
-	internal static float CustomFps;
-	internal static bool CustomTilesHooked;
 
 	// What a PushScheme replaced, put back by the matching PopScheme.
 	private sealed class Replaced
 	{
 		public object? Palette;
 		public bool PatternSet;
-		public object? Pattern; // a boxed PatternStyle?, see TabCorners
-		public bool TileSet;
-		public Texture2D[]? Tiles;
-		public Vector2 TileSize;
-		public float Fps;
+		public object? Pattern; // the PatternDef that was in Previewing
 	}
 
 	private readonly Stack<Replaced> saved = new();
 	private readonly Dictionary<BorUISchemeDef, (int version, object palette)> schemePalettes = new();
-	private readonly Dictionary<BorUISchemeDef, Texture2D[]?> tileSets = new();
+	private readonly Dictionary<BorUISchemeDef, PatternDef[]?> tileSets = new();
 	private bool schemesBroken;
 
 	public override void PushScheme(BorUISchemeDef? scheme)
@@ -309,19 +257,13 @@ public class LfsSkin : BorSkin
 			{
 				if (currentPalette == null || builtPalette == null)
 				{
-					throw new MissingMemberException("UIRethemed.Core.ThemeLook", "current");
+					throw new MissingMemberException("UIRethemed.Core.ThemeLook", "active");
 				}
 				object player = builtPalette.GetValue(null)!; // builds the player's palette if it is stale
 				currentPalette.SetValue(null, PaletteFor(scheme, player));
 				replaced.Palette = player;
 
-				Texture2D[]? tiles = CustomTilesHooked ? Tiles(scheme) : null;
-				Texture2D? tile = tiles?[0];
-				// Our texture is drawn in place of the honeycomb, so the theme must be drawing a tiled pattern.
-				PatternStyle? style = tile != null ? PatternStyle.Honeycomb
-					: !scheme.pattern.NullOrEmpty() && Enum.TryParse(scheme.pattern, true, out PatternStyle named) ? named
-					: null;
-				if (style != null)
+				if (SchemePattern(scheme) is { } pattern)
 				{
 					if (previewingPattern == null)
 					{
@@ -329,13 +271,7 @@ public class LfsSkin : BorSkin
 					}
 					replaced.Pattern = previewingPattern.GetValue(null);
 					replaced.PatternSet = true;
-					previewingPattern.SetValue(null, style);
-				}
-				if (tile != null)
-				{
-					(replaced.TileSet, replaced.Tiles, replaced.TileSize, replaced.Fps) = (true, CustomTiles, CustomTileSize, CustomFps);
-					float side = scheme.patternTileSize > 0f ? scheme.patternTileSize : tile.width;
-					(CustomTiles, CustomTileSize, CustomFps) = (tiles, new Vector2(side, side * tile.height / tile.width), Mathf.Max(0.1f, scheme.patternFps));
+					previewingPattern.SetValue(null, pattern);
 				}
 			}
 			catch (Exception e)
@@ -359,10 +295,6 @@ public class LfsSkin : BorSkin
 
 	private static void Restore(Replaced replaced)
 	{
-		if (replaced.TileSet)
-		{
-			(CustomTiles, CustomTileSize, CustomFps) = (replaced.Tiles, replaced.TileSize, replaced.Fps);
-		}
 		if (replaced.PatternSet)
 		{
 			previewingPattern!.SetValue(null, replaced.Pattern);
@@ -373,16 +305,32 @@ public class LfsSkin : BorSkin
 		}
 	}
 
-	// Loaded once per path; a missing texture warns once and the scheme falls back to its named pattern.
-	// The scheme's pattern frames, loaded once per scheme: patternTexture itself, or for patternFrames > 0 the frames
+	// The pattern a scheme draws: its own texture, else the theme's pattern it names, else none (the player's stays).
+	private PatternDef? SchemePattern(BorUISchemeDef scheme)
+	{
+		if (Tiles(scheme) is { Length: > 0 } frames)
+		{
+			// An animated pattern plays its frames (rising flames); with the theme's animations off it holds the first.
+			int frame = frames.Length > 1 && ThemeMotion.On
+				? (int)(Time.realtimeSinceStartup * Mathf.Max(0.1f, scheme.patternFps)) % frames.Length
+				: 0;
+			return frames[frame];
+		}
+		return !scheme.pattern.NullOrEmpty() && Enum.TryParse(scheme.pattern, true, out PatternStyle named)
+			? DefDatabase<PatternDef>.GetNamedSilentFail("UIRethemedCore_" + named)
+			: null;
+	}
+
+	// The scheme's pattern frames as tiled patterns of the theme, built once per scheme (kept out of the DefDatabase, so
+	// they never show in its pattern picker): patternTexture itself, or for patternFrames > 0 the frames
 	// patternTexture_00, _01, ... A missing texture warns once and the scheme falls back to its named pattern.
-	private Texture2D[]? Tiles(BorUISchemeDef scheme)
+	private PatternDef[]? Tiles(BorUISchemeDef scheme)
 	{
 		if (scheme.patternTexture.NullOrEmpty())
 		{
 			return null;
 		}
-		if (!tileSets.TryGetValue(scheme, out Texture2D[]? tiles))
+		if (!tileSets.TryGetValue(scheme, out PatternDef[]? tiles))
 		{
 			string path = scheme.patternTexture!;
 			string[] paths = scheme.patternFrames > 0
@@ -394,7 +342,20 @@ public class LfsSkin : BorSkin
 			{
 				Log.Warning($"[BOR] UI scheme {scheme.defName}: pattern texture \"{missing}\" not found, using its named pattern instead.");
 			}
-			tiles = missing == null ? loaded : null;
+			else
+			{
+				Texture2D first = loaded[0];
+				float side = scheme.patternTileSize > 0f ? scheme.patternTileSize : first.width;
+				var size = new Vector2(side, side * first.height / first.width);
+				tiles = paths.Select((p, i) => new PatternDef
+				{
+					defName = $"BOR_{scheme.defName}_{i:D2}",
+					label = scheme.defName,
+					kind = PatternKind.Tiled,
+					texPath = p,
+					tileSize = size,
+				}).ToArray();
+			}
 			tileSets[scheme] = tiles;
 		}
 		return tiles;
