@@ -81,7 +81,7 @@ public static class UmbralPatches
             {
                 return;
             }
-            if (thing.def.IsApparel && Umbral.WearsExoskeleton(pawn) && !Umbral.IsExoApparel(thing.def))
+            if (thing.def.IsApparel && Umbral.BlockedByExo(pawn, thing.def))
             {
                 cantReason = "BOR_ExoBlocksApparel".Translate();
                 __result = false;
@@ -142,7 +142,7 @@ public static class UmbralPatches
     {
         public static void Postfix(Pawn p, ThingDef apparel, ref bool __result)
         {
-            if (__result && Umbral.WearsExoskeleton(p) && !Umbral.IsExoApparel(apparel))
+            if (__result && Umbral.BlockedByExo(p, apparel))
             {
                 __result = false;
             }

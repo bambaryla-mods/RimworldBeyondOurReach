@@ -140,7 +140,7 @@
 	<HediffDef>
 		<defName>BOR_UmbralExoskeleton</defName>
 		<label>umbral exoskeleton</label>
-		<description>A shell of living crystal grown over the body. It can shift into camouflage, utility or combat form for a limited time, and rests in no form between them. No other clothing fits over it.</description>
+		<description>A shell of living crystal grown over the body. It can shift into camouflage, utility or combat form for a limited time, and rests in no form between them. It feeds the body, so the wearer never needs to eat. No other clothing fits over it, though a helmet can be worn until the exoskull grows.</description>
 		<hediffClass>HediffWithComps</hediffClass>
 		<defaultLabelColor>(0.45, 0.2, 0.6)</defaultLabelColor>
 		<isBad>false</isBad>
@@ -151,21 +151,37 @@
 		<scenarioCanAdd>false</scenarioCanAdd>
 		<stages>
 			<li>
-				<!-- NONE: no armor and no bonuses. -->
+				<!-- NONE: light armor (a third of combat's, shared by every form but combat) and no bonuses. -->
 				<becomeVisible>true</becomeVisible>
+				<statOffsets>
+					<ArmorRating_Sharp>0.8</ArmorRating_Sharp>
+					<ArmorRating_Blunt>0.4</ArmorRating_Blunt>
+					<ArmorRating_Heat>0.6</ArmorRating_Heat>
+				</statOffsets>
+				<disablesNeeds>
+					<li>Food</li>
+				</disablesNeeds>
 			</li>
 			<li>
-				<!-- CAMO: unseen, but cannot interact with anything. -->
+				<!-- CAMO: light armor; unseen, but cannot interact with anything. -->
 				<minSeverity>0.75</minSeverity>
+				<statOffsets>
+					<ArmorRating_Sharp>0.8</ArmorRating_Sharp>
+					<ArmorRating_Blunt>0.4</ArmorRating_Blunt>
+					<ArmorRating_Heat>0.6</ArmorRating_Heat>
+				</statOffsets>
 				<capMods>
 					<li>
 						<capacity>Manipulation</capacity>
 						<setMax>0</setMax>
 					</li>
 				</capMods>
+				<disablesNeeds>
+					<li>Food</li>
+				</disablesNeeds>
 			</li>
 			<li>
-				<!-- UTILITY: no armor, better work. Tier 3 implant numbers and Tier 4 Adreamoline, times 1.5. -->
+				<!-- UTILITY: light armor, better work. Tier 3 implant numbers and Tier 4 Adreamoline, times 1.5. -->
 				<minSeverity>1.5</minSeverity>
 				<statOffsets>
 					<WorkSpeedGlobal>2.5</WorkSpeedGlobal>
@@ -176,7 +192,13 @@
 					<CookSpeed>22.5</CookSpeed>
 					<MedicalTendSpeed>1.5</MedicalTendSpeed>
 					<BOR_BionicCraftingSpeed>1.8</BOR_BionicCraftingSpeed>
+					<ArmorRating_Sharp>0.8</ArmorRating_Sharp>
+					<ArmorRating_Blunt>0.4</ArmorRating_Blunt>
+					<ArmorRating_Heat>0.6</ArmorRating_Heat>
 				</statOffsets>
+				<disablesNeeds>
+					<li>Food</li>
+				</disablesNeeds>
 			</li>
 			<li>
 				<!-- COMBAT: very high armor, much worse work. -->
@@ -189,6 +211,9 @@
 				<statFactors>
 					<WorkSpeedGlobal>0.4</WorkSpeedGlobal>
 				</statFactors>
+				<disablesNeeds>
+					<li>Food</li>
+				</disablesNeeds>
 			</li>
 		</stages>
 		<comps>
@@ -200,7 +225,7 @@
 					<li>BOR_UmbralExoskeleton_Combat</li>
 					<li>BOR_UmbralExoskeleton_None</li>
 				</apparelByMode>
-				<maxHours>4</maxHours>
+				<maxHours>12</maxHours>
 				<recoveryHours>2</recoveryHours>
 			</li>
 		</comps>
@@ -209,12 +234,19 @@
 	<HediffDef>
 		<defName>BOR_UmbralExoskull</defName>
 		<label>umbral exoskull</label>
-		<description>A crystal helm grown over the skull. It follows the form of the exoskeleton.</description>
+		<description>A crystal helm grown over the skull. It follows the form of the exoskeleton, and keeps the mind rested, so the wearer never needs to sleep.</description>
 		<hediffClass>HediffWithComps</hediffClass>
 		<defaultLabelColor>(0.45, 0.2, 0.6)</defaultLabelColor>
 		<isBad>false</isBad>
 		<everCurableByItem>false</everCurableByItem>
 		<scenarioCanAdd>false</scenarioCanAdd>
+		<stages>
+			<li>
+				<disablesNeeds>
+					<li>Rest</li>
+				</disablesNeeds>
+			</li>
+		</stages>
 		<comps>
 			<li Class="BeyondOurReach.HediffCompProperties_UmbralModeApparel">
 				<apparelByMode>

@@ -134,13 +134,13 @@ The sleeper loses a random body part. It might be a toe. It might be the heart.<
   <BOR_ExoForming>forming {0}</BOR_ExoForming>
   <BOR_ExoCharge>charge {0} / {1}</BOR_ExoCharge>
   <BOR_ExoChargeEmpty>{0}'s exoskeleton has run out of charge and is recovering.</BOR_ExoChargeEmpty>
-  <BOR_ExoModeDesc>Change the exoskeleton's form. Every form draws on one shared charge of 4 hours. It drains in any form and refills while there is no form, so switch back to no form to recharge. A form needs at least half an hour of charge to start. Switching takes a few seconds: the old form sheds, then the new one grows on, and the exoskeleton is in no form meanwhile. If the charge runs out the exoskeleton drops to no form and has to recover for 2 hours before it refills or can be used again.\n\nCamo: unseen, but unable to handle anything.\nUtility: no armor, works much faster.\nCombat: very heavy armor, works much slower.\nNo form: no armor and no bonuses.</BOR_ExoModeDesc>
+  <BOR_ExoModeDesc>Change the exoskeleton's form. Every form draws on one shared charge of 12 hours. It drains in any form and refills while there is no form, so switch back to no form to recharge. A form needs at least half an hour of charge to start. Switching takes a few seconds: the old form sheds, then the new one grows on, and the exoskeleton is in no form meanwhile. If the charge runs out the exoskeleton drops to no form and has to recover for 2 hours before it refills or can be used again. Starting a bill at a workbench switches it to utility form when there is charge for it.\n\nCamo: light armor, unseen, but unable to handle anything.\nUtility: light armor, works much faster.\nCombat: very heavy armor, works much slower.\nNo form: light armor, no bonuses.</BOR_ExoModeDesc>
   <BOR_ExoMode_Camo>camo</BOR_ExoMode_Camo>
   <BOR_ExoMode_Utility>utility</BOR_ExoMode_Utility>
   <BOR_ExoMode_Combat>combat</BOR_ExoMode_Combat>
   <BOR_ExoMode_None>no mode</BOR_ExoMode_None>
   <BOR_GenesNotExtractable>{0}'s genes cannot be extracted</BOR_GenesNotExtractable>
-  <BOR_ExoBlocksApparel>the Umbral exoskeleton leaves no room for clothing</BOR_ExoBlocksApparel>
+  <BOR_ExoBlocksApparel>the Umbral exoskeleton leaves no room for clothing, only for a helmet until the exoskull grows</BOR_ExoBlocksApparel>
   <BOR_UtilityPodMode>Pod: {0}</BOR_UtilityPodMode>
   <BOR_UtilityPodModeDesc>Change the shape of the utility pod. The crystal morphs for a few seconds, and the pawn is unarmed until it is done.</BOR_UtilityPodModeDesc>
   <BOR_PodBlocksWeapon>the Umbral utility pod holds no other weapon</BOR_PodBlocksWeapon>

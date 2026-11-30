@@ -72,16 +72,20 @@ Tenebrite-made items SHALL affect Umbral pawns the same way as in `tenebral-rewo
 ### Requirement: Exoskeleton modes
 The Umbral exoskeleton SHALL be a special armor type. An exoskeleton-equipped pawn SHALL have a gizmo that switches between four modes. A new exoskeleton starts in no mode:
 
-- **NO MODE:** no armor and no bonuses.
+- **NO MODE:** light armor (+0.8 sharp, +0.4 blunt, +0.6 heat; under CE 45 sharp / 100 blunt on the body and 35 / 80 on the exoskull) and no bonuses. Camo and utility have the same light armor.
 - **CAMO:** the pawn is invisible but cannot interact with anything (phaseshift). It lasts 2 hours.
-- **UTILITY:** no armor, and all work-related stats are improved. It lasts 24 hours.
+- **UTILITY:** light armor, and all work-related stats are improved. It lasts 24 hours.
 - **COMBAT:** very high armor, including the exoskull, and all work-related stats are reduced significantly. It lasts 12 hours.
 
 When a mode's time runs out, the exoskeleton SHALL revert to no mode.
 
 Switching mode SHALL change both the armor visual and the helmet visual. The pawn SHALL look as if it wears armor and a helmet in every mode, even though it has no real apparel.
 
-The exoskeleton SHALL prevent the pawn from equipping any apparel and SHALL nullify the nudity hediff.
+The exoskeleton SHALL prevent the pawn from equipping any apparel and SHALL nullify the nudity hediff. Until the exoskull grows, the pawn SHALL still be able to wear headgear: anything the exoskull would replace that does not overlap the exoskeleton. The exoskull drops that headgear when it grows.
+
+The exoskeleton SHALL remove the food need and the exoskull SHALL remove the rest need.
+
+When a player pawn starts a bill, the exoskeleton SHALL switch to utility form if it can start a form (once per bill job, so a form picked mid-bill stays).
 
 ### Requirement: Utility pod weapon modes
 The Umbral utility pod SHALL provide a gizmo that switches the pawn's displayed weapon between four types:

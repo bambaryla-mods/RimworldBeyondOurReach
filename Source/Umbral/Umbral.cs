@@ -289,6 +289,25 @@ public static class Umbral
     public static bool IsExoApparel(ThingDef def) =>
         ExoApparel(BOR_UmbralDefOf.BOR_UmbralExoskeleton).Contains(def) || ExoApparel(BOR_UmbralDefOf.BOR_UmbralExoskull).Contains(def);
 
+    // The exoskeleton leaves room for no other apparel, except headgear until the exoskull grows: anything the exoskull
+    // would take the place of, as long as it does not overlap the exoskeleton itself.
+    public static bool BlockedByExo(Pawn pawn, ThingDef apparel)
+    {
+        if (!WearsExoskeleton(pawn) || IsExoApparel(apparel))
+        {
+            return false;
+        }
+        if (pawn.health.hediffSet.HasHediff(BOR_UmbralDefOf.BOR_UmbralExoskull))
+        {
+            return true;
+        }
+        ThingDef? skull = ExoApparel(BOR_UmbralDefOf.BOR_UmbralExoskull).FirstOrDefault();
+        ThingDef? body = ExoApparel(BOR_UmbralDefOf.BOR_UmbralExoskeleton).FirstOrDefault();
+        BodyDef bodyDef = pawn.RaceProps.body;
+        return skull == null || body == null || ApparelUtility.CanWearTogether(skull, apparel, bodyDef)
+            || !ApparelUtility.CanWearTogether(body, apparel, bodyDef);
+    }
+
     private static List<ThingDef> ExoApparel(HediffDef hediff) =>
         hediff.CompProps<HediffCompProperties_UmbralModeApparel>()?.apparelByMode ?? new List<ThingDef>();
 

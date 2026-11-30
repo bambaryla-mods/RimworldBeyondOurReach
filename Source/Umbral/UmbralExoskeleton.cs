@@ -79,6 +79,9 @@ public class HediffComp_UmbralModeApparel : HediffComp
     // AI: the last tick an enemy was near.
     private int aiLastThreatTick = -999999;
 
+    // The bill job that last switched the form to utility.
+    private int lastBillJobId = -1;
+
     public HediffCompProperties_UmbralModeApparel Props => (HediffCompProperties_UmbralModeApparel)props;
 
     private float MaxCharge => Props.maxHours * GenDate.TicksPerHour;
@@ -139,9 +142,10 @@ public class HediffComp_UmbralModeApparel : HediffComp
     public override void CompPostPostAdd(DamageInfo? dinfo)
     {
         base.CompPostPostAdd(dinfo);
+        // The exoskeleton sheds all clothing but headgear; the exoskull then sheds the headgear.
+        DropBlockedApparel();
         if (Props.ownsMode)
         {
-            DropOtherApparel();
             ApplyMode(mode);
         }
         EnsureApparel();
@@ -174,6 +178,22 @@ public class HediffComp_UmbralModeApparel : HediffComp
         if (Props.ownsMode && Pawn.IsHashIntervalTick(AiCheckInterval, delta))
         {
             AiTick();
+            BillTick();
+        }
+    }
+
+    // A colonist who starts a bill goes into utility form. Once per job, so a form the player picks mid-bill stays.
+    private void BillTick()
+    {
+        Job? job = Pawn.CurJob;
+        if (Pawn.Faction != Faction.OfPlayer || job == null || job.def != JobDefOf.DoBill || job.loadID == lastBillJobId)
+        {
+            return;
+        }
+        lastBillJobId = job.loadID;
+        if (mode != ExoskeletonMode.Utility && CanStartForm)
+        {
+            RequestMode(ExoskeletonMode.Utility);
         }
     }
 
@@ -330,14 +350,14 @@ public class HediffComp_UmbralModeApparel : HediffComp
         Umbral.RemoveHediffs(Pawn, BOR_UmbralDefOf.BOR_UmbralCamo);
     }
 
-    private void DropOtherApparel()
+    private void DropBlockedApparel()
     {
         Pawn pawn = Pawn;
         if (pawn.apparel == null)
         {
             return;
         }
-        foreach (Apparel ap in pawn.apparel.WornApparel.Where(a => !Umbral.IsExoApparel(a.def)).ToList())
+        foreach (Apparel ap in pawn.apparel.WornApparel.Where(a => Umbral.BlockedByExo(pawn, a.def)).ToList())
         {
             if (pawn.Spawned)
             {
@@ -497,6 +517,7 @@ public class HediffComp_UmbralModeApparel : HediffComp
         Scribe_Values.Look(ref dismantleEndTick, "exoSwitchDismantleEnd");
         Scribe_Values.Look(ref switchEndTick, "exoSwitchEnd");
         Scribe_Values.Look(ref aiLastThreatTick, "exoAiLastThreat", -999999);
+        Scribe_Values.Look(ref lastBillJobId, "exoLastBillJob", -1);
     }
 }
 

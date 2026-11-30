@@ -146,6 +146,33 @@
 				</value>
 			</li>
 
+			<!-- Every other form keeps a third of combat's armor, so an Umbral caught out of combat form survives. The hediff
+			     keeps the heat offset; sharp and blunt move to the apparel of each form. -->
+			<li Class="PatchOperationRemove">
+				<xpath>Defs/HediffDef[defName="BOR_UmbralExoskeleton"]/stages/li[position() &lt; 4]/statOffsets/ArmorRating_Sharp</xpath>
+			</li>
+			<li Class="PatchOperationRemove">
+				<xpath>Defs/HediffDef[defName="BOR_UmbralExoskeleton"]/stages/li[position() &lt; 4]/statOffsets/ArmorRating_Blunt</xpath>
+			</li>
+			<li Class="PatchOperationAdd">
+				<xpath>Defs/ThingDef[defName="BOR_UmbralExoskeleton_None" or defName="BOR_UmbralExoskeleton_Camo" or defName="BOR_UmbralExoskeleton_Utility"]</xpath>
+				<value>
+					<statBases>
+						<ArmorRating_Sharp>45</ArmorRating_Sharp>
+						<ArmorRating_Blunt>100</ArmorRating_Blunt>
+					</statBases>
+				</value>
+			</li>
+			<li Class="PatchOperationAdd">
+				<xpath>Defs/ThingDef[defName="BOR_UmbralExoskull_None" or defName="BOR_UmbralExoskull_Camo" or defName="BOR_UmbralExoskull_Utility"]</xpath>
+				<value>
+					<statBases>
+						<ArmorRating_Sharp>35</ArmorRating_Sharp>
+						<ArmorRating_Blunt>80</ArmorRating_Blunt>
+					</statBases>
+				</value>
+			</li>
+
 			<!-- Combat exoskull on CE's armor scale, Tier 3 power armor helmet times 1.3 (85 sharp / 192 blunt). -->
 			<li Class="PatchOperationReplace">
 				<xpath>Defs/ThingDef[defName="BOR_UmbralExoskull_Combat"]/statBases/ArmorRating_Sharp</xpath>
