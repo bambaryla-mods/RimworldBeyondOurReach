@@ -2,4 +2,10 @@
 <LanguageData>
   <BOR_Neutro_CleanupLabel>Neutronium deposits collapsed</BOR_Neutro_CleanupLabel>
   <BOR_Neutro_CleanupText>The deep neutronium under this map has collapsed and can no longer be mined.\n\nNeutronium condensers now find their own deposits. Select a condenser, open its Neutro tab and press Detect: a colonist skilled in both mining and intellectual work runs the scan, and you catch a deposit on the radar. A condenser drains one deposit at a time, and a deposit can hold anything from a quarter of a million to hundreds of millions of units.\n\nA condenser left without power for an hour loses its deposit.</BOR_Neutro_CleanupText>
+  <BOR_Neutro_DepositLeft>Neutronium deposit: {0} of {1} left</BOR_Neutro_DepositLeft>
+  <BOR_Neutro_NoDeposit>No deposit: scan for one in the Neutro tab</BOR_Neutro_NoDeposit>
+  <BOR_Neutro_LosingDeposit>Unpowered: the deposit is lost in {0}</BOR_Neutro_LosingDeposit>
+  <BOR_Neutro_DepositLost>{0} was without power too long and lost its neutronium deposit.</BOR_Neutro_DepositLost>
+  <BOR_Neutro_DepositExhausted>{0} has drained its neutronium deposit. Scan for a new one in its Neutro tab.</BOR_Neutro_DepositExhausted>
+  <BOR_Neutro_StorageFull>Waiting: no storage left on the neutronium net</BOR_Neutro_StorageFull>
 </LanguageData>

@@ -1,0 +1,237 @@
+using System.Collections.Generic;
+using HarmonyLib;
+using PipeSystem;
+using RimWorld;
+using UnityEngine;
+using Verse;
+
+namespace BeyondOurReach;
+
+public class CompProperties_NeutroCondenser : CompProperties_Resource
+{
+    public int ticksPerPortion = 250;
+    public int portionSize = 200;
+
+    // Unpowered (or switched off) this long in a row, the condenser loses its deposit.
+    public int graceTicks = GenDate.TicksPerHour;
+
+    public CompProperties_NeutroCondenser()
+    {
+        compClass = typeof(CompNeutroCondenser);
+    }
+}
+
+// A neutronium condenser holds at most one deposit, found by scanning in its Neutro tab, and drains it into the pipe
+// net the way PipeSystem's deep extractor drained the deep grid: a portion every ticksPerPortion, into storage when
+// the net has any, else onto the ground beside it.
+public partial class CompNeutroCondenser : CompResource
+{
+    private int depositLeft;
+    private int depositSize;
+    private int unpoweredTicks;
+    private int nextPortionTick = -1;
+    private bool noCapacity;
+    private CompPowerTrader? powerTrader;
+
+    public CompProperties_NeutroCondenser CondenserProps => (CompProperties_NeutroCondenser)props;
+
+    public int DepositLeft => depositLeft;
+
+    public int DepositSize => depositSize;
+
+    public bool HasDeposit => depositLeft > 0;
+
+    public bool Powered => powerTrader?.PowerOn ?? true;
+
+    public float RawProductionPerDay => HasDeposit && Powered && !noCapacity && parent.Spawned
+        ? (float)GenDate.TicksPerDay / CondenserProps.ticksPerPortion * CondenserProps.portionSize
+        : 0f;
+
+    public void SetDeposit(int size)
+    {
+        depositSize = size;
+        depositLeft = size;
+        nextPortionTick = -1;
+    }
+
+    public void AbandonDeposit()
+    {
+        depositSize = 0;
+        depositLeft = 0;
+        nextPortionTick = -1;
+        noCapacity = false;
+        EndSustainer();
+    }
+
+    public override void PostSpawnSetup(bool respawningAfterLoad)
+    {
+        base.PostSpawnSetup(respawningAfterLoad);
+        powerTrader = parent.GetComp<CompPowerTrader>();
+        MapComponent_WorkBuildings.Of(parent.Map).condensers.Add(this);
+    }
+
+    // The deposit is in the ground where the condenser stood: moving it, a gravship flight included, loses it.
+    public override void PostDeSpawn(Map map, DestroyMode mode = DestroyMode.Vanish)
+    {
+        base.PostDeSpawn(map, mode);
+        MapComponent_WorkBuildings.Of(map).condensers.Remove(this);
+        AbandonDeposit();
+    }
+
+    public override void CompTick()
+    {
+        base.CompTick();
+        if (!parent.Spawned)
+        {
+            return;
+        }
+        if (!Powered)
+        {
+            unpoweredTicks++;
+            EndSustainer();
+            if (HasDeposit && unpoweredTicks >= CondenserProps.graceTicks)
+            {
+                AbandonDeposit();
+                Messages.Message("BOR_Neutro_DepositLost".Translate(parent.LabelCap), parent, MessageTypeDefOf.NegativeEvent);
+            }
+            return;
+        }
+        unpoweredTicks = 0;
+        if (!HasDeposit)
+        {
+            return;
+        }
+        int now = Find.TickManager.TicksGame;
+        if (nextPortionTick < 0)
+        {
+            nextPortionTick = now + CondenserProps.ticksPerPortion;
+        }
+        else if (now >= nextPortionTick)
+        {
+            ProducePortion();
+            nextPortionTick = now + CondenserProps.ticksPerPortion;
+        }
+        if (noCapacity)
+        {
+            EndSustainer();
+        }
+        else
+        {
+            sustainer?.Maintain();
+        }
+    }
+
+    private void ProducePortion()
+    {
+        int portion = Mathf.Min(CondenserProps.portionSize, depositLeft);
+        PipeNet? net = PipeNet;
+        int moved;
+        if (net != null && net.storages.Count > 0)
+        {
+            int capacity = (int)net.AvailableCapacity;
+            noCapacity = capacity <= 1;
+            if (noCapacity)
+            {
+                return;
+            }
+            moved = Mathf.Min(portion, capacity);
+            net.DistributeAmongStorage(moved, out _, null, true);
+        }
+        else
+        {
+            noCapacity = false;
+            moved = portion;
+            Thing stack = ThingMaker.MakeThing(BOR_NeutroDefOf.BOR_Neutronium);
+            stack.stackCount = moved;
+            GenPlace.TryPlaceThing(stack, parent.Position, parent.Map, ThingPlaceMode.Near);
+        }
+        StartSustainer();
+        depositLeft -= moved;
+        if (depositLeft <= 0)
+        {
+            AbandonDeposit();
+            Messages.Message("BOR_Neutro_DepositExhausted".Translate(parent.LabelCap), parent, MessageTypeDefOf.NeutralEvent);
+        }
+    }
+
+    public override string CompInspectStringExtra()
+    {
+        List<string> lines = new();
+        string text = base.CompInspectStringExtra();
+        if (!text.NullOrEmpty())
+        {
+            lines.Add(text);
+        }
+        lines.Add(HasDeposit
+            ? "BOR_Neutro_DepositLeft".Translate(depositLeft.ToString("N0"), depositSize.ToString("N0")).Resolve()
+            : "BOR_Neutro_NoDeposit".Translate().Resolve());
+        if (HasDeposit && !Powered)
+        {
+            lines.Add("BOR_Neutro_LosingDeposit".Translate((CondenserProps.graceTicks - unpoweredTicks).ToStringTicksToPeriod()).Resolve());
+        }
+        else if (HasDeposit && noCapacity)
+        {
+            lines.Add("BOR_Neutro_StorageFull".Translate().Resolve());
+        }
+        return string.Join("\n", lines);
+    }
+
+    public override IEnumerable<Gizmo> CompGetGizmosExtra()
+    {
+        foreach (Gizmo gizmo in base.CompGetGizmosExtra())
+        {
+            yield return gizmo;
+        }
+        if (!DebugSettings.ShowDevGizmos)
+        {
+            yield break;
+        }
+        yield return new Command_Action { defaultLabel = "DEV: Deposit 1M", action = () => SetDeposit(1000000) };
+        if (HasDeposit)
+        {
+            yield return new Command_Action { defaultLabel = "DEV: Deposit 1k left", action = () => depositLeft = Mathf.Min(depositLeft, 1000) };
+        }
+        yield return new Command_Action { defaultLabel = "DEV: Unpowered 2499 ticks", action = () => unpoweredTicks = CondenserProps.graceTicks - 1 };
+    }
+
+    public override void PostExposeData()
+    {
+        base.PostExposeData();
+        Scribe_Values.Look(ref depositLeft, "borDepositLeft");
+        Scribe_Values.Look(ref depositSize, "borDepositSize");
+        Scribe_Values.Look(ref unpoweredTicks, "borUnpoweredTicks");
+        Scribe_Values.Look(ref nextPortionTick, "borNextPortionTick", -1);
+    }
+}
+
+[DefOf]
+public static class BOR_NeutroDefOf
+{
+    public static ThingDef BOR_Neutronium = null!;
+
+    static BOR_NeutroDefOf()
+    {
+        DefOfHelper.EnsureInitializedInCtor(typeof(BOR_NeutroDefOf));
+    }
+}
+
+// The pipe net's per-day readout only counts PipeSystem's own deep extractors; condensers are added here.
+// Patched via the assembly-wide PatchAll in SettingsWindowPatch.
+[HarmonyPatch(typeof(PipeNet), nameof(PipeNet.ExtractorRawProduction), MethodType.Getter)]
+public static class PipeNet_ExtractorRawProduction_Patch
+{
+    public static void Postfix(PipeNet __instance, ref float __result)
+    {
+        if (__instance.map == null)
+        {
+            return;
+        }
+        foreach (CompNeutroCondenser condenser in MapComponent_WorkBuildings.Of(__instance.map).condensers)
+        {
+            if (condenser.PipeNet == __instance)
+            {
+                __result += condenser.RawProductionPerDay;
+            }
+        }
+    }
+}

@@ -34,11 +34,12 @@
 		<defName>BOR_NeutroniumCondenser_TI</defName>
 		<label>solar neutronium condenser</label>
 		<designatorDropdown>NeutroniumCondenser</designatorDropdown>
-		<description>A Solarite-engineered machine that draws neutronium from deep subsurface deposits, channeling vast solar energies to stabilize and accumulate the volatile matter. The foundation of any neutronium operation.</description>
+		<description>A Solarite-engineered machine that sweeps the deep for a pocket of neutronium, then draws it up, channeling vast solar energies to stabilize and accumulate the volatile matter. A colonist skilled in mining and intellectual work runs the scan from its Neutro tab. It drains one deposit at a time, and loses it if left without power for an hour. The foundation of any neutronium operation.</description>
 		<drawerType>MapMeshAndRealTime</drawerType>
 		<graphicData>
 			<texPath>BOR/Things/Building/neutroniumnet/tier1refinery</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
+			<drawRotated>false</drawRotated>
 			<drawSize>(7,7)</drawSize>
 			<damageData>
 				<cornerTL>Damage/Corner</cornerTL>
@@ -59,7 +60,9 @@
 				<li>BOR_UndergroundNeutroniumPipe</li>
 			</relatedBuildCommands>
 		</building>
-		<rotatable>false</rotatable>
+		<rotatable>true</rotatable>
+		<hasInteractionCell>true</hasInteractionCell>
+		<interactionCellOffset>(0,0,-4)</interactionCellOffset>
 		<altitudeLayer>Building</altitudeLayer>
 		<passability>Impassable</passability>
 		<pathCost>50</pathCost>
@@ -85,11 +88,9 @@
 		</thingCategories>
 
 		<comps>
-			<li Class="PipeSystem.CompProperties_DeepExtractor">
+			<li Class="BeyondOurReach.CompProperties_NeutroCondenser">
 				<pipeNet>BOR_NeutroniumNet</pipeNet>
-				<deepThing>BOR_Neutronium</deepThing>
 				<ticksPerPortion>250</ticksPerPortion>
-				<useDeepCountPerPortion>true</useDeepCountPerPortion>
 			</li>
 			<li Class="CompProperties_Power">
 				<compClass>CompPowerTrader</compClass>
@@ -98,11 +99,6 @@
 			</li>
 			<li Class="CompProperties_Flickable" />
 		</comps>
-		<modExtensions>
-			<li Class="VEF.Things.ThingDefExtension">
-				<deepResourcesOnGUI>true</deepResourcesOnGUI>
-			</li>
-		</modExtensions>
 		<terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
 		<designationCategory>BOR</designationCategory>
 		<staticSunShadowHeight>0.2</staticSunShadowHeight>
@@ -112,18 +108,19 @@
 			<li>BOR_Research_Quarks_I</li>
 		</researchPrerequisites>
 		<placeWorkers>
-			<li>PipeSystem.PlaceWorker_DeepExtractor</li>
+			<li>PlaceWorker_PreventInteractionSpotOverlap</li>
 		</placeWorkers>
 	</ThingDef>
 	<ThingDef ParentName="BuildingBase">
 		<defName>BOR_NeutroniumCondenser_TII</defName>
 		<label>kwazaari neutronium condenser</label>
 		<designatorDropdown>NeutroniumCondenser</designatorDropdown>
-		<description>A Kwazaari condenser employing kwazaari-lattice resonance to draw neutronium from the deep at twice the efficiency of solar designs. The exotic alloys within sustain extraction rates that no Solarite machine could match.</description>
+		<description>A Kwazaari condenser employing kwazaari-lattice resonance to draw neutronium from a deep pocket at twice the efficiency of solar designs. A colonist skilled in mining and intellectual work scans for the pocket from its Neutro tab. It drains one deposit at a time, and loses it if left without power for an hour.</description>
 		<drawerType>MapMeshAndRealTime</drawerType>
 		<graphicData>
 			<texPath>BOR/Things/Building/neutroniumnet/tier2refinery</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
+			<drawRotated>false</drawRotated>
 			<drawSize>(5,5)</drawSize>
 			<damageData>
 				<cornerTL>Damage/Corner</cornerTL>
@@ -136,7 +133,9 @@
 		<thingCategories>
 			<li>BuildingsFurniture</li>
 		</thingCategories>
-		<rotatable>false</rotatable>
+		<rotatable>true</rotatable>
+		<hasInteractionCell>true</hasInteractionCell>
+		<interactionCellOffset>(0,0,-3)</interactionCellOffset>
 		<altitudeLayer>Building</altitudeLayer>
 		<passability>Impassable</passability>
 		<pathCost>50</pathCost>
@@ -158,11 +157,9 @@
 		</costList>
 
 		<comps>
-			<li Class="PipeSystem.CompProperties_DeepExtractor">
+			<li Class="BeyondOurReach.CompProperties_NeutroCondenser">
 				<pipeNet>BOR_NeutroniumNet</pipeNet>
-				<deepThing>BOR_Neutronium</deepThing>
 				<ticksPerPortion>125</ticksPerPortion>
-				<useDeepCountPerPortion>true</useDeepCountPerPortion>
 			</li>
 			<li Class="CompProperties_Power">
 				<compClass>CompPowerTrader</compClass>
@@ -171,11 +168,6 @@
 			</li>
 			<li Class="CompProperties_Flickable" />
 		</comps>
-		<modExtensions>
-			<li Class="VEF.Things.ThingDefExtension">
-				<deepResourcesOnGUI>true</deepResourcesOnGUI>
-			</li>
-		</modExtensions>
 		<building>
 			<relatedBuildCommands>
 				<li>BOR_NeutroniumCondenser_TI</li>
@@ -197,18 +189,19 @@
 			<li>BOR_Research_NSynth_II</li>
 		</researchPrerequisites>
 		<placeWorkers>
-			<li>PipeSystem.PlaceWorker_DeepExtractor</li>
+			<li>PlaceWorker_PreventInteractionSpotOverlap</li>
 		</placeWorkers>
 	</ThingDef>
 	<ThingDef ParentName="BuildingBase">
 		<defName>BOR_NeutroniumCondenser_TIV</defName>
 		<label>umbral neutronium condenser</label>
 		<designatorDropdown>NeutroniumCondenser</designatorDropdown>
-		<description>An Umbral condenser that drinks neutronium from the deep at four times the pace of kwazaari designs, enough to feed the hunger of the Umbral forges. Its tenebrite core runs at the edge of known physical limits.</description>
+		<description>An Umbral condenser that drinks neutronium from a deep pocket at four times the pace of kwazaari designs, enough to feed the hunger of the Umbral forges. Its tenebrite core runs at the edge of known physical limits. A colonist skilled in mining and intellectual work scans for the pocket from its Neutro tab. It drains one deposit at a time, and loses it if left without power for an hour.</description>
 		<drawerType>MapMeshAndRealTime</drawerType>
 		<graphicData>
 			<texPath>BOR/Things/Building/neutroniumnet/tier3refinery</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
+			<drawRotated>false</drawRotated>
 			<drawSize>(3,3)</drawSize>
 			<damageData>
 				<cornerTL>Damage/Corner</cornerTL>
@@ -221,7 +214,9 @@
 		<thingCategories>
 			<li>BuildingsFurniture</li>
 		</thingCategories>
-		<rotatable>false</rotatable>
+		<rotatable>true</rotatable>
+		<hasInteractionCell>true</hasInteractionCell>
+		<interactionCellOffset>(0,0,-2)</interactionCellOffset>
 		<altitudeLayer>Building</altitudeLayer>
 		<passability>Impassable</passability>
 		<pathCost>50</pathCost>
@@ -243,11 +238,9 @@
 		</costList>
 
 		<comps>
-			<li Class="PipeSystem.CompProperties_DeepExtractor">
+			<li Class="BeyondOurReach.CompProperties_NeutroCondenser">
 				<pipeNet>BOR_NeutroniumNet</pipeNet>
-				<deepThing>BOR_Neutronium</deepThing>
 				<ticksPerPortion>64</ticksPerPortion>
-				<useDeepCountPerPortion>true</useDeepCountPerPortion>
 			</li>
 			<li Class="CompProperties_Power">
 				<compClass>CompPowerTrader</compClass>
@@ -277,12 +270,9 @@
 			</relatedBuildCommands>
 		</building>
 		<placeWorkers>
-			<li>PipeSystem.PlaceWorker_DeepExtractor</li>
+			<li>PlaceWorker_PreventInteractionSpotOverlap</li>
 		</placeWorkers>
 		<modExtensions>
-			<li Class="VEF.Things.ThingDefExtension">
-				<deepResourcesOnGUI>true</deepResourcesOnGUI>
-			</li>
 			<li Class="BeyondOurReach.DefModExtension_UmbralOnly" />
 		</modExtensions>
 	</ThingDef>

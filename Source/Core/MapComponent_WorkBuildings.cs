@@ -12,6 +12,7 @@ public class MapComponent_WorkBuildings : MapComponent
     public readonly List<Building_TenebralPod> pods = new();
     public readonly List<CompMeditationSpot> meditationSpots = new();
     public readonly List<CompBORDeepDrill> drills = new();
+    public readonly List<CompNeutroCondenser> condensers = new();
 
     public MapComponent_WorkBuildings(Map map) : base(map)
     {
