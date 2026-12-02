@@ -18,7 +18,11 @@ Clusters are containers of tiny machines that do the work when a bionic is insta
 
 {{ banner("neutronium", "") }}
 
-Neutronium sits deep underground, like deepchem. Condensers pull it up, pipes carry it, and tanks store it. Tanks need power the whole time: an unpowered tank damages itself until it explodes, so a blackout gets you fireworks.
+Neutronium lies in deep pockets that only a condenser can find. Select a condenser, open its Neutro tab and press Detect: a colonist who can do both mining and intellectual work runs the scan, and you sweep the radar with your cursor. When a ring appears over a hidden pocket, keep the cursor inside it until it closes. Better scanners get bigger rings, and bigger pockets give smaller ones. A pocket holds anything from 250,000 to 500 million units.
+
+A condenser drains one pocket at a time, and you can abandon it to gamble on a bigger one. Leave a condenser without power for an hour, or move it, and its pocket is gone.
+
+Pipes carry the neutronium, and tanks store it. Tanks need power the whole time: an unpowered tank damages itself until it explodes, so a blackout gets you fireworks.
 
 Neutronium is the explosive in BOR's shells and special Combat Extended ammo, a fuel for power plants, and the raw material of the forges.
 

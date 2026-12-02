@@ -1,3 +1,76 @@
+# Test plan: neutronium scanning
+
+Nothing in this list has been run yet. The code builds, but none of it has been played. Tick each box as you confirm it in the game.
+
+- Design: `docs/superpowers/specs/2026-12-02-neutronium-scanning-design.md`
+- Plan: `docs/superpowers/plans/2026-12-02-neutronium-scanning.md`
+
+## Setup
+
+- Turn on dev mode and god mode, and show dev gizmos.
+- Keep a save from before this update that has neutronium deposits and at least one condenser built over one.
+- Have colonists with low (0 to 2) and high (15 to 20) Intellectual and Mining.
+
+Dev tools added for these tests:
+
+| Where | Tool | What it does |
+|---|---|---|
+| Condenser | DEV: Deposit 1M | Gives the condenser a deposit of 1,000,000 |
+| Condenser, with a deposit | DEV: Deposit 1k left | Leaves 1,000 in the deposit |
+| Condenser | DEV: Unpowered 2499 ticks | Sets the unpowered counter one tick short of the hour |
+| Neutro tab, dev gizmos on | (dots on the radar) | Shows the hidden deposits and their sizes |
+| Debug actions, BOR | Neutro radar self-check | Checks the size range, ring sizes and a found and a lost ping; says "ok" |
+
+## 1. Old deposits are gone
+
+- [ ] Run the debug action **Neutro radar self-check**. It says "ok".
+- [ ] Start a new colony. The deep resource overlay shows no neutronium anywhere.
+- [ ] Load the old save. The overlay shows no neutronium, and one letter explains that the deposits collapsed.
+- [ ] Save and load again. No second letter.
+- [ ] A vanilla or BOR deepdrill on that map finds no neutronium.
+
+## 2. Condensers
+
+- [ ] The condensers in the old save load with no errors. They say "No deposit", and their console spot is on the south side.
+- [ ] Place each of the three condensers. Each can be rotated and its picture stays upright. The console spot shows on the side you chose. Placement no longer needs a deposit under it.
+- [ ] On a condenser next to a tank, press **DEV: Deposit 1M**. Neutronium flows in: the solar condenser makes about 48,000 a day, the kwazaari about 96,000 and the umbral about 187,000. The tank's per-day readout counts it.
+- [ ] Do the same with no tank on the network. Stacks of neutronium drop next to the condenser.
+- [ ] With every tank full, the condenser says it is waiting for storage and the deposit doesn't go down.
+- [ ] Press **DEV: Deposit 1k left**. It runs dry, a message says so, and the tab offers Detect again.
+
+## 3. Power and moving
+
+- [ ] Switch off a condenser that holds a deposit. Its inspect text counts down to losing it.
+- [ ] Switch it back on before the hour is up. It keeps the deposit, and the countdown resets.
+- [ ] Press **DEV: Unpowered 2499 ticks**, then switch it off. A tick later the deposit is lost, with a message.
+- [ ] Cut the power with a blackout or solar flare for under an hour. The deposit stays.
+- [ ] Minify a condenser that holds a deposit and place it again. It has no deposit.
+- [ ] If you have Odyssey: fly a gravship with a condenser that holds a deposit. After landing, the deposit is gone.
+
+## 4. Scanning
+
+- [ ] Open the **Neutro** tab on a condenser with no deposit. The radar and the Detect button show.
+- [ ] Press **Detect**. The list shows only free colonists who can do both mining and intellectual work, best first, with their skill levels.
+- [ ] With nobody able to scan, the list says so and you can't pick anyone.
+- [ ] On an umbral condenser, colonists who aren't Umbral aren't on the list.
+- [ ] Pick a colonist. They walk to the console. The radar says it is waiting, then the sweep starts when they arrive.
+- [ ] Close the tab while they walk over. They stop and do something else.
+- [ ] Close the tab while they scan. They leave.
+- [ ] Draft them, or let them get very tired or urgently hungry. They leave.
+- [ ] Switch the condenser off while they scan. They stop, and the radar says there is no power.
+- [ ] Move the cursor over a pink dot. A ping sounds, and a moment later a cyan ring grows and turns amber as it shrinks.
+- [ ] Keep the cursor inside the ring until it closes. A chime sounds, a message gives the size, the condenser starts extracting, and the colonist leaves.
+- [ ] Leave the ring while it shrinks. A buzz sounds, a red flash shows, and that dot moves somewhere else.
+- [ ] Move the cursor off the radar while it shrinks. The deposit is lost.
+- [ ] Pause during a ping. The ring freezes. Unpause: it carries on from where it stopped, and nothing is lost.
+- [ ] Close the tab and open it again. The dots are in new places.
+- [ ] A colonist at 0 to 2 in both skills gets rings only a few pixels across. One at 15 to 20 gets rings tens of pixels across on small deposits, and noticeably smaller ones on large deposits.
+- [ ] Catch a few deposits. Most are a few million or less, and big ones are rare.
+- [ ] Press **Abandon deposit** and confirm. The deposit is gone, and Detect is back.
+- [ ] The tab reads well in the UI theme you play with.
+
+---
+
 # Test plan: Orientis pod healing, harvest pacts, pacts of the light
 
 Nothing in this list has been run yet. The code builds, but none of it has been played. Tick each box as you confirm it in the game.
