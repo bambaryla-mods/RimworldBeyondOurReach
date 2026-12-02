@@ -77,9 +77,20 @@ public class ITab_NeutroScan : BorTab
                     "BOR_Neutro_AbandonConfirm".Translate(comp.DepositLeft.ToString("N0")), comp.AbandonDeposit, destructive: true));
             }
         }
-        else if (skin.Button(button, "BOR_Neutro_Detect".Translate(), active: scanner == null && comp.Powered))
+        else
         {
-            OpenScannerMenu(comp);
+            string? blocked = scanner != null ? null
+                : !comp.Powered ? "BOR_Neutro_Unpowered".Translate().Resolve()
+                : !comp.HasStorage ? "BOR_Neutro_NeedTank".Translate().Resolve()
+                : null;
+            if (skin.Button(button, "BOR_Neutro_Detect".Translate(), active: scanner == null && blocked == null))
+            {
+                OpenScannerMenu(comp);
+            }
+            if (blocked != null)
+            {
+                TooltipHandler.TipRegion(button, blocked);
+            }
         }
     }
 
@@ -115,15 +126,11 @@ public class ITab_NeutroScan : BorTab
         }
         bool active = reason == null && radar != null && comp.ScannerAtConsole;
 
-        // Not updated at all while inactive: an update with no cursor would lose a shrinking ping. On resuming, a frozen
-        // ping waits for the cursor to come back inside its ring.
+        // Whenever the radar stops (paused, no power, the scanner gone), any ping is cancelled and the hidden deposits
+        // move, so a pause never shows where a ring was.
         if (!active)
         {
-            radar?.Suspend();
-        }
-        else if (radar!.WaitingForCursor)
-        {
-            reason = "BOR_Neutro_BackIntoRing".Translate().Resolve();
+            radar?.Stop();
         }
         if (active && radar != null && Event.current.type == EventType.Repaint)
         {
@@ -132,14 +139,18 @@ public class ITab_NeutroScan : BorTab
             Handle(comp, radar, radar.Update(Mathf.Min(Time.unscaledDeltaTime, 0.1f), cursor));
         }
 
-        if (active)
+        if (active && radar!.Recalibrating)
+        {
+            reason = "BOR_Neutro_Recalibrating".Translate().Resolve();
+        }
+        else if (active)
         {
             float angle = Time.realtimeSinceStartup % SweepSeconds / SweepSeconds * 2f * Mathf.PI;
             Widgets.DrawLine(center, center + new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * radius, Sweep, 2f);
         }
-        if (radar != null)
+        if (active)
         {
-            if (radar.CurrentRingRadius > 0f)
+            if (radar!.CurrentRingRadius > 0f)
             {
                 DrawCircle(center + radar.PingCenter * radius, radar.CurrentRingRadius * radius, radar.Shrinking ? RingShrink : RingGrow, 2f);
             }
@@ -181,16 +192,22 @@ public class ITab_NeutroScan : BorTab
     {
         Thing condenser = comp.parent;
         List<Pawn> pawns = condenser.Map.mapPawns.FreeColonistsSpawned
-            .Where(p => !p.Downed && !p.Drafted && !p.InMentalState && CompNeutroCondenser.CanScan(p) && !condenser.IsForbidden(p)
-                && p.CanReach(condenser, PathEndMode.InteractionCell, Danger.Deadly) && p.CanReserve(condenser))
-            .OrderByDescending(CompNeutroCondenser.ScanSkill)
+            .OrderByDescending(p => comp.CanScan(p).Accepted)
+            .ThenByDescending(CompNeutroCondenser.ScanSkill)
             .ToList();
         List<FloatMenuOption> options = new();
         foreach (Pawn pawn in pawns)
         {
-            int intellectual = pawn.skills.GetSkill(SkillDefOf.Intellectual).Level;
-            int mining = pawn.skills.GetSkill(SkillDefOf.Mining).Level;
-            options.Add(new FloatMenuOption("BOR_Neutro_ScannerOption".Translate(pawn.LabelShort, intellectual, mining), () =>
+            int intellectual = pawn.skills?.GetSkill(SkillDefOf.Intellectual)?.Level ?? 0;
+            int mining = pawn.skills?.GetSkill(SkillDefOf.Mining)?.Level ?? 0;
+            string label = "BOR_Neutro_ScannerOption".Translate(pawn.LabelShort, intellectual, mining);
+            AcceptanceReport report = comp.CanScan(pawn);
+            if (!report.Accepted)
+            {
+                options.Add(new FloatMenuOption(label + ": " + report.Reason, null));
+                continue;
+            }
+            options.Add(new FloatMenuOption(label, () =>
             {
                 Job job = JobMaker.MakeJob(BOR_NeutroDefOf.BOR_NeutroScan, condenser);
                 pawn.jobs.TryTakeOrderedJob(job, JobTag.Misc);

@@ -4,6 +4,7 @@ using PipeSystem;
 using RimWorld;
 using UnityEngine;
 using Verse;
+using Verse.AI;
 
 namespace BeyondOurReach;
 
@@ -42,6 +43,9 @@ public partial class CompNeutroCondenser : CompResource
     public bool HasDeposit => depositLeft > 0;
 
     public bool Powered => powerTrader?.PowerOn ?? true;
+
+    // A tank somewhere on the condenser's neutronium net. Scanning needs one, and so does extraction.
+    public bool HasStorage => PipeNet != null && PipeNet.storages.Count > 0;
 
     public float RawProductionPerDay => HasDeposit && Powered && !noCapacity && parent.Spawned
         ? (float)GenDate.TicksPerDay / CondenserProps.ticksPerPortion * CondenserProps.portionSize
@@ -124,27 +128,16 @@ public partial class CompNeutroCondenser : CompResource
     private void ProducePortion()
     {
         int portion = Mathf.Min(CondenserProps.portionSize, depositLeft);
+        // Neutronium only ever goes into tanks: with no storage on the net (a tank taken away mid-deposit), it waits.
         PipeNet? net = PipeNet;
-        int moved;
-        if (net != null && net.storages.Count > 0)
+        int capacity = HasStorage ? (int)net!.AvailableCapacity : 0;
+        noCapacity = capacity <= 1;
+        if (noCapacity)
         {
-            int capacity = (int)net.AvailableCapacity;
-            noCapacity = capacity <= 1;
-            if (noCapacity)
-            {
-                return;
-            }
-            moved = Mathf.Min(portion, capacity);
-            net.DistributeAmongStorage(moved, out _, null, true);
+            return;
         }
-        else
-        {
-            noCapacity = false;
-            moved = portion;
-            Thing stack = ThingMaker.MakeThing(BOR_NeutroDefOf.BOR_Neutronium);
-            stack.stackCount = moved;
-            GenPlace.TryPlaceThing(stack, parent.Position, parent.Map, ThingPlaceMode.Near);
-        }
+        int moved = Mathf.Min(portion, capacity);
+        net!.DistributeAmongStorage(moved, out _, null, true);
         StartSustainer();
         depositLeft -= moved;
         if (depositLeft <= 0)
@@ -168,6 +161,10 @@ public partial class CompNeutroCondenser : CompResource
         if (HasDeposit && !Powered)
         {
             lines.Add("BOR_Neutro_LosingDeposit".Translate((CondenserProps.graceTicks - unpoweredTicks).ToStringTicksToPeriod()).Resolve());
+        }
+        else if (!HasStorage)
+        {
+            lines.Add("BOR_Neutro_NoStorage".Translate().Resolve());
         }
         else if (HasDeposit && noCapacity)
         {
@@ -241,10 +238,36 @@ public partial class CompNeutroCondenser : CompResource
         return (intellectual + mining) / 2f;
     }
 
-    public static bool CanScan(Pawn pawn)
+    // Why this pawn can or cannot be sent to scan here; the Detect menu shows the reason on a greyed-out entry.
+    public AcceptanceReport CanScan(Pawn pawn)
     {
-        return pawn.skills != null && !pawn.skills.GetSkill(SkillDefOf.Intellectual).TotallyDisabled
-            && !pawn.skills.GetSkill(SkillDefOf.Mining).TotallyDisabled;
+        if (pawn.Downed || pawn.Drafted || pawn.InMentalState)
+        {
+            return "BOR_Neutro_ReasonBusy".Translate();
+        }
+        if (pawn.skills == null || pawn.skills.GetSkill(SkillDefOf.Intellectual).TotallyDisabled
+            || pawn.skills.GetSkill(SkillDefOf.Mining).TotallyDisabled)
+        {
+            return "BOR_Neutro_ReasonIncapable".Translate();
+        }
+        int combined = pawn.skills.GetSkill(SkillDefOf.Intellectual).Level + pawn.skills.GetSkill(SkillDefOf.Mining).Level;
+        if (combined < NeutroRadar.MinCombinedSkill)
+        {
+            return "BOR_Neutro_ReasonSkill".Translate(combined, NeutroRadar.MinCombinedSkill);
+        }
+        if (parent.IsForbidden(pawn))
+        {
+            return "BOR_Neutro_ReasonForbidden".Translate();
+        }
+        if (!pawn.CanReach(parent, PathEndMode.InteractionCell, Danger.Deadly))
+        {
+            return "BOR_Neutro_ReasonNoPath".Translate();
+        }
+        if (!pawn.CanReserve(parent))
+        {
+            return "BOR_Neutro_ReasonInUse".Translate();
+        }
+        return true;
     }
 
     // The pawn on their way to scan, or scanning, here; null if none.
@@ -276,7 +299,6 @@ public partial class CompNeutroCondenser : CompResource
 [DefOf]
 public static class BOR_NeutroDefOf
 {
-    public static ThingDef BOR_Neutronium = null!;
     public static JobDef BOR_NeutroScan = null!;
     public static SoundDef BOR_NeutroPing = null!;
     public static SoundDef BOR_NeutroFound = null!;

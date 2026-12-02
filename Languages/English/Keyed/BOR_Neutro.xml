@@ -10,7 +10,7 @@
   <BOR_Neutro_StorageFull>Waiting: no storage left on the neutronium net</BOR_Neutro_StorageFull>
   <BOR_TabNeutro>Neutro</BOR_TabNeutro>
   <BOR_Neutro_Detect>Detect</BOR_Neutro_Detect>
-  <BOR_Neutro_NoScanners>No colonist can scan: it takes someone free who can do both mining and intellectual work.</BOR_Neutro_NoScanners>
+  <BOR_Neutro_NoScanners>No free colonists on this map.</BOR_Neutro_NoScanners>
   <BOR_Neutro_ScannerOption>{0} (intellectual {1}, mining {2})</BOR_Neutro_ScannerOption>
   <BOR_Neutro_Scanning>{0} is at the scanner.</BOR_Neutro_Scanning>
   <BOR_Neutro_Hint>Sweep the radar. When a ring appears, keep the cursor inside it until it closes.</BOR_Neutro_Hint>
@@ -21,5 +21,13 @@
   <BOR_Neutro_WaitingForPawn>Waiting for the scanner to arrive</BOR_Neutro_WaitingForPawn>
   <BOR_Neutro_Unpowered>No power</BOR_Neutro_Unpowered>
   <BOR_Neutro_Paused>Paused</BOR_Neutro_Paused>
-  <BOR_Neutro_BackIntoRing>Move the cursor back into the ring</BOR_Neutro_BackIntoRing>
+  <BOR_Neutro_NoStorage>No neutronium tank on the network: extraction is waiting</BOR_Neutro_NoStorage>
+  <BOR_Neutro_NeedTank>Connect this condenser to a neutronium tank before scanning.</BOR_Neutro_NeedTank>
+  <BOR_Neutro_Recalibrating>Recalibrating...</BOR_Neutro_Recalibrating>
+  <BOR_Neutro_ReasonBusy>busy</BOR_Neutro_ReasonBusy>
+  <BOR_Neutro_ReasonIncapable>can't do mining or intellectual work</BOR_Neutro_ReasonIncapable>
+  <BOR_Neutro_ReasonSkill>intellectual and mining add up to {0}, needs {1}</BOR_Neutro_ReasonSkill>
+  <BOR_Neutro_ReasonForbidden>can't use this condenser</BOR_Neutro_ReasonForbidden>
+  <BOR_Neutro_ReasonNoPath>can't reach the console</BOR_Neutro_ReasonNoPath>
+  <BOR_Neutro_ReasonInUse>someone else is using the condenser</BOR_Neutro_ReasonInUse>
 </LanguageData>

@@ -10,7 +10,7 @@
   <BOR_Neutro_StorageFull>Oczekiwanie: brak miejsca w magazynach sieci neutronium</BOR_Neutro_StorageFull>
   <BOR_TabNeutro>Neutro</BOR_TabNeutro>
   <BOR_Neutro_Detect>Wykryj</BOR_Neutro_Detect>
-  <BOR_Neutro_NoScanners>Nikt nie może skanować: potrzebny jest wolny kolonista zdolny do górnictwa i pracy intelektualnej.</BOR_Neutro_NoScanners>
+  <BOR_Neutro_NoScanners>Na tej mapie nie ma wolnych kolonistów.</BOR_Neutro_NoScanners>
   <BOR_Neutro_ScannerOption>{0} (intelekt {1}, górnictwo {2})</BOR_Neutro_ScannerOption>
   <BOR_Neutro_Scanning>{0} obsługuje skaner.</BOR_Neutro_Scanning>
   <BOR_Neutro_Hint>Przeszukuj radar. Gdy pojawi się pierścień, trzymaj kursor w środku, aż się zamknie.</BOR_Neutro_Hint>
@@ -21,5 +21,13 @@
   <BOR_Neutro_WaitingForPawn>Czekam, aż operator dotrze do skanera</BOR_Neutro_WaitingForPawn>
   <BOR_Neutro_Unpowered>Brak zasilania</BOR_Neutro_Unpowered>
   <BOR_Neutro_Paused>Pauza</BOR_Neutro_Paused>
-  <BOR_Neutro_BackIntoRing>Wróć kursorem do pierścienia</BOR_Neutro_BackIntoRing>
+  <BOR_Neutro_NoStorage>Brak zbiornika neutronium w sieci: wydobycie czeka</BOR_Neutro_NoStorage>
+  <BOR_Neutro_NeedTank>Przed skanowaniem podłącz ten kondensator do zbiornika neutronium.</BOR_Neutro_NeedTank>
+  <BOR_Neutro_Recalibrating>Kalibracja...</BOR_Neutro_Recalibrating>
+  <BOR_Neutro_ReasonBusy>zajęty</BOR_Neutro_ReasonBusy>
+  <BOR_Neutro_ReasonIncapable>nie może zajmować się górnictwem lub pracą intelektualną</BOR_Neutro_ReasonIncapable>
+  <BOR_Neutro_ReasonSkill>intelekt i górnictwo dają razem {0}, potrzeba {1}</BOR_Neutro_ReasonSkill>
+  <BOR_Neutro_ReasonForbidden>nie może używać tego kondensatora</BOR_Neutro_ReasonForbidden>
+  <BOR_Neutro_ReasonNoPath>nie dojdzie do konsoli</BOR_Neutro_ReasonNoPath>
+  <BOR_Neutro_ReasonInUse>ktoś inny używa kondensatora</BOR_Neutro_ReasonInUse>
 </LanguageData>

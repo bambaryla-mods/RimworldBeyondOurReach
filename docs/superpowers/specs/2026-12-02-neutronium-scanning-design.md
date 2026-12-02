@@ -2,6 +2,20 @@
 
 Players find the deep neutronium deposits too small. This replaces them. Neutronium no longer exists in the map's deep resource grid. Each condenser instead finds its own deposit through a radar minigame, then drains it at today's rate.
 
+## Changes after review (2026-12-02)
+
+These replace the matching parts below:
+- **Pause:** whenever the radar stops (paused, a pausing dialog, no power, the scanner gone), any ping is cancelled and every hidden deposit moves. The ring is never drawn while the radar is stopped.
+- **Miss:** the radar recalibrates for 5 seconds after a miss, showing "Recalibrating..." in the middle, with no pings.
+- **Ring size:** it depends on the scanner's skill alone, never on the deposit's size, so the ring tells you nothing about what you are catching. At most a quarter of the radar.
+- **Drift:** the ring's centre drifts slowly while it shrinks, so even a specialist has to follow it.
+- **Ping sound:** it plays when the ring appears, not when the cursor first passes over the deposit.
+- **Skill floor:** a scanner's Intellectual and Mining must add up to at least 10.
+- **Detect list:** every free colonist is listed; those who can't scan are greyed out with the reason.
+- **Tanks:** Detect needs a neutronium tank on the condenser's network, and neutronium never drops on the ground. With no tank, extraction waits.
+- **Solar flares:** they still count as power loss. Shields are the answer.
+- **Letter:** one per save, however many maps had neutronium.
+
 ## Removing the old deposits
 
 - `BOR_Neutronium` loses `deepCommonality`, `deepCountPerPortion`, `deepLumpSizeRange`, `deepCountPerCell` and its VEF `deepColor`. New maps get no neutronium in the deep grid.

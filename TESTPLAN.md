@@ -33,7 +33,7 @@ Dev tools added for these tests:
 - [ ] The condensers in the old save load with no errors. They say "No deposit", and their console spot is on the south side.
 - [ ] Place each of the three condensers. Each can be rotated and its picture stays upright. The console spot shows on the side you chose. Placement no longer needs a deposit under it.
 - [ ] On a condenser next to a tank, press **DEV: Deposit 1M**. Neutronium flows in: the solar condenser makes about 48,000 a day, the kwazaari about 96,000 and the umbral about 187,000. The tank's per-day readout counts it.
-- [ ] Do the same with no tank on the network. Stacks of neutronium drop next to the condenser.
+- [ ] Take the tank away while it holds a deposit. Nothing drops on the ground; the condenser says it has no tank and waits, and the deposit doesn't go down.
 - [ ] With every tank full, the condenser says it is waiting for storage and the deposit doesn't go down.
 - [ ] Press **DEV: Deposit 1k left**. It runs dry, a message says so, and the tab offers Detect again.
 
@@ -42,31 +42,32 @@ Dev tools added for these tests:
 - [ ] Switch off a condenser that holds a deposit. Its inspect text counts down to losing it.
 - [ ] Switch it back on before the hour is up. It keeps the deposit, and the countdown resets.
 - [ ] Press **DEV: Unpowered 2499 ticks**, then switch it off. A tick later the deposit is lost, with a message.
-- [ ] Cut the power with a blackout or solar flare for under an hour. The deposit stays.
+- [ ] Cut the power for under an hour. The deposit stays. (A solar flare outlasts the hour unless shields cover the condenser.)
 - [ ] Minify a condenser that holds a deposit and place it again. It has no deposit.
 - [ ] If you have Odyssey: fly a gravship with a condenser that holds a deposit. After landing, the deposit is gone.
 
 ## 4. Scanning
 
-- [ ] Open the **Neutro** tab on a condenser with no deposit. The radar and the Detect button show.
-- [ ] Press **Detect**. The list shows only free colonists who can do both mining and intellectual work, best first, with their skill levels.
-- [ ] With nobody able to scan, the list says so and you can't pick anyone.
-- [ ] On an umbral condenser, colonists who aren't Umbral aren't on the list.
+- [ ] Open the **Neutro** tab on a condenser with no tank on its network. Detect is greyed out, and its tooltip says to connect a tank.
+- [ ] Connect a tank. Press **Detect**. Every free colonist is listed with their skills, those who can scan first and best first.
+- [ ] Colonists who can't scan are greyed out with the reason: busy, can't do mining or intellectual work, skills adding up to under 10, can't reach the console, or someone else using the condenser.
+- [ ] On an umbral condenser, colonists who aren't Umbral are greyed out as unable to use it.
 - [ ] Pick a colonist. They walk to the console. The radar says it is waiting, then the sweep starts when they arrive.
 - [ ] Close the tab while they walk over. They stop and do something else.
 - [ ] Close the tab while they scan. They leave.
 - [ ] Draft them, or let them get very tired or urgently hungry. They leave.
 - [ ] Switch the condenser off while they scan. They stop, and the radar says there is no power.
-- [ ] The radar shows no deposits, with or without dev gizmos. Sweep the cursor around until a ping sounds. A moment later a cyan ring grows and turns amber as it shrinks.
+- [ ] The radar shows no deposits, with or without dev gizmos. Sweep the cursor around until you pass over one. A moment later a ping sounds as a cyan ring appears, grows, then turns amber and drifts slowly as it shrinks.
 - [ ] Keep the cursor inside the ring until it closes. A chime sounds, a message gives the size, the condenser starts extracting, and the colonist leaves.
-- [ ] Leave the ring while it shrinks. A buzz sounds, a red flash shows, and going back to the same spot gives no ping: that deposit is gone.
+- [ ] Hold the cursor still where the ping started. With a good scanner, the drifting ring usually leaves the cursor behind.
+- [ ] Leave the ring while it shrinks. A buzz sounds, a red flash shows, and "Recalibrating..." fills the middle for 5 seconds with no pings. Afterwards the same spot gives no ping: that deposit is gone.
 - [ ] Move the cursor off the radar while it shrinks. The deposit is lost.
-- [ ] Pause during a ping. The ring freezes. Unpause: it carries on from where it stopped, and nothing is lost.
-- [ ] Pause during a ping, move the cursor away, and unpause with the time buttons. The ring stays frozen and the radar asks you to move back into the ring. Move back in: it carries on.
-- [ ] A dialog that pauses the game (a quest offer, say) pops up during a ping. Close it with the mouse. The ping is not lost.
+- [ ] Pause during a ping. The ring disappears at once and the radar says it is paused. Unpause: no ring, and the spot it was on no longer pings, because every deposit has moved. No recalibration.
+- [ ] Pause during recalibration. After unpausing, the recalibration finishes its 5 seconds.
+- [ ] A dialog that pauses the game (a quest offer, say) pops up during a ping. The same happens as for a pause.
 - [ ] Start a raid near the condenser while a colonist scans. They leave the console.
 - [ ] Remember where a ping came from, close the tab and open it again. That spot no longer pings: the deposits are in new places.
-- [ ] A colonist at 0 to 2 in both skills gets rings only a few pixels across. One at 15 to 20 gets rings tens of pixels across on small deposits, and noticeably smaller ones on large deposits.
+- [ ] A colonist at 5 in both skills gets rings only a few pixels across. One at 20 in both gets rings about a quarter of the radar across, and every ring is the same size whatever the deposit.
 - [ ] Catch a few deposits. Most are a few million or less, and big ones are rare.
 - [ ] Press **Abandon deposit** and confirm. The deposit is gone, and Detect is back.
 - [ ] The tab reads well in the UI theme you play with.
