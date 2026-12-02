@@ -27,7 +27,6 @@ public class ITab_NeutroScan : BorTab
     private static readonly Color RingGrow = new(0.35f, 0.9f, 1f, 1f);
     private static readonly Color RingShrink = new(1f, 0.75f, 0.25f, 1f);
     private static readonly Color LostFlash = new(1f, 0.2f, 0.2f, 1f);
-    private static readonly Color DevDot = new(1f, 0.3f, 1f, 0.9f);
 
     public ITab_NeutroScan()
     {
@@ -149,17 +148,6 @@ public class ITab_NeutroScan : BorTab
                 Color flash = LostFlash;
                 flash.a = 1f - radar.SinceLost / LostFlashSeconds;
                 DrawDisc(center + radar.LastLostPos.Value * radius, LostFlashRadius * radius, flash);
-            }
-            if (DebugSettings.ShowDevGizmos)
-            {
-                Text.Font = GameFont.Tiny;
-                foreach (NeutroRadar.Deposit deposit in radar.Deposits)
-                {
-                    Vector2 p = center + deposit.pos * radius;
-                    Widgets.DrawBoxSolid(new Rect(p.x - 2f, p.y - 2f, 4f, 4f), DevDot);
-                    Widgets.Label(new Rect(p.x + 4f, p.y - 8f, 80f, 16f), deposit.size.ToString("N0"));
-                }
-                Text.Font = GameFont.Small;
             }
         }
         if (reason != null)

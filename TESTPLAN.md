@@ -18,7 +18,6 @@ Dev tools added for these tests:
 | Condenser | DEV: Deposit 1M | Gives the condenser a deposit of 1,000,000 |
 | Condenser, with a deposit | DEV: Deposit 1k left | Leaves 1,000 in the deposit |
 | Condenser | DEV: Unpowered 2499 ticks | Sets the unpowered counter one tick short of the hour |
-| Neutro tab, dev gizmos on | (dots on the radar) | Shows the hidden deposits and their sizes |
 | Debug actions, BOR | Neutro radar self-check | Checks the size range, ring sizes and a found and a lost ping; says "ok" |
 
 ## 1. Old deposits are gone
@@ -58,15 +57,15 @@ Dev tools added for these tests:
 - [ ] Close the tab while they scan. They leave.
 - [ ] Draft them, or let them get very tired or urgently hungry. They leave.
 - [ ] Switch the condenser off while they scan. They stop, and the radar says there is no power.
-- [ ] Move the cursor over a pink dot. A ping sounds, and a moment later a cyan ring grows and turns amber as it shrinks.
+- [ ] The radar shows no deposits, with or without dev gizmos. Sweep the cursor around until a ping sounds. A moment later a cyan ring grows and turns amber as it shrinks.
 - [ ] Keep the cursor inside the ring until it closes. A chime sounds, a message gives the size, the condenser starts extracting, and the colonist leaves.
-- [ ] Leave the ring while it shrinks. A buzz sounds, a red flash shows, and that dot moves somewhere else.
+- [ ] Leave the ring while it shrinks. A buzz sounds, a red flash shows, and going back to the same spot gives no ping: that deposit is gone.
 - [ ] Move the cursor off the radar while it shrinks. The deposit is lost.
 - [ ] Pause during a ping. The ring freezes. Unpause: it carries on from where it stopped, and nothing is lost.
 - [ ] Pause during a ping, move the cursor away, and unpause with the time buttons. The ring stays frozen and the radar asks you to move back into the ring. Move back in: it carries on.
 - [ ] A dialog that pauses the game (a quest offer, say) pops up during a ping. Close it with the mouse. The ping is not lost.
 - [ ] Start a raid near the condenser while a colonist scans. They leave the console.
-- [ ] Close the tab and open it again. The dots are in new places.
+- [ ] Remember where a ping came from, close the tab and open it again. That spot no longer pings: the deposits are in new places.
 - [ ] A colonist at 0 to 2 in both skills gets rings only a few pixels across. One at 15 to 20 gets rings tens of pixels across on small deposits, and noticeably smaller ones on large deposits.
 - [ ] Catch a few deposits. Most are a few million or less, and big ones are rare.
 - [ ] Press **Abandon deposit** and confirm. The deposit is gone, and Detect is back.
