@@ -8,4 +8,17 @@
   <BOR_Neutro_DepositLost>{0} was without power too long and lost its neutronium deposit.</BOR_Neutro_DepositLost>
   <BOR_Neutro_DepositExhausted>{0} has drained its neutronium deposit. Scan for a new one in its Neutro tab.</BOR_Neutro_DepositExhausted>
   <BOR_Neutro_StorageFull>Waiting: no storage left on the neutronium net</BOR_Neutro_StorageFull>
+  <BOR_TabNeutro>Neutro</BOR_TabNeutro>
+  <BOR_Neutro_Detect>Detect</BOR_Neutro_Detect>
+  <BOR_Neutro_NoScanners>No colonist can scan: it takes someone free who can do both mining and intellectual work.</BOR_Neutro_NoScanners>
+  <BOR_Neutro_ScannerOption>{0} (intellectual {1}, mining {2})</BOR_Neutro_ScannerOption>
+  <BOR_Neutro_Scanning>{0} is at the scanner.</BOR_Neutro_Scanning>
+  <BOR_Neutro_Hint>Sweep the radar. When a ring appears, keep the cursor inside it until it closes.</BOR_Neutro_Hint>
+  <BOR_Neutro_Abandon>Abandon deposit</BOR_Neutro_Abandon>
+  <BOR_Neutro_AbandonConfirm>Abandon this deposit? The {0} units left in it are lost for good, and the condenser can scan for a new one.</BOR_Neutro_AbandonConfirm>
+  <BOR_Neutro_Found>{0} locked onto a neutronium deposit of {1} units.</BOR_Neutro_Found>
+  <BOR_Neutro_Locked>Deposit locked</BOR_Neutro_Locked>
+  <BOR_Neutro_WaitingForPawn>Waiting for the scanner to arrive</BOR_Neutro_WaitingForPawn>
+  <BOR_Neutro_Unpowered>No power</BOR_Neutro_Unpowered>
+  <BOR_Neutro_Paused>Paused</BOR_Neutro_Paused>
 </LanguageData>

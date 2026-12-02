@@ -63,6 +63,9 @@
 		<rotatable>true</rotatable>
 		<hasInteractionCell>true</hasInteractionCell>
 		<interactionCellOffset>(0,0,-4)</interactionCellOffset>
+		<inspectorTabs>
+			<li>BeyondOurReach.ITab_NeutroScan</li>
+		</inspectorTabs>
 		<altitudeLayer>Building</altitudeLayer>
 		<passability>Impassable</passability>
 		<pathCost>50</pathCost>
@@ -136,6 +139,9 @@
 		<rotatable>true</rotatable>
 		<hasInteractionCell>true</hasInteractionCell>
 		<interactionCellOffset>(0,0,-3)</interactionCellOffset>
+		<inspectorTabs>
+			<li>BeyondOurReach.ITab_NeutroScan</li>
+		</inspectorTabs>
 		<altitudeLayer>Building</altitudeLayer>
 		<passability>Impassable</passability>
 		<pathCost>50</pathCost>
@@ -217,6 +223,9 @@
 		<rotatable>true</rotatable>
 		<hasInteractionCell>true</hasInteractionCell>
 		<interactionCellOffset>(0,0,-2)</interactionCellOffset>
+		<inspectorTabs>
+			<li>BeyondOurReach.ITab_NeutroScan</li>
+		</inspectorTabs>
 		<altitudeLayer>Building</altitudeLayer>
 		<passability>Impassable</passability>
 		<pathCost>50</pathCost>

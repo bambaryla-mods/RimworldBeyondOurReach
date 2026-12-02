@@ -194,6 +194,75 @@ public partial class CompNeutroCondenser : CompResource
         yield return new Command_Action { defaultLabel = "DEV: Unpowered 2499 ticks", action = () => unpoweredTicks = CondenserProps.graceTicks - 1 };
     }
 
+    // Scanning state, never saved: the Neutro tab stamps the frame it was last drawn, the scanning pawn stamps the tick.
+    // Frames rather than real seconds, so a long frame (an autosave) does not count as the tab closing.
+    private const int TabOpenFrames = 3;
+    private int lastTabFrame = -100;
+    private int lastScanTick = -100;
+
+    public Pawn? Scanner { get; private set; }
+
+    public NeutroRadar? Radar { get; private set; }
+
+    public bool TabOpen => Time.frameCount - lastTabFrame <= TabOpenFrames;
+
+    public bool ScannerAtConsole => Scanner != null && Find.TickManager.TicksGame - lastScanTick <= 1;
+
+    // A fresh field of hidden deposits each time the tab is opened.
+    public void TabHeartbeat()
+    {
+        if (!TabOpen)
+        {
+            Radar = null;
+        }
+        lastTabFrame = Time.frameCount;
+    }
+
+    public void NotifyScanning(Pawn pawn)
+    {
+        Scanner = pawn;
+        lastScanTick = Find.TickManager.TicksGame;
+        float skill = ScanSkill(pawn);
+        if (Radar == null)
+        {
+            Radar = new NeutroRadar(skill);
+        }
+        else
+        {
+            Radar.SkillLevel = skill;
+        }
+    }
+
+    // The average of Intellectual and Mining, 0..20.
+    public static float ScanSkill(Pawn pawn)
+    {
+        int intellectual = pawn.skills?.GetSkill(SkillDefOf.Intellectual)?.Level ?? 0;
+        int mining = pawn.skills?.GetSkill(SkillDefOf.Mining)?.Level ?? 0;
+        return (intellectual + mining) / 2f;
+    }
+
+    public static bool CanScan(Pawn pawn)
+    {
+        return pawn.skills != null && !pawn.skills.GetSkill(SkillDefOf.Intellectual).TotallyDisabled
+            && !pawn.skills.GetSkill(SkillDefOf.Mining).TotallyDisabled;
+    }
+
+    // The pawn on their way to scan, or scanning, here; null if none.
+    public Pawn? ActiveScanner
+    {
+        get
+        {
+            foreach (Pawn pawn in parent.Map.mapPawns.FreeColonistsSpawned)
+            {
+                if (pawn.CurJobDef == BOR_NeutroDefOf.BOR_NeutroScan && pawn.CurJob.targetA.Thing == parent)
+                {
+                    return pawn;
+                }
+            }
+            return null;
+        }
+    }
+
     public override void PostExposeData()
     {
         base.PostExposeData();
@@ -208,6 +277,10 @@ public partial class CompNeutroCondenser : CompResource
 public static class BOR_NeutroDefOf
 {
     public static ThingDef BOR_Neutronium = null!;
+    public static JobDef BOR_NeutroScan = null!;
+    public static SoundDef BOR_NeutroPing = null!;
+    public static SoundDef BOR_NeutroFound = null!;
+    public static SoundDef BOR_NeutroLost = null!;
 
     static BOR_NeutroDefOf()
     {

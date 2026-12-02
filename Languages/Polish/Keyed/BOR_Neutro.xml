@@ -8,4 +8,17 @@
   <BOR_Neutro_DepositLost>{0} był zbyt długo bez zasilania i stracił złoże neutronium.</BOR_Neutro_DepositLost>
   <BOR_Neutro_DepositExhausted>{0} wyczerpał złoże neutronium. Poszukaj nowego na jego karcie Neutro.</BOR_Neutro_DepositExhausted>
   <BOR_Neutro_StorageFull>Oczekiwanie: brak miejsca w magazynach sieci neutronium</BOR_Neutro_StorageFull>
+  <BOR_TabNeutro>Neutro</BOR_TabNeutro>
+  <BOR_Neutro_Detect>Wykryj</BOR_Neutro_Detect>
+  <BOR_Neutro_NoScanners>Nikt nie może skanować: potrzebny jest wolny kolonista zdolny do górnictwa i pracy intelektualnej.</BOR_Neutro_NoScanners>
+  <BOR_Neutro_ScannerOption>{0} (intelekt {1}, górnictwo {2})</BOR_Neutro_ScannerOption>
+  <BOR_Neutro_Scanning>{0} obsługuje skaner.</BOR_Neutro_Scanning>
+  <BOR_Neutro_Hint>Przeszukuj radar. Gdy pojawi się pierścień, trzymaj kursor w środku, aż się zamknie.</BOR_Neutro_Hint>
+  <BOR_Neutro_Abandon>Porzuć złoże</BOR_Neutro_Abandon>
+  <BOR_Neutro_AbandonConfirm>Porzucić to złoże? Pozostałe w nim {0} jednostek przepadnie na zawsze, a kondensator będzie mógł szukać nowego.</BOR_Neutro_AbandonConfirm>
+  <BOR_Neutro_Found>{0} namierzył złoże neutronium o wielkości {1} jednostek.</BOR_Neutro_Found>
+  <BOR_Neutro_Locked>Złoże namierzone</BOR_Neutro_Locked>
+  <BOR_Neutro_WaitingForPawn>Czekam, aż operator dotrze do skanera</BOR_Neutro_WaitingForPawn>
+  <BOR_Neutro_Unpowered>Brak zasilania</BOR_Neutro_Unpowered>
+  <BOR_Neutro_Paused>Pauza</BOR_Neutro_Paused>
 </LanguageData>
