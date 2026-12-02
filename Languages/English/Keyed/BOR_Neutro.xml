@@ -21,4 +21,5 @@
   <BOR_Neutro_WaitingForPawn>Waiting for the scanner to arrive</BOR_Neutro_WaitingForPawn>
   <BOR_Neutro_Unpowered>No power</BOR_Neutro_Unpowered>
   <BOR_Neutro_Paused>Paused</BOR_Neutro_Paused>
+  <BOR_Neutro_BackIntoRing>Move the cursor back into the ring</BOR_Neutro_BackIntoRing>
 </LanguageData>

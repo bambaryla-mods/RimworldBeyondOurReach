@@ -72,6 +72,17 @@ public sealed class NeutroRadar
 
     public bool Pinging => phase != Phase.Idle;
 
+    // Set while the radar is inactive (paused, no power, no scanner). A ping frozen mid-shrink stays frozen until the
+    // cursor is back inside its ring, so resuming with the mouse somewhere else does not lose it.
+    private bool suspended;
+
+    public bool WaitingForCursor => suspended && phase == Phase.Shrink;
+
+    public void Suspend()
+    {
+        suspended = true;
+    }
+
     public Vector2 PingCenter => pinged >= 0 ? deposits[pinged].pos : Vector2.zero;
 
     private float FullRing => pinged >= 0 ? RingRadius(SkillLevel, deposits[pinged].size) : 0f;
@@ -113,6 +124,14 @@ public sealed class NeutroRadar
 
     public RadarEvent Update(float dt, Vector2? cursor)
     {
+        if (suspended)
+        {
+            if (phase == Phase.Shrink && (cursor == null || Vector2.Distance(cursor.Value, PingCenter) > CurrentRingRadius))
+            {
+                return RadarEvent.None;
+            }
+            suspended = false;
+        }
         if (SinceLost < float.MaxValue)
         {
             SinceLost += dt;
@@ -257,6 +276,30 @@ public sealed class NeutroRadar
         if (result != RadarEvent.Lost || radar.Deposits.Count != FieldDeposits)
         {
             return "leaving the radar gave " + result;
+        }
+        // Frozen mid-shrink, then resumed with the cursor elsewhere: nothing is lost until the cursor comes back.
+        target = radar.Deposits[2];
+        radar.Update(0.01f, target.pos);
+        for (int i = 0; i < 70 && !radar.Shrinking; i++)
+        {
+            radar.Update(0.01f, target.pos);
+        }
+        radar.Suspend();
+        for (int i = 0; i < 50; i++)
+        {
+            if (radar.Update(0.01f, null) != RadarEvent.None || !radar.Shrinking)
+            {
+                return "a suspended ping ran on without the cursor";
+            }
+        }
+        result = RadarEvent.None;
+        for (int i = 0; i < 400 && result == RadarEvent.None; i++)
+        {
+            result = radar.Update(0.01f, target.pos);
+        }
+        if (result != RadarEvent.Found)
+        {
+            return "a resumed ping gave " + result;
         }
         return "ok";
     }

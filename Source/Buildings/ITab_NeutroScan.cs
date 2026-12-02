@@ -116,7 +116,16 @@ public class ITab_NeutroScan : BorTab
         }
         bool active = reason == null && radar != null && comp.ScannerAtConsole;
 
-        // Not updated at all while inactive: an update with no cursor would lose a shrinking ping.
+        // Not updated at all while inactive: an update with no cursor would lose a shrinking ping. On resuming, a frozen
+        // ping waits for the cursor to come back inside its ring.
+        if (!active)
+        {
+            radar?.Suspend();
+        }
+        else if (radar!.WaitingForCursor)
+        {
+            reason = "BOR_Neutro_BackIntoRing".Translate().Resolve();
+        }
         if (active && radar != null && Event.current.type == EventType.Repaint)
         {
             Vector2 offset = (Event.current.mousePosition - center) / radius;

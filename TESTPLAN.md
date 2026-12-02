@@ -63,6 +63,9 @@ Dev tools added for these tests:
 - [ ] Leave the ring while it shrinks. A buzz sounds, a red flash shows, and that dot moves somewhere else.
 - [ ] Move the cursor off the radar while it shrinks. The deposit is lost.
 - [ ] Pause during a ping. The ring freezes. Unpause: it carries on from where it stopped, and nothing is lost.
+- [ ] Pause during a ping, move the cursor away, and unpause with the time buttons. The ring stays frozen and the radar asks you to move back into the ring. Move back in: it carries on.
+- [ ] A dialog that pauses the game (a quest offer, say) pops up during a ping. Close it with the mouse. The ping is not lost.
+- [ ] Start a raid near the condenser while a colonist scans. They leave the console.
 - [ ] Close the tab and open it again. The dots are in new places.
 - [ ] A colonist at 0 to 2 in both skills gets rings only a few pixels across. One at 15 to 20 gets rings tens of pixels across on small deposits, and noticeably smaller ones on large deposits.
 - [ ] Catch a few deposits. Most are a few million or less, and big ones are rare.

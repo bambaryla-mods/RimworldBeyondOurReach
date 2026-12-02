@@ -21,4 +21,5 @@
   <BOR_Neutro_WaitingForPawn>Czekam, aż operator dotrze do skanera</BOR_Neutro_WaitingForPawn>
   <BOR_Neutro_Unpowered>Brak zasilania</BOR_Neutro_Unpowered>
   <BOR_Neutro_Paused>Pauza</BOR_Neutro_Paused>
+  <BOR_Neutro_BackIntoRing>Wróć kursorem do pierścienia</BOR_Neutro_BackIntoRing>
 </LanguageData>
