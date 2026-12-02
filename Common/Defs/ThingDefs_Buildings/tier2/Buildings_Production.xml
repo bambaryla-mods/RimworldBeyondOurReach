@@ -165,7 +165,21 @@
         	<li>BOR_TenebriteAmplifier</li>
         	<li>BOR_Attoclusters</li>
         	<li>TechprofSubpersonaCore</li>
+        	<li>PsychicAmplifier</li>
+        	<li>Mechlink</li>
+        	<li>MechSerumResurrector</li>
+        	<li>MechSerumHealer</li>
+        	<li>Shard</li>
+        	<li>RevenantSpine</li>
+        	<li>GoldenCube</li>
+        	<li>GrayFleshSample</li>
+        	<li>FleshmassNeuralLump</li>
+        	<li>RevenantFleshChunk</li>
+        	<li>MonolithFragment</li>
+        	<li>Neurotrainers</li>
+        	<li>Luciferium</li>
         </exclusionList>
+        <excludeArchotech>true</excludeArchotech>
         <analysisSuccessOffset>20</analysisSuccessOffset>
       </li>
       <li Class="CompProperties_AssignableToPawn">

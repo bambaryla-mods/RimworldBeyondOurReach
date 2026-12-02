@@ -21,8 +21,11 @@ public class CompProperties_Forge : CompProperties
     // Meditation power taken per draw, instead of or as well as the pipe resource.
     public float meditationPerDraw;
 
-    // Defnames or trade tags this forge refuses to analyze.
+    // Defnames, trade tags or thing categories this forge refuses to analyze.
     public List<string> exclusionList = new();
+
+    // Refuses every archotech-level item as well as the exclusion list.
+    public bool excludeArchotech;
 
     // Percent bonus applied to the analysis success chance (50 => x1.5).
     public float analysisSuccessOffset;

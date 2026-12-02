@@ -25,13 +25,21 @@ public partial class CompForge
 
     public bool IsExcluded(ThingDef def)
     {
-        List<string> list = Props.exclusionList;
-        if (def == null || list == null || list.Count == 0)
+        if (def == null)
         {
             return false;
         }
         // The mod settings can make the techprof subpersona core replicable.
         if (def.defName == "TechprofSubpersonaCore" && BorSettings.ReplicateTechprof)
+        {
+            return false;
+        }
+        if (Props.excludeArchotech && def.techLevel >= TechLevel.Archotech)
+        {
+            return true;
+        }
+        List<string> list = Props.exclusionList;
+        if (list == null || list.Count == 0)
         {
             return false;
         }
@@ -44,6 +52,17 @@ public partial class CompForge
             foreach (string tag in def.tradeTags)
             {
                 if (list.Contains(tag))
+                {
+                    return true;
+                }
+            }
+        }
+        // A thing category excludes everything in it and in its subcategories (Neurotrainers covers psy- and skilltrainers).
+        if (def.thingCategories != null)
+        {
+            foreach (ThingCategoryDef cat in def.thingCategories)
+            {
+                if (list.Contains(cat.defName) || cat.Parents.Any(p => list.Contains(p.defName)))
                 {
                     return true;
                 }
