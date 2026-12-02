@@ -96,6 +96,7 @@ Drop a PNG, JPG or WebP with one of these names into `screenshots/` and it appea
 | `strange-signal` | Research | A colonist investigating a strange signal |
 | `dark-pact` | Research | A dark pact offered at the dark mirror |
 | `neutronium-net` | Materials | Condensers, pipes and tanks |
+| `neutronium-radar` | Materials | The Neutro tab mid-scan, with an amber ring closing on the radar |
 | `forge-tab` | Materials | The forge tab with schematics queued |
 | `buildings-solar` | Buildings | A Solar-tier workshop |
 | `turrets` | Turrets | A turret line holding off a raid |

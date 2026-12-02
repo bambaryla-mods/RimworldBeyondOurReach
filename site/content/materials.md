@@ -20,6 +20,8 @@ Clusters are containers of tiny machines that do the work when a bionic is insta
 
 Neutronium lies in deep pockets that only a condenser can find. Connect a condenser to a tank, open its Neutro tab and press Detect. A colonist whose intellectual and mining skills add up to at least 10 runs the scan, and you sweep the radar with your cursor. The pockets are hidden: when the cursor passes over one, a ring appears, drifts and closes, and you have to keep the cursor inside it until it does. Better scanners get bigger rings. The ring tells you nothing about the pocket, which can hold anything from 250,000 to 500 million units. Miss, and the radar needs a few seconds to recalibrate; pause, and the pockets move.
 
+{{ screenshot("neutronium-radar", "A colonist scanning for neutronium: the Neutro tab's radar with a ring closing over a hidden pocket") }}
+
 A condenser drains one pocket at a time, and you can abandon it to gamble on a bigger one. Leave a condenser without power for an hour, or move it, and its pocket is gone.
 
 Pipes carry the neutronium, and tanks store it. Tanks need power the whole time: an unpowered tank damages itself until it explodes, so a blackout gets you fireworks.
