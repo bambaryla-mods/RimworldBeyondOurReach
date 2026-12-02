@@ -7,7 +7,7 @@
         	<li>BOR_Tech_I</li>
         </tradeTags>
         <label>neutronium</label>
-        <description>An exotic form of matter composed of neutrons in tight gridlock. While naturally-occuring neutronium maintains this density through its own gravity, one must commit massive quantities of energy in order to form and maintain neutron matter planetside. It occurs naturally in deep subsurface deposits across the rim, though its unique composition makes it completely undetectable without the right technology - most colonies sit atop vast reserves without ever knowing. Once you have the means to find and extract it, however, it is remarkably abundant. On its own it is useless to you and dangerous to store, but alongside solar, kwazaari, and tenebral tech it can be used to transmute elements, synthesize goods, and equip armies. You can form neutronium into virtually anything!</description>
+        <description>An exotic form of matter composed of neutrons in tight gridlock. While naturally-occuring neutronium maintains this density through its own gravity, one must commit massive quantities of energy in order to form and maintain neutron matter planetside. It lies in deep pockets across the rim that no ordinary scanner can see: a condenser has to sweep for each one, and a skilled operator can lock onto pockets holding hundreds of millions of units. Once found, a pocket is remarkably abundant. On its own it is useless to you and dangerous to store, but alongside solar, kwazaari, and tenebral tech it can be used to transmute elements, synthesize goods, and equip armies. You can form neutronium into virtually anything!</description>
         <graphicData>
             <texPath>BOR/Things/Item/Resource/neutronium</texPath>
             <graphicClass>Graphic_StackCount</graphicClass>
@@ -25,10 +25,6 @@
         <stackLimit>5000</stackLimit>
         <smallVolume>true</smallVolume>
         <drawGUIOverlay>true</drawGUIOverlay>
-        <deepCommonality>1</deepCommonality>
-        <deepCountPerPortion>200</deepCountPerPortion>
-        <deepLumpSizeRange>20~40</deepLumpSizeRange>
-        <deepCountPerCell>20000</deepCountPerCell>
         <tickerType>Normal</tickerType>
         <comps>
             <li Class="CompProperties_Forbiddable" />
@@ -37,11 +33,6 @@
                 <glowColor>(145,131,83,0)</glowColor>
             </li>
         </comps>
-        <modExtensions>
-            <li Class="VEF.Things.ThingDefExtension">
-                <deepColor>(1, 0.95, 0.55)</deepColor>
-            </li>
-        </modExtensions>
         <statBases>
           <RoyalFavorValue>0.001</RoyalFavorValue>
             <MarketValue>4</MarketValue>

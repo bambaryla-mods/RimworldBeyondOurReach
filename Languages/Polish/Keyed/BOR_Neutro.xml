@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <BOR_Neutro_CleanupLabel>Złoża neutronium zapadły się</BOR_Neutro_CleanupLabel>
+  <BOR_Neutro_CleanupText>Głębokie neutronium pod tą mapą zapadło się i nie da się go już wydobywać.\n\nKondensatory neutronium same znajdują teraz złoża. Zaznacz kondensator, otwórz jego kartę Neutro i naciśnij Wykryj: skanowanie prowadzi kolonista biegły zarówno w górnictwie, jak i w pracy intelektualnej, a ty namierzasz złoże na radarze. Kondensator opróżnia jedno złoże naraz, a złoże może mieścić od ćwierć miliona do setek milionów jednostek.\n\nKondensator pozostawiony bez zasilania na godzinę traci swoje złoże.</BOR_Neutro_CleanupText>
+</LanguageData>
