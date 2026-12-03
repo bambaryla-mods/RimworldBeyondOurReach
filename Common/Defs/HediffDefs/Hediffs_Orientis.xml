@@ -12,9 +12,12 @@
 		<scenarioCanAdd>false</scenarioCanAdd>
 	</HediffDef>
 
-	<!-- From the blessing bench: works like a bionic for one quadrum, on the natural part. -->
+	<!-- From the blessing bench: works like a bionic for one quadrum, on the natural part. priceOffset sits on the
+	     same efficiency steps as the bionics: a blessed part works at 320%, so it is worth a Quasar part's market
+	     value times 3.2 / 2.34375. -->
 	<HediffDef>
 		<defName>BOR_Blessing</defName>
+		<priceOffset>2641</priceOffset>
 		<label>blessed</label>
 		<description>This body part has been enhanced by meditation. It works better than nature made it, for now.</description>
 		<hediffClass>HediffWithComps</hediffClass>
@@ -38,9 +41,10 @@
 	</HediffDef>
 
 	<!-- Touch of the holy, from an Orientis expedition: a blessing that never fades. One per pawn; the bench can't
-	     bless a touched part again. -->
+	     bless a touched part again. Priced like the blessing. -->
 	<HediffDef>
 		<defName>BOR_TouchOfTheHoly</defName>
+		<priceOffset>2641</priceOffset>
 		<label>touched by the holy</label>
 		<description>Something answered this one out in the world, and the part it touched has worked better than nature made it ever since. It will not fade.</description>
 		<hediffClass>HediffWithComps</hediffClass>

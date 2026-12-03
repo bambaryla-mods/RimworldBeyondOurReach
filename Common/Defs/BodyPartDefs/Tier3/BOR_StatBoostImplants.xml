@@ -24,8 +24,10 @@
     </fixedIngredientFilter>
   </RecipeDef>
 
+  <!-- priceOffset: the Quasar implant's market value times 2, the step its stat takes from Quasar to Tenebral. -->
   <HediffDef ParentName="BOR_ImplantTenebralHediffBase">
     <defName>BOR_TenebralBreathPacerImplant</defName>
+    <priceOffset>1800</priceOffset>
     <label>tenebral breath-pacer implant</label>
     <labelNoun>a tenebral breath-pacer implant</labelNoun>
     <description>An apex implanted breathing pacer that keeps the chest rhythm steady under extreme substrate stress and the harshest procedural loads.</description>
@@ -80,6 +82,7 @@
 
   <HediffDef ParentName="BOR_ImplantTenebralHediffBase">
     <defName>BOR_TenebralQuantumCoherenceNeurocalculator</defName>
+    <priceOffset>3300</priceOffset>
     <label>tenebral quantum coherence neurocalculator</label>
     <labelNoun>a tenebral quantum coherence neurocalculator</labelNoun>
     <description>An apex neurocalculator that keeps the most demanding coherence-state calculations aligned with minimal overhead.</description>
@@ -134,6 +137,7 @@
 
   <HediffDef ParentName="BOR_ImplantTenebralHediffBase">
     <defName>BOR_TenebralMicroTremorStabilizer</defName>
+    <priceOffset>2100</priceOffset>
     <label>tenebral micro-tremor stabilizer</label>
     <labelNoun>a tenebral micro-tremor stabilizer</labelNoun>
     <description>An apex servo arm replacement network that eliminates tremors under the harshest assembly conditions.</description>

@@ -6,6 +6,8 @@
 
   <BOR_Bionics_III.label>tenebral bionic</BOR_Bionics_III.label>
 
+  <BOR_Bionics_IV.label>umbral bionics</BOR_Bionics_IV.label>
+
   <BOR_Weapons_I.label>solarite ranged weapons</BOR_Weapons_I.label>
 
   <BOR_Weapons_II.label>kwazaari ranged weapons</BOR_Weapons_II.label>
@@ -40,5 +42,5 @@
 
   <BOR_Drugs_II.label>kwazaari drugs</BOR_Drugs_II.label>
 
-  <BOR_Drugs_III.label>tenebral drugs</BOR_Drugs_III.label>
+  <BOR_Drugs_IV.label>umbral drugs</BOR_Drugs_IV.label>
 </LanguageData>

@@ -19,7 +19,7 @@
 	<ThingDef ParentName="ArchoVaccineVialBase">
 		<defName>BOR_UmbralVaccine</defName>
 		<tradeTags>
-			<li>BOR_Tech_III</li>
+			<li>BOR_Tech_IV</li>
 		</tradeTags>
 		<label>umbral vaccine</label>
 		<description>The final word in umbral medicine. A single dose does everything the tenebral bio-vaccine and both tenebral mech-vaccines do, with one permanent marker and a single source of low-level pain instead of three.</description>

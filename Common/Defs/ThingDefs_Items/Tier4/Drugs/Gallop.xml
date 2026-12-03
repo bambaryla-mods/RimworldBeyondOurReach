@@ -14,11 +14,11 @@
       <graphicClass>Graphic_StackCount</graphicClass>
     </graphicData>
     <tradeTags Inherit="False">
-      <li>BOR_Drugs_III</li>
-      <li>BOR_Tech_III</li>
+      <li>BOR_Drugs_IV</li>
+      <li>BOR_Tech_IV</li>
     </tradeTags>
     <thingCategories>
-      <li>BOR_Drugs_III</li>
+      <li>BOR_Drugs_IV</li>
     </thingCategories>
     <rotatable>false</rotatable>
     <statBases>

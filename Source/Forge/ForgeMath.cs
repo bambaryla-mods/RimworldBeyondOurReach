@@ -70,10 +70,38 @@ public static class ForgeMath
         return Mathf.Clamp01(level / 25f * (100f + offsetPercent) / 100f);
     }
 
+    private static Dictionary<ThingDef, int>? originalStacks;
+
+    // Runs once, at the end of def loading (hooked by BorMod): every stack limit as the defs and their XML patches set
+    // it, before other mods' startup code can raise it. A stack mod that only patches XML is already in these numbers.
+    public static void RecordOriginalStacks()
+    {
+        if (originalStacks != null)
+        {
+            return;
+        }
+        originalStacks = new Dictionary<ThingDef, int>();
+        foreach (ThingDef def in DefDatabase<ThingDef>.AllDefsListForReading)
+        {
+            originalStacks[def] = def.stackLimit;
+        }
+    }
+
+    // The stack a run's yield is measured against: the original one, so a stack mod does not multiply the output,
+    // unless the mod settings ask for the modded one.
+    public static int YieldStack(ThingDef def)
+    {
+        if (BorSettings.ForgeModdedStacks || originalStacks == null || !originalStacks.TryGetValue(def, out int stack))
+        {
+            return def.stackLimit;
+        }
+        return stack;
+    }
+
     // Raw, cheap, low-tech, high-stack items give many per run; stack size 1 items always give 1.
     public static int YieldFor(ThingDef def)
     {
-        int stack = def.stackLimit;
+        int stack = YieldStack(def);
         if (stack <= 1)
         {
             return 1;

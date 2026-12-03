@@ -20,6 +20,10 @@ public static class BorSettings
     // On: BOR factions and BOR research are left out of Research Commission's trades.
     public static bool ResearchCommissionExcludesBor => Enabled("BOR_ResearchCommissionExcludesBor", true);
 
+    // Off: forges and the dark altar size their output by each item's original stack limit. On: by the stack limit
+    // another mod has raised it to.
+    public static bool ForgeModdedStacks => Enabled("BOR_ForgeModdedStacks", false);
+
     private static bool Enabled(string id, bool defaultValue)
     {
         container ??= ModSettingsFrameworkSettings.GetModSettingsContainer(PackageId);

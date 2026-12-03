@@ -1,0 +1,310 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<!-- The tenebral melee set is made at the tier IV bench (and offered at the dark altar, see DarkAltarMelee.xml) through a
+	     recipeMaker and costList, like BOR's own tenebral gear,
+	     instead of standalone recipes: tenebral psychosis counts worn and wielded gear by its costList. Same ingredients, work,
+	     skill and bench as the recipes it replaces. The generated recipe takes the same defName, so the old one goes first. -->
+	<Operation Class="PatchOperationRemove">
+		<xpath>/Defs/RecipeDef[defName="Make_Bamba_Melee_Tenebral_Knife"]</xpath>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/ThingDef[defName="Bamba_Melee_Tenebral_Knife"]/statBases</xpath>
+		<value>
+			<WorkToMake>76000</WorkToMake>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/ThingDef[defName="Bamba_Melee_Tenebral_Knife"]</xpath>
+		<value>
+			<costList>
+				<BOR_Tenebrite>60</BOR_Tenebrite>
+				<BOR_ComponentIII>2</BOR_ComponentIII>
+			</costList>
+			<recipeMaker>
+				<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+				<workSkill>Crafting</workSkill>
+				<effectWorking>Smith</effectWorking>
+				<soundWorking>Recipe_Smith</soundWorking>
+				<unfinishedThingDef>UnfinishedWeapon</unfinishedThingDef>
+				<skillRequirements>
+					<Crafting>18</Crafting>
+				</skillRequirements>
+				<recipeUsers>
+					<li>BOR_Bench_IV</li>
+				</recipeUsers>
+				<displayPriority>1105</displayPriority>
+			</recipeMaker>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationRemove">
+		<xpath>/Defs/RecipeDef[defName="Make_Bamba_Melee_Tenebral_Gladius"]</xpath>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/ThingDef[defName="Bamba_Melee_Tenebral_Gladius"]/statBases</xpath>
+		<value>
+			<WorkToMake>76000</WorkToMake>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/ThingDef[defName="Bamba_Melee_Tenebral_Gladius"]</xpath>
+		<value>
+			<costList>
+				<BOR_Tenebrite>90</BOR_Tenebrite>
+				<BOR_ComponentIII>2</BOR_ComponentIII>
+			</costList>
+			<recipeMaker>
+				<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+				<workSkill>Crafting</workSkill>
+				<effectWorking>Smith</effectWorking>
+				<soundWorking>Recipe_Smith</soundWorking>
+				<unfinishedThingDef>UnfinishedWeapon</unfinishedThingDef>
+				<skillRequirements>
+					<Crafting>18</Crafting>
+				</skillRequirements>
+				<recipeUsers>
+					<li>BOR_Bench_IV</li>
+				</recipeUsers>
+				<displayPriority>1110</displayPriority>
+			</recipeMaker>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationRemove">
+		<xpath>/Defs/RecipeDef[defName="Make_Bamba_Melee_Tenebral_Longsword"]</xpath>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/ThingDef[defName="Bamba_Melee_Tenebral_Longsword"]/statBases</xpath>
+		<value>
+			<WorkToMake>102000</WorkToMake>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/ThingDef[defName="Bamba_Melee_Tenebral_Longsword"]</xpath>
+		<value>
+			<costList>
+				<BOR_Tenebrite>170</BOR_Tenebrite>
+				<BOR_ComponentIII>3</BOR_ComponentIII>
+			</costList>
+			<recipeMaker>
+				<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+				<workSkill>Crafting</workSkill>
+				<effectWorking>Smith</effectWorking>
+				<soundWorking>Recipe_Smith</soundWorking>
+				<unfinishedThingDef>UnfinishedWeapon</unfinishedThingDef>
+				<skillRequirements>
+					<Crafting>19</Crafting>
+				</skillRequirements>
+				<recipeUsers>
+					<li>BOR_Bench_IV</li>
+				</recipeUsers>
+				<displayPriority>1120</displayPriority>
+			</recipeMaker>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationRemove">
+		<xpath>/Defs/RecipeDef[defName="Make_Bamba_Melee_Tenebral_Hammer"]</xpath>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/ThingDef[defName="Bamba_Melee_Tenebral_Hammer"]/statBases</xpath>
+		<value>
+			<WorkToMake>48000</WorkToMake>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/ThingDef[defName="Bamba_Melee_Tenebral_Hammer"]</xpath>
+		<value>
+			<costList>
+				<BOR_Tenebrite>100</BOR_Tenebrite>
+				<BOR_ComponentIII>2</BOR_ComponentIII>
+			</costList>
+			<recipeMaker>
+				<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+				<workSkill>Crafting</workSkill>
+				<effectWorking>Smith</effectWorking>
+				<soundWorking>Recipe_Smith</soundWorking>
+				<unfinishedThingDef>UnfinishedWeapon</unfinishedThingDef>
+				<skillRequirements>
+					<Crafting>18</Crafting>
+				</skillRequirements>
+				<recipeUsers>
+					<li>BOR_Bench_IV</li>
+				</recipeUsers>
+				<displayPriority>1130</displayPriority>
+			</recipeMaker>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationRemove">
+		<xpath>/Defs/RecipeDef[defName="Make_Bamba_Melee_Tenebral_Polehammer"]</xpath>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/ThingDef[defName="Bamba_Melee_Tenebral_Polehammer"]/statBases</xpath>
+		<value>
+			<WorkToMake>50000</WorkToMake>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/ThingDef[defName="Bamba_Melee_Tenebral_Polehammer"]</xpath>
+		<value>
+			<costList>
+				<BOR_Tenebrite>120</BOR_Tenebrite>
+				<BOR_ComponentIII>2</BOR_ComponentIII>
+			</costList>
+			<recipeMaker>
+				<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+				<workSkill>Crafting</workSkill>
+				<effectWorking>Smith</effectWorking>
+				<soundWorking>Recipe_Smith</soundWorking>
+				<unfinishedThingDef>UnfinishedWeapon</unfinishedThingDef>
+				<skillRequirements>
+					<Crafting>18</Crafting>
+				</skillRequirements>
+				<recipeUsers>
+					<li>BOR_Bench_IV</li>
+				</recipeUsers>
+				<displayPriority>1135</displayPriority>
+			</recipeMaker>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationRemove">
+		<xpath>/Defs/RecipeDef[defName="Make_Bamba_Melee_Tenebral_Mace"]</xpath>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/ThingDef[defName="Bamba_Melee_Tenebral_Mace"]/statBases</xpath>
+		<value>
+			<WorkToMake>49000</WorkToMake>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/ThingDef[defName="Bamba_Melee_Tenebral_Mace"]</xpath>
+		<value>
+			<costList>
+				<BOR_Tenebrite>90</BOR_Tenebrite>
+				<BOR_ComponentIII>3</BOR_ComponentIII>
+			</costList>
+			<recipeMaker>
+				<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+				<workSkill>Crafting</workSkill>
+				<effectWorking>Smith</effectWorking>
+				<soundWorking>Recipe_Smith</soundWorking>
+				<unfinishedThingDef>UnfinishedWeapon</unfinishedThingDef>
+				<skillRequirements>
+					<Crafting>18</Crafting>
+				</skillRequirements>
+				<recipeUsers>
+					<li>BOR_Bench_IV</li>
+				</recipeUsers>
+				<displayPriority>1140</displayPriority>
+			</recipeMaker>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationRemove">
+		<xpath>/Defs/RecipeDef[defName="Make_Bamba_Melee_Tenebral_Baton"]</xpath>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/ThingDef[defName="Bamba_Melee_Tenebral_Baton"]/statBases</xpath>
+		<value>
+			<WorkToMake>49000</WorkToMake>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/ThingDef[defName="Bamba_Melee_Tenebral_Baton"]</xpath>
+		<value>
+			<costList>
+				<BOR_Tenebrite>80</BOR_Tenebrite>
+				<BOR_ComponentIII>1</BOR_ComponentIII>
+			</costList>
+			<recipeMaker>
+				<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+				<workSkill>Crafting</workSkill>
+				<effectWorking>Smith</effectWorking>
+				<soundWorking>Recipe_Smith</soundWorking>
+				<unfinishedThingDef>UnfinishedWeapon</unfinishedThingDef>
+				<skillRequirements>
+					<Crafting>18</Crafting>
+				</skillRequirements>
+				<recipeUsers>
+					<li>BOR_Bench_IV</li>
+				</recipeUsers>
+				<displayPriority>1150</displayPriority>
+			</recipeMaker>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationRemove">
+		<xpath>/Defs/RecipeDef[defName="Make_Bamba_Melee_Tenebral_Spear"]</xpath>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/ThingDef[defName="Bamba_Melee_Tenebral_Spear"]/statBases</xpath>
+		<value>
+			<WorkToMake>90000</WorkToMake>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/ThingDef[defName="Bamba_Melee_Tenebral_Spear"]</xpath>
+		<value>
+			<costList>
+				<BOR_Tenebrite>130</BOR_Tenebrite>
+				<BOR_ComponentIII>3</BOR_ComponentIII>
+			</costList>
+			<recipeMaker>
+				<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+				<workSkill>Crafting</workSkill>
+				<effectWorking>Smith</effectWorking>
+				<soundWorking>Recipe_Smith</soundWorking>
+				<unfinishedThingDef>UnfinishedWeapon</unfinishedThingDef>
+				<skillRequirements>
+					<Crafting>19</Crafting>
+				</skillRequirements>
+				<recipeUsers>
+					<li>BOR_Bench_IV</li>
+				</recipeUsers>
+				<displayPriority>1160</displayPriority>
+			</recipeMaker>
+		</value>
+	</Operation>
+
+	<!-- The tenebral shield exists only with Combat Extended. It had no recipe at all (it is parented to ApparelBase, not CE's
+	     ShieldBase), so it gets one in the line of the solar and kwazaari shields: 120 of the tier's metal, 2 of its components
+	     and 15 of its weave, where tenebrite is its own weave. -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="Bamba_Melee_Tenebral_Shield"]</xpath>
+		<match Class="PatchOperationSequence">
+			<operations>
+				<li Class="PatchOperationAdd">
+					<xpath>/Defs/ThingDef[defName="Bamba_Melee_Tenebral_Shield"]/statBases</xpath>
+					<value>
+						<WorkToMake>90000</WorkToMake>
+					</value>
+				</li>
+				<li Class="PatchOperationAdd">
+					<xpath>/Defs/ThingDef[defName="Bamba_Melee_Tenebral_Shield"]</xpath>
+					<value>
+						<costList>
+							<BOR_Tenebrite>135</BOR_Tenebrite>
+							<BOR_ComponentIII>2</BOR_ComponentIII>
+						</costList>
+						<recipeMaker>
+							<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+							<workSkill>Crafting</workSkill>
+							<effectWorking>Smith</effectWorking>
+							<soundWorking>Recipe_Smith</soundWorking>
+							<unfinishedThingDef>UnfinishedShield</unfinishedThingDef>
+							<skillRequirements>
+								<Crafting>19</Crafting>
+							</skillRequirements>
+							<recipeUsers>
+								<li>BOR_Bench_IV</li>
+							</recipeUsers>
+							<displayPriority>1170</displayPriority>
+						</recipeMaker>
+					</value>
+				</li>
+			</operations>
+		</match>
+	</Operation>
+</Patch>

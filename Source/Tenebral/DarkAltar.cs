@@ -303,10 +303,15 @@ public sealed class CompDarkAltar : ThingComp
         }
         DarkAltarEntry entry = Entry(i);
         ThingDef? stuff = entry.thing.MadeFromStuff ? entry.stuff ?? GenStuff.DefaultStuffFor(entry.thing) : null;
-        Thing product = ThingMaker.MakeThing(entry.thing, stuff);
-        product.stackCount = ForgeMath.YieldFor(entry.thing);
-        product.TryGetComp<CompQuality>()?.SetQuality(AltarQuality.Current, ArtGenerationContext.Colony);
-        GenPlace.TryPlaceThing(product, parent.InteractionCell, parent.Map, ThingPlaceMode.Near);
+        // The yield follows the original stack limit, which can be above the current one if a mod lowered it.
+        for (int remaining = ForgeMath.YieldFor(entry.thing); remaining > 0;)
+        {
+            Thing product = ThingMaker.MakeThing(entry.thing, stuff);
+            product.stackCount = Mathf.Min(remaining, entry.thing.stackLimit);
+            remaining -= product.stackCount;
+            product.TryGetComp<CompQuality>()?.SetQuality(AltarQuality.Current, ArtGenerationContext.Colony);
+            GenPlace.TryPlaceThing(product, parent.InteractionCell, parent.Map, ThingPlaceMode.Near);
+        }
         countsTick = -CountRefreshTicks;
         return true;
     }

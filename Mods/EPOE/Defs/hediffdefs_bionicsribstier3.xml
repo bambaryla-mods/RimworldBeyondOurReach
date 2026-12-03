@@ -1,38 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Defs>
-	<ThingDef Name="EPIA_BodyPartBionicRibBaseBBORTenebral" ParentName="EPIASyntheticBase" Abstract="True">
-		<recipeMaker>
-			<soundWorking>Recipe_Smith</soundWorking>
-			<recipeUsers Inherit="False">
-				<li>BOR_MedicineBench_IV</li>
-			</recipeUsers>
-			<researchPrerequisite>BOR_Research_Bionics_III</researchPrerequisite>
-			<skillRequirements>
-				<Crafting>19</Crafting>
-			</skillRequirements>
-		</recipeMaker>
-		<statBases>
-			<WorkToMake>30000</WorkToMake>
-			<MarketValue>45000</MarketValue>
-			<RoyalFavorValue>2</RoyalFavorValue>
-		</statBases>
-		<graphicData>
-			<texPath>Things/Item/Health/HealthItem</texPath>
-			<graphicClass>Graphic_Single</graphicClass>
-			<drawSize>0.80</drawSize>
-		</graphicData>
-		<thingCategories Inherit="False">
-			<li>BOR_Bionics_III</li>
-		</thingCategories>
-		<tradeTags Inherit="False">
-			<li>BOR_Bionics_III</li>
-			<li>BOR_Tech_III</li>
-		</tradeTags>
-	</ThingDef>
+	<!-- Tenebral ribs grow from the tenebral organ template in the dark mirror, like every tenebral part: no item of their own. -->
 	<RecipeDef ParentName="SurgeryInstallImplantBase" Name="SurgeryInstallImplantBaseBBORTenebral" Abstract="True">
 		<recipeUsers>
 			<li>Human</li>
 		</recipeUsers>
+		<researchPrerequisite>BOR_Research_Bionics_III</researchPrerequisite>
 		<skillRequirements>
 			<Medicine>19</Medicine>
 		</skillRequirements>
@@ -53,16 +26,27 @@
 				</filter>
 				<count>1</count>
 			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>BOR_TenebralOrgan</li>
+					</thingDefs>
+				</filter>
+				<count>1</count>
+			</li>
 		</ingredients>
 		<fixedIngredientFilter Inherit="False">
 			<thingDefs>
 				<li>BOR_MedicineIV</li>
 				<li>BOR_Femtoclusters</li>
+				<li>BOR_TenebralOrgan</li>
 			</thingDefs>
 		</fixedIngredientFilter>
 	</RecipeDef>
+	<!-- priceOffset: the market value of the tenebral rib item that installed it before (45000). -->
 	<HediffDef ParentName="addedPartBionicsRib" Abstract="True" Name="BOR_addedPartBionicsTenebralRib">
 		<defaultLabelColor>(128, 0, 0)</defaultLabelColor>
+		<priceOffset>45000</priceOffset>
 		<comps>
 			<li MayRequire="v1024.ebframework" Class="EBF.Hediffs.HediffCompProperties_MaxHPAdjust">
 				<linearAdjustment>9</linearAdjustment>
@@ -77,9 +61,8 @@
 		<labelNoun>a tenebral chemoregulator rib</labelNoun>
 		<description>An installed tenebral chemoregulator rib implant.</description>
 		<descriptionHyperlinks>
-			<ThingDef>ChemoregulatorRibTenebral</ThingDef>
+			<ThingDef>BOR_TenebralOrgan</ThingDef>
 		</descriptionHyperlinks>
-		<spawnThingOnRemoved>ChemoregulatorRibTenebral</spawnThingOnRemoved>
 		<hediffClass>Hediff_Implant</hediffClass>
 		<stages>
 			<li>
@@ -110,56 +93,19 @@
 			<li Class="BeyondOurReach.DefModExtension_TenebralImplant" />
 		</modExtensions>
 	</HediffDef>
-	<ThingDef ParentName="EPIA_BodyPartBionicRibBaseBBORTenebral">
-		<defName>ChemoregulatorRibTenebral</defName>
-		<label>tenebral chemoregulator rib implant</label>
-		<description>An artificial tenebral rib that combines medical filtration, stimulant control, and chem distribution systems.</description>
-		<descriptionHyperlinks>
-			<RecipeDef>InstallChemoregulatorRibTenebral</RecipeDef>
-		</descriptionHyperlinks>
-		<costList>
-			<BOR_Tenebrite>36</BOR_Tenebrite>
-			<BOR_ComponentIII>1</BOR_ComponentIII>
-			<Neutroamine>10</Neutroamine>
-			<BOR_Pax>9</BOR_Pax>
-			<BOR_Crewmates>18</BOR_Crewmates>
-			<BOR_Gallop>4</BOR_Gallop>
-			<BOR_Adreamoline>4</BOR_Adreamoline>
-		</costList>
-		<statBases>
-			<Mass>1.35</Mass>
-			<RoyalFavorValue>2</RoyalFavorValue>
-		</statBases>
-	</ThingDef>
 	<RecipeDef ParentName="SurgeryInstallImplantBaseBBORTenebral">
 		<defName>InstallChemoregulatorRibTenebral</defName>
 		<label>install tenebral chemoregulator rib implant</label>
-		<description>Installs a tenebral chemoregulator rib implant.</description>
+		<description>Installs a tenebral chemoregulator rib implant, an artificial tenebral rib that combines medical filtration, stimulant control, and chem distribution systems.</description>
 		<descriptionHyperlinks>
-			<ThingDef>ChemoregulatorRibTenebral</ThingDef>
+			<ThingDef>BOR_TenebralOrgan</ThingDef>
 			<HediffDef>ChemoregulatorRibTenebral</HediffDef>
 		</descriptionHyperlinks>
 		<jobString>Installing a tenebral chemoregulator rib.</jobString>
-		<ingredients>
-			<li>
-				<filter>
-					<thingDefs>
-						<li>ChemoregulatorRibTenebral</li>
-					</thingDefs>
-				</filter>
-				<count>1</count>
-			</li>
-		</ingredients>
-		<fixedIngredientFilter>
-			<thingDefs>
-				<li>ChemoregulatorRibTenebral</li>
-			</thingDefs>
-		</fixedIngredientFilter>
 		<appliedOnFixedBodyParts>
 			<li>Ribcage</li>
 		</appliedOnFixedBodyParts>
 		<addsHediff>ChemoregulatorRibTenebral</addsHediff>
-		<uiIconThing>ChemoregulatorRibTenebral</uiIconThing>
 		<incompatibleWithHediffTags>
 			<li>ChemoregulatorRib</li>
 			<li>LuciferiumRib</li>
@@ -170,7 +116,6 @@
 		<label>remove tenebral chemoregulator rib implant</label>
 		<description>Remove a tenebral chemoregulator rib implant.</description>
 		<descriptionHyperlinks>
-			<ThingDef>ChemoregulatorRibTenebral</ThingDef>
 			<HediffDef>ChemoregulatorRibTenebral</HediffDef>
 		</descriptionHyperlinks>
 		<jobString>Removing tenebral rib implant.</jobString>
@@ -184,9 +129,8 @@
 		<labelNoun>a tenebral mecharegulator rib</labelNoun>
 		<description>An installed tenebral mecharegulator rib implant.</description>
 		<descriptionHyperlinks>
-			<ThingDef>MecharegulatorRibTenebral</ThingDef>
+			<ThingDef>BOR_TenebralOrgan</ThingDef>
 		</descriptionHyperlinks>
-		<spawnThingOnRemoved>MecharegulatorRibTenebral</spawnThingOnRemoved>
 		<hediffClass>Hediff_Implant</hediffClass>
 		<stages>
 			<li>
@@ -211,54 +155,19 @@
 			<li Class="BeyondOurReach.DefModExtension_TenebralImplant" />
 		</modExtensions>
 	</HediffDef>
-	<ThingDef ParentName="EPIA_BodyPartBionicRibBaseBBORTenebral">
-		<defName>MecharegulatorRibTenebral</defName>
-		<label>tenebral mecharegulator rib implant</label>
-		<description>An artificial tenebral rib with thermal control, coagulation, and respiratory support systems.</description>
-		<descriptionHyperlinks>
-			<RecipeDef>InstallMecharegulatorRibTenebral</RecipeDef>
-		</descriptionHyperlinks>
-		<costList>
-			<BOR_Tenebrite>45</BOR_Tenebrite>
-			<BOR_Sunsteel>18</BOR_Sunsteel>
-			<BOR_ComponentIII>1</BOR_ComponentIII>
-			<Neutroamine>2</Neutroamine>
-			<BOR_MedicineIV>4</BOR_MedicineIV>
-		</costList>
-		<statBases>
-			<Mass>1.35</Mass>
-			<RoyalFavorValue>2</RoyalFavorValue>
-		</statBases>
-	</ThingDef>
 	<RecipeDef ParentName="SurgeryInstallImplantBaseBBORTenebral">
 		<defName>InstallMecharegulatorRibTenebral</defName>
 		<label>install tenebral mecharegulator rib implant</label>
-		<description>Installs a tenebral mecharegulator rib implant.</description>
+		<description>Installs a tenebral mecharegulator rib implant, an artificial tenebral rib with thermal control, coagulation, and respiratory support systems.</description>
 		<descriptionHyperlinks>
-			<ThingDef>MecharegulatorRibTenebral</ThingDef>
+			<ThingDef>BOR_TenebralOrgan</ThingDef>
 			<HediffDef>MecharegulatorRibTenebral</HediffDef>
 		</descriptionHyperlinks>
 		<jobString>Installing a tenebral mecharegulator rib.</jobString>
-		<ingredients>
-			<li>
-				<filter>
-					<thingDefs>
-						<li>MecharegulatorRibTenebral</li>
-					</thingDefs>
-				</filter>
-				<count>1</count>
-			</li>
-		</ingredients>
-		<fixedIngredientFilter>
-			<thingDefs>
-				<li>MecharegulatorRibTenebral</li>
-			</thingDefs>
-		</fixedIngredientFilter>
 		<appliedOnFixedBodyParts>
 			<li>Ribcage</li>
 		</appliedOnFixedBodyParts>
 		<addsHediff>MecharegulatorRibTenebral</addsHediff>
-		<uiIconThing>MecharegulatorRibTenebral</uiIconThing>
 		<incompatibleWithHediffTags>
 			<li>MecharegulatorRib</li>
 			<li>LuciferiumRib</li>
@@ -269,7 +178,6 @@
 		<label>remove tenebral mecharegulator rib implant</label>
 		<description>Remove a tenebral mecharegulator rib implant.</description>
 		<descriptionHyperlinks>
-			<ThingDef>MecharegulatorRibTenebral</ThingDef>
 			<HediffDef>MecharegulatorRibTenebral</HediffDef>
 		</descriptionHyperlinks>
 		<jobString>Removing tenebral rib implant.</jobString>

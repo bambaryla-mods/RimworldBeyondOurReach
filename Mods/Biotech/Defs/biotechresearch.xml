@@ -106,4 +106,29 @@
 			<li>NanostructuringChip</li>
 		</requiredAnalyzed>
 	</ResearchProjectDef>
+
+	<ResearchProjectDef Abstract="True" Name="MechtechUmbralBase" ParentName="BOR_Research_Base_IV">
+		<requiresMechanitor>true</requiresMechanitor>
+		<techLevel>Archotech</techLevel>
+	</ResearchProjectDef>
+
+	<!-- baseCost: Mechtech II's 40000 taken to tier IV like the other 40000 projects (Drugs, Battery): 175000.
+	     The implants are made at the umbral medical fabricator, so it follows umbral medicine, as umbral drugs do. -->
+	<ResearchProjectDef ParentName="MechtechUmbralBase">
+		<defName>BOR_Research_Mechtech_IV</defName>
+		<label>umbral mechtech</label>
+		<description>The technology needed for your mechanitor to craft mechanitor implants with umbral technology: control sublinks, remote repairers, remote shielders, repair probes and mech gestation processors.</description>
+		<baseCost>175000</baseCost>
+		<researchViewX>25.50</researchViewX>
+		<researchViewY>2.20</researchViewY>
+		<prerequisites>
+			<li>BOR_Research_Medicine_IV</li>
+		</prerequisites>
+		<hiddenPrerequisites>
+			<li>BOR_Research_Mechtech_III</li>
+		</hiddenPrerequisites>
+		<requiredAnalyzed>
+			<li>NanostructuringChip</li>
+		</requiredAnalyzed>
+	</ResearchProjectDef>
 </Defs>

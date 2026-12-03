@@ -378,8 +378,19 @@ public sealed partial class CompForge : ThingComp, IGlowSource
         pendingAnalysis ??= new List<Thing>();
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
-            pendingAnalysis.RemoveAll(t => t == null);
+            pendingAnalysis.RemoveAll(t => t == null || IsExcluded(t.def));
             EnsureSize();
+            // Forget what this forge may no longer make: an older save, or a setting turned off.
+            for (int i = 0; i < slots.Count; i++)
+            {
+                if (slots[i] != null && IsExcluded(slots[i]!))
+                {
+                    slots[i] = null;
+                    slotStuff[i] = null;
+                    queued[i] = 0;
+                    modes[i] = 0;
+                }
+            }
             overdriveStage = Mathf.Clamp(overdriveStage, 0, OverdriveStages - 1);
             overdriveTarget = overdriveTarget < 0 ? overdriveStage : Mathf.Clamp(overdriveTarget, 0, OverdriveStages - 1);
             RefreshOverdriveCache();

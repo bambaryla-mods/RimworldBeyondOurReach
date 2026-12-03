@@ -3,6 +3,7 @@
   <BOR_Bionics_I.label>solarna bionika</BOR_Bionics_I.label>
   <BOR_Bionics_II.label>kwazarowa bionika</BOR_Bionics_II.label>
   <BOR_Bionics_III.label>tenebralna bionika</BOR_Bionics_III.label>
+  <BOR_Bionics_IV.label>umbralna bionika</BOR_Bionics_IV.label>
   <BOR_Weapons_I.label>solariańska broń dystansowa</BOR_Weapons_I.label>
   <BOR_Weapons_II.label>kwazaarska broń dystansowa</BOR_Weapons_II.label>
   <BOR_Weapons_III.label>tenebralna broń dystansowa</BOR_Weapons_III.label>
@@ -20,5 +21,5 @@
   <BOR_Medicine.label>medycyna beyond our reach</BOR_Medicine.label>
   <BOR_Drugs_I.label>solariańskie narkotyki</BOR_Drugs_I.label>
   <BOR_Drugs_II.label>kwazaarskie narkotyki</BOR_Drugs_II.label>
-  <BOR_Drugs_III.label>tenebralne narkotyki</BOR_Drugs_III.label>
+  <BOR_Drugs_IV.label>umbralne narkotyki</BOR_Drugs_IV.label>
 </LanguageData>

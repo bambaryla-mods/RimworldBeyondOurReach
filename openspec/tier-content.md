@@ -240,7 +240,6 @@ Tier I = solar, II = quasar/kwazaari, III = tenebral, IV = umbral (moved from te
 | II | sleepquitin (`BOR_Sleepquitin`) | BOR_MedicineBench_II | BOR_Research_Drugs_II | Common/Defs/ThingDefs_Items/Tier2/Drugs/Sleepquitin.xml |
 | II | sunlight (`BOR_Sunlight`) | BOR_MedicineBench_II | BOR_Research_Drugs_II | Common/Defs/ThingDefs_Items/Tier2/Drugs/Sunlight.xml |
 | III | femtoclusters (`BOR_Femtoclusters`) | BOR_Bench_IV, BasicArchotechWorkbench, Dark Archotech Altar | BOR_Research_Medicine_III | Common/Defs/ThingDefs_Items/resource.xml |
-| III | mech tenebral gestation processor (`MechFormfeederTenebral`) | BOR_MedicineBench_IV | BOR_Research_Mechtech_III | Mods/Biotech/Defs/tier3hediffs.xml |
 | III | tenebral appendage template (`BOR_TenebralAppendage`) | BOR_MedicineBench_IV, Dark Archotech Altar | BOR_Research_Bionics_III | Common/Defs/BodyPartDefs/Tier3/Bodyparts.xml |
 | III | tenebral assault rifle (`BOR_Gun_AssaultRifle_TIII`) | BOR_Bench_IV, Dark Archotech Altar | BOR_Research_Weapons_III | Common/Defs/ThingDefs_Items/Tier3/WeaponRanged/RangedArchotech.xml |
 | III | tenebral backpack (`BOR_Tenebral_Apparel_Backpack`) | BOR_Bench_IV, Dark Archotech Altar | BOR_Research_Armor_III | Common/Defs/ThingDefs_Items/Tier3/Armor/BOR_StatBoostApparel.xml |
@@ -248,12 +247,8 @@ Tier I = solar, II = quasar/kwazaari, III = tenebral, IV = umbral (moved from te
 | III | tenebral bio-vaccine (`BOR_TenebralVaccine_Bio`) | BOR_MedicineBench_IV, Dark Archotech Altar | BOR_Research_Vaccines_Combined | Mods/Vaccines/Defs/vacc_combined_vaccines_patch.xml |
 | III | tenebral bodysuit (`BOR_Tenebral_Carbonsuit`) | BOR_Bench_IV, Dark Archotech Altar | BOR_Research_Production_III | Common/Defs/ThingDefs_Items/Tier3/Armor/apparel_bodysuit.xml |
 | III | tenebral chain shotgun (`BOR_Gun_ChainShotgun_TIII`) | BOR_Bench_IV, Dark Archotech Altar | BOR_Research_Weapons_III | Common/Defs/ThingDefs_Items/Tier3/WeaponRanged/RangedArchotech.xml |
-| III | tenebral chemoregulator rib implant (`ChemoregulatorRibTenebral`) | BOR_MedicineBench_IV | BOR_Research_Bionics_III | Mods/EPOE/Defs/hediffdefs_bionicsribstier3.xml |
-| III | tenebral control sublink (high) (`ControlSublinkHighTenebral`) | BOR_MedicineBench_IV | BOR_Research_Mechtech_III | Mods/Biotech/Defs/tier3hediffs.xml |
-| III | tenebral control sublink (standard) (`ControlSublinkTenebral`) | BOR_MedicineBench_IV | BOR_Research_Mechtech_III | Mods/Biotech/Defs/tier3hediffs.xml |
 | III | tenebral gladius (`Bamba_Melee_Tenebral_Gladius`) | BOR_Bench_IV, Dark Archotech Altar | Bamba_Melee_Research_Tenebral | AllBambaMelee/1.7/Defs/ThingDefs_Misc/Bamba_Melee_Weapons_BOR.xml |
 | III | tenebral hammer (`Bamba_Melee_Tenebral_Hammer`) | BOR_Bench_IV, Dark Archotech Altar | Bamba_Melee_Research_Tenebral | AllBambaMelee/1.7/Defs/ThingDefs_Misc/Bamba_Melee_Weapons_BOR.xml |
-| III | tenebral hygiene recycler (`TenebralBladder`) | BOR_MedicineBench_IV | BOR_Research_Bionics_III | Mods/DubsBadHygiene/Defs/hediffs_hygiene_tier3_bionics.xml |
 | III | tenebral knife (`Bamba_Melee_Tenebral_Knife`) | BOR_Bench_IV, Dark Archotech Altar | Bamba_Melee_Research_Tenebral | AllBambaMelee/1.7/Defs/ThingDefs_Misc/Bamba_Melee_Weapons_BOR.xml |
 | III | tenebral lmg (`BOR_Gun_LMG_TIII`) | BOR_Bench_IV, Dark Archotech Altar | BOR_Research_Weapons_III | Common/Defs/ThingDefs_Items/Tier3/WeaponRanged/RangedArchotech.xml |
 | III | tenebral longsword (`Bamba_Melee_Tenebral_Longsword`) | BOR_Bench_IV, Dark Archotech Altar | Bamba_Melee_Research_Tenebral | AllBambaMelee/1.7/Defs/ThingDefs_Misc/Bamba_Melee_Weapons_BOR.xml |
@@ -261,16 +256,12 @@ Tier I = solar, II = quasar/kwazaari, III = tenebral, IV = umbral (moved from te
 | III | tenebral marine helmet (`BOR_Tenebral_Apparel_PowerArmorHelmet`) | BOR_Bench_IV, Dark Archotech Altar | BOR_Research_Armor_III | Common/Defs/ThingDefs_Items/Tier3/Armor/apparel_headgear.xml |
 | III | tenebral mech-vaccine (I) (`BOR_TenebralVaccine_Mech_I`) | BOR_MedicineBench_IV, Dark Archotech Altar | BOR_Research_Vaccines_Combined | Mods/Vaccines/Defs/vacc_combined_vaccines_patch.xml |
 | III | tenebral mech-vaccine (II) (`BOR_TenebralVaccine_Mech_II`) | BOR_MedicineBench_IV, Dark Archotech Altar | BOR_Research_Vaccines_Combined | Mods/Vaccines/Defs/vacc_combined_vaccines_patch.xml |
-| III | tenebral mecharegulator rib implant (`MecharegulatorRibTenebral`) | BOR_MedicineBench_IV | BOR_Research_Bionics_III | Mods/EPOE/Defs/hediffdefs_bionicsribstier3.xml |
 | III | tenebral mechlord helmet (`BOR_Tenebral_Apparel_ArmorHelmetMechlordHelmet`) | BOR_Bench_IV, Dark Archotech Altar | BOR_Research_Mechtech_III | Mods/Biotech/Defs/tiered_mechanitor_apparel.xml |
 | III | tenebral mechlord suit (`BOR_Tenebral_Apparel_MechlordSuit`) | BOR_Bench_IV, Dark Archotech Altar | BOR_Research_Mechtech_III | Mods/Biotech/Defs/tiered_mechanitor_apparel.xml |
 | III | tenebral organ template (`BOR_TenebralOrgan`) | BOR_MedicineBench_IV, Dark Archotech Altar | BOR_Research_Bionics_III | Common/Defs/BodyPartDefs/Tier3/Bodyparts.xml |
 | III | tenebral pistol (`BOR_Gun_Autopistol_TIII`) | BOR_Bench_IV, Dark Archotech Altar | BOR_Research_Weapons_III | Common/Defs/ThingDefs_Items/Tier3/WeaponRanged/RangedArchotech.xml |
 | III | tenebral polehammer (`Bamba_Melee_Tenebral_Polehammer`) | BOR_Bench_IV, Dark Archotech Altar | Bamba_Melee_Research_Tenebral | AllBambaMelee/1.7/Defs/ThingDefs_Misc/Bamba_Melee_Weapons_BOR.xml |
 | III | tenebral power armor (`BOR_Tenebral_Apparel_PowerArmor`) | BOR_Bench_IV, Dark Archotech Altar | BOR_Research_Armor_III | Common/Defs/ThingDefs_Items/Tier3/Armor/apparel_armor.xml |
-| III | tenebral remote repairer (`RemoteRepairerTenebral`) | BOR_MedicineBench_IV | BOR_Research_Mechtech_III | Mods/Biotech/Defs/tier3hediffs.xml |
-| III | tenebral remote shielder (`RemoteShielderTenebral`) | BOR_MedicineBench_IV | BOR_Research_Mechtech_III | Mods/Biotech/Defs/tier3hediffs.xml |
-| III | tenebral repair probe (`RepairProbeTenebral`) | BOR_MedicineBench_IV | BOR_Research_Mechtech_III | Mods/Biotech/Defs/tier3hediffs.xml |
 | III | tenebral shield (`Bamba_Melee_Tenebral_Shield`) | BOR_Bench_IV, Dark Archotech Altar | Bamba_Melee_Research_Tenebral | AllBambaMelee/1.7/Defs/ThingDefs_Misc/Bamba_Melee_Shields.xml |
 | III | tenebral shield belt (`BOR_Tenebral_Apparel_ShieldBelt`) | BOR_Bench_IV, Dark Archotech Altar | BOR_Research_Armor_III, ShieldBelt | Common/Defs/ThingDefs_Items/Tier3/Various/Tier3_Apparel_Belts.xml |
 | III | tenebral sniper rifle (`BOR_Gun_SniperRifle_TIII`) | BOR_Bench_IV, Dark Archotech Altar | BOR_Research_Weapons_III | Common/Defs/ThingDefs_Items/Tier3/WeaponRanged/RangedArchotech.xml |
@@ -281,5 +272,11 @@ Tier I = solar, II = quasar/kwazaari, III = tenebral, IV = umbral (moved from te
 | IV | crewmates (`BOR_Crewmates`) | BOR_MedicineBench_IV | BOR_Research_Drugs_IV | Common/Defs/ThingDefs_Items/Tier4/Drugs/Crewmates.xml |
 | IV | dark medicine (`BOR_MedicineIV`) | BOR_MedicineBench_IV | BOR_Research_Medicine_IV | Common/Defs/ThingDefs_Items/Tier4/Various/medical.xml |
 | IV | gallop (`BOR_Gallop`) | BOR_MedicineBench_IV | BOR_Research_Drugs_IV | Common/Defs/ThingDefs_Items/Tier4/Drugs/Gallop.xml |
+| IV | mech umbral gestation processor (`MechFormfeederTenebral`) | BOR_MedicineBench_IV | BOR_Research_Mechtech_IV | Mods/Biotech/Defs/tier3hediffs.xml |
 | IV | pax (`BOR_Pax`) | BOR_MedicineBench_IV | BOR_Research_Drugs_IV | Common/Defs/ThingDefs_Items/Tier4/Drugs/Pax.xml |
+| IV | umbral control sublink (high) (`ControlSublinkHighTenebral`) | BOR_MedicineBench_IV | BOR_Research_Mechtech_IV | Mods/Biotech/Defs/tier3hediffs.xml |
+| IV | umbral control sublink (standard) (`ControlSublinkTenebral`) | BOR_MedicineBench_IV | BOR_Research_Mechtech_IV | Mods/Biotech/Defs/tier3hediffs.xml |
+| IV | umbral remote repairer (`RemoteRepairerTenebral`) | BOR_MedicineBench_IV | BOR_Research_Mechtech_IV | Mods/Biotech/Defs/tier3hediffs.xml |
+| IV | umbral remote shielder (`RemoteShielderTenebral`) | BOR_MedicineBench_IV | BOR_Research_Mechtech_IV | Mods/Biotech/Defs/tier3hediffs.xml |
+| IV | umbral repair probe (`RepairProbeTenebral`) | BOR_MedicineBench_IV | BOR_Research_Mechtech_IV | Mods/Biotech/Defs/tier3hediffs.xml |
 | IV | umbral vaccine (`BOR_UmbralVaccine`) | BOR_MedicineBench_IV, Dark Archotech Altar | BOR_Research_Vaccines_IV | Mods/Vaccines/Defs/umbral_vaccine.xml |

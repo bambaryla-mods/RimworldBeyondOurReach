@@ -323,6 +323,7 @@
 				<li>BOR_NeutroniumDrain</li>
 				<li>BOR_UndergroundNeutroniumPipe</li>
 			</relatedBuildCommands>
+			<canConstructInCorner>true</canConstructInCorner>
 		</building>
 		<drawerType>MapMeshOnly</drawerType>
 		<altitudeLayer>Conduits</altitudeLayer>
@@ -394,6 +395,7 @@
 				<li>BOR_NeutroniumDrain</li>
 				<li>BOR_NeutroniumPipe</li>
 			</relatedBuildCommands>
+			<canConstructInCorner>true</canConstructInCorner>
 		</building>
 		<drawerType>MapMeshOnly</drawerType>
 		<altitudeLayer>Conduits</altitudeLayer>

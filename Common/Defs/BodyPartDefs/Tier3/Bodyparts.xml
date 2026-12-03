@@ -7,6 +7,9 @@
 			<li Class="BeyondOurReach.DefModExtension_TenebralImplant" />
 		</modExtensions>
 	</HediffDef>
+	<!-- Every tenebral part is made from one of two shared templates, so its worth in a pawn is set by priceOffset
+	     rather than by the template. It is the Quasar part's market value times the 1.8 efficiency step from Quasar
+	     to Tenebral (2.34375 to 4.21875): 3482 for most parts, 2670 for ear, jaw and stomach, 1967 for the tongue. -->
 	<HediffDef ParentName="AddedBodyPartBase" Name="BOR_AddedTenebralBodyPartBase" Abstract="True">
 		<defaultLabelColor>(128, 0, 0)</defaultLabelColor>
 		<modExtensions>
@@ -139,6 +142,7 @@
 	<HediffDef ParentName="BOR_AddedTenebralBodyPartBase">
 		<defaultLabelColor>(128, 0, 0)</defaultLabelColor>
 		<defName>BOR_TenebralBionicEye</defName>
+		<priceOffset>3482</priceOffset>
 		<label>tenebral eye</label>
 		<labelNoun>a Tenebral bionic eye</labelNoun>
 		<description>An installed Tenebral eye. Equipped with single-photon avalanche diode detector suites for use with the internal rangefinder alongside thermal, ultraviolet, and Infared night vision complete with IR strobe. There is nothing you cannot see with an Eye of this caliber.</description>
@@ -193,6 +197,7 @@
 	<!-- Bionic arm -->
 	<HediffDef ParentName="BOR_AddedTenebralBodyPartBase">
 		<defName>BOR_TenebralBionicArm</defName>
+		<priceOffset>3482</priceOffset>
 		<label>tenebral arm</label>
 		<labelNoun>a Tenebral bionic arm</labelNoun>
 		<description>An installed Tenebral arm. Mechanoneural interfaces designed with Tenebrite components make this limb feel entirely natural while still having enough power and precision to rip out a man's heart while preserving the rest of the torso cavity. Whatever you may wish to do with an arm, this one exceeds those meager whims by leaps and bounds.</description>
@@ -264,6 +269,7 @@
 	<HediffDef ParentName="BOR_AddedTenebralBodyPartBase">
 		<defaultLabelColor>(128, 0, 0)</defaultLabelColor>
 		<defName>BOR_TenebralBionicLeg</defName>
+		<priceOffset>3482</priceOffset>
 		<label>tenebral leg</label>
 		<labelNoun>a Tenebral bionic leg</labelNoun>
 		<description>An installed Tenebral leg. So far above an organic leg in terms of performance, durability, and comfort that most who are implanted with only a single leg for replacement prosthesis often return within a week missing their other leg.</description>
@@ -320,6 +326,7 @@
 	<HediffDef ParentName="BOR_AddedTenebralBodyPartBase">
 		<defaultLabelColor>(128, 0, 0)</defaultLabelColor>
 		<defName>BOR_TenebralBionicSpine</defName>
+		<priceOffset>3482</priceOffset>
 		<label>tenebral spine</label>
 		<labelNoun>a Tenebral bionic spine</labelNoun>
 		<description>An installed Tenebral spine. Making use of bioactive signallers alongside a Tenebrite-reinforced frame to grant the human form enough power to lift a car above their head with minimal issue, provided Tenebral arms and legs are additionally installed. Strength known only to human mythos now in the palm of your hand, or more accurately the square of your back.</description>
@@ -375,6 +382,7 @@
 	<HediffDef ParentName="BOR_AddedTenebralBodyPartBase">
 		<defaultLabelColor>(128, 0, 0)</defaultLabelColor>
 		<defName>BOR_TenebralBionicHeart</defName>
+		<priceOffset>3482</priceOffset>
 		<label>tenebral heart</label>
 		<labelNoun>a Tenebral bionic heart</labelNoun>
 		<description>An installed Tenebral heart. Dark black bundles of synthetic cardiac fibers beat with an unsettling rhythm within the chest of those this organ has been installed, their bodies now capable of running for three days without breaking so much as a sweat. Herculean endurance runs in through the veins of those with a heart of this level installed.</description>
@@ -430,6 +438,7 @@
 	<HediffDef ParentName="BOR_AddedTenebralBodyPartBase">
 		<defaultLabelColor>(128, 0, 0)</defaultLabelColor>
 		<defName>BOR_TenebralBionicStomach</defName>
+		<priceOffset>2670</priceOffset>
 		<label>tenebral stomach</label>
 		<labelNoun>a Tenebral bionic stomach</labelNoun>
 		<description>An installed Tenebral stomach. So robust in its digestive ability the nutritional value of ingested food is nearly lossless, those with this organ installed are known to subsist off grains of rice. Famine is a thing of the past, the future ever onwards provides immeasurable plenty.</description>
@@ -494,6 +503,7 @@
 	<HediffDef ParentName="BOR_AddedTenebralBodyPartBase">
 		<defaultLabelColor>(128, 0, 0)</defaultLabelColor>
 		<defName>BOR_TenebralBionicEar</defName>
+		<priceOffset>2670</priceOffset>
 		<label>tenebral ear</label>
 		<labelNoun>a Tenebral bionic ear</labelNoun>
 		<description>An installed Tenebral ear. Jet black synthskin grafted upon the side of the head crammed full of technology to such a degree you can almost hear people's thoughts based off the stimulation of their vocal chords. The beating of a man's heart, the shift of tectonic plates, a radio signal coming from deep space, all can be heard by you now.</description>
@@ -549,6 +559,7 @@
 	<HediffDef ParentName="BOR_AddedTenebralBodyPartBase">
 		<defaultLabelColor>(128, 0, 0)</defaultLabelColor>
 		<defName>BOR_TenebralBionicTongue</defName>
+		<priceOffset>1967</priceOffset>
 		<label>tenebral tongue</label>
 		<labelNoun>a Tenebral bionic tongue</labelNoun>
 		<description>An installed Tenebral tongue. Hyperflexible strands of Tenebrous fiber connected to such a rich array of sensors and scanners that even the most novice of gourmands can dissect their meals down to the chemical makeup of its preparation, even the air has a taste now.</description>
@@ -603,6 +614,7 @@
 	<HediffDef ParentName="BOR_AddedTenebralBodyPartBase">
 		<defaultLabelColor>(128, 0, 0)</defaultLabelColor>
 		<defName>BOR_TenebralBionicJaw</defName>
+		<priceOffset>2670</priceOffset>
 		<label>tenebral jaw</label>
 		<labelNoun>a Tenebral bionic jaw</labelNoun>
 		<description>An installed Tenebral jaw. Obsidian crystalline teeth capable of biting through power armor with enough precision to write solely using the range of motion provided.</description>
@@ -655,6 +667,7 @@
 	<HediffDef ParentName="BOR_AddedTenebralBodyPartBase">
 		<defaultLabelColor>(128, 0, 0)</defaultLabelColor>
 		<defName>BOR_TenebralBionicKidney</defName>
+		<priceOffset>3482</priceOffset>
 		<label>tenebral kidney</label>
 		<labelNoun>a Tenebral bionic kidney</labelNoun>
 		<description>An installed Tenebral kidney. Providing lossless hydroequilibrium within the body, Tenebral kidneys only require a few drops of water to sustain the human body for prolonged periods.</description>
@@ -710,6 +723,7 @@
 	<HediffDef ParentName="BOR_AddedTenebralBodyPartBase">
 		<defaultLabelColor>(128, 0, 0)</defaultLabelColor>
 		<defName>BOR_TenebralBionicLiver</defName>
+		<priceOffset>3482</priceOffset>
 		<label>tenebral liver</label>
 		<labelNoun>a Tenebral bionic liver</labelNoun>
 		<description>An installed Tenebral liver. A coal-colored mesh of Tenebral strands capable of attacking and destroying any and all toxins within the body while not impeding bloodflow in the slightest. Pestilence is a thing of the past now that we have these.</description>
@@ -765,6 +779,7 @@
 	<HediffDef ParentName="BOR_AddedTenebralBodyPartBase">
 		<defaultLabelColor>(128, 0, 0)</defaultLabelColor>
 		<defName>BOR_TenebralBionicLung</defName>
+		<priceOffset>3482</priceOffset>
 		<label>tenebral lung</label>
 		<labelNoun>a Tenebral bionic lung</labelNoun>
 		<description>An installed Tenebral lung. Providing lossless oxygen saturation to the bloodstream, the human body barely even needs draw breath with Tenebral lungs installed, such is the power of Tenebral technology.</description>

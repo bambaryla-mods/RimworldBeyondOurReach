@@ -78,6 +78,7 @@ Each cell SHALL have a mode: `DoX`, `DoUntil`, or `DoForever`, and a queued coun
 - ValueMultiplier = 1 + sqrt(max(1, marketValue)) / 3.
 - BaseWorkTicks = 600 x TechMultiplier x ValueMultiplier.
 - Yield: stack limit <= 1 gives 1; otherwise clamp(round(stack x 0.75 x 1/(1+value/30) x 1/(1+0.25 x max(0, tech - Industrial))), 1, stack).
+- `stack` is the item's original stack limit, recorded once at the end of def loading (`ForgeMath.RecordOriginalStacks`, hooked by `BorMod`), before other mods' startup code can raise it. The mod setting `BOR_ForgeModdedStacks` (default off) uses the current, modded stack limit instead. A stack mod that works only through XML patches is already in the recorded value. The same yield is used by the dark altar, and both spawn it in stacks of the current stack limit.
 
 ### Requirement: Overdrive
 Each forge SHALL have an overdrive level, a per-forge setting with 10 stages (index 0..9) shown as 100%, 200%, ... 1000%. The default is stage 0 (100%). Overdrive applies only to production, never to analysis or formatting.

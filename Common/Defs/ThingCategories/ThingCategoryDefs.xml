@@ -23,6 +23,13 @@
 		<iconPath>BOR/Things/Factions/TenebralIcon</iconPath>
 	</ThingCategoryDef>
 
+	<ThingCategoryDef>
+		<defName>BOR_Bionics_IV</defName>
+		<label>umbral bionics</label>
+		<parent>BodyParts</parent>
+		<iconPath>BOR/Things/Factions/UmbralIcon</iconPath>
+	</ThingCategoryDef>
+
 	<!-- weapon categories -->
 
 	<ThingCategoryDef>
@@ -155,10 +162,10 @@
 	</ThingCategoryDef>
 
 	<ThingCategoryDef>
-		<defName>BOR_Drugs_III</defName>
-		<label>tenebral drugs</label>
+		<defName>BOR_Drugs_IV</defName>
+		<label>umbral drugs</label>
 		<parent>Drugs</parent>
-		<iconPath>BOR/Things/Factions/TenebralIcon</iconPath>
+		<iconPath>BOR/Things/Factions/UmbralIcon</iconPath>
 	</ThingCategoryDef>
 
 

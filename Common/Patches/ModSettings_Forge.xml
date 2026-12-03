@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<!-- A mod settings checkbox (Vanilla Expanded Framework). It patches nothing: BeyondOurReach.BorSettings reads it. -->
+	<Operation Class="ModSettingsFramework.PatchOperationModOption">
+		<id>BOR_ForgeModdedStacks</id>
+		<defaultValue>False</defaultValue>
+		<order>15</order>
+		<label>Forges use modded stack sizes</label>
+		<tooltip>Off: forges and the dark altar make as many per run as they would with each item's original stack size, so a mod that raises stack sizes does not multiply their output.\n\nOn: they go by the stack sizes your other mods have raised. With a mod that makes stacks 100 times bigger, a run makes about 100 times more.\n\nA stack mod that changes stack sizes only through XML patches cannot be told apart from the original, so it counts either way.</tooltip>
+	</Operation>
+</Patch>

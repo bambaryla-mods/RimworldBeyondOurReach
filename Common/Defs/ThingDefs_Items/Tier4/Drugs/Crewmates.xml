@@ -12,11 +12,11 @@
       <HediffDef>ChemicalDamageSevere</HediffDef>
     </descriptionHyperlinks>
     <tradeTags Inherit="False">
-      <li>BOR_Drugs_III</li>
-      <li>BOR_Tech_III</li>
+      <li>BOR_Drugs_IV</li>
+      <li>BOR_Tech_IV</li>
     </tradeTags>
     <thingCategories>
-      <li>BOR_Drugs_III</li>
+      <li>BOR_Drugs_IV</li>
     </thingCategories>
     <graphicData>
       <texPath>BOR/Things/Item/Drugs/Tier4/Happy/Happy</texPath>

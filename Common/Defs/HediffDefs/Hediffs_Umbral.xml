@@ -113,9 +113,10 @@
 		</modExtensions>
 	</HediffDef>
 
-	<!-- The brain cannot be swapped, so the Umbral brain grows over it. -->
+	<!-- The brain cannot be swapped, so the Umbral brain grows over it. Priced like the other Umbral organs. -->
 	<HediffDef ParentName="BOR_ImplantUmbralHediffBase">
 		<defName>BOR_UmbralBrain</defName>
+		<priceOffset>5223</priceOffset>
 		<label>umbral brain</label>
 		<labelNoun>an Umbral brain</labelNoun>
 		<description>Black crystal lattice threaded through the brain. Thought runs faster and colder.</description>
@@ -136,9 +137,11 @@
 		</stages>
 	</HediffDef>
 
-	<!-- Phase B. Severity is the mode: 0.5 none, 1 camo, 2 utility, 3 combat. The armor visuals are locked apparel swapped per mode. -->
+	<!-- Phase B. Severity is the mode: 0.5 none, 1 camo, 2 utility, 3 combat. The armor visuals are locked apparel swapped per mode.
+	     priceOffset: Tenebral power armor's 85000 times 1.3, the step its combat armor takes over it. -->
 	<HediffDef>
 		<defName>BOR_UmbralExoskeleton</defName>
+		<priceOffset>110500</priceOffset>
 		<label>umbral exoskeleton</label>
 		<description>A shell of living crystal grown over the body. It can shift into camouflage, utility or combat form for a limited time, and rests in no form between them. It feeds the body, so the wearer never needs to eat. No other clothing fits over it, though a helmet can be worn until the exoskull grows.</description>
 		<hediffClass>HediffWithComps</hediffClass>
@@ -231,8 +234,10 @@
 		</comps>
 	</HediffDef>
 
+	<!-- priceOffset: the Tenebral power armor helmet's 45000 times 1.3, the same step as its armor. -->
 	<HediffDef>
 		<defName>BOR_UmbralExoskull</defName>
+		<priceOffset>58500</priceOffset>
 		<label>umbral exoskull</label>
 		<description>A crystal helm grown over the skull. It follows the form of the exoskeleton, and keeps the mind rested, so the wearer never needs to sleep.</description>
 		<hediffClass>HediffWithComps</hediffClass>
@@ -277,9 +282,11 @@
 		</comps>
 	</HediffDef>
 
-	<!-- Phase C. Shown as the pawn's weapon; the gizmo picks one of four forms. -->
+	<!-- Phase C. Shown as the pawn's weapon; the gizmo picks one of four forms.
+	     priceOffset: the tenebral assault rifle's 5984 times 1.25, the step the pod gun's damage takes over it (32 to 40). -->
 	<HediffDef>
 		<defName>BOR_UmbralUtilityPod</defName>
+		<priceOffset>7480</priceOffset>
 		<label>umbral utility pod</label>
 		<description>A crystal growth on the arm that takes the shape of a blade, a tool, a gun or a launcher. It needs no ammunition, and the hand it grows from holds nothing else. Changing shape takes a moment, and the hand is empty while the crystal reforms.</description>
 		<hediffClass>HediffWithComps</hediffClass>

@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using System.Text.RegularExpressions;
 using RimWorld;
 using Verse;
 
@@ -23,6 +24,61 @@ public partial class CompForge
 
     public int FreeSlotCount => slots.Count(s => s == null) - PendingAnalysis.Count;
 
+    // No forge replicates these, whatever its own exclusion list says.
+    private static readonly HashSet<string> NeverReplicableDefs = new()
+    {
+        "Apparel_PsychicShockLance",
+        "Apparel_PsychicInsanityLance",
+        "Apparel_ShardPsychicShockLance",
+        "Apparel_ShardPsychicInsanityLance",
+        "PsychicAnimalPulser",
+        "PsychicSoothePulser",
+        "ShardAnimalPulser",
+        "AIPersonaCore",
+    };
+
+    // Archotech body parts, psytrainers and techprints, by thing category.
+    private static readonly HashSet<string> NeverReplicableCategories = new()
+    {
+        "BodyPartsArchotech",
+        "NeurotrainersPsycast",
+        "Techprints",
+    };
+
+    // Anima seeds come from mods under many names (Seed_Anima, RG_AnimaSeed, Seed_MFAnima...); "Anima" but not "Animal".
+    private static readonly Regex AnimaSeed = new("anima(?!l)", RegexOptions.IgnoreCase);
+
+    private static bool IsNeverReplicable(ThingDef def)
+    {
+        if (NeverReplicableDefs.Contains(def.defName) || InCategory(def, NeverReplicableCategories.Contains))
+        {
+            return true;
+        }
+        // Persona weapons and techprints from any mod.
+        if (def.HasComp(typeof(CompBladelinkWeapon)) || def.HasComp(typeof(CompTechprint)))
+        {
+            return true;
+        }
+        return def.defName.IndexOf("seed", System.StringComparison.OrdinalIgnoreCase) >= 0 && AnimaSeed.IsMatch(def.defName);
+    }
+
+    // A thing category covers everything in it and in its subcategories (Neurotrainers covers psy- and skilltrainers).
+    private static bool InCategory(ThingDef def, System.Predicate<string> matches)
+    {
+        if (def.thingCategories == null)
+        {
+            return false;
+        }
+        foreach (ThingCategoryDef cat in def.thingCategories)
+        {
+            if (matches(cat.defName) || cat.Parents.Any(p => matches(p.defName)))
+            {
+                return true;
+            }
+        }
+        return false;
+    }
+
     public bool IsExcluded(ThingDef def)
     {
         if (def == null)
@@ -33,6 +89,10 @@ public partial class CompForge
         if (def.defName == "TechprofSubpersonaCore" && BorSettings.ReplicateTechprof)
         {
             return false;
+        }
+        if (IsNeverReplicable(def))
+        {
+            return true;
         }
         if (Props.excludeArchotech && def.techLevel >= TechLevel.Archotech)
         {
@@ -57,18 +117,7 @@ public partial class CompForge
                 }
             }
         }
-        // A thing category excludes everything in it and in its subcategories (Neurotrainers covers psy- and skilltrainers).
-        if (def.thingCategories != null)
-        {
-            foreach (ThingCategoryDef cat in def.thingCategories)
-            {
-                if (list.Contains(cat.defName) || cat.Parents.Any(p => list.Contains(p.defName)))
-                {
-                    return true;
-                }
-            }
-        }
-        return false;
+        return InCategory(def, list.Contains);
     }
 
     public bool CanAnalyze(Thing thing)

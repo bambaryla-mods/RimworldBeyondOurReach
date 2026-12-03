@@ -14,9 +14,11 @@
 			</li>
 		</stages>
 	</ThoughtDef>
+	<!-- priceOffset: it replaces three Quasar implants (7500 each), each scaled by its own stat step: cognitive suite 0.45 to 1.02 research, circadian module 0.45 to 0.68 rest, psychic module 0.567 to 0.765 negotiation. -->
 	<HediffDef ParentName="BOR_ImplantTenebralHediffBase">
 		<defaultLabelColor>(128, 0, 0)</defaultLabelColor>
 		<defName>OmnibrainTenebral</defName>
+		<priceOffset>38452</priceOffset>
 		<label>tenebral omnibrain</label>
 		<labelNoun>a tenebral omnibrain</labelNoun>
 		<description>An installed tenebral omnibrain implant.</description>
@@ -98,9 +100,11 @@
 		<jobString>Removing tenebral omnibrain.</jobString>
 		<removesHediff>OmnibrainTenebral</removesHediff>
 	</RecipeDef>
+	<!-- priceOffset: the Quasar nose suite's 7500 times its efficiency step, 1.125 to 1.7. -->
 	<HediffDef ParentName="BOR_ImplantTenebralHediffBase">
 		<defaultLabelColor>(128, 0, 0)</defaultLabelColor>
 		<defName>NoseSuiteTenebral</defName>
+		<priceOffset>11333</priceOffset>
 		<label>tenebral nose suite</label>
 		<labelNoun>a tenebral nose suite</labelNoun>
 		<description>An installed tenebral nose suite.</description>
@@ -167,9 +171,11 @@
 		<jobString>Removing tenebral nose suite.</jobString>
 		<removesHediff>NoseSuiteTenebral</removesHediff>
 	</RecipeDef>
+	<!-- priceOffset: the Quasar recovery suite's 7500 times its healing step, 2.628 to 4.25. -->
 	<HediffDef ParentName="BOR_ImplantTenebralHediffBase">
 		<defaultLabelColor>(128, 0, 0)</defaultLabelColor>
 		<defName>RecoverySuiteTenebral</defName>
+		<priceOffset>12129</priceOffset>
 		<label>tenebral recovery suite</label>
 		<labelNoun>a tenebral recovery suite</labelNoun>
 		<description>An installed tenebral recovery suite implant.</description>
@@ -230,9 +236,11 @@
 		<jobString>Removing tenebral recovery suite.</jobString>
 		<removesHediff>RecoverySuiteTenebral</removesHediff>
 	</RecipeDef>
+	<!-- priceOffset: the Quasar armor gland's 7500 times its sharp armor step, 1.07 to 2.34. -->
 	<HediffDef ParentName="BOR_ImplantTenebralHediffBase">
 		<defaultLabelColor>(128, 0, 0)</defaultLabelColor>
 		<defName>OmniArmorGlandTenebral</defName>
+		<priceOffset>16402</priceOffset>
 		<label>tenebral omni armor gland</label>
 		<labelNoun>a tenebral omni armor gland</labelNoun>
 		<description>An installed tenebral omni armor gland.</description>
