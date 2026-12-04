@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using HarmonyLib;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -163,6 +164,25 @@ public class Hediff_DarkCommune : HediffWithComps
         base.ExposeData();
         Scribe_Defs.Look(ref research, "communeResearch");
         Scribe_Values.Look(ref unlocked, "communeUnlocked");
+    }
+}
+
+// Immunity to the commune never builds faster than a normal human's: blood filtration is kidneys times liver,
+// so Umbral organs would otherwise finish it in an hour with no risk. Hunger, age and bad beds still slow it.
+[HarmonyPatch(typeof(ImmunityRecord), nameof(ImmunityRecord.ImmunityChangePerTick))]
+public static class ImmunityRecord_ImmunityChangePerTick_Commune_Patch
+{
+    public static void Postfix(ImmunityRecord __instance, Pawn pawn, bool sick, ref float __result)
+    {
+        if (!sick || __instance.hediffDef != BOR_UmbralDefOf.BOR_DarkArchotechCommune)
+        {
+            return;
+        }
+        float speed = pawn.GetStatValue(StatDefOf.ImmunityGainSpeed);
+        if (speed > 1f)
+        {
+            __result /= speed;
+        }
     }
 }
 

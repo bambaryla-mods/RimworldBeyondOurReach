@@ -31,7 +31,19 @@ public class ITab_NeutroScan : BorTab
     public ITab_NeutroScan()
     {
         labelKey = "BOR_TabNeutro";
-        size = new Vector2(RadarSize + Pad * 2f, Pad + LineHeight * 2f + Pad + RadarSize + Pad + ButtonHeight + Pad + TitleHeight);
+    }
+
+    // Sized on every open: the skin's title height and the hint's wrapped height are not known at construction.
+    protected override void UpdateSize()
+    {
+        size = new Vector2(RadarSize + Pad * 2f, Pad + LineHeight + HintHeight() + Pad + RadarSize + Pad + ButtonHeight + Pad + TitleHeight);
+        base.UpdateSize();
+    }
+
+    private static float HintHeight()
+    {
+        Text.Font = GameFont.Small;
+        return Mathf.Max(LineHeight, Text.CalcHeight("BOR_Neutro_Hint".Translate().Resolve(), RadarSize));
     }
 
     private CompNeutroCondenser? Comp => SelThing?.TryGetComp<CompNeutroCondenser>();
@@ -60,9 +72,10 @@ public class ITab_NeutroScan : BorTab
                 : "BOR_Neutro_NoDeposit".Translate().Resolve();
         Widgets.Label(new Rect(x, y, width, LineHeight), status);
         GUI.color = skin.TextDim;
-        Widgets.Label(new Rect(x, y + LineHeight, width, LineHeight), "BOR_Neutro_Hint".Translate().Resolve().Truncate(width));
+        float hintHeight = HintHeight();
+        Widgets.Label(new Rect(x, y + LineHeight, width, hintHeight), "BOR_Neutro_Hint".Translate().Resolve());
         GUI.color = Color.white;
-        y += LineHeight * 2f + Pad;
+        y += LineHeight + hintHeight + Pad;
 
         Rect radarRect = new(x + (width - RadarSize) / 2f, y, RadarSize, RadarSize);
         DrawRadar(comp, radarRect);

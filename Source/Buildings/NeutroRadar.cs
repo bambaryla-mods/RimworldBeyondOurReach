@@ -43,8 +43,9 @@ public sealed class NeutroRadar
     private const float MaxRing = 0.25f;
     private const float PoorSkillFactor = 0.12f;
 
-    // The ring's centre wanders while it shrinks, turning a little at random.
-    private const float DriftSpeed = 0.06f;
+    // The ring's centre wanders while it shrinks, turning a little at random: about an eighth of the radar's radius over
+    // one shrink, enough to see it move.
+    private const float DriftSpeed = 0.10f;
     private const float DriftTurnPerSecond = 2f;
     private const float DriftLimit = 0.95f;
 
