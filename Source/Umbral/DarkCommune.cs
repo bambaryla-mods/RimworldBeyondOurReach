@@ -167,6 +167,14 @@ public class Hediff_DarkCommune : HediffWithComps
     }
 }
 
+// Tending helps only up to 100% quality. Kwazaari and dark medicine tend at up to 292% and 439%, which would cancel
+// the illness's growth or shrink it to nothing, and a commune that fades before immunity counts as cured.
+public class HediffComp_CommuneTend : HediffComp_TendDuration
+{
+    public override float SeverityChangePerDay() =>
+        IsTended ? TProps.severityPerDayTended * Mathf.Min(tendQuality, 1f) : 0f;
+}
+
 // Immunity to the commune never builds faster than a normal human's: blood filtration is kidneys times liver,
 // so Umbral organs would otherwise finish it in an hour with no risk. Hunger, age and bad beds still slow it.
 [HarmonyPatch(typeof(ImmunityRecord), nameof(ImmunityRecord.ImmunityChangePerTick))]

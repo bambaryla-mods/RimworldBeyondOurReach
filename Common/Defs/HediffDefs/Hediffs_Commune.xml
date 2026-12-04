@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
 	<!-- A very fast, very deadly flu. Building full immunity unlocks the research; see Hediff_DarkCommune.
-	     Immunity gain is capped at a normal human's rate in code, so the odds are the same for every Umbral:
-	     about 73% death untended, 46% at 60% tend quality, 27% at perfect tending. -->
+	     Immunity gain is capped at a normal human's rate and tend quality at 100% in code, so the odds are the same
+	     for every Umbral and every medicine: about 91% death untended, 72% at 60% tend quality, 56% at 100% or more. -->
 	<HediffDef>
 		<defName>BOR_DarkArchotechCommune</defName>
 		<hediffClass>BeyondOurReach.Hediff_DarkCommune</hediffClass>
@@ -17,11 +17,13 @@
 		<tendable>true</tendable>
 		<comps>
 			<li Class="HediffCompProperties_TendDuration">
+				<!-- Counts tend quality only up to 100%, so high-tier medicine cannot outpace the illness. -->
+				<compClass>BeyondOurReach.HediffComp_CommuneTend</compClass>
 				<baseTendDurationHours>12</baseTendDurationHours>
 				<severityPerDayTended>-0.3</severityPerDayTended>
 			</li>
 			<li Class="HediffCompProperties_Immunizable">
-				<severityPerDayNotImmune>1.1</severityPerDayNotImmune>
+				<severityPerDayNotImmune>1.3</severityPerDayNotImmune>
 				<severityPerDayNotImmuneRandomFactor>0.7~1.3</severityPerDayNotImmuneRandomFactor>
 				<immunityPerDaySick>1</immunityPerDaySick>
 				<severityPerDayImmune>-2</severityPerDayImmune>

@@ -34,7 +34,7 @@ A pact is a quest with a terrible price and seven days to pay it. Pay, and the r
 
 Umbral research is studied at the umbral spire. Its last project, the unlimited research gate, needs the whole umbral tree and opens the three unlimited projects, which an Umbral has to commune for at the spire.
 
-A commune is dangerous. Lightning strikes the chosen Umbral, who falls ill with the dark archotech commune for about a day. Umbral organs don't shorten it. Only tending improves the odds, and most Umbrals left untended die. The project is gained whether the Umbral builds immunity or dies of it, but anything that cures the illness early cancels the commune.
+A commune is dangerous. Lightning strikes the chosen Umbral, who falls ill with the dark archotech commune for about a day. Umbral organs don't shorten it, and the best medicine helps no more than ordinary medicine used well. Nearly every Umbral left untended dies, and about half die even with the best care. The project is gained whether the Umbral builds immunity or dies of it, but anything that cures the illness early cancels the commune.
 
 ## All research projects
 
