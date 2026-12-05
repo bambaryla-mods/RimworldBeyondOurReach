@@ -152,6 +152,10 @@ public partial class Building_TenebralPod : Building_TenebralCasket
         }
         if (forMode == TenebralPodMode.Transformation)
         {
+            if (Umbral.IsUmbral(pawn))
+            {
+                return "BOR_UmbralPodAlreadyUmbral".Translate();
+            }
             if (!Crystallization.ReadyForPod(pawn))
             {
                 return "BOR_UmbralPodNotCrystallized".Translate(Crystallization.Fraction(pawn).ToStringPercent("0.0"),

@@ -1,3 +1,4 @@
+using System.Reflection;
 using HarmonyLib;
 using RimWorld;
 using Verse;
@@ -176,6 +177,27 @@ public static class UmbralPatches
             {
                 __result = false;
             }
+        }
+    }
+}
+
+// Combat Extended: a loadout that drops undefined items counts any primary missing from it as excess, so the pawn would
+// drop its utility pod form and the pod grow it back, forever. The pod's forms are part of the body, never excess.
+[HarmonyPatch]
+public static class CE_GetExcessEquipment_UtilityPod_Patch
+{
+    private static MethodBase? target;
+
+    public static bool Prepare() => (target ??= AccessTools.Method("CombatExtended.Utility_HoldTracker:GetExcessEquipment")) != null;
+
+    public static MethodBase TargetMethod() => target!;
+
+    public static void Postfix(ref ThingWithComps? dropEquipment, ref bool __result)
+    {
+        if (__result && dropEquipment != null && Umbral.IsUtilityWeapon(dropEquipment.def))
+        {
+            dropEquipment = null;
+            __result = false;
         }
     }
 }

@@ -102,16 +102,20 @@ public static class TenebralPodPawnCard
         }
         y += BarHeight + Gap;
 
-        // Crystallization: transformation needs at least the pod's threshold.
-        float crystal = Crystallization.Fraction(pawn);
-        float needed = TenebralPsychosis.BreakSettings.podThreshold;
-        if (!measure)
+        // Crystallization: transformation needs at least the pod's threshold. An Umbral is past it: the crystal became
+        // its brain, so there is nothing to show.
+        if (!Umbral.IsUmbral(pawn))
         {
-            skin.Bar(new Rect(x, y, width, BarHeight), crystal,
-                "BOR_PodCard_Crystallization".Translate(crystal.ToStringPercent("0.0"), needed.ToStringPercent()),
-                Crystallization.ReadyForPod(pawn) ? BorTone.Good : BorTone.Neutral);
+            float crystal = Crystallization.Fraction(pawn);
+            float needed = TenebralPsychosis.BreakSettings.podThreshold;
+            if (!measure)
+            {
+                skin.Bar(new Rect(x, y, width, BarHeight), crystal,
+                    "BOR_PodCard_Crystallization".Translate(crystal.ToStringPercent("0.0"), needed.ToStringPercent()),
+                    Crystallization.ReadyForPod(pawn) ? BorTone.Good : BorTone.Neutral);
+            }
+            y += BarHeight + Gap;
         }
-        y += BarHeight + Gap;
 
         Hediff? psychosis = pawn.health.hediffSet.GetFirstHediffOfDef(BOR_TenebralDefOf.BOR_TenebralPsychosis);
         if (psychosis != null)

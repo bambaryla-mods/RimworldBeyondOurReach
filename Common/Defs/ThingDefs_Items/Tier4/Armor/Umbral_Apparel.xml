@@ -44,11 +44,12 @@
 			<canBeGeneratedToSatisfyToxicEnvironmentResistance>false</canBeGeneratedToSatisfyToxicEnvironmentResistance>
 			<useDeflectMetalEffect>true</useDeflectMetalEffect>
 		</apparel>
-		<!-- Combat Extended carry capacity: 30% under the Tenebral backpack (bulk 183) and Tenebral power armor (weight 80).
-		     Utility doubles it. Ignored without CE. -->
+		<!-- Combat Extended carry capacity. The exoskeleton leaves no room for a backpack, so it carries what the full
+		     Tenebral kit does, times the exo gear step 1.3: bulk (backpack 183 + power armor 10) x 1.3 = 251, weight
+		     power armor 80 x 1.3 = 104. Utility doubles it. Ignored without CE. -->
 		<equippedStatOffsets>
-			<CarryBulk MayRequire="CETeam.CombatExtended">128</CarryBulk>
-			<CarryWeight MayRequire="CETeam.CombatExtended">56</CarryWeight>
+			<CarryBulk MayRequire="CETeam.CombatExtended">251</CarryBulk>
+			<CarryWeight MayRequire="CETeam.CombatExtended">104</CarryWeight>
 		</equippedStatOffsets>
 		<modExtensions>
 			<li Class="BeyondOurReach.DefModExtension_DarkThing" />
@@ -71,8 +72,8 @@
 		<defName>BOR_UmbralExoskeleton_Utility</defName>
 		<label>umbral exoskeleton (utility)</label>
 		<equippedStatOffsets Inherit="False">
-			<CarryBulk MayRequire="CETeam.CombatExtended">256</CarryBulk>
-			<CarryWeight MayRequire="CETeam.CombatExtended">112</CarryWeight>
+			<CarryBulk MayRequire="CETeam.CombatExtended">502</CarryBulk>
+			<CarryWeight MayRequire="CETeam.CombatExtended">208</CarryWeight>
 		</equippedStatOffsets>
 		<graphicData>
 			<texPath>BOR/Things/Pawn/Humanlike/Apparel/umbralutility/UmbralUtility_icon</texPath>
