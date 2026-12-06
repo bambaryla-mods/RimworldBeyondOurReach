@@ -136,6 +136,14 @@ The sleeper loses a random body part. It might be a toe. It might be the heart.<
   <BOR_ExoCharge>charge {0} / {1}</BOR_ExoCharge>
   <BOR_ExoChargeEmpty>{0}'s exoskeleton has run out of charge and is recovering.</BOR_ExoChargeEmpty>
   <BOR_ExoModeDesc>Change the exoskeleton's form. Every form draws on one shared charge of 12 hours. It drains in any form and refills while there is no form, so switch back to no form to recharge. A form needs at least half an hour of charge to start. Switching takes a few seconds: the old form sheds, then the new one grows on, and the exoskeleton is in no form meanwhile. If the charge runs out the exoskeleton drops to no form and has to recover for 2 hours before it refills or can be used again. Starting a bill at a workbench switches it to utility form when there is charge for it.\n\nCamo: light armor, unseen, but unable to handle anything.\nUtility: light armor, works much faster.\nCombat: very heavy armor, works much slower.\nNo form: light armor, no bonuses.</BOR_ExoModeDesc>
+  <BOR_ExoModeDescAlternative>Change the exoskeleton's form. Every form draws on one shared charge of 12 hours. Camo uses it at the normal rate; utility and combat use it three times as fast, so a full charge lasts them 4 hours. Utility form stops at the reserve set on the reserve bar, keeping that much for combat and camo. It refills while there is no form, so switch back to no form to recharge. A form needs at least half an hour of charge to start. Switching takes a few seconds: the old form sheds, then the new one grows on, and the exoskeleton is in no form meanwhile. If the charge runs out the exoskeleton drops to no form and has to recover for 2 hours before it refills or can be used again. Starting a bill at a workbench switches it to utility form when there is charge for it.\n\nCamo: armor of Tenebral power armor, unseen, but unable to handle anything.\nUtility: armor of Tenebral power armor, works much faster.\nCombat: far heavier armor, the utility pod hits harder, works much slower.\nNo form: armor of Tenebral power armor, no bonuses.</BOR_ExoModeDescAlternative>
+  <BOR_ExoReserve>Combat reserve</BOR_ExoReserve>
+  <BOR_ExoReserveTip>Charge: {0} of {1}.
+Reserve: {2}.
+
+Utility form never draws the charge below the reserve: it ends when the charge falls to it, and starts only with half an hour above it. Combat and camo can use all of it. Drag the bar to set the reserve.</BOR_ExoReserveTip>
+  <BOR_ExoReserveReached>{0}'s exoskeleton left utility form to keep its combat reserve.</BOR_ExoReserveReached>
+  <BOR_UmbralAlternativeStat>Alternative Umbral balance</BOR_UmbralAlternativeStat>
   <BOR_ExoMode_Camo>camo</BOR_ExoMode_Camo>
   <BOR_ExoMode_Utility>utility</BOR_ExoMode_Utility>
   <BOR_ExoMode_Combat>combat</BOR_ExoMode_Combat>

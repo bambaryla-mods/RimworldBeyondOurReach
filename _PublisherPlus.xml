@@ -37,5 +37,17 @@
     <exclude>Mods\ChemfuelPoweredDeepdrill\Source</exclude>
     <exclude>Mods\MedicineCare\Source</exclude>
     <exclude>Mods\MeleeAnimation\Source</exclude>
+    <!-- Raw textures and sounds: baked into the Assets.zip next to each folder, which ships instead -->
+    <exclude>Textures</exclude>
+    <exclude>Sounds</exclude>
+    <exclude>Mods\AdaptiveStorageFramework\Textures</exclude>
+    <exclude>Mods\AllBambaArmors\Textures</exclude>
+    <exclude>Mods\BionicIcons\Textures</exclude>
+    <exclude>Mods\Biotech\Textures</exclude>
+    <exclude>Mods\CE\Textures</exclude>
+    <exclude>Mods\eml\Textures</exclude>
+    <exclude>Mods\Ideology\Textures</exclude>
+    <exclude>Mods\MuzzleFlash\Textures</exclude>
+    <exclude>Mods\Royalty\Textures</exclude>
   </Excluded>
 </Configuration>

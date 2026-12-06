@@ -73,11 +73,11 @@ Tenebrite-made items SHALL affect Umbral pawns the same way as in `tenebral-rewo
 The Umbral exoskeleton SHALL be a special armor type. An exoskeleton-equipped pawn SHALL have a gizmo that switches between four modes. A new exoskeleton starts in no mode:
 
 - **NO MODE:** light armor (+0.8 sharp, +0.4 blunt, +0.6 heat; under CE 45 sharp / 100 blunt on the body and 35 / 80 on the exoskull) and no bonuses. Camo and utility have the same light armor.
-- **CAMO:** the pawn is invisible but cannot interact with anything (phaseshift). It lasts 2 hours.
-- **UTILITY:** light armor, and all work-related stats are improved. It lasts 24 hours.
-- **COMBAT:** very high armor, including the exoskull, and all work-related stats are reduced significantly. It lasts 12 hours.
+- **CAMO:** the pawn is invisible but cannot interact with anything (phaseshift).
+- **UTILITY:** light armor, and all work-related stats are improved.
+- **COMBAT:** very high armor, including the exoskull, and all work-related stats are reduced significantly.
 
-When a mode's time runs out, the exoskeleton SHALL revert to no mode.
+Every form SHALL draw on one shared charge of 12 hours (`maxHours`), which drains in any form and refills hour for hour in no form. A form SHALL only start with at least half an hour of charge (`minChargeHours`). When the charge runs dry, the exoskeleton SHALL revert to no mode and stay locked, neither starting a form nor recharging, for 2 hours (`recoveryHours`). Umbrals the player does not control follow the same charge: they take combat form when an enemy comes near and drop back to no form once things are calm.
 
 Switching mode SHALL change both the armor visual and the helmet visual. The pawn SHALL look as if it wears armor and a helmet in every mode, even though it has no real apparel.
 
@@ -86,6 +86,17 @@ The exoskeleton SHALL prevent the pawn from equipping any apparel and SHALL null
 The exoskeleton SHALL remove the food need and the exoskull SHALL remove the rest need.
 
 When a player pawn starts a bill, the exoskeleton SHALL switch to utility form if it can start a form (once per bill job, so a form picked mid-bill stays).
+
+### Requirement: Alternative Umbral balance
+A mod setting, **Alternative balance for Umbral** (`BOR_UmbralAlternativeBalance`, default off), SHALL change the exoskeleton for Umbrals of every faction, at once and without a restart:
+
+- No form, camo and utility SHALL have the armor of legendary Tenebral power armor (6.08 sharp / 2.7 blunt / 3.24 heat; under CE 187 / 420 on the body and 149 / 336 on the exoskull, 3.15 heat).
+- Combat SHALL have that armor times 1.8, the step power armor takes from Tier 2 to Tier 3 (10.94 / 4.86 / 5.83; under CE 337 / 756 body, 268 / 605 / 5.2 exoskull, 5.67 heat).
+- In combat form, every hit of a utility pod form SHALL deal 1.22 times its damage: the pod takes the full rifle step into Tier 3 (x1.52) over the tenebral rifle instead of x1.25.
+- Utility and combat SHALL drain the 12-hour charge three times as fast, so a full charge lasts 4 hours; camo SHALL drain it at the normal rate. The charge readout SHALL show the time left in the current form.
+- Each player exoskeleton SHALL get a combat reserve slider (dragged like the psycast heat limit, half-hour steps, default 0). Utility form SHALL NOT start, by the player or a bill, unless the charge is at least the reserve plus the half hour a form needs, and SHALL drop to no form, without the recovery lock, when the charge falls to the reserve. Combat and camo SHALL ignore the reserve. The readout in utility form SHALL count down to the reserve.
+
+The alternative forms are hediff stages at severity 4 (none), 5 (camo), 6 (utility) and 7 (combat), after the normal ones. Under CE, where armor sits on the form apparel, a stat part swaps in the apparel's `DefModExtension_UmbralAlternative` values while the setting is on.
 
 ### Requirement: Utility pod weapon modes
 The Umbral utility pod SHALL provide a gizmo that switches the pawn's displayed weapon between four types:
@@ -112,7 +123,7 @@ Implemented in `Umbral.cs`. Tunables live on `BOR_UmbralTransformation` and the 
 
 - Phases A, B and C share one transformation hediff. Its comp carries `stepsLeft`, the steps of the pact's group still to come; an illness saved before pacts loads with 0 and grants one step. `partsPerPact` (4) on `BOR_UmbralTransformation` sets the phase A group size.
 - Without Biotech, the `BOR_Umbral` hediff stands in for the xenotype and its genes.
-- Utility mode adds 250% global work speed, 960% mining, construction and plant work, 150% research and tending, 2250% cooking and 180% bionic crafting. These are the Tier 3 implant and Tier 4 Adreamoline numbers times 1.5. Selecting a mode restarts its timer, with no cooldown. No mode has placeholder art, using the utility textures.
+- Utility mode adds 250% global work speed, 960% mining, construction and plant work, 150% research and tending, 2250% cooking and 180% bionic crafting. These are the Tier 3 implant and Tier 4 Adreamoline numbers times 1.5. No mode has placeholder art, using the utility textures.
 - The exoskeleton, exoskull and utility pod are hediffs. Their visuals are locked, destroy-on-drop apparel and weapons, swapped for each mode. The exoskull follows the exoskeleton's mode.
 - Camo: invisible, Manipulation capped at 0. Utility: no armor, work speed x1.5 (mining, construction and plants x1.3). Combat: +2.5 sharp, +1.2 blunt and +1.8 heat armor, work speed x0.4.
 - Utility pod forms: blade, tool (work-speed bonuses), gun (Tier 3 rifle bullet), launcher (explosive).

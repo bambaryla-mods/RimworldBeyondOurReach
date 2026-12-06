@@ -12,15 +12,21 @@ Each tier has its own research projects. Solar and Kwazaari research are studied
 
 {{ banner("artifacts", "") }}
 
-Some projects can't be finished by study alone. Kwazaari and Tenebral research needs artifacts, which a colonist analyzes at the research bench of the tier before: Kwazaari artifacts at the solar fluid simulation array, Tenebral ones at the sigma-class sagittary autoscope.
+Some projects can't be finished by study alone. Kwazaari and Tenebral research needs artifacts, which a colonist analyzes at the research bench of the tier before: the data drive at the solar fluid simulation array, the dilute tenebrite shard and the tenebrite motor at the sigma-class sagittary autoscope.
 
-{{ things("BOR_DataDrive", "BOR_CircuitBoard", "BOR_DiluteTenebriteShard", "BOR_TenebriteMotor", "BOR_TenebriteAmplifier") }}
+{{ things("BOR_DataDrive", "BOR_DiluteTenebriteShard", "BOR_TenebriteMotor") }}
+
+The research an artifact opens also lets you craft the parts for the next research bench, at a steep price: circuit boards for the autoscope at the sunsteel shaper, and tenebrite amplifiers for the dark mirror at the Kwazifab. They go into the bench and can't be analyzed.
+
+{{ things("BOR_CircuitBoard", "BOR_TenebriteAmplifier") }}
 
 ## Strange signals
 
 Once you have a powered solar fluid simulation array, it starts picking up strange signals. Send a colonist to investigate one and it may lead to a Kwazaari shuttle with a data drive for sale, the artifact that opens Kwazaari research. The signals stop once you've analyzed a data drive.
 
 Not every signal ends well, and how a conversation ends can have consequences later.
+
+The sigma-class sagittary autoscope picks up signals of its own, a strange signal and peculiar broadcasts, and they lead to the Tenebral artifacts. Whoever answers them doesn't come to trade. Each one goes quiet once you've analyzed what it leads to.
 
 {{ screenshot("strange-signal", "Investigating a strange signal") }}
 

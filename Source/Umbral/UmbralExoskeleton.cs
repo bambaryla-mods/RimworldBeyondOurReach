@@ -28,6 +28,10 @@ public class HediffCompProperties_UmbralModeApparel : HediffCompProperties
     public float maxHours = 4f;
     public float rechargeRate = 1f;
 
+    // Under the alternative Umbral balance (mod setting): how long a full pool lasts in each form, by (int)ExoskeletonMode.
+    // A form left out, or 0, drains a full pool in maxHours.
+    public List<float> alternativeFormHours = new();
+
     // When the pool runs dry the exoskeleton drops to no mode and cannot be used, nor recharge, for this long.
     public float recoveryHours = 2f;
 
@@ -59,6 +63,12 @@ public class HediffComp_UmbralModeApparel : HediffComp
     // Severity of the exoskeleton hediff per mode; its stages carry the mode's stats.
     private static readonly float[] ModeSeverity = { 1f, 2f, 3f, 0.5f };
 
+    // The same forms under the alternative Umbral balance, whose stages follow the normal ones.
+    private static readonly float[] AlternativeModeSeverity = { 5f, 6f, 7f, 4f };
+
+    private static float SeverityFor(ExoskeletonMode mode) =>
+        (BorSettings.UmbralAlternativeBalance ? AlternativeModeSeverity : ModeSeverity)[(int)mode];
+
     private ExoskeletonMode mode = ExoskeletonMode.None;
 
     // Mode time left, in ticks; negative until first read, which means full.
@@ -82,6 +92,11 @@ public class HediffComp_UmbralModeApparel : HediffComp
     // The bill job that last switched the form to utility.
     private int lastBillJobId = -1;
 
+    // Under the alternative Umbral balance: the share of the pool utility form leaves alone, kept for combat and camo.
+    private float utilityReserve;
+
+    private Gizmo_ExoReserve? reserveGizmo;
+
     public HediffCompProperties_UmbralModeApparel Props => (HediffCompProperties_UmbralModeApparel)props;
 
     private float MaxCharge => Props.maxHours * GenDate.TicksPerHour;
@@ -90,10 +105,25 @@ public class HediffComp_UmbralModeApparel : HediffComp
 
     public float ChargeTicks => Charge;
 
+    public float MaxChargeTicks => MaxCharge;
+
     private float MinCharge => Props.minChargeHours * GenDate.TicksPerHour;
 
-    // Whether a form can be picked now: not recovering, not mid-switch, and enough charge to be worth it.
-    public bool CanStartForm => !ModeLocked && !switching && Charge >= MinCharge;
+    // The reserve as a share of the pool, set by the slider; it only counts under the alternative balance.
+    public float UtilityReserve
+    {
+        get => utilityReserve;
+        set => utilityReserve = Mathf.Clamp01(value);
+    }
+
+    // Charge a form may not draw below: the reserve for utility, nothing for the others.
+    public float ReserveTicks(ExoskeletonMode form) =>
+        form == ExoskeletonMode.Utility && BorSettings.UmbralAlternativeBalance ? utilityReserve * MaxCharge : 0f;
+
+    // Whether a form can be picked now: not recovering, not mid-switch, and enough charge above its reserve to be worth it.
+    public bool CanStart(ExoskeletonMode form) => !ModeLocked && !switching && Charge >= ReserveTicks(form) + MinCharge;
+
+    public bool CanStartForm => CanStart(ExoskeletonMode.Combat);
 
     public ExoskeletonMode Mode => Props.ownsMode ? mode : OwnerMode(Pawn);
 
@@ -191,7 +221,7 @@ public class HediffComp_UmbralModeApparel : HediffComp
             return;
         }
         lastBillJobId = job.loadID;
-        if (mode != ExoskeletonMode.Utility && CanStartForm)
+        if (mode != ExoskeletonMode.Utility && CanStart(ExoskeletonMode.Utility))
         {
             RequestMode(ExoskeletonMode.Utility);
         }
@@ -244,16 +274,42 @@ public class HediffComp_UmbralModeApparel : HediffComp
         return false;
     }
 
+    // How fast a form drains the pool: 1 empties a full pool in maxHours.
+    private float DrainRate(ExoskeletonMode form)
+    {
+        int i = (int)form;
+        if (!BorSettings.UmbralAlternativeBalance || i >= Props.alternativeFormHours.Count || Props.alternativeFormHours[i] <= 0f)
+        {
+            return 1f;
+        }
+        return Props.maxHours / Props.alternativeFormHours[i];
+    }
+
     // Runs every CheckInterval ticks: any mode drains the pool, no mode refills it unless the exoskeleton is recovering.
     private void TickCharge()
     {
+        // The balance setting can change mid-game; the stage follows it here.
+        float severity = SeverityFor(mode);
+        if (parent.Severity != severity)
+        {
+            parent.Severity = severity;
+        }
         if (mode != ExoskeletonMode.None)
         {
-            charge = Charge - CheckInterval;
+            charge = Charge - CheckInterval * DrainRate(mode);
             if (charge <= 0f)
             {
                 charge = 0f;
                 EndMode();
+            }
+            else if (mode == ExoskeletonMode.Utility && charge <= ReserveTicks(mode))
+            {
+                // Down to the reserve: back to no form to recharge, with no recovery, as the pool is not spent.
+                RequestMode(ExoskeletonMode.None);
+                if (Pawn.Faction == Faction.OfPlayer)
+                {
+                    Messages.Message("BOR_ExoReserveReached".Translate(Pawn.LabelShortCap), Pawn, MessageTypeDefOf.SilentInput, historical: false);
+                }
             }
         }
         else if (!ModeLocked)
@@ -427,7 +483,7 @@ public class HediffComp_UmbralModeApparel : HediffComp
         switchFrom = -1;
         switchTo = -1;
         mode = newMode;
-        parent.Severity = ModeSeverity[(int)newMode];
+        parent.Severity = SeverityFor(newMode);
         Pawn pawn = Pawn;
         bool camo = newMode == ExoskeletonMode.Camo;
         bool hasCamo = pawn.health.hediffSet.HasHediff(BOR_UmbralDefOf.BOR_UmbralCamo);
@@ -454,7 +510,8 @@ public class HediffComp_UmbralModeApparel : HediffComp
         Command_Action cmd = new()
         {
             defaultLabel = "",
-            defaultDesc = "BOR_ExoMode".Translate(ModeLabel + TimeLeftSuffix) + "\n\n" + "BOR_ExoModeDesc".Translate(),
+            defaultDesc = "BOR_ExoMode".Translate(ModeLabel + TimeLeftSuffix) + "\n\n"
+                + (BorSettings.UmbralAlternativeBalance ? "BOR_ExoModeDescAlternative" : "BOR_ExoModeDesc").Translate(),
             icon = mode switch
             {
                 ExoskeletonMode.Camo => BorIcons.BodysuitCamo,
@@ -473,9 +530,9 @@ public class HediffComp_UmbralModeApparel : HediffComp
                         continue;
                     }
                     string label = ("BOR_ExoMode_" + chosen).Translate();
-                    if (chosen != ExoskeletonMode.None && !CanStartForm)
+                    if (chosen != ExoskeletonMode.None && !CanStart(chosen))
                     {
-                        options.Add(new FloatMenuOption(label + " (" + "BOR_ExoNeedsCharge".Translate(((int)MinCharge).ToStringTicksToPeriod()) + ")", null));
+                        options.Add(new FloatMenuOption(label + " (" + "BOR_ExoNeedsCharge".Translate(((int)(ReserveTicks(chosen) + MinCharge)).ToStringTicksToPeriod()) + ")", null));
                         continue;
                     }
                     options.Add(new FloatMenuOption(label, () => RequestMode(chosen)));
@@ -492,14 +549,33 @@ public class HediffComp_UmbralModeApparel : HediffComp
             cmd.Disable(ModeLabel);
         }
         yield return cmd;
+        if (BorSettings.UmbralAlternativeBalance)
+        {
+            yield return reserveGizmo ??= new Gizmo_ExoReserve(this);
+        }
     }
 
     private string ModeLabel => switching && switchTo >= 0
         ? "BOR_ExoForming".Translate(("BOR_ExoMode_" + (ExoskeletonMode)switchTo).Translate()).Resolve()
         : ("BOR_ExoMode_" + Mode).Translate().Resolve();
 
-    private string TimeLeftSuffix =>
-        Props.ownsMode ? ", " + "BOR_ExoCharge".Translate(((int)Charge).ToStringTicksToPeriod(), ((int)MaxCharge).ToStringTicksToPeriod()) : "";
+    // Time left in the form worn or being grown on, at its own drain and down to its reserve; out of form, the pool at
+    // the normal rate.
+    private string TimeLeftSuffix
+    {
+        get
+        {
+            if (!Props.ownsMode)
+            {
+                return "";
+            }
+            ExoskeletonMode form = switching && switchTo >= 0 ? (ExoskeletonMode)switchTo : mode;
+            float rate = DrainRate(form);
+            float reserve = ReserveTicks(form);
+            return ", " + "BOR_ExoCharge".Translate(((int)(Mathf.Max(0f, Charge - reserve) / rate)).ToStringTicksToPeriod(),
+                ((int)((MaxCharge - reserve) / rate)).ToStringTicksToPeriod());
+        }
+    }
 
     public override string CompLabelInBracketsExtra => (Props.ownsMode ? ModeLabel : ("BOR_ExoMode_" + Mode).Translate().Resolve()) + TimeLeftSuffix;
 
@@ -518,7 +594,66 @@ public class HediffComp_UmbralModeApparel : HediffComp
         Scribe_Values.Look(ref switchEndTick, "exoSwitchEnd");
         Scribe_Values.Look(ref aiLastThreatTick, "exoAiLastThreat", -999999);
         Scribe_Values.Look(ref lastBillJobId, "exoLastBillJob", -1);
+        Scribe_Values.Look(ref utilityReserve, "exoUtilityReserve");
     }
+}
+
+// The exoskeleton's charge against the reserve utility form leaves for combat, dragged like the psycast heat limit.
+// Only shown under the alternative Umbral balance.
+public class Gizmo_ExoReserve : Gizmo_Slider
+{
+    private static readonly Color Bar = new(0.45f, 0.2f, 0.6f);
+    private static readonly Color BarHighlight = new(0.6f, 0.35f, 0.75f);
+
+    private static bool draggingBar;
+
+    private readonly HediffComp_UmbralModeApparel exo;
+
+    public Gizmo_ExoReserve(HediffComp_UmbralModeApparel exo)
+    {
+        this.exo = exo;
+    }
+
+    protected override Color BarColor => Bar;
+
+    protected override Color BarHighlightColor => BarHighlight;
+
+    protected override bool IsDraggable => true;
+
+    // Steps of half an hour of the pool.
+    protected override int Increments => Mathf.Max(1, Mathf.RoundToInt(exo.MaxChargeTicks / (GenDate.TicksPerHour / 2f)));
+
+    protected override float ValuePercent => Mathf.Clamp01(exo.ChargeTicks / exo.MaxChargeTicks);
+
+    protected override float Target
+    {
+        get => exo.UtilityReserve;
+        set => exo.UtilityReserve = value;
+    }
+
+    protected override bool DraggingBar
+    {
+        get => draggingBar;
+        set => draggingBar = value;
+    }
+
+    private static string Hours(float ticks) => (ticks / GenDate.TicksPerHour).ToString("0.#") + "h";
+
+    private float ReserveTicks => exo.UtilityReserve * exo.MaxChargeTicks;
+
+    protected override string BarLabel => Hours(exo.ChargeTicks) + " / " + Hours(ReserveTicks);
+
+    protected override string Title
+    {
+        get
+        {
+            string title = "BOR_ExoReserve".Translate();
+            return Find.Selector.NumSelected > 1 ? $"{title} ({exo.Pawn.LabelShort})" : title;
+        }
+    }
+
+    protected override string GetTooltip() =>
+        "BOR_ExoReserveTip".Translate(Hours(exo.ChargeTicks), Hours(exo.MaxChargeTicks), Hours(ReserveTicks));
 }
 
 // The utility pod renders as a weapon: one ammo-free weapon per mode, re-equipped whenever it goes missing.
@@ -532,6 +667,10 @@ public class HediffCompProperties_UmbralUtilityPod : HediffCompProperties
     // A form change empties the hand while the pod morphs from the old shape into the new one, over this many seconds
     // (game time at 1x). Matches the exoskeleton's shed and grow.
     public float morphSeconds = 2.5f;
+
+    // Under the alternative Umbral balance (mod setting): every pod form's damage is multiplied by this while the
+    // exoskeleton is in combat form.
+    public float alternativeCombatDamageFactor = 1f;
 
     public HediffCompProperties_UmbralUtilityPod()
     {
@@ -700,6 +839,18 @@ public class HediffComp_UmbralUtilityPod : HediffComp
         morphing = true;
         EnsureWeapon();
         UtilityPodMorphs.Add(this);
+    }
+
+    // The factor on a hit by this pawn with this weapon: the alternative combat-form bonus for a pod form, else 1.
+    public static float DamageFactor(Pawn pawn, ThingDef weapon)
+    {
+        HediffComp_UmbralUtilityPod? pod = pawn.health?.hediffSet.GetFirstHediffOfDef(BOR_UmbralDefOf.BOR_UmbralUtilityPod)?.TryGetComp<HediffComp_UmbralUtilityPod>();
+        if (pod == null || !pod.Props.weapons.Contains(weapon) || !BorSettings.UmbralAlternativeBalance)
+        {
+            return 1f;
+        }
+        HediffComp_UmbralModeApparel? exo = pawn.health!.hediffSet.GetFirstHediffOfDef(BOR_UmbralDefOf.BOR_UmbralExoskeleton)?.TryGetComp<HediffComp_UmbralModeApparel>();
+        return exo?.Mode == ExoskeletonMode.Combat ? pod.Props.alternativeCombatDamageFactor : 1f;
     }
 
     public float LauncherRange => Props.weapons.Count <= Launcher ? 0f : Props.weapons[Launcher].Verbs.FirstOrDefault()?.range ?? 0f;

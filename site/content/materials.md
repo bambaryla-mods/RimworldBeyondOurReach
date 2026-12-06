@@ -34,9 +34,11 @@ Neutronium is the explosive in BOR's shells and special Combat Extended ammo, a 
 
 ## Forges
 
-Forges copy items. A colonist feeds an item to the forge to analyze, which destroys it and teaches the forge a schematic. From then on the forge can make that item over and over from neutronium, without any of the usual ingredients. A healer mech serum, for example, needs nothing but neutronium.
+Forges copy items. A colonist feeds an item to the forge to analyze, which destroys it. If the analysis works, the forge learns a schematic. A colonist's chance is their intellectual skill out of 25, and better forges add to it; a failed analysis loses the item for nothing. From then on the forge can make that item over and over from neutronium, without any of the usual ingredients. A healer mech serum, for example, needs nothing but neutronium.
 
-Each schematic can run a set number of times, keep a stock topped up to a target, or run forever. Overdrive multiplies the output, at the cost of more power and wear.
+Copies come out at normal quality, whatever the quality of the item you analyzed. Some things can't be copied at all: persona weapons, techprints, archotech body parts, psytrainers, psychic lances and pulsers, anima seeds and AI persona cores. Each forge also turns away items too complex for it.
+
+Each schematic can run a set number of times, keep a stock topped up to a target, or run forever. Overdrive multiplies the output, at the cost of more power and wear. A colonist has to go to the forge to change its overdrive level. A forge's start threshold holds production until its net has at least that much neutronium stored, so a busy forge doesn't drain the tanks your shells and power plants need. To free up schematic cells, clear a column: it takes an hour of work for each schematic in it.
 
 {{ things("BOR_Forge_I", "BOR_Forge_II") }}
 

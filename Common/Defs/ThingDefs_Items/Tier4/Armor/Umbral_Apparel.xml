@@ -154,10 +154,10 @@
 		<defName>BOR_UmbralExoskull_Combat</defName>
 		<label>umbral exoskull (combat)</label>
 		<statBases>
-			<!-- Tier 3 power armor helmet, times 1.3. -->
-			<ArmorRating_Sharp>4.7</ArmorRating_Sharp>
-			<ArmorRating_Blunt>2.1</ArmorRating_Blunt>
-			<ArmorRating_Heat>2.15</ArmorRating_Heat>
+			<!-- Legendary Tier 3 power armor helmet (x1.8 quality), times 1.15. -->
+			<ArmorRating_Sharp>7.45</ArmorRating_Sharp>
+			<ArmorRating_Blunt>3.31</ArmorRating_Blunt>
+			<ArmorRating_Heat>3.42</ArmorRating_Heat>
 		</statBases>
 		<graphicData>
 			<texPath>BOR/Things/Pawn/Humanlike/Apparel/umbralwar/UmbralWarHelm_icon</texPath>

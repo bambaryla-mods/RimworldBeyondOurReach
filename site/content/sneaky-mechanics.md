@@ -26,11 +26,11 @@ One thing to know: levels are numbered by potency, so adding or removing a medic
 
 ## A skin for BOR's screens
 
-BOR has its own windows and tabs: the forge, the dark altar, the Kwazaari console, the blessing bench and the manifest. With [LFS] UI Rethemed loaded they're drawn in that mod's style, and without it they keep the vanilla look.
+BOR has its own windows and tabs: the forge, the dark altar, the dark mirror, the Kwazaari console, the blessing bench and the manifest. With [LFS] UI Rethemed loaded they're drawn in that mod's style, and without it they keep the vanilla look.
 
-It goes further than BOR's own screens. The **bills tab** belongs to vanilla, and UI Rethemed leaves it alone. On BOR's three fabricators, the sunsteel shaper, the Kwazifab and the umbral fabricator, it's dressed in the theme too, with a title bar, a border and themed buttons. Every other bench keeps the plain bills tab. The drill tab from Resource Generator Framework gets the same treatment.
+It goes further than BOR's own screens. The **bills tab** belongs to vanilla, and UI Rethemed leaves it alone. On BOR's own benches, the fabricators, the medical fabricators and the offerings bench, it's dressed in the theme too, with a title bar, a border and themed buttons. Every other bench keeps the plain bills tab. The drill tab from Resource Generator Framework gets the same treatment.
 
-Each tier has its own colors and pattern, taken from its buildings: Solar in gold and teal over a sunsteel tile, Kwazaari in periwinkle and silver, Orientis in gold over deep green with faint rising flames. If a UI Rethemed update ever breaks something, BOR drops back to the vanilla look for that session and logs one warning, instead of throwing errors at you.
+Each tier has its own colors and pattern, taken from its buildings: Solar in gold and teal over a sunsteel tile, Kwazaari in periwinkle and silver, Tenebral and Umbral in crimson over near-black with tenebrite hexagons, Orientis in gold over deep green with faint rising flames. If a UI Rethemed update ever breaks something, BOR drops back to the vanilla look for that session and logs one warning, instead of throwing errors at you.
 
 ## Research benches that stand in for each other
 

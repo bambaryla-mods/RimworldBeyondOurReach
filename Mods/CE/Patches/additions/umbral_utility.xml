@@ -126,13 +126,14 @@
 				</Properties>
 			</li>
 
-			<!-- Exoskeleton combat mode on CE's armor scale, above Tier 3 power armor (107 sharp / 240 blunt). CE reads armor from
-			     the worn apparel, so the values sit on the combat apparel and the hediff keeps only its heat offset. -->
+			<!-- Exoskeleton combat mode on CE's armor scale: legendary Tier 3 power armor (107 sharp / 240 blunt / 1.8 heat,
+			     x1.75 CE quality) times 1.15. CE reads armor from the worn apparel, so sharp and blunt sit on the combat apparel
+			     and the hediff keeps only its heat offset. -->
 			<li Class="PatchOperationReplace">
 				<xpath>Defs/HediffDef[defName="BOR_UmbralExoskeleton"]/stages/li[4]/statOffsets</xpath>
 				<value>
 					<statOffsets>
-						<ArmorRating_Heat>1.8</ArmorRating_Heat>
+						<ArmorRating_Heat>3.62</ArmorRating_Heat>
 					</statOffsets>
 				</value>
 			</li>
@@ -140,8 +141,8 @@
 				<xpath>Defs/ThingDef[defName="BOR_UmbralExoskeleton_Combat"]</xpath>
 				<value>
 					<statBases>
-						<ArmorRating_Sharp>140</ArmorRating_Sharp>
-						<ArmorRating_Blunt>300</ArmorRating_Blunt>
+						<ArmorRating_Sharp>215</ArmorRating_Sharp>
+						<ArmorRating_Blunt>483</ArmorRating_Blunt>
 					</statBases>
 				</value>
 			</li>
@@ -154,12 +155,18 @@
 			<li Class="PatchOperationRemove">
 				<xpath>Defs/HediffDef[defName="BOR_UmbralExoskeleton"]/stages/li[position() &lt; 4]/statOffsets/ArmorRating_Blunt</xpath>
 			</li>
+			<li Class="PatchOperationReplace">
+				<xpath>Defs/HediffDef[defName="BOR_UmbralExoskeleton"]/stages/li[position() &lt; 4]/statOffsets/ArmorRating_Heat</xpath>
+				<value>
+					<ArmorRating_Heat>1.21</ArmorRating_Heat>
+				</value>
+			</li>
 			<li Class="PatchOperationAdd">
 				<xpath>Defs/ThingDef[defName="BOR_UmbralExoskeleton_None" or defName="BOR_UmbralExoskeleton_Camo" or defName="BOR_UmbralExoskeleton_Utility"]</xpath>
 				<value>
 					<statBases>
-						<ArmorRating_Sharp>45</ArmorRating_Sharp>
-						<ArmorRating_Blunt>100</ArmorRating_Blunt>
+						<ArmorRating_Sharp>72</ArmorRating_Sharp>
+						<ArmorRating_Blunt>161</ArmorRating_Blunt>
 					</statBases>
 				</value>
 			</li>
@@ -167,23 +174,100 @@
 				<xpath>Defs/ThingDef[defName="BOR_UmbralExoskull_None" or defName="BOR_UmbralExoskull_Camo" or defName="BOR_UmbralExoskull_Utility"]</xpath>
 				<value>
 					<statBases>
-						<ArmorRating_Sharp>35</ArmorRating_Sharp>
-						<ArmorRating_Blunt>80</ArmorRating_Blunt>
+						<ArmorRating_Sharp>57</ArmorRating_Sharp>
+						<ArmorRating_Blunt>129</ArmorRating_Blunt>
 					</statBases>
 				</value>
 			</li>
 
-			<!-- Combat exoskull on CE's armor scale, Tier 3 power armor helmet times 1.3 (85 sharp / 192 blunt). -->
+			<!-- Combat exoskull on CE's armor scale: legendary Tier 3 power armor helmet (85 sharp / 192 blunt / 1.65 heat,
+			     x1.75 CE quality) times 1.15. -->
 			<li Class="PatchOperationReplace">
 				<xpath>Defs/ThingDef[defName="BOR_UmbralExoskull_Combat"]/statBases/ArmorRating_Sharp</xpath>
 				<value>
-					<ArmorRating_Sharp>110</ArmorRating_Sharp>
+					<ArmorRating_Sharp>171</ArmorRating_Sharp>
 				</value>
 			</li>
 			<li Class="PatchOperationReplace">
 				<xpath>Defs/ThingDef[defName="BOR_UmbralExoskull_Combat"]/statBases/ArmorRating_Blunt</xpath>
 				<value>
-					<ArmorRating_Blunt>250</ArmorRating_Blunt>
+					<ArmorRating_Blunt>386</ArmorRating_Blunt>
+				</value>
+			</li>
+			<li Class="PatchOperationReplace">
+				<xpath>Defs/ThingDef[defName="BOR_UmbralExoskull_Combat"]/statBases/ArmorRating_Heat</xpath>
+				<value>
+					<ArmorRating_Heat>3.32</ArmorRating_Heat>
+				</value>
+			</li>
+
+			<!-- Alternative Umbral balance (mod setting), stages 5 to 8. Every form but combat: legendary Tier 3 power armor
+			     (107 / 240 / 1.8 x1.75 CE quality = 187 / 420 / 3.15) and helmet (85 / 192 x1.75 = 149 / 336). Combat: those
+			     times the step power armor took from Tier 2 to Tier 3, x1.8. As above, the hediff keeps only heat and the
+			     apparel carries sharp and blunt, here as alternative values the stat part swaps in while the setting is on. -->
+			<li Class="PatchOperationReplace">
+				<xpath>Defs/HediffDef[defName="BOR_UmbralExoskeleton"]/stages/li[8]/statOffsets</xpath>
+				<value>
+					<statOffsets>
+						<ArmorRating_Heat>5.67</ArmorRating_Heat>
+					</statOffsets>
+				</value>
+			</li>
+			<li Class="PatchOperationRemove">
+				<xpath>Defs/HediffDef[defName="BOR_UmbralExoskeleton"]/stages/li[position() &gt; 4 and position() &lt; 8]/statOffsets/ArmorRating_Sharp</xpath>
+			</li>
+			<li Class="PatchOperationRemove">
+				<xpath>Defs/HediffDef[defName="BOR_UmbralExoskeleton"]/stages/li[position() &gt; 4 and position() &lt; 8]/statOffsets/ArmorRating_Blunt</xpath>
+			</li>
+			<li Class="PatchOperationReplace">
+				<xpath>Defs/HediffDef[defName="BOR_UmbralExoskeleton"]/stages/li[position() &gt; 4 and position() &lt; 8]/statOffsets/ArmorRating_Heat</xpath>
+				<value>
+					<ArmorRating_Heat>3.15</ArmorRating_Heat>
+				</value>
+			</li>
+			<li Class="PatchOperationAddModExtension">
+				<xpath>Defs/ThingDef[defName="BOR_UmbralExoskeleton_None" or defName="BOR_UmbralExoskeleton_Camo" or defName="BOR_UmbralExoskeleton_Utility"]</xpath>
+				<value>
+					<li Class="BeyondOurReach.DefModExtension_UmbralAlternative">
+						<statBases>
+							<ArmorRating_Sharp>187</ArmorRating_Sharp>
+							<ArmorRating_Blunt>420</ArmorRating_Blunt>
+						</statBases>
+					</li>
+				</value>
+			</li>
+			<li Class="PatchOperationAddModExtension">
+				<xpath>Defs/ThingDef[defName="BOR_UmbralExoskeleton_Combat"]</xpath>
+				<value>
+					<li Class="BeyondOurReach.DefModExtension_UmbralAlternative">
+						<statBases>
+							<ArmorRating_Sharp>337</ArmorRating_Sharp>
+							<ArmorRating_Blunt>756</ArmorRating_Blunt>
+						</statBases>
+					</li>
+				</value>
+			</li>
+			<li Class="PatchOperationAddModExtension">
+				<xpath>Defs/ThingDef[defName="BOR_UmbralExoskull_None" or defName="BOR_UmbralExoskull_Camo" or defName="BOR_UmbralExoskull_Utility"]</xpath>
+				<value>
+					<li Class="BeyondOurReach.DefModExtension_UmbralAlternative">
+						<statBases>
+							<ArmorRating_Sharp>149</ArmorRating_Sharp>
+							<ArmorRating_Blunt>336</ArmorRating_Blunt>
+						</statBases>
+					</li>
+				</value>
+			</li>
+			<li Class="PatchOperationAddModExtension">
+				<xpath>Defs/ThingDef[defName="BOR_UmbralExoskull_Combat"]</xpath>
+				<value>
+					<li Class="BeyondOurReach.DefModExtension_UmbralAlternative">
+						<statBases>
+							<ArmorRating_Sharp>268</ArmorRating_Sharp>
+							<ArmorRating_Blunt>605</ArmorRating_Blunt>
+							<ArmorRating_Heat>5.2</ArmorRating_Heat>
+						</statBases>
+					</li>
 				</value>
 			</li>
 

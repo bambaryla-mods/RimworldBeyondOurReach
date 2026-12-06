@@ -46,12 +46,12 @@ A pawn SHALL produce from a slot where `ShouldProduce` is true, gaining Intellec
 - THEN the job ends and progress for the slot resets to 0
 
 ### Requirement: Neutronium start threshold
-Each forge that draws from a pipe net (`pipeNet` set and `pipeAmount > 0`) SHALL have its own start threshold, an integer from 0 to 100 000 neutronium, default 0. It is a per-forge setting, not global.
+Each forge that draws from a pipe net (`pipeNet` set and `pipeAmount > 0`) SHALL have its own start threshold, an integer from 0 to 1 000 000 neutronium (one neutronium tank), default 0. It is a per-forge setting, not global.
 
 - A production run SHALL NOT start while the forge's net holds less than the threshold (`PipeNet.Stored`). At 0 there is no limit.
 - The check applies when a run starts: a pawn production job is not offered, and the Robot Assistant does not begin a new run (robot ticks at 0). A run already in progress is never stopped by the threshold; it continues under the normal per-step draw rules.
 - Analysis and formatting are not affected.
-- The threshold is set with a gizmo on the forge (a `Gizmo_Slider`, like the psycast heat limit): the bar shows the neutronium stored in the net out of 100 000, and dragging sets the threshold in steps of 1 000. The label reads `stored / threshold` (`-` when 0), and the tooltip explains the rule. The gizmo is shown only for player-owned forges that draw from a pipe net.
+- The threshold is set with a gizmo on the forge (a `Gizmo_Slider`, like the psycast heat limit): the bar shows the neutronium stored in the net out of 1 000 000, and dragging sets the threshold in steps of 10 000. The label reads `stored / threshold` (`-` when 0), and the tooltip explains the rule. The gizmo is shown only for player-owned forges that draw from a pipe net.
 
 #### Scenario: Net below threshold
 - WHEN a forge's threshold is 50 000 and its net holds 30 000

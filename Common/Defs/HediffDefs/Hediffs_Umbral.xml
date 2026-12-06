@@ -137,8 +137,9 @@
 		</stages>
 	</HediffDef>
 
-	<!-- Phase B. Severity is the mode: 0.5 none, 1 camo, 2 utility, 3 combat. The armor visuals are locked apparel swapped per mode.
-	     priceOffset: Tenebral power armor's 85000 times 1.3, the step its combat armor takes over it. -->
+	<!-- Phase B. Severity is the mode: 0.5 none, 1 camo, 2 utility, 3 combat; with the alternative Umbral balance (mod
+	     setting) 4 none, 5 camo, 6 utility, 7 combat. The armor visuals are locked apparel swapped per mode.
+	     priceOffset: Tenebral power armor's 85000 times the exo gear step 1.3. -->
 	<HediffDef>
 		<defName>BOR_UmbralExoskeleton</defName>
 		<priceOffset>110500</priceOffset>
@@ -149,7 +150,7 @@
 		<isBad>false</isBad>
 		<initialSeverity>0.5</initialSeverity>
 		<minSeverity>0</minSeverity>
-		<maxSeverity>3</maxSeverity>
+		<maxSeverity>7</maxSeverity>
 		<everCurableByItem>false</everCurableByItem>
 		<scenarioCanAdd>false</scenarioCanAdd>
 		<stages>
@@ -157,9 +158,9 @@
 				<!-- NONE: light armor (a third of combat's, shared by every form but combat) and no bonuses. -->
 				<becomeVisible>true</becomeVisible>
 				<statOffsets>
-					<ArmorRating_Sharp>0.8</ArmorRating_Sharp>
-					<ArmorRating_Blunt>0.4</ArmorRating_Blunt>
-					<ArmorRating_Heat>0.6</ArmorRating_Heat>
+					<ArmorRating_Sharp>2.33</ArmorRating_Sharp>
+					<ArmorRating_Blunt>1.03</ArmorRating_Blunt>
+					<ArmorRating_Heat>1.24</ArmorRating_Heat>
 				</statOffsets>
 				<disablesNeeds>
 					<li>Food</li>
@@ -169,9 +170,9 @@
 				<!-- CAMO: light armor; unseen, but cannot interact with anything. -->
 				<minSeverity>0.75</minSeverity>
 				<statOffsets>
-					<ArmorRating_Sharp>0.8</ArmorRating_Sharp>
-					<ArmorRating_Blunt>0.4</ArmorRating_Blunt>
-					<ArmorRating_Heat>0.6</ArmorRating_Heat>
+					<ArmorRating_Sharp>2.33</ArmorRating_Sharp>
+					<ArmorRating_Blunt>1.03</ArmorRating_Blunt>
+					<ArmorRating_Heat>1.24</ArmorRating_Heat>
 				</statOffsets>
 				<capMods>
 					<li>
@@ -195,21 +196,90 @@
 					<CookSpeed>22.5</CookSpeed>
 					<MedicalTendSpeed>1.5</MedicalTendSpeed>
 					<BOR_BionicCraftingSpeed>1.8</BOR_BionicCraftingSpeed>
-					<ArmorRating_Sharp>0.8</ArmorRating_Sharp>
-					<ArmorRating_Blunt>0.4</ArmorRating_Blunt>
-					<ArmorRating_Heat>0.6</ArmorRating_Heat>
+					<ArmorRating_Sharp>2.33</ArmorRating_Sharp>
+					<ArmorRating_Blunt>1.03</ArmorRating_Blunt>
+					<ArmorRating_Heat>1.24</ArmorRating_Heat>
 				</statOffsets>
 				<disablesNeeds>
 					<li>Food</li>
 				</disablesNeeds>
 			</li>
 			<li>
-				<!-- COMBAT: very high armor, much worse work. -->
+				<!-- COMBAT: very high armor, much worse work. Legendary Tenebral power armor (x1.8 quality) times 1.15. -->
 				<minSeverity>2.5</minSeverity>
 				<statOffsets>
-					<ArmorRating_Sharp>2.5</ArmorRating_Sharp>
-					<ArmorRating_Blunt>1.2</ArmorRating_Blunt>
-					<ArmorRating_Heat>1.8</ArmorRating_Heat>
+					<ArmorRating_Sharp>6.99</ArmorRating_Sharp>
+					<ArmorRating_Blunt>3.1</ArmorRating_Blunt>
+					<ArmorRating_Heat>3.73</ArmorRating_Heat>
+				</statOffsets>
+				<statFactors>
+					<WorkSpeedGlobal>0.4</WorkSpeedGlobal>
+				</statFactors>
+				<disablesNeeds>
+					<li>Food</li>
+				</disablesNeeds>
+			</li>
+			<!-- Alternative Umbral balance (mod setting): the same forms, with the armor of the full Tenebral kit outside
+			     combat, so an Umbral caught out of form is no worse off than a Tenebral soldier. -->
+			<li>
+				<!-- NONE: legendary Tenebral power armor, 3.375 / 1.5 / 1.8 x1.8 quality. -->
+				<minSeverity>3.5</minSeverity>
+				<becomeVisible>true</becomeVisible>
+				<statOffsets>
+					<ArmorRating_Sharp>6.08</ArmorRating_Sharp>
+					<ArmorRating_Blunt>2.7</ArmorRating_Blunt>
+					<ArmorRating_Heat>3.24</ArmorRating_Heat>
+				</statOffsets>
+				<disablesNeeds>
+					<li>Food</li>
+				</disablesNeeds>
+			</li>
+			<li>
+				<!-- CAMO: no form's armor; unseen, but cannot interact with anything. -->
+				<minSeverity>4.5</minSeverity>
+				<statOffsets>
+					<ArmorRating_Sharp>6.08</ArmorRating_Sharp>
+					<ArmorRating_Blunt>2.7</ArmorRating_Blunt>
+					<ArmorRating_Heat>3.24</ArmorRating_Heat>
+				</statOffsets>
+				<capMods>
+					<li>
+						<capacity>Manipulation</capacity>
+						<setMax>0</setMax>
+					</li>
+				</capMods>
+				<disablesNeeds>
+					<li>Food</li>
+				</disablesNeeds>
+			</li>
+			<li>
+				<!-- UTILITY: no form's armor, the normal utility work bonuses. -->
+				<minSeverity>5.5</minSeverity>
+				<statOffsets>
+					<WorkSpeedGlobal>2.5</WorkSpeedGlobal>
+					<MiningSpeed>9.6</MiningSpeed>
+					<ConstructionSpeed>9.6</ConstructionSpeed>
+					<PlantWorkSpeed>9.6</PlantWorkSpeed>
+					<ResearchSpeed>1.5</ResearchSpeed>
+					<CookSpeed>22.5</CookSpeed>
+					<MedicalTendSpeed>1.5</MedicalTendSpeed>
+					<BOR_BionicCraftingSpeed>1.8</BOR_BionicCraftingSpeed>
+					<ArmorRating_Sharp>6.08</ArmorRating_Sharp>
+					<ArmorRating_Blunt>2.7</ArmorRating_Blunt>
+					<ArmorRating_Heat>3.24</ArmorRating_Heat>
+				</statOffsets>
+				<disablesNeeds>
+					<li>Food</li>
+				</disablesNeeds>
+			</li>
+			<li>
+				<!-- COMBAT: no form's armor times the step power armor took from Kwazaari to Tenebral (1.88 to 3.375 sharp,
+				     x1.8), the walking tank of the next tier. Much worse work. -->
+				<minSeverity>6.5</minSeverity>
+				<statOffsets>
+					<ArmorRating_Sharp>10.94</ArmorRating_Sharp>
+					<ArmorRating_Blunt>4.86</ArmorRating_Blunt>
+					<ArmorRating_Heat>5.83</ArmorRating_Heat>
 				</statOffsets>
 				<statFactors>
 					<WorkSpeedGlobal>0.4</WorkSpeedGlobal>
@@ -230,11 +300,17 @@
 				</apparelByMode>
 				<maxHours>12</maxHours>
 				<recoveryHours>2</recoveryHours>
+				<!-- Alternative Umbral balance: camo keeps the full 12 hours; utility and combat drain it in the original 4. -->
+				<alternativeFormHours>
+					<li>12</li>
+					<li>4</li>
+					<li>4</li>
+				</alternativeFormHours>
 			</li>
 		</comps>
 	</HediffDef>
 
-	<!-- priceOffset: the Tenebral power armor helmet's 45000 times 1.3, the same step as its armor. -->
+	<!-- priceOffset: the Tenebral power armor helmet's 45000 times the exo gear step 1.3. -->
 	<HediffDef>
 		<defName>BOR_UmbralExoskull</defName>
 		<priceOffset>58500</priceOffset>
@@ -303,6 +379,9 @@
 					<li>BOR_UmbralUtility_Launcher</li>
 				</weapons>
 				<morphSeconds>2.5</morphSeconds>
+				<!-- Alternative Umbral balance, in combat form: the pod takes the full step rifles took into Tier 3 (assault
+				     rifle 21 to 32 damage, x1.52) over the tenebral rifle instead of x1.25, so 32 x 1.52 = 48.8 over its 40. -->
+				<alternativeCombatDamageFactor>1.22</alternativeCombatDamageFactor>
 			</li>
 		</comps>
 	</HediffDef>

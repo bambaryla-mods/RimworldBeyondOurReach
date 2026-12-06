@@ -7,7 +7,8 @@ namespace BeyondOurReach;
 
 public partial class CompForge
 {
-    public const int MaxNeutroniumThreshold = 100000;
+    // One neutronium tank: a single run of a costly item can need several hundred thousand.
+    public const int MaxNeutroniumThreshold = 1000000;
 
     // Production runs only start while the net holds at least this much. 0 = no limit.
     private int neutroniumThreshold;
@@ -63,7 +64,7 @@ public class Gizmo_ForgeThreshold : Gizmo_Slider
 
     protected override bool IsDraggable => comp.parent.Faction == Faction.OfPlayer;
 
-    // Steps of 1 000 over 0..100 000.
+    // Steps of 10 000 over 0..1 000 000.
     protected override int Increments => 100;
 
     protected override float ValuePercent => Mathf.Clamp01(comp.NetStored / CompForge.MaxNeutroniumThreshold);

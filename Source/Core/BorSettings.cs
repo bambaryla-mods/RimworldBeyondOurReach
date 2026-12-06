@@ -24,6 +24,10 @@ public static class BorSettings
     // another mod has raised it to.
     public static bool ForgeModdedStacks => Enabled("BOR_ForgeModdedStacks", false);
 
+    // On: the Umbral exoskeleton's alternative stages and armor, its faster utility and combat drain, and the pod's
+    // combat-form damage (see HediffComp_UmbralModeApparel and StatPart_UmbralAlternative).
+    public static bool UmbralAlternativeBalance => Enabled("BOR_UmbralAlternativeBalance", false);
+
     private static bool Enabled(string id, bool defaultValue)
     {
         container ??= ModSettingsFrameworkSettings.GetModSettingsContainer(PackageId);

@@ -183,7 +183,7 @@ public class ITab_DarkPacts : BorTab
         List<QuestPart_UmbralPact> active = UmbralPacts.Active.ToList();
         IEnumerable<Pawn> here = mirror.parent.Map?.mapPawns.FreeColonistsSpawned.Where(p => Umbral.IsUmbral(p) && Umbral.Transforms(p)) ?? Enumerable.Empty<Pawn>();
         IEnumerable<Pawn> bound = active.Select(p => p.umbral).OfType<Pawn>();
-        rows = here.Concat(bound).Distinct().OrderBy(p => p.LabelShort)
+        rows = here.Concat(bound).Distinct()
             .Select(p => (umbral: p, pact: (QuestPart_UmbralPact?)active.FirstOrDefault(a => a.umbral == p))).ToList();
         umbralBlocked.Clear();
         foreach ((Pawn umbral, QuestPart_UmbralPact? pact) in rows)
@@ -193,6 +193,11 @@ public class ITab_DarkPacts : BorTab
                 umbralBlocked[umbral] = mirror.UmbralBlockReason(umbral);
             }
         }
+        // Ready for a pact first, then pacts under way, then held back, then complete; within each, by name.
+        rows = rows.OrderBy(r => r.pact != null ? 1
+                : Umbral.GroupSteps(r.umbral) == 0 ? 3
+                : umbralBlocked[r.umbral] == null ? 0 : 2)
+            .ThenBy(r => r.umbral.LabelShort).ToList();
         // Ready first, then held back for the moment, then locked by research, then granted; within each, research order.
         researchRows = DarkPacts.All
             .Select(r => (research: r, blocked: r.IsFinished ? null : mirror.BlockReason(r)))

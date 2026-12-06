@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<!-- A mod settings checkbox (Vanilla Expanded Framework). It patches nothing: BeyondOurReach.BorSettings reads it. -->
+	<Operation Class="ModSettingsFramework.PatchOperationModOption">
+		<id>BOR_UmbralAlternativeBalance</id>
+		<defaultValue>False</defaultValue>
+		<order>25</order>
+		<label>Alternative balance for Umbral</label>
+		<tooltip>On: an Umbral out of combat form keeps the armor of legendary Tenebral power armor, so one caught out of form or powered down mid-fight is not left exposed. Combat form takes the next tier step on top of that, and the utility pod hits 22% harder in it. In return utility and combat form drain the exoskeleton's 12-hour charge three times as fast, so they last 4 hours; camo still lasts 12. Each of your Umbrals also gets a combat reserve bar: utility form stops at the reserve, leaving the rest for combat.\n\nOff: the normal balance. Every form but combat has light armor, and every form lasts the full 12 hours.\n\nThis applies at once, to Umbrals of every faction.</tooltip>
+	</Operation>
+</Patch>

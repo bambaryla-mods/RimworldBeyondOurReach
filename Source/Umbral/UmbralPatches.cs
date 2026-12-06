@@ -34,6 +34,24 @@ public static class UmbralPatches
         }
     }
 
+    // Every hit of a pod weapon, melee, bullet or blast, comes through here with the pod form as its weapon, so the
+    // alternative balance's combat-form bonus applies to all of them.
+    [HarmonyPatch(typeof(Thing), nameof(Thing.TakeDamage))]
+    public static class Thing_TakeDamage_UmbralPod_Patch
+    {
+        public static void Prefix(ref DamageInfo dinfo)
+        {
+            if (dinfo.Weapon != null && dinfo.Instigator is Pawn pawn)
+            {
+                float factor = HediffComp_UmbralUtilityPod.DamageFactor(pawn, dinfo.Weapon);
+                if (factor != 1f)
+                {
+                    dinfo.SetAmount(dinfo.Amount * factor);
+                }
+            }
+        }
+    }
+
     [HarmonyPatch(typeof(Pawn_GeneTracker), nameof(Pawn_GeneTracker.SetXenotype))]
     public static class Pawn_GeneTracker_SetXenotype_Patch
     {
