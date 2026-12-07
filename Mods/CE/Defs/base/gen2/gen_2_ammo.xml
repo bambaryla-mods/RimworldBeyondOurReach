@@ -17,9 +17,9 @@
 		<defName>BOR_AmmoSet_Gen2_Heavy</defName>
 		<label>9×56mm QA</label>
 		<ammoTypes>
-			<BOR_Ammo_Gen2Heavy_QaP>BOR_Bullet_Gen2Rifle_QaP</BOR_Ammo_Gen2Heavy_QaP>
-			<BOR_Ammo_Gen2Heavy_Nc>BOR_Bullet_Gen2Rifle_Nc</BOR_Ammo_Gen2Heavy_Nc>
-			<BOR_Ammo_Gen2Heavy_Ni>BOR_Bullet_Gen2Rifle_Ni</BOR_Ammo_Gen2Heavy_Ni>
+			<BOR_Ammo_Gen2Heavy_QaP>BOR_Bullet_Gen2Heavy_QaP</BOR_Ammo_Gen2Heavy_QaP>
+			<BOR_Ammo_Gen2Heavy_Nc>BOR_Bullet_Gen2Heavy_Nc</BOR_Ammo_Gen2Heavy_Nc>
+			<BOR_Ammo_Gen2Heavy_Ni>BOR_Bullet_Gen2Heavy_Ni</BOR_Ammo_Gen2Heavy_Ni>
 		</ammoTypes>
 	</CombatExtended.AmmoSetDef>
 

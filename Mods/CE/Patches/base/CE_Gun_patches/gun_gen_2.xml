@@ -242,7 +242,7 @@
 					<recoilAmount>1.06</recoilAmount>
 					<verbClass>CombatExtended.Verb_ShootCE</verbClass>
 					<hasStandardCommand>true</hasStandardCommand>
-					<defaultProjectile>BOR_Bullet_Gen2Rifle_QaP</defaultProjectile>
+					<defaultProjectile>BOR_Bullet_Gen2Heavy_QaP</defaultProjectile>
 					<warmupTime>1.28</warmupTime>
 					<burstShotCount>30</burstShotCount>
 					<ticksBetweenBurstShots>5</ticksBetweenBurstShots>

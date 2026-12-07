@@ -27,9 +27,9 @@
 | Weapon | defName | AmmoSet | Ammo Variants |
 |--------|---------|---------|---------------|
 | Assault Rifle | `BOR_Gun_AssaultRifle_TI` | `BOR_AmmoSet_Gen1_Rifle` | FSJ, QaP, Ni, TC |
-| Sniper Rifle | `BOR_Gun_SniperRifle_TI` | `BOR_AmmoSet_Gen1_Heavy` | FSJ, QaP, Ni, TC |
+| Sniper Rifle | `BOR_Gun_SniperRifle_TI` | `BOR_AmmoSet_Gen1_SniperRifle` (8.6×52mm NX, LMG cartridges) | FSJ, QaP, Ni, Nc, EMP_N |
 | Chain Shotgun | `BOR_Gun_ChainShotgun_TI` | `BOR_AmmoSet_Gen1_Shotgun` | QaP, Ni, TC |
-| LMG | `BOR_Gun_LMG_TI` | `BOR_AmmoSet_Gen1_Heavy` | FSJ, QaP, Ni, TC |
+| LMG | `BOR_Gun_LMG_TI` | `BOR_AmmoSet_Gen1_LMG` (8.6×52mm NX) | FSJ, QaP, Ni, Nc, EMP_N |
 | Autopistol | `BOR_Gun_Autopistol_TI` | `BOR_AmmoSet_Gen1_Pistol` | FSJ, QaP, Ni, TC |
 
 **Texture paths:** `BOR/Things/Item/Equipment/weaponranged/gen1/ammo/{rifle\|heavy\|pistol\|shotgun}/{variant}`
@@ -41,9 +41,9 @@
 | Weapon | defName | AmmoSet | Ammo Variants |
 |--------|---------|---------|---------------|
 | Assault Rifle | `BOR_Gun_AssaultRifle_TII` | `BOR_AmmoSet_Gen2_Rifle` | QaP, Nc, Ni, TC |
-| Sniper Rifle | `BOR_Gun_SniperRifle_TII` | `BOR_AmmoSet_Gen2_Heavy` | QaP, Nc, Ni, TC |
+| Sniper Rifle | `BOR_Gun_SniperRifle_TII` | `BOR_AmmoSet_Gen2_Sniper` (9×56mm QA, heavy cartridges) | QaP, Nc, Ni |
 | Chain Shotgun | `BOR_Gun_ChainShotgun_TII` | `BOR_AmmoSet_Gen2_Shotgun` | Nc, Ni, TC |
-| LMG | `BOR_Gun_LMG_TII` | `BOR_AmmoSet_Gen2_Heavy` | QaP, Nc, Ni, TC |
+| LMG | `BOR_Gun_LMG_TII` | `BOR_AmmoSet_Gen2_Heavy` (9×56mm QA) | QaP, Nc, Ni |
 | Autopistol | `BOR_Gun_Autopistol_TII` | `BOR_AmmoSet_Gen2_Pistol` | QaP, Nc, Ni, TC |
 
 **Texture paths:** `BOR/Things/Item/Equipment/weaponranged/gen2/ammo/{rifle\|heavy\|pistol\|shotgun}/{variant}`
