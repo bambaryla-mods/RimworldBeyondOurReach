@@ -35,7 +35,6 @@
         </costList>
         <terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
         <building>
-            <ai_combatDangerous>true</ai_combatDangerous>
             <turretGunDef>BOR_Turret_Ranger_TII_Gun</turretGunDef>
             <turretTopDrawSize>4.5</turretTopDrawSize>
             <turretBurstWarmupTime>1.8</turretBurstWarmupTime>

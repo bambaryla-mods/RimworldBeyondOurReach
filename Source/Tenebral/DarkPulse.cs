@@ -45,6 +45,8 @@ public class DarkPulse : IExposable
         map.flecks.CreateFleck(flash);
     }
 
+    private static readonly List<Thing> tmpHeld = new();
+
     // True once the ring has crossed the whole map.
     public bool Tick(Map map)
     {
@@ -53,11 +55,24 @@ public class DarkPulse : IExposable
         for (int i = 0; i < pawns.Count; i++)
         {
             Pawn pawn = pawns[i];
-            if (!pawn.Dead && !struck.Contains(pawn.thingIDNumber) && pawn.Position.InHorDistOf(center, radius))
+            if (pawn.Dead || struck.Contains(pawn.thingIDNumber) || !pawn.Position.InHorDistOf(center, radius))
             {
-                struck.Add(pawn.thingIDNumber);
-                Punish(pawn);
+                continue;
             }
+            struck.Add(pawn.thingIDNumber);
+            Punish(pawn);
+            Flash(map, pawn.DrawPos, 1.2f);
+            // Pawns riding inside it are not spawned, so the ring reaches them with it: a Vehicle Framework vehicle's crew
+            // and passengers, or someone being carried.
+            ThingOwnerUtility.GetAllThingsRecursively(pawn, tmpHeld, allowUnreal: false);
+            foreach (Thing thing in tmpHeld)
+            {
+                if (thing is Pawn { Dead: false } rider && struck.Add(rider.thingIDNumber))
+                {
+                    Punish(rider);
+                }
+            }
+            tmpHeld.Clear();
         }
         return radius >= ShockwaveRing.MaxRadius(map, center);
     }
@@ -75,7 +90,6 @@ public class DarkPulse : IExposable
         {
             pawn.health.AddHediff(BOR_DarkPactDefOf.BOR_DarkPunishment);
         }
-        Flash(pawn.Map, pawn.DrawPos, 1.2f);
     }
 
     public void Draw(Map map) => ShockwaveRing.Draw(map, center, Radius, RingMaterial);

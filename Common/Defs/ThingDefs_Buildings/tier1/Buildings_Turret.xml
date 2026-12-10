@@ -39,7 +39,6 @@
         </costList>
         <terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
         <building>
-            <ai_combatDangerous>true</ai_combatDangerous>
             <turretGunDef>BOR_JudgmentShipCannon_Gun</turretGunDef>
             <turretTopDrawSize>9</turretTopDrawSize>
             <turretTopOffset>(0,1.5)</turretTopOffset>
