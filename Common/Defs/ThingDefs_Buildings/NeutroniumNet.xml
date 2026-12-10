@@ -29,6 +29,8 @@
 				<ratio>1</ratio>
 			</li>
 		</linkToRefuelables>
+		<!-- Tank transfer mode moves this much per net tick (every 100 game ticks); VEF's default of 100 took ~17 days to empty a 1M tank. -->
+		<transferAmount>10000</transferAmount>
 	</PipeSystem.PipeNetDef>
 	<ThingDef ParentName="BuildingBase">
 		<defName>BOR_NeutroniumCondenser_TI</defName>
