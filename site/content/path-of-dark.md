@@ -8,9 +8,9 @@ This page gives away the end of [the Tenebral road](tenebral-road.html). If you'
 
 ## Tenebral psychosis
 
-Every tenebral part gives its pawn tenebral psychosis, and so does tenebrite. Tenebrite buildings, walls and floors give it off like pollution to everyone nearby, and tenebrite weapons and armor work on whoever holds or wears them, at half the strength of a tenebral part. Exposure takes a few days to show, and once the pawn gets away from the tenebrite it fades again. Psychosis from tenebral parts doesn't fade.
+How pawns get tenebral psychosis is on [the Tenebral road](tenebral-road.html#tenebral-psychosis) page.
 
-A psychotic pawn's mental breaks are counted. After the third, the colony gets [the choice](orientis.html#the-choice) between the Path of Light and the Path of Dark. Tenebral parts aren't needed for that: psychosis from tenebrite alone will do.
+A psychotic pawn's berserk breaks are counted. An empty bloodlust always breaks into berserk. Other kinds of break don't count, and neither does a berserk caused by damage or a psycast. After the third, the colony gets [the choice](orientis.html#the-choice) between the Path of Light and the Path of Dark. Tenebral parts aren't needed for that: psychosis from tenebrite alone will do, but with no bloodlust to force the breaks, the pawn has to go berserk three times on its own.
 
 Tenebral parts can't be taken out by surgery. No operation removes one, replaces it with another part, or removes the part it's attached to. Only the Path of Light, becoming an Umbral, or an injury takes one away.
 

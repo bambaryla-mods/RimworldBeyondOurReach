@@ -12,6 +12,27 @@ A pawn whose bloodlust runs dry is miserable. When they snap, they go berserk, w
 
 {{ screenshot("tenebral-pawn", "A colonist with tenebral implants") }}
 
+## Tenebral psychosis
+
+{% set ps = "modExtensions/li[@Class='BeyondOurReach.DefModExtension_TenebralPsychosis']/" %}
+Tenebral parts and tenebrite build up tenebral psychosis in a pawn, from 0 to 100%. Below {{ value("HediffDef", "BOR_TenebralPsychosis", "stages/li[2]/minSeverity", "pct") }} it is latent: it doesn't show and does nothing. Past that the pawn is psychotic, and each stage makes mental breaks come sooner:
+
+| Stage | From | Mental break threshold |
+|---|---|---|
+| creeping | {{ value("HediffDef", "BOR_TenebralPsychosis", "stages/li[2]/minSeverity", "pct") }} | +{{ value("HediffDef", "BOR_TenebralPsychosis", "stages/li[2]/statOffsets/MentalBreakThreshold", "pct") }} |
+| gripping | {{ value("HediffDef", "BOR_TenebralPsychosis", "stages/li[3]/minSeverity", "pct") }} | +{{ value("HediffDef", "BOR_TenebralPsychosis", "stages/li[3]/statOffsets/MentalBreakThreshold", "pct") }} |
+| consuming | {{ value("HediffDef", "BOR_TenebralPsychosis", "stages/li[4]/minSeverity", "pct") }} | +{{ value("HediffDef", "BOR_TenebralPsychosis", "stages/li[4]/statOffsets/MentalBreakThreshold", "pct") }} |
+
+Only a psychotic pawn can work the dark archotech altar. Psychosis comes from three places:
+
+- Each tenebral part holds the pawn at {{ value("HediffDef", "BOR_TenebralPsychosis", ps ~ "floorPerImplant", "pct") }} psychosis or more, and psychosis climbs to that level at {{ value("HediffDef", "BOR_TenebralPsychosis", ps ~ "riseToFloorPerDay", "pct") }} a day. One part makes a pawn psychotic within half a day, four make them gripping and seven consuming. The parts' share never fades while they stay in.
+- Every worn piece of apparel and held weapon made of tenebrite, or with tenebrite in its cost, counts as {{ value("HediffDef", "BOR_TenebralPsychosis", ps ~ "gearImplantRatio", "pct") }} of a part. One piece alone leaves a pawn latent; two make them psychotic. Once the gear comes off, its share fades.
+- Tenebrite buildings and floors give it off like pollution to every pawn within {{ value("HediffDef", "BOR_TenebralPsychosis", ps ~ "emissionRadius") }} tiles. Each building made of tenebrite or with tenebrite in its cost counts {{ value("HediffDef", "BOR_TenebralPsychosis", ps ~ "buildingEmission") }}, walls and furniture included, and each floor tile counts {{ value("HediffDef", "BOR_TenebralPsychosis", ps ~ "floorEmission") }}, up to {{ value("HediffDef", "BOR_TenebralPsychosis", ps ~ "maxEmission") }} in all. Each point adds {{ value("HediffDef", "BOR_TenebralPsychosis", ps ~ "exposureGainPerDay", "pct") }} psychosis a day, on top of what parts and gear hold. A pawn next to one tenebrite wall or bench turns psychotic in about three days; at the cap it takes just over a day, and about eight to reach consuming. Tenebrite lying in a stockpile gives off nothing.
+
+Parts and gear set a minimum, and only exposure pushes psychosis above it. Away from tenebrite, psychosis falls by {{ value("HediffDef", "BOR_TenebralPsychosis", ps ~ "decayPerDay", "pct") }} a day back to that minimum, or to nothing. Exposure works on every human on the map, so prisoners and guests kept near tenebrite get it too.
+
+A psychotic colonist shows a psychosis bar. Drag it to set a work limit: once psychosis reaches the limit, the colonist stops working tenebrite benches, research benches, forges and the dark altar, and goes back once it falls below. At 100% there is no limit.
+
 ## The tenebral workshop
 
 Tenebral technology has its own buildings:
