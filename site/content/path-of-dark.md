@@ -56,7 +56,7 @@ An Umbral pact lasts {{ value("QuestScriptDef", "BOR_UmbralPact", "root/duration
 - a Righteous Slaughter, by any Umbral;
 - another colonist, at least half crystal, put into the mirror for transformation;
 - {{ value("QuestScriptDef", "BOR_UmbralPact", "root/tenebrite") }} tenebrite and {{ value("QuestScriptDef", "BOR_UmbralPact", "root/joints") }} crystalline joints laid out by a dark mirror;
-- the death of the Umbral's blood relative or lover, by the Umbral's own hand;
+- the death of the Umbral's blood relative or lover (never another Umbral), by the Umbral's own hand;
 - a vigil: the Umbral kills no one until the time is up.
 
 One deed can pay several Umbrals' pacts at once. A pact fails if time runs out before it's paid (except a vigil, which time pays), or if its Umbral dies or leaves the colony, and a failure brings the same punishment as a failed [dark pact](research.html#dark-pacts).

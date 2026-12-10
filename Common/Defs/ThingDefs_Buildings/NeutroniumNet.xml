@@ -477,7 +477,7 @@
 		</statBases>
 		<costList>
 			<BOR_Sunsteel>15</BOR_Sunsteel>
-			<BOR_ComponentII>1</BOR_ComponentII>
+			<ComponentSpacer>1</ComponentSpacer>
 		</costList>
 		<comps>
 			<li Class="PipeSystem.CompProperties_PipeValve">

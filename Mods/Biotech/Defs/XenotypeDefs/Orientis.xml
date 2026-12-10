@@ -8,5 +8,7 @@
 		<descriptionShort>The path of light.</descriptionShort>
 		<iconPath>orientis</iconPath>
 		<inheritable>false</inheritable>
+		<!-- Only the Path of Light makes an Orientis: never a wanderer, refugee or other factionless pawn. -->
+		<factionlessGenerationWeight>0</factionlessGenerationWeight>
 	</XenotypeDef>
 </Defs>

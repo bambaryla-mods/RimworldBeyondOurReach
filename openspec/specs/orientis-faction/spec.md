@@ -88,7 +88,7 @@ A dark mirror holding a colony pawn in transformation mode SHALL be destroyed du
 Every Umbral pawn belonging to the colony (`Umbral.IsUmbral`, so the hediff fallback counts) SHALL be killed. A spawned pawn SHALL be killed by a golden beam from the sky. An unspawned pawn SHALL die without a beam. Armor, exoskeleton modes, and invisibility SHALL NOT prevent the death, and the beam SHALL NOT harm anything else. An Umbral pawn SHALL NOT become Orientis, even if it was stripped first.
 
 ### Requirement: Orientis xenotype
-Orientis SHALL be a xenotype. Without Biotech, a `BOR_Orientis` hediff SHALL stand in for the xenotype and its genes, as `BOR_Umbral` does for Umbral.
+Orientis SHALL be a xenotype. Without Biotech, a `BOR_Orientis` hediff SHALL stand in for the xenotype and its genes, as `BOR_Umbral` does for Umbral. The Orientis and Umbral xenotypes SHALL have a factionless generation weight of 0, so no wanderer, refugee or other factionless pawn is generated as one.
 
 ### Requirement: Manifest ability
 The manifest ability SHALL be how Orientis buildings are placed. Using it SHALL open a window that lists every Orientis building and shows its image, description, and cost, with the amount of each material available on the caster's map.

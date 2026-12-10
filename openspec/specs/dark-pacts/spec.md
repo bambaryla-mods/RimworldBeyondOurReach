@@ -38,7 +38,7 @@ The Pacts tab SHALL show an **Umbral pacts** section between the research pact u
 | Righteous Slaughter | 1 | Always | Any Umbral performs 1 Righteous Slaughter | |
 | Into the dark | 1 | A colonist other than this Umbral, not Umbral, at least 50% crystallized, is spawned on a home map | That colonist enters the dark mirror in transformation mode | They die or are lost |
 | Offering | 1 | Always | 150 tenebrite crystals and 10 crystalline joints lie within 10 cells of a colony dark mirror at once (checked every long tick); they are then consumed | |
-| Sever the last tie | 1 | The Umbral has an adult blood relative or love partner on a home map who is not an enemy | The relative dies with the Umbral as instigator | The relative dies any other way, or is lost |
+| Sever the last tie | 1 | The Umbral has an adult blood relative or love partner on a home map who is not an enemy and not Umbral | The relative dies with the Umbral as instigator | The relative dies any other way, or is lost |
 | Vigil | 0.5 | Always | Time runs out with no humanlike killed by the Umbral | The Umbral kills a humanlike |
 
 - One deed MAY pay several Umbral pacts: one Righteous Slaughter counts for every Umbral pact asking for one, one offering pile completes every Umbral pact asking for an offering and is consumed once, and one pod entry completes every pact naming that colonist.

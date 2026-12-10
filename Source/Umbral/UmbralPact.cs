@@ -260,6 +260,7 @@ public class QuestNode_Root_UmbralPact : QuestNode
     }
 
     // The Umbral's own adult blood relative or partner, on a home map and not an enemy: a colonist, prisoner, slave or guest.
+    // Never another Umbral: the Dark Archotechs do not ask one of their own to destroy another.
     private static Pawn? PickTie(Pawn umbral)
     {
         if (umbral.relations == null)
@@ -269,7 +270,7 @@ public class QuestNode_Root_UmbralPact : QuestNode
         return umbral.relations.FamilyByBlood
             .Concat(LovePartnerRelationUtility.ExistingLovePartners(umbral, false).Select(r => r.otherPawn))
             .Distinct()
-            .Where(r => r != umbral && !r.Dead && r.Spawned && r.Map.IsPlayerHome && r.RaceProps.Humanlike && r.DevelopmentalStage.Adult()
+            .Where(r => r != umbral && !r.Dead && r.Spawned && !Umbral.IsUmbral(r) && r.Map.IsPlayerHome && r.RaceProps.Humanlike && r.DevelopmentalStage.Adult()
                 && (r.IsPrisonerOfColony || !r.HostileTo(Faction.OfPlayer)))
             .RandomElementWithFallback();
     }

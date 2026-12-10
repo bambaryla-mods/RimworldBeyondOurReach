@@ -41,6 +41,8 @@
 		<descriptionShort>The end of the tenebral path.</descriptionShort>
 		<iconPath>BOR/Things/Factions/TenebralIcon</iconPath>
 		<inheritable>false</inheritable>
+		<!-- Only the transformation pod makes an Umbral: never a wanderer, refugee or other factionless pawn. -->
+		<factionlessGenerationWeight>0</factionlessGenerationWeight>
 		<combatPowerFactor>1.5</combatPowerFactor>
 		<genes>
 			<li>BOR_UmbralNoBodyParts</li>
