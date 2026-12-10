@@ -14,6 +14,7 @@
   <BOR_Neutro_ScannerOption>{0} (intelekt {1}, górnictwo {2})</BOR_Neutro_ScannerOption>
   <BOR_Neutro_Scanning>{0} obsługuje skaner.</BOR_Neutro_Scanning>
   <BOR_Neutro_Hint>Przeszukuj radar. Gdy pojawi się pierścień, trzymaj kursor w środku, aż się zamknie.</BOR_Neutro_Hint>
+  <BOR_Neutro_HelpTip>Masz powoli przeczesywać obszar radaru myszą. Animacja „przeszukiwania” to tylko ozdoba, nie podążaj za nią. Musisz robić to bardzo powoli, inaczej przeoczysz cel.\n\nGdy poruszasz myszą, wykryjesz złoże (pojawi się okrąg), a potem ten okrąg zacznie się przesuwać. Trzymaj mysz w środku okręgu, aby namierzyć złoże.</BOR_Neutro_HelpTip>
   <BOR_Neutro_Abandon>Porzuć złoże</BOR_Neutro_Abandon>
   <BOR_Neutro_AbandonConfirm>Porzucić to złoże? Pozostałe w nim {0} jednostek przepadnie na zawsze, a kondensator będzie mógł szukać nowego.</BOR_Neutro_AbandonConfirm>
   <BOR_Neutro_Found>{0} namierzył złoże neutronium o wielkości {1} jednostek.</BOR_Neutro_Found>

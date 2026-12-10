@@ -17,6 +17,7 @@ public class ITab_NeutroScan : BorTab
     private const float RadarSize = 360f;
     private const float LineHeight = 24f;
     private const float ButtonHeight = 32f;
+    private const float HelpSize = 20f;
     private const float SweepSeconds = 3f;
     private const float LostFlashSeconds = 0.4f;
     private const float LostFlashRadius = 0.08f;
@@ -70,7 +71,9 @@ public class ITab_NeutroScan : BorTab
             : scanner != null
                 ? "BOR_Neutro_Scanning".Translate(scanner.LabelShort).Resolve()
                 : "BOR_Neutro_NoDeposit".Translate().Resolve();
-        Widgets.Label(new Rect(x, y, width, LineHeight), status);
+        Rect help = HelpRect(rect);
+        Widgets.Label(new Rect(x, y, help.x - x - 4f, LineHeight), status);
+        DrawHelp(help, skin);
         GUI.color = skin.TextDim;
         float hintHeight = HintHeight();
         Widgets.Label(new Rect(x, y + LineHeight, width, hintHeight), "BOR_Neutro_Hint".Translate().Resolve());
@@ -105,6 +108,27 @@ public class ITab_NeutroScan : BorTab
                 TooltipHandler.TipRegion(button, blocked);
             }
         }
+    }
+
+    // Top right of the status line. Without a themed title bar the vanilla close button sits in that corner of the
+    // content, so the help mark moves left of it.
+    private static Rect HelpRect(Rect content)
+    {
+        float right = content.xMax - Pad - (TitleHeight <= 0f ? HelpSize + 4f : 0f);
+        return new Rect(right - HelpSize, content.y + Pad + (LineHeight - HelpSize) / 2f, HelpSize, HelpSize);
+    }
+
+    private static void DrawHelp(Rect help, BorSkin skin)
+    {
+        bool over = Mouse.IsOver(help);
+        Color color = over ? Color.white : skin.TextDim;
+        DrawCircle(help.center, HelpSize / 2f, color, 1f);
+        GUI.color = color;
+        Text.Anchor = TextAnchor.MiddleCenter;
+        Widgets.Label(help, "?");
+        Text.Anchor = TextAnchor.UpperLeft;
+        GUI.color = Color.white;
+        TooltipHandler.TipRegion(help, "BOR_Neutro_HelpTip".Translate());
     }
 
     private void DrawRadar(CompNeutroCondenser comp, Rect rect)
