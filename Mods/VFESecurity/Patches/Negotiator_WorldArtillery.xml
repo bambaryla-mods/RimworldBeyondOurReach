@@ -2,7 +2,7 @@
 <Patch>
 	<!-- With Vanilla Furniture Expanded - Security, the Negotiator can shell other world tiles that have a map, the way
 	     Combat Extended lets it. VFE Security's world artillery needs its own building class, a crew (the "set world target"
-	     button stays off until someone mans it), its verb and its projectile class. Under CE nothing changes: CE's own
+	     button stays off until someone mans it), its verb and a shell that names its projectile. Under CE nothing changes: CE's own
 	     world shelling already covers it, and CE's turret class can't also be VFE Security's. -->
 	<Operation Class="PatchOperationFindMod">
 		<mods>
@@ -56,10 +56,12 @@
 						<verbClass>VFESecurity.Verb_ShootWithWorldTargeting</verbClass>
 					</value>
 				</li>
-				<li Class="PatchOperationReplace">
-					<xpath>Defs/ThingDef[defName="BOR_Bullet_NegotiatorCracker_TII"]/thingClass</xpath>
+				<!-- VFE Security makes its own world-travelling copy of every shell's projectileWhenLoaded and fires that at
+				     other tiles. The projectile itself must keep its normal class: VFE Security can't find its copy otherwise. -->
+				<li Class="PatchOperationAdd">
+					<xpath>Defs/ThingDef[defName="BOR_Shell_NegotiatorCracker_TII"]</xpath>
 					<value>
-						<thingClass>VFESecurity.Projectile_Artillery</thingClass>
+						<projectileWhenLoaded>BOR_Bullet_NegotiatorCracker_TII</projectileWhenLoaded>
 					</value>
 				</li>
 				<li Class="PatchOperationReplace">
