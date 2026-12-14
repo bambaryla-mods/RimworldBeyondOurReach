@@ -1,4 +1,3 @@
-using System.Diagnostics;
 using System.IO.Compression;
 using System.Security.Cryptography;
 using UnityEngine;
@@ -21,14 +20,11 @@ static partial class SoundPack
     {
         if (clips.TryGetValue(name, out var cached))
             return cached;
-        var watch = Stopwatch.StartNew();
         files ??= Read();
         if (!files.TryGetValue(name, out var data))
             return null;
         var clip = AudioClip.LoadFromMemory(data, name);
         clips[name] = clip;
-        Log.Message($"[BOR] Packed sound '{name}': {data.Length / 1024} KB, {clip.length:0.00} s, {clip.channels} ch, " +
-                    $"{clip.frequency} Hz, loaded in {watch.Elapsed.TotalMilliseconds:0.0} ms.");
         return clip;
     }
 
