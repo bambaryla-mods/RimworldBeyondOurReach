@@ -3,7 +3,7 @@
 ## Purpose
 After the colony chooses a path (see `orientis-faction`), the side it turned away from becomes its nemesis. A Path of Dark colony is hunted by an Orientis crusade. A Path of Light colony is hunted by Umbral remnants, continuing what "The Dark Archotech's answer" starts. Pressure builds on a meter the player can see, read and push back against, and it ends in a champion fight. This gives the late game a lasting threat that follows from the colony's own choice.
 
-Status: proposed, not implemented. To be reworked on top of the standalone Expeditions mod (`Mods/Expeditions/openspec/expeditions-mod-design.md`) once that mod exists: nemesis camps and the champion stronghold become expedition PoIs.
+Status: never built, and absorbed into the war of light and dark (`docs/superpowers/specs/2026-12-15-light-dark-war-design.md`). Kept for reference until that is built.
 
 ## Requirements
 
