@@ -129,7 +129,7 @@
 			<range>58</range>
 			<burstShotCount>30</burstShotCount>
 			<ticksBetweenBurstShots>3</ticksBetweenBurstShots>
-			<soundCast>Shot_BOR_RailgunMed</soundCast>
+			<soundCast>Shot_BOR_SolarGaussCannon</soundCast>
 			<soundCastTail>GunTail_Heavy</soundCastTail>
 			<muzzleFlashScale>12</muzzleFlashScale>
 			<recoilPattern>Mounted</recoilPattern>
@@ -151,7 +151,7 @@
 			<defaultCooldownTime>3</defaultCooldownTime>
 			<range>75</range>
 			<minRange>4</minRange>
-			<soundCast>Shot_BOR_RailgunHigh</soundCast>
+			<soundCast>Shot_BOR_Helios</soundCast>
 			<soundCastTail>GunTail_Heavy</soundCastTail>
 			<muzzleFlashScale>16</muzzleFlashScale>
 			<recoilPattern>Mounted</recoilPattern>
@@ -177,7 +177,7 @@
 			<range>85</range>
 			<burstShotCount>2</burstShotCount>
 			<ticksBetweenBurstShots>8</ticksBetweenBurstShots>
-			<soundCast>Shot_BOR_RailgunHigh</soundCast>
+			<soundCast>Shot_BOR_Helios</soundCast>
 			<soundCastTail>GunTail_Heavy</soundCastTail>
 			<muzzleFlashScale>14</muzzleFlashScale>
 			<recoilPattern>Mounted</recoilPattern>

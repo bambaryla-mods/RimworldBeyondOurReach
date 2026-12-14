@@ -11,7 +11,7 @@
 ## Content Guardrails
 
 - Beam weapons exist only in `Mods/CE`: vanilla has no beam weapons, and BOR does not recreate them in the base game. Do not add or restore base-game beam weapons.
-- They fire BOR's own laser shots: `Shot_BOR_LaserLow` (pistol), `Shot_BOR_LaserMed` (rifle, shotgun, bullpup, DMR) and `Shot_BOR_LaserHigh` (sniper, cannon). Keep them when editing or regenerating the CE patches; do not swap in vanilla charge sounds.
+- They fire BOR's own laser shots, one set per faction: `Shot_BOR_SolarLaser*` and `Shot_BOR_KwazaariLaser*`, ending in `Low` (pistol), `Med` (rifle, shotgun, bullpup, DMR) or `High` (sniper, cannon). Keep them when editing or regenerating the CE patches; do not swap in vanilla charge sounds.
 
 ## Source Layout
 

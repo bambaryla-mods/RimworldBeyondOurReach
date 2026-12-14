@@ -88,6 +88,7 @@
     <ThingDef ParentName="BaseWeaponTurret">
         <defName>BOR_JudgmentShipCannon_Gun</defName>
         <techLevel>Ultra</techLevel>
+        <soundInteract>BOR_Interact_ShipGun</soundInteract>
         <label>Judgment-class 33cm gun assembly</label>
         <description>The triple-barrel main gun assembly of the Judgment-class ship cannon.</description>
         <graphicData>
@@ -117,7 +118,7 @@
                 <range>900</range>
                 <burstShotCount>3</burstShotCount>
                 <ticksBetweenBurstShots>20</ticksBetweenBurstShots>
-                <soundCast>BOR_JudgmentShot</soundCast>
+                <soundCast>Shot_BOR_Judgment</soundCast>
                 <muzzleFlashScale>20</muzzleFlashScale>
                 <targetParams>
                     <canTargetLocations>true</canTargetLocations>
@@ -203,7 +204,7 @@
             <explosionRadius>8.75</explosionRadius>
             <flyOverhead>true</flyOverhead>
             <soundHitThickRoof>Artillery_HitThickRoof</soundHitThickRoof>
-            <soundExplode>MortarBomb_Explode</soundExplode>
+            <soundExplode>BOR_Explosion_Judgment</soundExplode>
             <soundImpactAnticipate>MortarRound_PreImpact</soundImpactAnticipate>
         </projectile>
     </ThingDef>
@@ -293,6 +294,7 @@
     <ThingDef ParentName="BaseWeaponTurret">
         <defName>BOR_Turret_Defender_TI_Gun</defName>
         <techLevel>Ultra</techLevel>
+        <soundInteract>BOR_Interact_Turret</soundInteract>
         <label>solar defender autocannon</label>
         <description>A defender-pattern autonomous double-barreled cannon assembly chambered for solar sniper ammunition.</description>
         <graphicData>
@@ -319,7 +321,7 @@
                 <burstShotCount>30</burstShotCount>
                 <ticksBetweenBurstShots>2</ticksBetweenBurstShots>
                 <consumeFuelPerShot>1</consumeFuelPerShot>
-                <soundCast>Shot_SniperRifle</soundCast>
+                <soundCast>Shot_BOR_SolarDefender</soundCast>
                 <soundCastTail>GunTail_Heavy</soundCastTail>
                 <muzzleFlashScale>9</muzzleFlashScale>
                 <targetParams>

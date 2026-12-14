@@ -236,7 +236,7 @@
 		<label>harbinger cannon</label>
 		<description>One of the Harbinger's two fixed forward cannons. It needs no ammunition.</description>
 		<turretType>Static</turretType>
-		<shotSound>Shot_BOR_RailgunHigh</shotSound>
+		<shotSound>Shot_BOR_HarbingerCannon</shotSound>
 		<projectile>BOR_Bullet_HarbingerBolt</projectile>
 		<reloadTimer>2</reloadTimer>
 		<warmUpTimer>1</warmUpTimer>

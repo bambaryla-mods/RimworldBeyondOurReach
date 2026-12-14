@@ -350,7 +350,8 @@
 		<label>roof turret</label>
 		<description>A Kwazaari light machine gun on a rotating mount. Fed with steel.</description>
 		<turretType>Rotatable</turretType>
-		<shotSound>Shot_Minigun</shotSound>
+		<shotSound>Shot_BOR_KwazaariLMG</shotSound>
+		<reloadSound>BOR_Interact_Gun</reloadSound>
 		<projectile>BOR_Bullet_LMG_TII</projectile>
 		<reloadTimer>3</reloadTimer>
 		<warmUpTimer>0.8</warmUpTimer>
@@ -399,7 +400,8 @@
 		<label>flank cannon</label>
 		<description>A fixed tank cannon along the truck's flank. It only fires straight ahead. Each shell takes 5 neutronium.</description>
 		<turretType>Static</turretType>
-		<shotSound>Shot_BOR_RailgunHigh</shotSound>
+		<shotSound>Shot_BOR_TruckCannon</shotSound>
+		<reloadSound>BOR_Interact_ShipGun</reloadSound>
 		<projectile>BOR_Bullet_KwazaariTruckShell</projectile>
 		<reloadTimer>5</reloadTimer>
 		<warmUpTimer>2</warmUpTimer>

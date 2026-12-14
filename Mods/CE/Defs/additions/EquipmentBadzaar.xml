@@ -671,6 +671,7 @@
 			<graphicClass>Graphic_Single</graphicClass>
 		</graphicData>
 		<uiIconScale>1.5</uiIconScale>
+		<soundInteract>BOR_Interact_Gun</soundInteract>
 		<thingCategories>
 			<li>BOR_Weapons_II</li>
 		</thingCategories>
@@ -724,7 +725,7 @@
 				<ticksBetweenBurstShots>5</ticksBetweenBurstShots>
 				<soundCastTail>GunTail_Light</soundCastTail>
 				<muzzleFlashScale>9</muzzleFlashScale>
-				<soundCast>Shot_BOR_BadzaariHigh</soundCast>
+				<soundCast>Shot_BOR_BadzaariPistol</soundCast>
 			</li>
 		</verbs>
 		<comps>
@@ -773,6 +774,7 @@
 			<graphicClass>Graphic_Single</graphicClass>
 		</graphicData>
 		<uiIconScale>1.5</uiIconScale>
+		<soundInteract>BOR_Interact_Gun</soundInteract>
 		<thingCategories>
 			<li>BOR_Weapons_II</li>
 		</thingCategories>
@@ -826,7 +828,7 @@
 				<ticksBetweenBurstShots>3</ticksBetweenBurstShots>
 				<soundCastTail>GunTail_Medium</soundCastTail>
 				<muzzleFlashScale>9</muzzleFlashScale>
-				<soundCast>Shot_BOR_BadzaariMed</soundCast>
+				<soundCast>Shot_BOR_BadzaariRifle</soundCast>
 			</li>
 		</verbs>
 		<comps>
@@ -887,6 +889,7 @@
 		</graphicData>
 		<equippedAngleOffset>45</equippedAngleOffset>
 		<uiIconScale>1.5</uiIconScale>
+		<soundInteract>BOR_Interact_Sniper</soundInteract>
 		<thingCategories>
 			<li>BOR_Weapons_II</li>
 		</thingCategories>
@@ -940,7 +943,7 @@
 				<range>93</range>
 				<soundCastTail>GunTail_Heavy</soundCastTail>
 				<muzzleFlashScale>9</muzzleFlashScale>
-				<soundCast>Shot_BOR_BadzaariMed</soundCast>
+				<soundCast>Shot_BOR_BadzaariSniper</soundCast>
 			</li>
 		</verbs>
 		<comps>
@@ -998,6 +1001,7 @@
 			<graphicClass>Graphic_Single</graphicClass>
 		</graphicData>
 		<uiIconScale>1.5</uiIconScale>
+		<soundInteract>BOR_Interact_Gun</soundInteract>
 		<equippedAngleOffset>45</equippedAngleOffset>
 		<thingCategories>
 			<li>BOR_Weapons_II</li>
@@ -1053,7 +1057,7 @@
 				<range>84</range>
 				<soundCastTail>GunTail_Heavy</soundCastTail>
 				<muzzleFlashScale>9</muzzleFlashScale>
-				<soundCast>Shot_BOR_BadzaariLow</soundCast>
+				<soundCast>Shot_BOR_BadzaariLMG</soundCast>
 			</li>
 		</verbs>
 		<comps>
@@ -1112,6 +1116,7 @@
 			<graphicClass>Graphic_Single</graphicClass>
 		</graphicData>
 		<uiIconScale>1.5</uiIconScale>
+		<soundInteract>BOR_Interact_Gun</soundInteract>
 		<thingCategories>
 			<li>BOR_Weapons_II</li>
 		</thingCategories>
@@ -1165,7 +1170,7 @@
 				<range>29</range>
 				<soundCastTail>GunTail_Medium</soundCastTail>
 				<muzzleFlashScale>8</muzzleFlashScale>
-				<soundCast>Shot_BOR_BadzaariLow</soundCast>
+				<soundCast>Shot_BOR_BadzaariShotgun</soundCast>
 			</li>
 		</verbs>
 		<comps>

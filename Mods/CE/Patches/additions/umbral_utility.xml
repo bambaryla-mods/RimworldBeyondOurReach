@@ -87,7 +87,7 @@
 					<range>75</range>
 					<burstShotCount>6</burstShotCount>
 					<ticksBetweenBurstShots>4</ticksBetweenBurstShots>
-					<soundCast>Shot_AssaultRifle</soundCast>
+					<soundCast>Shot_BOR_UmbralPodGun</soundCast>
 					<soundCastTail>GunTail_Medium</soundCastTail>
 					<muzzleFlashScale>9</muzzleFlashScale>
 				</Properties>
@@ -117,7 +117,7 @@
 					<range>45</range>
 					<burstShotCount>1</burstShotCount>
 					<ai_AvoidFriendlyFireRadius>4</ai_AvoidFriendlyFireRadius>
-					<soundCast>Shot_ChargeBlaster</soundCast>
+					<soundCast>Shot_BOR_UmbralPodLauncher</soundCast>
 					<soundCastTail>GunTail_Heavy</soundCastTail>
 					<muzzleFlashScale>14</muzzleFlashScale>
 					<targetParams>

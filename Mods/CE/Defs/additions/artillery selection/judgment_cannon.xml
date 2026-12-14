@@ -69,7 +69,7 @@
 			<damageDef>Bomb</damageDef>
 			<damageAmountBase>1046</damageAmountBase>
 			<explosionRadius>8.75</explosionRadius>
-			<soundExplode>MortarBomb_Explode</soundExplode>
+			<soundExplode>BOR_Explosion_Judgment</soundExplode>
 			<applyDamageToExplosionCellsNeighbors>true</applyDamageToExplosionCellsNeighbors>
 			<shellingProps>
 				<damage>0.67</damage>
@@ -144,7 +144,7 @@
 			<damageDef>Bomb</damageDef>
 			<damageAmountBase>1568</damageAmountBase>
 			<explosionRadius>13</explosionRadius>
-			<soundExplode>MortarBomb_Explode</soundExplode>
+			<soundExplode>BOR_Explosion_Judgment</soundExplode>
 			<applyDamageToExplosionCellsNeighbors>true</applyDamageToExplosionCellsNeighbors>
 			<shellingProps>
 				<damage>0.67</damage>
@@ -231,7 +231,7 @@
 			<explosionChanceToStartFire>0.22</explosionChanceToStartFire>
 			<screenShakeFactor>4</screenShakeFactor>
 			<preExplosionSpawnSingleThingDef>BOR_NegotiatorDetonation</preExplosionSpawnSingleThingDef>
-			<soundExplode>Explosion_GiantBomb</soundExplode>
+			<soundExplode>BOR_Explosion_Negotiator</soundExplode>
 			<applyDamageToExplosionCellsNeighbors>true</applyDamageToExplosionCellsNeighbors>
 			<shellingProps>
 				<damage>4</damage>

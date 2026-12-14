@@ -43,7 +43,7 @@
 			<ticksBetweenBurstShots>22</ticksBetweenBurstShots>
 			<requireLineOfSight>false</requireLineOfSight>
 			<burstShotCount>3</burstShotCount>
-			<soundCast>Mortar_LaunchA</soundCast>
+			<soundCast>Shot_BOR_Judgment</soundCast>
 			<muzzleFlashScale>16</muzzleFlashScale>
 			<circularError>0.50</circularError>
 			<indirectFirePenalty>0.13</indirectFirePenalty>
@@ -142,6 +142,13 @@
 			defName="BOR_Bullet_NegotiatorCracker_TII"
 			]</xpath>
 	</Operation>
+	<!-- 11b. The CE gun aims for 11 s, so it gets the longer charge-up -->
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/ThingDef[defName="BOR_NegotiatorStationDefenseSystem_TII"]/comps/li[@Class="BeyondOurReach.CompProperties_TurretChargeUp"]/sound</xpath>
+		<value>
+			<sound>BOR_Aiming_NegotiatorCE</sound>
+		</value>
+	</Operation>
 	<!-- 12. Convert gun to CE mortar-style weapon -->
 	<Operation Class="CombatExtended.PatchOperationMakeGunCECompatible">
 		<defName>BOR_NegotiatorStationDefenseSystem_TII_Gun</defName>
@@ -163,7 +170,7 @@
 			<ticksBetweenBurstShots>11</ticksBetweenBurstShots>
 			<requireLineOfSight>false</requireLineOfSight>
 			<burstShotCount>1</burstShotCount>
-			<soundCast>Mortar_LaunchA</soundCast>
+			<soundCast>Shot_BOR_Negotiator</soundCast>
 			<muzzleFlashScale>35</muzzleFlashScale>
 			<circularError>0.28</circularError>
 			<indirectFirePenalty>0.07</indirectFirePenalty>

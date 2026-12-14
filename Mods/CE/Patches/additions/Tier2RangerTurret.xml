@@ -30,7 +30,7 @@
 					<minRange>5</minRange>
 					<ticksBetweenBurstShots>1</ticksBetweenBurstShots>
 					<burstShotCount>1</burstShotCount>
-					<soundCast>railshot</soundCast>
+					<soundCast>Shot_BOR_Ranger</soundCast>
 					<soundCastTail>GunTail_Heavy</soundCastTail>
 					<muzzleFlashScale>10</muzzleFlashScale>
 					<recoilPattern>Mounted</recoilPattern>

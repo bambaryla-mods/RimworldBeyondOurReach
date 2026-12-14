@@ -127,7 +127,7 @@
 					<burstShotCount>6</burstShotCount>
 					<ticksBetweenBurstShots>6</ticksBetweenBurstShots>
 					<range>68</range>
-					<soundCast>Shot_AssaultRifle</soundCast>
+					<soundCast>Shot_BOR_SolarGaussRifle</soundCast>
 					<soundCastTail>GunTail_Light</soundCastTail>
 					<recoilAmount>3.65</recoilAmount>
 					<muzzleFlashScale>7</muzzleFlashScale>
@@ -162,7 +162,7 @@
 					<defaultProjectile>BOR_Bullet_XCOM4mmRailgun_SS</defaultProjectile>
 					<warmupTime>0.60</warmupTime>
 					<range>22.9</range>
-					<soundCast>Shot_Autopistol</soundCast>
+					<soundCast>Shot_BOR_SolarGaussPistol</soundCast>
 					<soundCastTail>GunTail_Light</soundCastTail>
 					<recoilAmount>2.00</recoilAmount>
 					<muzzleFlashScale>8</muzzleFlashScale>
@@ -198,7 +198,7 @@
 					<defaultProjectile>BOR_Bullet_XCOMScatterRailgun_SS</defaultProjectile>
 					<warmupTime>0.50</warmupTime>
 					<range>29</range>
-					<soundCast>Shot_Shotgun</soundCast>
+					<soundCast>Shot_BOR_SolarGaussShotgun</soundCast>
 					<soundCastTail>GunTail_Heavy</soundCastTail>
 					<muzzleFlashScale>10</muzzleFlashScale>
 				</Properties>
@@ -233,7 +233,8 @@
 					<defaultProjectile>BOR_Bullet_XCOM8mmRailgun_SS</defaultProjectile>
 					<warmupTime>2.50</warmupTime>
 					<range>91</range>
-					<soundCast>Shot_SniperRifle</soundCast>
+					<soundCast>Shot_BOR_SolarGaussSniper</soundCast>
+					<soundAiming>BOR_Aiming_SolarGaussSniper</soundAiming>
 					<soundCastTail>GunTail_Heavy</soundCastTail>
 					<muzzleFlashScale>10</muzzleFlashScale>
 				</Properties>
@@ -268,7 +269,7 @@
 					<defaultProjectile>BOR_Bullet_XCOM8mmRailgunCannon_SS</defaultProjectile>
 					<warmupTime>3.10</warmupTime>
 					<range>75</range>
-					<soundCast>Shot_ChargeRifle</soundCast>
+					<soundCast>Shot_BOR_SolarGaussCannon</soundCast>
 					<soundCastTail>GunTail_Heavy</soundCastTail>
 					<recoilAmount>3.14</recoilAmount>
 					<muzzleFlashScale>18</muzzleFlashScale>
@@ -309,7 +310,7 @@
 					<burstShotCount>6</burstShotCount>
 					<ticksBetweenBurstShots>6</ticksBetweenBurstShots>
 					<range>68</range>
-					<soundCast>Shot_AssaultRifle</soundCast>
+					<soundCast>Shot_BOR_SolarGaussRifle</soundCast>
 					<soundCastTail>GunTail_Light</soundCastTail>
 					<recoilAmount>3.65</recoilAmount>
 					<muzzleFlashScale>7</muzzleFlashScale>
@@ -346,7 +347,7 @@
 					<defaultProjectile>BOR_Bullet_XCOM6mmRailgunDMR_SS</defaultProjectile>
 					<warmupTime>2.00</warmupTime>
 					<range>86</range>
-					<soundCast>Shot_SniperRifle</soundCast>
+					<soundCast>Shot_BOR_SolarGaussRifle</soundCast>
 					<soundCastTail>GunTail_Heavy</soundCastTail>
 					<muzzleFlashScale>10</muzzleFlashScale>
 				</Properties>

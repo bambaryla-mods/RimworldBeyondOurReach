@@ -127,7 +127,7 @@
 					<burstShotCount>6</burstShotCount>
 					<ticksBetweenBurstShots>6</ticksBetweenBurstShots>
 					<range>72</range>
-					<soundCast>Shot_AssaultRifle</soundCast>
+					<soundCast>Shot_BOR_KwazaariGaussRifle</soundCast>
 					<soundCastTail>GunTail_Light</soundCastTail>
 					<recoilAmount>3.45</recoilAmount>
 					<muzzleFlashScale>7</muzzleFlashScale>
@@ -162,7 +162,7 @@
 					<defaultProjectile>BOR_Bullet_QuasarGauss_Pistol</defaultProjectile>
 					<warmupTime>0.5</warmupTime>
 					<range>24</range>
-					<soundCast>Shot_Autopistol</soundCast>
+					<soundCast>Shot_BOR_KwazaariGaussPistol</soundCast>
 					<soundCastTail>GunTail_Light</soundCastTail>
 					<recoilAmount>1.8</recoilAmount>
 					<muzzleFlashScale>8</muzzleFlashScale>
@@ -198,7 +198,7 @@
 					<defaultProjectile>BOR_Bullet_QuasarGauss_Shotgun</defaultProjectile>
 					<warmupTime>0.50</warmupTime>
 					<range>32</range>
-					<soundCast>Shot_Shotgun</soundCast>
+					<soundCast>Shot_BOR_KwazaariGaussShotgun</soundCast>
 					<soundCastTail>GunTail_Heavy</soundCastTail>
 					<muzzleFlashScale>10</muzzleFlashScale>
 				</Properties>
@@ -233,7 +233,8 @@
 					<defaultProjectile>BOR_Bullet_QuasarGauss_Sniper</defaultProjectile>
 					<warmupTime>2.4</warmupTime>
 					<range>95</range>
-					<soundCast>Shot_SniperRifle</soundCast>
+					<soundCast>Shot_BOR_KwazaariGaussSniper</soundCast>
+					<soundAiming>BOR_Aiming_KwazaariGaussSniper</soundAiming>
 					<soundCastTail>GunTail_Heavy</soundCastTail>
 					<muzzleFlashScale>10</muzzleFlashScale>
 				</Properties>
@@ -268,7 +269,7 @@
 					<defaultProjectile>BOR_Bullet_QuasarGauss_Cannon</defaultProjectile>
 					<warmupTime>3.0</warmupTime>
 					<range>81</range>
-					<soundCast>Shot_ChargeRifle</soundCast>
+					<soundCast>Shot_BOR_KwazaariGaussCannon</soundCast>
 					<soundCastTail>GunTail_Heavy</soundCastTail>
 					<recoilAmount>2.76</recoilAmount>
 					<muzzleFlashScale>18</muzzleFlashScale>
@@ -309,7 +310,7 @@
 					<burstShotCount>6</burstShotCount>
 					<ticksBetweenBurstShots>6</ticksBetweenBurstShots>
 					<range>72</range>
-					<soundCast>Shot_AssaultRifle</soundCast>
+					<soundCast>Shot_BOR_KwazaariGaussRifle</soundCast>
 					<soundCastTail>GunTail_Light</soundCastTail>
 					<recoilAmount>3.2</recoilAmount>
 					<muzzleFlashScale>7</muzzleFlashScale>
@@ -346,7 +347,7 @@
 					<defaultProjectile>BOR_Bullet_QuasarGauss_DMR</defaultProjectile>
 					<warmupTime>1.8</warmupTime>
 					<range>91</range>
-					<soundCast>Shot_SniperRifle</soundCast>
+					<soundCast>Shot_BOR_KwazaariGaussRifle</soundCast>
 					<soundCastTail>GunTail_Heavy</soundCastTail>
 					<muzzleFlashScale>10</muzzleFlashScale>
 				</Properties>

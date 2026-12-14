@@ -90,7 +90,7 @@
 					<range>25</range>
 					<burstShotCount>3</burstShotCount>
 					<ticksBetweenBurstShots>4</ticksBetweenBurstShots>
-					<soundCast>Shot_ChargeRifle</soundCast>
+					<soundCast>Shot_BOR_TenebralPistol</soundCast>
 					<soundCastTail>GunTail_Light</soundCastTail>
 					<muzzleFlashScale>9</muzzleFlashScale>
 				</Properties>
@@ -128,7 +128,7 @@
 					<range>75</range>
 					<burstShotCount>8</burstShotCount>
 					<ticksBetweenBurstShots>3</ticksBetweenBurstShots>
-					<soundCast>Shot_ChargeRifle</soundCast>
+					<soundCast>Shot_BOR_TenebralRifle</soundCast>
 					<soundCastTail>GunTail_Medium</soundCastTail>
 					<muzzleFlashScale>9</muzzleFlashScale>
 				</Properties>
@@ -164,7 +164,7 @@
 					<defaultProjectile>BOR_Bullet_Gen3Sniper_N</defaultProjectile>
 					<warmupTime>0.8192</warmupTime>
 					<range>105</range>
-					<soundCast>ChargeLance_Fire</soundCast>
+					<soundCast>Shot_BOR_TenebralSniper</soundCast>
 					<soundCastTail>GunTail_Heavy</soundCastTail>
 					<muzzleFlashScale>9</muzzleFlashScale>
 				</Properties>
@@ -200,7 +200,7 @@
 					<warmupTime>0.256</warmupTime>
 					<range>33</range>
 					<burstShotCount>3</burstShotCount>
-					<soundCast>ChargeLance_Fire</soundCast>
+					<soundCast>Shot_BOR_TenebralShotgun</soundCast>
 					<soundCastTail>GunTail_Medium</soundCastTail>
 					<muzzleFlashScale>9</muzzleFlashScale>
 					<recoilPattern>Regular</recoilPattern>
@@ -237,7 +237,7 @@
 					<burstShotCount>50</burstShotCount>
 					<ticksBetweenBurstShots>2</ticksBetweenBurstShots>
 					<range>91</range>
-					<soundCast>ChargeLance_Fire</soundCast>
+					<soundCast>Shot_BOR_TenebralLMG</soundCast>
 					<soundCastTail>GunTail_Heavy</soundCastTail>
 					<muzzleFlashScale>9</muzzleFlashScale>
 					<targetParams>

@@ -40,7 +40,7 @@
 			<damageDef>Bomb</damageDef>
 			<damageAmountBase>1046</damageAmountBase>
 			<explosionRadius>8.75</explosionRadius>
-			<soundExplode>MortarBomb_Explode</soundExplode>
+			<soundExplode>BOR_Explosion_Neutronium</soundExplode>
 			<applyDamageToExplosionCellsNeighbors>true</applyDamageToExplosionCellsNeighbors>
 		</projectile>
 		<comps>
@@ -160,7 +160,7 @@
 			<damageDef>Bomb</damageDef>
 			<damageAmountBase>1568</damageAmountBase>
 			<explosionRadius>13</explosionRadius>
-			<soundExplode>MortarBomb_Explode</soundExplode>
+			<soundExplode>BOR_Explosion_Neutronium</soundExplode>
 			<applyDamageToExplosionCellsNeighbors>true</applyDamageToExplosionCellsNeighbors>
 		</projectile>
 		<comps>

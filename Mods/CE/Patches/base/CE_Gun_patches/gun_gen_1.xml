@@ -91,7 +91,7 @@
 					<range>21.9</range>
 					<burstShotCount>4</burstShotCount>
 					<ticksBetweenBurstShots>5</ticksBetweenBurstShots>
-					<soundCast>Shot_ChargeRifle</soundCast>
+					<soundCast>Shot_BOR_SolarPistol</soundCast>
 					<soundCastTail>GunTail_Light</soundCastTail>
 					<muzzleFlashScale>9</muzzleFlashScale>
 				</Properties>
@@ -130,7 +130,7 @@
 					<range>65</range>
 					<burstShotCount>6</burstShotCount>
 					<ticksBetweenBurstShots>3</ticksBetweenBurstShots>
-					<soundCast>Shot_ChargeRifle</soundCast>
+					<soundCast>Shot_BOR_SolarRifle</soundCast>
 					<soundCastTail>GunTail_Medium</soundCastTail>
 					<muzzleFlashScale>9</muzzleFlashScale>
 				</Properties>
@@ -167,7 +167,7 @@
 					<defaultProjectile>BOR_Bullet_Gen1Rifle_FSJ</defaultProjectile>
 					<warmupTime>1.05</warmupTime>
 					<range>78</range>
-					<soundCast>Shot_ChargeRifle</soundCast>
+					<soundCast>Shot_BOR_SolarRifle</soundCast>
 					<soundCastTail>GunTail_Medium</soundCastTail>
 					<muzzleFlashScale>9</muzzleFlashScale>
 				</Properties>
@@ -205,7 +205,7 @@
 					<range>52</range>
 					<burstShotCount>8</burstShotCount>
 					<ticksBetweenBurstShots>3</ticksBetweenBurstShots>
-					<soundCast>Shot_ChargeRifle</soundCast>
+					<soundCast>Shot_BOR_SolarRifle</soundCast>
 					<soundCastTail>GunTail_Medium</soundCastTail>
 					<muzzleFlashScale>9</muzzleFlashScale>
 				</Properties>
@@ -242,7 +242,7 @@
 					<defaultProjectile>BOR_Bullet_Gen1SniperRifle_FSJ</defaultProjectile>
 					<warmupTime>1.28</warmupTime>
 					<range>91</range>
-					<soundCast>ChargeLance_Fire</soundCast>
+					<soundCast>Shot_BOR_SolarSniper</soundCast>
 					<soundCastTail>GunTail_Heavy</soundCastTail>
 					<muzzleFlashScale>9</muzzleFlashScale>
 				</Properties>
@@ -279,7 +279,7 @@
 					<burstShotCount>4</burstShotCount>
 					<warmupTime>0.4</warmupTime>
 					<range>28</range>
-					<soundCast>ChargeLance_Fire</soundCast>
+					<soundCast>Shot_BOR_SolarShotgun</soundCast>
 					<soundCastTail>GunTail_Medium</soundCastTail>
 					<muzzleFlashScale>9</muzzleFlashScale>
 					<recoilPattern>Regular</recoilPattern>
@@ -316,7 +316,7 @@
 					<burstShotCount>20</burstShotCount>
 					<ticksBetweenBurstShots>6</ticksBetweenBurstShots>
 					<range>81</range>
-					<soundCast>ChargeLance_Fire</soundCast>
+					<soundCast>Shot_BOR_SolarLMG</soundCast>
 					<soundCastTail>GunTail_Heavy</soundCastTail>
 					<muzzleFlashScale>9</muzzleFlashScale>
 				</Properties>

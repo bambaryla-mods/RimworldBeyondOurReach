@@ -26,7 +26,7 @@
 		<generateCommonality>0</generateCommonality>
 		<smeltable>false</smeltable>
 		<weaponTags Inherit="False" />
-		<soundInteract>Interact_ChargeRifle</soundInteract>
+		<soundInteract>BOR_Interact_Orientis</soundInteract>
 		<tools>
 			<li>
 				<label>stock</label>
@@ -272,6 +272,7 @@
 			<damageDef>BOR_OrientisBlast</damageDef>
 			<damageAmountBase>30</damageAmountBase>
 			<explosionRadius>1.9</explosionRadius>
+			<soundExplode>BOR_Explosion_Plasma</soundExplode>
 			<speed>40</speed>
 		</projectile>
 	</ThingDef>
@@ -298,7 +299,7 @@
 				<warmupTime>3</warmupTime>
 				<range>27.9</range>
 				<forcedMissRadius>1.9</forcedMissRadius>
-				<soundCast>Shot_ChargeBlaster</soundCast>
+				<soundCast>Shot_BOR_OrientisPlasmaCrossbow</soundCast>
 				<soundCastTail>GunTail_Medium</soundCastTail>
 				<muzzleFlashScale>12</muzzleFlashScale>
 				<targetParams>
@@ -344,7 +345,7 @@
 				<defaultProjectile>BOR_Bullet_OrientisLaserBolt</defaultProjectile>
 				<warmupTime>1.8</warmupTime>
 				<range>44.9</range>
-				<soundCast>Shot_ChargeRifle</soundCast>
+				<soundCast>Shot_BOR_OrientisLaserCrossbow</soundCast>
 				<soundCastTail>GunTail_Medium</soundCastTail>
 				<muzzleFlashScale>9</muzzleFlashScale>
 			</li>
@@ -409,7 +410,7 @@
 				<defaultProjectile>BOR_Bullet_OrientisPistol</defaultProjectile>
 				<warmupTime>1.0</warmupTime>
 				<range>15.9</range>
-				<soundCast>Shot_ChargeRifle</soundCast>
+				<soundCast>Shot_BOR_OrientisFlintlock</soundCast>
 				<soundCastTail>GunTail_Medium</soundCastTail>
 				<muzzleFlashScale>6</muzzleFlashScale>
 			</li>
@@ -455,7 +456,7 @@
 				<defaultProjectile>BOR_Bullet_OrientisBlunderbuss</defaultProjectile>
 				<warmupTime>1.6</warmupTime>
 				<range>19.9</range>
-				<soundCast>Shot_ChargeRifle</soundCast>
+				<soundCast>Shot_BOR_OrientisHandcannon</soundCast>
 				<soundCastTail>GunTail_Medium</soundCastTail>
 				<muzzleFlashScale>8</muzzleFlashScale>
 			</li>
@@ -501,7 +502,7 @@
 				<defaultProjectile>BOR_Bullet_OrientisArquebus</defaultProjectile>
 				<warmupTime>1.8</warmupTime>
 				<range>42.9</range>
-				<soundCast>Shot_ChargeRifle</soundCast>
+				<soundCast>Shot_BOR_OrientisMusket</soundCast>
 				<soundCastTail>GunTail_Medium</soundCastTail>
 				<muzzleFlashScale>9</muzzleFlashScale>
 			</li>
@@ -548,7 +549,7 @@
 				<defaultProjectile>BOR_Bullet_OrientisMusket</defaultProjectile>
 				<warmupTime>2.6</warmupTime>
 				<range>56.9</range>
-				<soundCast>Shot_ChargeRifle</soundCast>
+				<soundCast>Shot_BOR_OrientisMusket</soundCast>
 				<soundCastTail>GunTail_Medium</soundCastTail>
 				<muzzleFlashScale>9</muzzleFlashScale>
 			</li>
@@ -595,7 +596,7 @@
 				<defaultProjectile>BOR_Bullet_OrientisCannon</defaultProjectile>
 				<warmupTime>3.0</warmupTime>
 				<range>48.9</range>
-				<soundCast>Shot_ChargeRifle</soundCast>
+				<soundCast>Shot_BOR_OrientisHandcannon</soundCast>
 				<soundCastTail>GunTail_Medium</soundCastTail>
 				<muzzleFlashScale>12</muzzleFlashScale>
 			</li>

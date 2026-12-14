@@ -67,6 +67,7 @@
 			<damageDef>Bomb</damageDef>
 			<damageAmountBase>314</damageAmountBase>
 			<explosionRadius>4.38</explosionRadius>
+			<soundExplode>BOR_Explosion_Neutronium</soundExplode>
 			<applyDamageToExplosionCellsNeighbors>true</applyDamageToExplosionCellsNeighbors>
 		</projectile>
 		<comps>
@@ -92,6 +93,7 @@
 			<damageAmountBase>188</damageAmountBase>
 			<flyOverhead>true</flyOverhead>
 			<explosionRadius>6.46</explosionRadius>
+			<soundExplode>BOR_Explosion_EMP</soundExplode>
 		</projectile>
 	</ThingDef>
 

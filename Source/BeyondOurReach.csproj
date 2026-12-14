@@ -50,4 +50,13 @@
 		</Reference>
 	</ItemGroup>
 
+	<!-- Key to SoundPack/Licensed.borsnd, made by Scripts/PackSounds.cs next to the original sounds. Never put it in the mod
+	     folder, which is uploaded to the Workshop whole. -->
+	<PropertyGroup>
+		<SoundPackKey Condition="'$(SoundPackKey)' == ''">$(USERPROFILE)\BOR_LicensedSounds\SoundPackKey.cs</SoundPackKey>
+	</PropertyGroup>
+	<ItemGroup>
+		<Compile Include="$(SoundPackKey)" Link="Core\SoundPackKey.cs" Condition="Exists('$(SoundPackKey)')" />
+	</ItemGroup>
+
 </Project>

@@ -24,189 +24,24 @@
 		</subSounds>
 	</SoundDef>
 
-	<SoundDef>
-		<defName>BOR_JudgmentShot</defName>
-		<context>MapOnly</context>
-		<eventNames />
-		<maxVoices>4</maxVoices>
-		<maxSimultaneous>1</maxSimultaneous>
-		<subSounds>
-			<li>
-				<grains>
-					<li Class="AudioGrain_Clip">
-						<clipPath>BOR_JudgmentShot</clipPath>
-					</li>
-				</grains>
-				<volumeRange>
-					<min>40</min>
-					<max>70</max>
-				</volumeRange>
-				<pitchRange>
-					<min>0.895690</min>
-					<max>1.105345</max>
-				</pitchRange>
-			</li>
-		</subSounds>
-	</SoundDef>
-	<SoundDef>
-		<defName>railshot</defName>
-		<context>MapOnly</context>
-		<eventNames />
-		<maxVoices>4</maxVoices>
-		<maxSimultaneous>1</maxSimultaneous>
-		<subSounds>
-			<li>
-				<grains>
-					<li Class="AudioGrain_Clip">
-						<clipPath>railshot</clipPath>
-					</li>
-				</grains>
-				<volumeRange>
-					<min>40</min>
-					<max>70</max>
-				</volumeRange>
-				<pitchRange>
-					<min>0.895690</min>
-					<max>1.105345</max>
-				</pitchRange>
-			</li>
-		</subSounds>
-	</SoundDef>
-	<SoundDef>
-		<defName>BOR_Railgun</defName>
-		<context>MapOnly</context>
-		<eventNames />
-		<maxVoices>4</maxVoices>
-		<maxSimultaneous>1</maxSimultaneous>
-		<subSounds>
-			<li>
-				<grains>
-					<li Class="AudioGrain_Clip">
-						<clipPath>BOR_Railgun</clipPath>
-					</li>
-				</grains>
-				<volumeRange>
-					<min>40</min>
-					<max>70</max>
-				</volumeRange>
-				<pitchRange>
-					<min>0.895690</min>
-					<max>1.105345</max>
-				</pitchRange>
-			</li>
-		</subSounds>
-	</SoundDef>
-	<SoundDef>
-		<defName>BOR_Railgun_II</defName>
-		<context>MapOnly</context>
-		<eventNames />
-		<maxVoices>4</maxVoices>
-		<maxSimultaneous>1</maxSimultaneous>
-		<subSounds>
-			<li>
-				<grains>
-					<li Class="AudioGrain_Clip">
-						<clipPath>BOR_Railgun_II</clipPath>
-					</li>
-				</grains>
-				<volumeRange>
-					<min>40</min>
-					<max>70</max>
-				</volumeRange>
-				<pitchRange>
-					<min>0.895690</min>
-					<max>1.105345</max>
-				</pitchRange>
-			</li>
-		</subSounds>
-	</SoundDef>
 
 	<!-- === Railguns === -->
+	<!-- === Solar beam guns (Mods/CE): licensed audio from the encrypted pack === -->
 	<SoundDef>
-		<defName>Shot_BOR_RailgunLow</defName>
+		<defName>Shot_BOR_SolarLaserLow</defName>
 		<context>MapOnly</context>
+		<maxVoices>8</maxVoices>
 		<maxSimultaneous>1</maxSimultaneous>
 		<subSounds>
 			<li>
 				<grains>
-					<li Class="AudioGrain_Clip">
-						<clipPath>Shot_Railgun</clipPath>
-					</li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Solar/LaserGun01_1</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Solar/LaserGun01_2</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Solar/LaserGun01_3</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Solar/LaserGun01_4</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Solar/LaserGun01_5</clipPath></li>
 				</grains>
-				<pitchRange>0.7~0.8</pitchRange>
-				<volumeRange>45~50</volumeRange>
-				<sustainLoop>False</sustainLoop>
-			</li>
-		</subSounds>
-	</SoundDef>
-
-	<SoundDef>
-		<defName>Shot_BOR_RailgunMed</defName>
-		<context>MapOnly</context>
-		<maxSimultaneous>1</maxSimultaneous>
-		<subSounds>
-			<li>
-				<grains>
-					<li Class="AudioGrain_Clip">
-						<clipPath>Shot_Railgun</clipPath>
-					</li>
-				</grains>
-				<pitchRange>1~1.1</pitchRange>
-				<volumeRange>50~50</volumeRange>
-				<sustainLoop>False</sustainLoop>
-			</li>
-		</subSounds>
-	</SoundDef>
-
-	<SoundDef>
-		<defName>Shot_BOR_RailgunHigh</defName>
-		<context>MapOnly</context>
-		<maxSimultaneous>1</maxSimultaneous>
-		<subSounds>
-			<li>
-				<grains>
-					<li Class="AudioGrain_Clip">
-						<clipPath>Shot_Railgun</clipPath>
-					</li>
-				</grains>
-				<pitchRange>1.3~1.4</pitchRange>
-				<volumeRange>50~55</volumeRange>
-				<sustainLoop>False</sustainLoop>
-			</li>
-		</subSounds>
-	</SoundDef>
-
-	<!-- === Lasers === -->
-	<SoundDef>
-		<defName>Shot_BOR_LaserLow</defName>
-		<context>MapOnly</context>
-		<maxSimultaneous>1</maxSimultaneous>
-		<subSounds>
-			<li>
-				<grains>
-					<li Class="AudioGrain_Clip">
-						<clipPath>Shot_Lazer</clipPath>
-					</li>
-				</grains>
-				<pitchRange>0.7~0.8</pitchRange>
-				<volumeRange>35~40</volumeRange>
-				<sustainLoop>False</sustainLoop>
-			</li>
-		</subSounds>
-	</SoundDef>
-
-	<SoundDef>
-		<defName>Shot_BOR_LaserMed</defName>
-		<context>MapOnly</context>
-		<maxSimultaneous>1</maxSimultaneous>
-		<subSounds>
-			<li>
-				<grains>
-					<li Class="AudioGrain_Clip">
-						<clipPath>Shot_Lazer</clipPath>
-					</li>
-				</grains>
-				<pitchRange>1~1.1</pitchRange>
+				<pitchRange>0.96~1.04</pitchRange>
 				<volumeRange>40~40</volumeRange>
 				<sustainLoop>False</sustainLoop>
 			</li>
@@ -214,54 +49,20 @@
 	</SoundDef>
 
 	<SoundDef>
-		<defName>Shot_BOR_LaserHigh</defName>
+		<defName>Shot_BOR_SolarLaserMed</defName>
 		<context>MapOnly</context>
+		<maxVoices>8</maxVoices>
 		<maxSimultaneous>1</maxSimultaneous>
 		<subSounds>
 			<li>
 				<grains>
-					<li Class="AudioGrain_Clip">
-						<clipPath>Shot_Lazer</clipPath>
-					</li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Solar/LaserGun04_1</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Solar/LaserGun04_2</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Solar/LaserGun04_3</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Solar/LaserGun04_4</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Solar/LaserGun04_5</clipPath></li>
 				</grains>
-				<pitchRange>1.3~1.4</pitchRange>
-				<volumeRange>40~45</volumeRange>
-				<sustainLoop>False</sustainLoop>
-			</li>
-		</subSounds>
-	</SoundDef>
-
-	<!-- === Badzaari === -->
-	<SoundDef>
-		<defName>Shot_BOR_BadzaariLow</defName>
-		<context>MapOnly</context>
-		<maxSimultaneous>1</maxSimultaneous>
-		<subSounds>
-			<li>
-				<grains>
-					<li Class="AudioGrain_Clip">
-						<clipPath>Shot_Badzaari</clipPath>
-					</li>
-				</grains>
-				<pitchRange>0.7~0.8</pitchRange>
-				<volumeRange>35~40</volumeRange>
-				<sustainLoop>False</sustainLoop>
-			</li>
-		</subSounds>
-	</SoundDef>
-
-	<SoundDef>
-		<defName>Shot_BOR_BadzaariMed</defName>
-		<context>MapOnly</context>
-		<maxSimultaneous>1</maxSimultaneous>
-		<subSounds>
-			<li>
-				<grains>
-					<li Class="AudioGrain_Clip">
-						<clipPath>Shot_Badzaari</clipPath>
-					</li>
-				</grains>
-				<pitchRange>1~1.1</pitchRange>
+				<pitchRange>0.96~1.04</pitchRange>
 				<volumeRange>40~40</volumeRange>
 				<sustainLoop>False</sustainLoop>
 			</li>
@@ -269,18 +70,190 @@
 	</SoundDef>
 
 	<SoundDef>
-		<defName>Shot_BOR_BadzaariHigh</defName>
+		<defName>Shot_BOR_SolarLaserHigh</defName>
 		<context>MapOnly</context>
+		<maxVoices>8</maxVoices>
 		<maxSimultaneous>1</maxSimultaneous>
 		<subSounds>
 			<li>
 				<grains>
-					<li Class="AudioGrain_Clip">
-						<clipPath>Shot_Badzaari</clipPath>
-					</li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Solar/LaserGun07_1</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Solar/LaserGun07_2</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Solar/LaserGun07_3</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Solar/LaserGun07_4</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Solar/LaserGun07_5</clipPath></li>
 				</grains>
-				<pitchRange>1.3~1.4</pitchRange>
-				<volumeRange>40~45</volumeRange>
+				<pitchRange>0.96~1.04</pitchRange>
+				<volumeRange>40~40</volumeRange>
+				<sustainLoop>False</sustainLoop>
+			</li>
+		</subSounds>
+	</SoundDef>
+
+	<!-- === Kwazaari beam guns (Mods/CE): licensed audio from the encrypted pack === -->
+	<SoundDef>
+		<defName>Shot_BOR_KwazaariLaserLow</defName>
+		<context>MapOnly</context>
+		<maxVoices>8</maxVoices>
+		<maxSimultaneous>1</maxSimultaneous>
+		<subSounds>
+			<li>
+				<grains>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Kwazaari/HeavyLaserGun02_1</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Kwazaari/HeavyLaserGun02_2</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Kwazaari/HeavyLaserGun02_3</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Kwazaari/HeavyLaserGun02_4</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Kwazaari/HeavyLaserGun02_5</clipPath></li>
+				</grains>
+				<pitchRange>0.96~1.04</pitchRange>
+				<volumeRange>40~40</volumeRange>
+				<sustainLoop>False</sustainLoop>
+			</li>
+		</subSounds>
+	</SoundDef>
+
+	<SoundDef>
+		<defName>Shot_BOR_KwazaariLaserMed</defName>
+		<context>MapOnly</context>
+		<maxVoices>8</maxVoices>
+		<maxSimultaneous>1</maxSimultaneous>
+		<subSounds>
+			<li>
+				<grains>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Kwazaari/HeavyLaserGun01_1</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Kwazaari/HeavyLaserGun01_2</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Kwazaari/HeavyLaserGun01_3</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Kwazaari/HeavyLaserGun01_4</clipPath></li>
+				</grains>
+				<pitchRange>0.96~1.04</pitchRange>
+				<volumeRange>40~40</volumeRange>
+				<sustainLoop>False</sustainLoop>
+			</li>
+		</subSounds>
+	</SoundDef>
+
+	<SoundDef>
+		<defName>Shot_BOR_KwazaariLaserHigh</defName>
+		<context>MapOnly</context>
+		<maxVoices>8</maxVoices>
+		<maxSimultaneous>1</maxSimultaneous>
+		<subSounds>
+			<li>
+				<grains>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Kwazaari/HeavyLaserGun03_1</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Kwazaari/HeavyLaserGun03_2</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Kwazaari/HeavyLaserGun03_3</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Kwazaari/HeavyLaserGun03_4</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Kwazaari/HeavyLaserGun03_5</clipPath></li>
+				</grains>
+				<pitchRange>0.96~1.04</pitchRange>
+				<volumeRange>40~40</volumeRange>
+				<sustainLoop>False</sustainLoop>
+			</li>
+		</subSounds>
+	</SoundDef>
+
+	<!-- === Badzaari guns: licensed audio from the encrypted pack === -->
+	<SoundDef>
+		<defName>Shot_BOR_BadzaariPistol</defName>
+		<context>MapOnly</context>
+		<maxVoices>8</maxVoices>
+		<maxSimultaneous>1</maxSimultaneous>
+		<subSounds>
+			<li>
+				<grains>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Badzaari/MetalBreakerGun04_1</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Badzaari/MetalBreakerGun04_2</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Badzaari/MetalBreakerGun04_3</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Badzaari/MetalBreakerGun04_4</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Badzaari/MetalBreakerGun04_5</clipPath></li>
+				</grains>
+				<pitchRange>0.96~1.04</pitchRange>
+				<volumeRange>40~40</volumeRange>
+				<sustainLoop>False</sustainLoop>
+			</li>
+		</subSounds>
+	</SoundDef>
+
+	<SoundDef>
+		<defName>Shot_BOR_BadzaariRifle</defName>
+		<context>MapOnly</context>
+		<maxVoices>8</maxVoices>
+		<maxSimultaneous>1</maxSimultaneous>
+		<subSounds>
+			<li>
+				<grains>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Badzaari/MetalBreakerGun07_1</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Badzaari/MetalBreakerGun07_2</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Badzaari/MetalBreakerGun07_3</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Badzaari/MetalBreakerGun07_4</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Badzaari/MetalBreakerGun07_5</clipPath></li>
+				</grains>
+				<pitchRange>0.96~1.04</pitchRange>
+				<volumeRange>40~40</volumeRange>
+				<sustainLoop>False</sustainLoop>
+			</li>
+		</subSounds>
+	</SoundDef>
+
+	<SoundDef>
+		<defName>Shot_BOR_BadzaariLMG</defName>
+		<context>MapOnly</context>
+		<maxVoices>8</maxVoices>
+		<maxSimultaneous>1</maxSimultaneous>
+		<subSounds>
+			<li>
+				<grains>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Badzaari/MetalBreakerGun07_1</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Badzaari/MetalBreakerGun07_2</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Badzaari/MetalBreakerGun07_3</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Badzaari/MetalBreakerGun07_4</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Badzaari/MetalBreakerGun07_5</clipPath></li>
+				</grains>
+				<pitchRange>0.96~1.04</pitchRange>
+				<volumeRange>40~40</volumeRange>
+				<sustainLoop>False</sustainLoop>
+			</li>
+		</subSounds>
+	</SoundDef>
+
+	<SoundDef>
+		<defName>Shot_BOR_BadzaariShotgun</defName>
+		<context>MapOnly</context>
+		<maxVoices>8</maxVoices>
+		<maxSimultaneous>1</maxSimultaneous>
+		<subSounds>
+			<li>
+				<grains>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Badzaari/MetalBreakerGun01_1</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Badzaari/MetalBreakerGun01_2</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Badzaari/MetalBreakerGun01_3</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Badzaari/MetalBreakerGun01_4</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Badzaari/MetalBreakerGun01_5</clipPath></li>
+				</grains>
+				<pitchRange>0.96~1.04</pitchRange>
+				<volumeRange>40~40</volumeRange>
+				<sustainLoop>False</sustainLoop>
+			</li>
+		</subSounds>
+	</SoundDef>
+
+	<SoundDef>
+		<defName>Shot_BOR_BadzaariSniper</defName>
+		<context>MapOnly</context>
+		<maxVoices>8</maxVoices>
+		<maxSimultaneous>1</maxSimultaneous>
+		<subSounds>
+			<li>
+				<grains>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Badzaari/MetalBreakerGun01_1</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Badzaari/MetalBreakerGun01_2</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Badzaari/MetalBreakerGun01_3</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Badzaari/MetalBreakerGun01_4</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Badzaari/MetalBreakerGun01_5</clipPath></li>
+				</grains>
+				<pitchRange>0.96~1.04</pitchRange>
+				<volumeRange>45~45</volumeRange>
 				<sustainLoop>False</sustainLoop>
 			</li>
 		</subSounds>
@@ -331,6 +304,1188 @@
 					</li>
 				</grains>
 				<volumeRange>30~30</volumeRange>
+			</li>
+		</subSounds>
+	</SoundDef>
+
+	<!-- === Solar conventional guns: licensed audio from the encrypted pack (Scripts/PackSounds.cs) === -->
+	<SoundDef>
+		<defName>Shot_BOR_SolarPistol</defName>
+		<context>MapOnly</context>
+		<maxVoices>8</maxVoices>
+		<maxSimultaneous>1</maxSimultaneous>
+		<subSounds>
+			<li>
+				<grains>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Solar/GlassGun03_1</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Solar/GlassGun03_2</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Solar/GlassGun03_3</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Solar/GlassGun03_4</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Solar/GlassGun03_5</clipPath></li>
+				</grains>
+				<pitchRange>0.96~1.04</pitchRange>
+				<volumeRange>40~40</volumeRange>
+				<sustainLoop>False</sustainLoop>
+			</li>
+		</subSounds>
+	</SoundDef>
+
+	<SoundDef>
+		<defName>Shot_BOR_SolarRifle</defName>
+		<context>MapOnly</context>
+		<maxVoices>8</maxVoices>
+		<maxSimultaneous>1</maxSimultaneous>
+		<subSounds>
+			<li>
+				<grains>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Solar/GlassGun01_1</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Solar/GlassGun01_2</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Solar/GlassGun01_3</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Solar/GlassGun01_4</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Solar/GlassGun01_5</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Solar/GlassGun01_6</clipPath></li>
+				</grains>
+				<pitchRange>0.96~1.04</pitchRange>
+				<volumeRange>40~40</volumeRange>
+				<sustainLoop>False</sustainLoop>
+			</li>
+		</subSounds>
+	</SoundDef>
+
+	<SoundDef>
+		<defName>Shot_BOR_SolarShotgun</defName>
+		<context>MapOnly</context>
+		<maxVoices>8</maxVoices>
+		<maxSimultaneous>1</maxSimultaneous>
+		<subSounds>
+			<li>
+				<grains>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Solar/GlassGun04_1</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Solar/GlassGun04_2</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Solar/GlassGun04_3</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Solar/GlassGun04_4</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Solar/GlassGun04_5</clipPath></li>
+				</grains>
+				<pitchRange>0.96~1.04</pitchRange>
+				<volumeRange>40~40</volumeRange>
+				<sustainLoop>False</sustainLoop>
+			</li>
+		</subSounds>
+	</SoundDef>
+
+	<SoundDef>
+		<defName>Shot_BOR_SolarLMG</defName>
+		<context>MapOnly</context>
+		<maxVoices>8</maxVoices>
+		<maxSimultaneous>1</maxSimultaneous>
+		<subSounds>
+			<li>
+				<grains>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Solar/GlassGun01_1</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Solar/GlassGun01_2</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Solar/GlassGun01_3</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Solar/GlassGun01_4</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Solar/GlassGun01_5</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Solar/GlassGun01_6</clipPath></li>
+				</grains>
+				<pitchRange>0.96~1.04</pitchRange>
+				<volumeRange>40~40</volumeRange>
+				<sustainLoop>False</sustainLoop>
+			</li>
+		</subSounds>
+	</SoundDef>
+
+	<SoundDef>
+		<defName>Shot_BOR_SolarSniper</defName>
+		<context>MapOnly</context>
+		<maxVoices>8</maxVoices>
+		<maxSimultaneous>1</maxSimultaneous>
+		<subSounds>
+			<li>
+				<grains>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Solar/GlassGun01_1</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Solar/GlassGun01_2</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Solar/GlassGun01_3</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Solar/GlassGun01_4</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Solar/GlassGun01_5</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Solar/GlassGun01_6</clipPath></li>
+				</grains>
+				<pitchRange>0.96~1.04</pitchRange>
+				<volumeRange>45~45</volumeRange>
+				<sustainLoop>False</sustainLoop>
+			</li>
+		</subSounds>
+	</SoundDef>
+
+	<!-- === Kwazaari conventional guns: licensed audio from the encrypted pack === -->
+	<SoundDef>
+		<defName>Shot_BOR_KwazaariPistol</defName>
+		<context>MapOnly</context>
+		<maxVoices>8</maxVoices>
+		<maxSimultaneous>1</maxSimultaneous>
+		<subSounds>
+			<li>
+				<grains>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Kwazaari/HeavyGun04_1</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Kwazaari/HeavyGun04_2</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Kwazaari/HeavyGun04_3</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Kwazaari/HeavyGun04_4</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Kwazaari/HeavyGun04_5</clipPath></li>
+				</grains>
+				<pitchRange>0.96~1.04</pitchRange>
+				<volumeRange>40~40</volumeRange>
+				<sustainLoop>False</sustainLoop>
+			</li>
+		</subSounds>
+	</SoundDef>
+
+	<SoundDef>
+		<defName>Shot_BOR_KwazaariRifle</defName>
+		<context>MapOnly</context>
+		<maxVoices>8</maxVoices>
+		<maxSimultaneous>1</maxSimultaneous>
+		<subSounds>
+			<li>
+				<grains>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Kwazaari/HeavyGun01_1</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Kwazaari/HeavyGun01_2</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Kwazaari/HeavyGun01_3</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Kwazaari/HeavyGun01_4</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Kwazaari/HeavyGun01_5</clipPath></li>
+				</grains>
+				<pitchRange>0.96~1.04</pitchRange>
+				<volumeRange>40~40</volumeRange>
+				<sustainLoop>False</sustainLoop>
+			</li>
+		</subSounds>
+	</SoundDef>
+
+	<SoundDef>
+		<defName>Shot_BOR_KwazaariShotgun</defName>
+		<context>MapOnly</context>
+		<maxVoices>8</maxVoices>
+		<maxSimultaneous>1</maxSimultaneous>
+		<subSounds>
+			<li>
+				<grains>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Kwazaari/HeavyGun13_1</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Kwazaari/HeavyGun13_2</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Kwazaari/HeavyGun13_3</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Kwazaari/HeavyGun13_4</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Kwazaari/HeavyGun13_5</clipPath></li>
+				</grains>
+				<pitchRange>0.96~1.04</pitchRange>
+				<volumeRange>40~40</volumeRange>
+				<sustainLoop>False</sustainLoop>
+			</li>
+		</subSounds>
+	</SoundDef>
+
+	<SoundDef>
+		<defName>Shot_BOR_KwazaariLMG</defName>
+		<context>MapOnly</context>
+		<maxVoices>8</maxVoices>
+		<maxSimultaneous>1</maxSimultaneous>
+		<subSounds>
+			<li>
+				<grains>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Kwazaari/HeavyGun03_1</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Kwazaari/HeavyGun03_2</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Kwazaari/HeavyGun03_3</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Kwazaari/HeavyGun03_4</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Kwazaari/HeavyGun03_5</clipPath></li>
+				</grains>
+				<pitchRange>0.96~1.04</pitchRange>
+				<volumeRange>40~40</volumeRange>
+				<sustainLoop>False</sustainLoop>
+			</li>
+		</subSounds>
+	</SoundDef>
+
+	<SoundDef>
+		<defName>Shot_BOR_KwazaariSniper</defName>
+		<context>MapOnly</context>
+		<maxVoices>8</maxVoices>
+		<maxSimultaneous>1</maxSimultaneous>
+		<subSounds>
+			<li>
+				<grains>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Kwazaari/HeavyGun15_1</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Kwazaari/HeavyGun15_2</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Kwazaari/HeavyGun15_3</clipPath></li>
+				</grains>
+				<pitchRange>0.96~1.04</pitchRange>
+				<volumeRange>45~45</volumeRange>
+				<sustainLoop>False</sustainLoop>
+			</li>
+		</subSounds>
+	</SoundDef>
+
+	<!-- === Tenebral conventional guns: one crystal shot, deeper the heavier the gun; licensed audio from the encrypted pack === -->
+	<SoundDef>
+		<defName>Shot_BOR_TenebralPistol</defName>
+		<context>MapOnly</context>
+		<maxVoices>8</maxVoices>
+		<maxSimultaneous>1</maxSimultaneous>
+		<subSounds>
+			<li>
+				<grains>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Tenebral/ClusterGun_1</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Tenebral/ClusterGun_2</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Tenebral/ClusterGun_3</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Tenebral/ClusterGun_4</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Tenebral/ClusterGun_5</clipPath></li>
+				</grains>
+				<pitchRange>1.22~1.28</pitchRange>
+				<volumeRange>40~40</volumeRange>
+				<sustainLoop>False</sustainLoop>
+			</li>
+		</subSounds>
+	</SoundDef>
+
+	<SoundDef>
+		<defName>Shot_BOR_TenebralRifle</defName>
+		<context>MapOnly</context>
+		<maxVoices>8</maxVoices>
+		<maxSimultaneous>1</maxSimultaneous>
+		<subSounds>
+			<li>
+				<grains>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Tenebral/ClusterGun_1</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Tenebral/ClusterGun_2</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Tenebral/ClusterGun_3</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Tenebral/ClusterGun_4</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Tenebral/ClusterGun_5</clipPath></li>
+				</grains>
+				<pitchRange>0.98~1.04</pitchRange>
+				<volumeRange>40~40</volumeRange>
+				<sustainLoop>False</sustainLoop>
+			</li>
+		</subSounds>
+	</SoundDef>
+
+	<SoundDef>
+		<defName>Shot_BOR_TenebralLMG</defName>
+		<context>MapOnly</context>
+		<maxVoices>16</maxVoices>
+		<maxSimultaneous>1</maxSimultaneous>
+		<subSounds>
+			<li>
+				<grains>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Tenebral/ClusterGunShort_1</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Tenebral/ClusterGunShort_2</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Tenebral/ClusterGunShort_3</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Tenebral/ClusterGunShort_4</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Tenebral/ClusterGunShort_5</clipPath></li>
+				</grains>
+				<pitchRange>0.88~0.93</pitchRange>
+				<volumeRange>40~40</volumeRange>
+				<sustainLoop>False</sustainLoop>
+			</li>
+		</subSounds>
+	</SoundDef>
+
+	<SoundDef>
+		<defName>Shot_BOR_TenebralShotgun</defName>
+		<context>MapOnly</context>
+		<maxVoices>8</maxVoices>
+		<maxSimultaneous>1</maxSimultaneous>
+		<subSounds>
+			<li>
+				<grains>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Tenebral/ClusterGun_1</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Tenebral/ClusterGun_2</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Tenebral/ClusterGun_3</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Tenebral/ClusterGun_4</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Tenebral/ClusterGun_5</clipPath></li>
+				</grains>
+				<pitchRange>0.80~0.85</pitchRange>
+				<volumeRange>40~40</volumeRange>
+				<sustainLoop>False</sustainLoop>
+			</li>
+		</subSounds>
+	</SoundDef>
+
+	<SoundDef>
+		<defName>Shot_BOR_TenebralSniper</defName>
+		<context>MapOnly</context>
+		<maxVoices>8</maxVoices>
+		<maxSimultaneous>1</maxSimultaneous>
+		<subSounds>
+			<li>
+				<grains>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Tenebral/ClusterGun_1</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Tenebral/ClusterGun_2</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Tenebral/ClusterGun_3</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Tenebral/ClusterGun_4</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Tenebral/ClusterGun_5</clipPath></li>
+				</grains>
+				<pitchRange>0.68~0.73</pitchRange>
+				<volumeRange>45~45</volumeRange>
+				<sustainLoop>False</sustainLoop>
+			</li>
+		</subSounds>
+	</SoundDef>
+
+	<!-- === Solar gauss guns: licensed audio from the encrypted pack === -->
+	<SoundDef>
+		<defName>Shot_BOR_SolarGaussPistol</defName>
+		<context>MapOnly</context>
+		<maxVoices>8</maxVoices>
+		<maxSimultaneous>1</maxSimultaneous>
+		<subSounds>
+			<li>
+				<grains>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Solar/BlasterGun14_1</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Solar/BlasterGun14_2</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Solar/BlasterGun14_3</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Solar/BlasterGun14_4</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Solar/BlasterGun14_5</clipPath></li>
+				</grains>
+				<pitchRange>0.96~1.04</pitchRange>
+				<volumeRange>40~40</volumeRange>
+				<sustainLoop>False</sustainLoop>
+			</li>
+		</subSounds>
+	</SoundDef>
+
+	<SoundDef>
+		<defName>Shot_BOR_SolarGaussRifle</defName>
+		<context>MapOnly</context>
+		<maxVoices>8</maxVoices>
+		<maxSimultaneous>1</maxSimultaneous>
+		<subSounds>
+			<li>
+				<grains>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Solar/BlasterGun13_1</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Solar/BlasterGun13_2</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Solar/BlasterGun13_3</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Solar/BlasterGun13_4</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Solar/BlasterGun13_5</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Solar/BlasterGun13_6</clipPath></li>
+				</grains>
+				<pitchRange>0.96~1.04</pitchRange>
+				<volumeRange>40~40</volumeRange>
+				<sustainLoop>False</sustainLoop>
+			</li>
+		</subSounds>
+	</SoundDef>
+
+	<SoundDef>
+		<defName>Shot_BOR_SolarGaussShotgun</defName>
+		<context>MapOnly</context>
+		<maxVoices>8</maxVoices>
+		<maxSimultaneous>1</maxSimultaneous>
+		<subSounds>
+			<li>
+				<grains>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Solar/BlasterGun03_1</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Solar/BlasterGun03_2</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Solar/BlasterGun03_3</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Solar/BlasterGun03_4</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Solar/BlasterGun03_5</clipPath></li>
+				</grains>
+				<pitchRange>0.96~1.04</pitchRange>
+				<volumeRange>40~40</volumeRange>
+				<sustainLoop>False</sustainLoop>
+			</li>
+		</subSounds>
+	</SoundDef>
+
+	<SoundDef>
+		<defName>Shot_BOR_SolarGaussSniper</defName>
+		<context>MapOnly</context>
+		<maxVoices>8</maxVoices>
+		<maxSimultaneous>1</maxSimultaneous>
+		<subSounds>
+			<li>
+				<grains>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Solar/BlasterGun07_1</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Solar/BlasterGun07_2</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Solar/BlasterGun07_3</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Solar/BlasterGun07_4</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Solar/BlasterGun07_5</clipPath></li>
+				</grains>
+				<pitchRange>0.96~1.04</pitchRange>
+				<volumeRange>45~45</volumeRange>
+				<sustainLoop>False</sustainLoop>
+			</li>
+		</subSounds>
+	</SoundDef>
+
+	<SoundDef>
+		<defName>Shot_BOR_SolarGaussCannon</defName>
+		<context>MapOnly</context>
+		<maxVoices>16</maxVoices>
+		<maxSimultaneous>1</maxSimultaneous>
+		<subSounds>
+			<li>
+				<grains>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Solar/BlasterGun15_1</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Solar/BlasterGun15_2</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Solar/BlasterGun15_3</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Solar/BlasterGun15_4</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Solar/BlasterGun15_5</clipPath></li>
+				</grains>
+				<pitchRange>0.96~1.04</pitchRange>
+				<volumeRange>40~40</volumeRange>
+				<sustainLoop>False</sustainLoop>
+			</li>
+		</subSounds>
+	</SoundDef>
+
+	<!-- === Kwazaari gauss guns: licensed audio from the encrypted pack === -->
+	<SoundDef>
+		<defName>Shot_BOR_KwazaariGaussPistol</defName>
+		<context>MapOnly</context>
+		<maxVoices>8</maxVoices>
+		<maxSimultaneous>1</maxSimultaneous>
+		<subSounds>
+			<li>
+				<grains>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Kwazaari/BlasterGun10_1</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Kwazaari/BlasterGun10_2</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Kwazaari/BlasterGun10_3</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Kwazaari/BlasterGun10_4</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Kwazaari/BlasterGun10_5</clipPath></li>
+				</grains>
+				<pitchRange>0.96~1.04</pitchRange>
+				<volumeRange>40~40</volumeRange>
+				<sustainLoop>False</sustainLoop>
+			</li>
+		</subSounds>
+	</SoundDef>
+
+	<SoundDef>
+		<defName>Shot_BOR_KwazaariGaussRifle</defName>
+		<context>MapOnly</context>
+		<maxVoices>8</maxVoices>
+		<maxSimultaneous>1</maxSimultaneous>
+		<subSounds>
+			<li>
+				<grains>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Kwazaari/BlasterGun11_1</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Kwazaari/BlasterGun11_2</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Kwazaari/BlasterGun11_3</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Kwazaari/BlasterGun11_4</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Kwazaari/BlasterGun11_5</clipPath></li>
+				</grains>
+				<pitchRange>0.96~1.04</pitchRange>
+				<volumeRange>40~40</volumeRange>
+				<sustainLoop>False</sustainLoop>
+			</li>
+		</subSounds>
+	</SoundDef>
+
+	<SoundDef>
+		<defName>Shot_BOR_KwazaariGaussShotgun</defName>
+		<context>MapOnly</context>
+		<maxVoices>8</maxVoices>
+		<maxSimultaneous>1</maxSimultaneous>
+		<subSounds>
+			<li>
+				<grains>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Kwazaari/BlasterGun04_1</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Kwazaari/BlasterGun04_2</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Kwazaari/BlasterGun04_3</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Kwazaari/BlasterGun04_4</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Kwazaari/BlasterGun04_5</clipPath></li>
+				</grains>
+				<pitchRange>0.96~1.04</pitchRange>
+				<volumeRange>40~40</volumeRange>
+				<sustainLoop>False</sustainLoop>
+			</li>
+		</subSounds>
+	</SoundDef>
+
+	<SoundDef>
+		<defName>Shot_BOR_KwazaariGaussSniper</defName>
+		<context>MapOnly</context>
+		<maxVoices>8</maxVoices>
+		<maxSimultaneous>1</maxSimultaneous>
+		<subSounds>
+			<li>
+				<grains>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Kwazaari/BlasterGun06_1</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Kwazaari/BlasterGun06_2</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Kwazaari/BlasterGun06_3</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Kwazaari/BlasterGun06_4</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Kwazaari/BlasterGun06_5</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Kwazaari/BlasterGun06_6</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Kwazaari/BlasterGun06_7</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Kwazaari/BlasterGun06_8</clipPath></li>
+				</grains>
+				<pitchRange>0.96~1.04</pitchRange>
+				<volumeRange>45~45</volumeRange>
+				<sustainLoop>False</sustainLoop>
+			</li>
+		</subSounds>
+	</SoundDef>
+
+	<SoundDef>
+		<defName>Shot_BOR_KwazaariGaussCannon</defName>
+		<context>MapOnly</context>
+		<maxVoices>16</maxVoices>
+		<maxSimultaneous>1</maxSimultaneous>
+		<subSounds>
+			<li>
+				<grains>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Kwazaari/BlasterGun01_1</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Kwazaari/BlasterGun01_2</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Kwazaari/BlasterGun01_3</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Kwazaari/BlasterGun01_4</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Kwazaari/BlasterGun01_5</clipPath></li>
+				</grains>
+				<pitchRange>0.96~1.04</pitchRange>
+				<volumeRange>40~40</volumeRange>
+				<sustainLoop>False</sustainLoop>
+			</li>
+		</subSounds>
+	</SoundDef>
+
+	<!-- === Orientis guns: licensed audio from the encrypted pack. The crossbows share a clip at two pitches. === -->
+	<SoundDef>
+		<defName>Shot_BOR_OrientisPlasmaCrossbow</defName>
+		<context>MapOnly</context>
+		<maxVoices>8</maxVoices>
+		<maxSimultaneous>1</maxSimultaneous>
+		<subSounds>
+			<li>
+				<grains>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Orientis/BassHeavy03</clipPath></li>
+				</grains>
+				<pitchRange>0.90~0.94</pitchRange>
+				<volumeRange>40~40</volumeRange>
+				<sustainLoop>False</sustainLoop>
+			</li>
+		</subSounds>
+	</SoundDef>
+
+	<SoundDef>
+		<defName>Shot_BOR_OrientisLaserCrossbow</defName>
+		<context>MapOnly</context>
+		<maxVoices>8</maxVoices>
+		<maxSimultaneous>1</maxSimultaneous>
+		<subSounds>
+			<li>
+				<grains>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Orientis/BassHeavy03</clipPath></li>
+				</grains>
+				<pitchRange>1.08~1.12</pitchRange>
+				<volumeRange>40~40</volumeRange>
+				<sustainLoop>False</sustainLoop>
+			</li>
+		</subSounds>
+	</SoundDef>
+
+	<SoundDef>
+		<defName>Shot_BOR_OrientisFlintlock</defName>
+		<context>MapOnly</context>
+		<maxVoices>8</maxVoices>
+		<maxSimultaneous>1</maxSimultaneous>
+		<subSounds>
+			<li>
+				<grains>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Orientis/BassHeavy01</clipPath></li>
+				</grains>
+				<pitchRange>0.96~1.04</pitchRange>
+				<volumeRange>40~40</volumeRange>
+				<sustainLoop>False</sustainLoop>
+			</li>
+		</subSounds>
+	</SoundDef>
+
+	<SoundDef>
+		<defName>Shot_BOR_OrientisMusket</defName>
+		<context>MapOnly</context>
+		<maxVoices>8</maxVoices>
+		<maxSimultaneous>1</maxSimultaneous>
+		<subSounds>
+			<li>
+				<grains>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Orientis/BassHeavy17</clipPath></li>
+				</grains>
+				<pitchRange>0.96~1.04</pitchRange>
+				<volumeRange>40~40</volumeRange>
+				<sustainLoop>False</sustainLoop>
+			</li>
+		</subSounds>
+	</SoundDef>
+
+	<SoundDef>
+		<defName>Shot_BOR_OrientisHandcannon</defName>
+		<context>MapOnly</context>
+		<maxVoices>8</maxVoices>
+		<maxSimultaneous>1</maxSimultaneous>
+		<subSounds>
+			<li>
+				<grains>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Orientis/BassHeavy20</clipPath></li>
+				</grains>
+				<pitchRange>0.96~1.04</pitchRange>
+				<volumeRange>40~40</volumeRange>
+				<sustainLoop>False</sustainLoop>
+			</li>
+		</subSounds>
+	</SoundDef>
+
+	<!-- === Umbral weapons: licensed audio from the encrypted pack. The launcher plays the pod gun's clips deeper. === -->
+	<SoundDef>
+		<defName>Shot_BOR_UmbralPodGun</defName>
+		<context>MapOnly</context>
+		<maxVoices>8</maxVoices>
+		<maxSimultaneous>1</maxSimultaneous>
+		<subSounds>
+			<li>
+				<grains>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Umbral/Tonal_1</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Umbral/Tonal_2</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Umbral/Tonal_3</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Umbral/Tonal_4</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Umbral/Tonal_5</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Umbral/Tonal_6</clipPath></li>
+				</grains>
+				<pitchRange>0.96~1.04</pitchRange>
+				<volumeRange>40~40</volumeRange>
+				<sustainLoop>False</sustainLoop>
+			</li>
+		</subSounds>
+	</SoundDef>
+
+	<SoundDef>
+		<defName>Shot_BOR_UmbralPodLauncher</defName>
+		<context>MapOnly</context>
+		<maxVoices>8</maxVoices>
+		<maxSimultaneous>1</maxSimultaneous>
+		<subSounds>
+			<li>
+				<grains>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Umbral/Tonal_1</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Umbral/Tonal_2</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Umbral/Tonal_3</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Umbral/Tonal_4</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Umbral/Tonal_5</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Umbral/Tonal_6</clipPath></li>
+				</grains>
+				<pitchRange>0.78~0.84</pitchRange>
+				<volumeRange>45~45</volumeRange>
+				<sustainLoop>False</sustainLoop>
+			</li>
+		</subSounds>
+	</SoundDef>
+
+	<SoundDef>
+		<defName>Shot_BOR_HarbingerCannon</defName>
+		<context>MapOnly</context>
+		<maxVoices>8</maxVoices>
+		<maxSimultaneous>1</maxSimultaneous>
+		<subSounds>
+			<li>
+				<grains>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Umbral/EradicaterGun_1</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Umbral/EradicaterGun_2</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Umbral/EradicaterGun_3</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Umbral/EradicaterGun_4</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Umbral/EradicaterGun_5</clipPath></li>
+				</grains>
+				<pitchRange>0.96~1.04</pitchRange>
+				<volumeRange>50~50</volumeRange>
+				<sustainLoop>False</sustainLoop>
+			</li>
+		</subSounds>
+	</SoundDef>
+
+	<!-- === Turrets: licensed audio from the encrypted pack === -->
+	<SoundDef>
+		<defName>Shot_BOR_SolarDefender</defName>
+		<context>MapOnly</context>
+		<maxVoices>16</maxVoices>
+		<maxSimultaneous>1</maxSimultaneous>
+		<subSounds>
+			<li>
+				<grains>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Solar/RifleGun01_1</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Solar/RifleGun01_2</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Solar/RifleGun01_3</clipPath></li>
+				</grains>
+				<pitchRange>0.96~1.04</pitchRange>
+				<volumeRange>40~40</volumeRange>
+				<sustainLoop>False</sustainLoop>
+			</li>
+		</subSounds>
+	</SoundDef>
+
+	<SoundDef>
+		<defName>Shot_BOR_Judgment</defName>
+		<context>MapOnly</context>
+		<maxVoices>8</maxVoices>
+		<maxSimultaneous>1</maxSimultaneous>
+		<subSounds>
+			<li>
+				<grains>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Turrets/Judgment</clipPath></li>
+				</grains>
+				<pitchRange>0.96~1.04</pitchRange>
+				<volumeRange>60~60</volumeRange>
+				<sustainLoop>False</sustainLoop>
+			</li>
+		</subSounds>
+	</SoundDef>
+
+	<SoundDef>
+		<defName>Shot_BOR_Ranger</defName>
+		<context>MapOnly</context>
+		<maxVoices>8</maxVoices>
+		<maxSimultaneous>1</maxSimultaneous>
+		<subSounds>
+			<li>
+				<grains>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Turrets/Ranger</clipPath></li>
+				</grains>
+				<pitchRange>0.96~1.04</pitchRange>
+				<volumeRange>55~55</volumeRange>
+				<sustainLoop>False</sustainLoop>
+			</li>
+		</subSounds>
+	</SoundDef>
+
+	<SoundDef>
+		<defName>Shot_BOR_Negotiator</defName>
+		<context>MapOnly</context>
+		<maxVoices>8</maxVoices>
+		<maxSimultaneous>1</maxSimultaneous>
+		<subSounds>
+			<li>
+				<grains>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Turrets/Negotiator</clipPath></li>
+				</grains>
+				<pitchRange>0.96~1.04</pitchRange>
+				<volumeRange>65~65</volumeRange>
+				<sustainLoop>False</sustainLoop>
+			</li>
+		</subSounds>
+	</SoundDef>
+
+	<!-- Plays when the gun is equipped and, with Combat Extended, when a reload finishes. -->
+	<SoundDef>
+		<defName>BOR_Interact_Gun</defName>
+		<context>MapOnly</context>
+		<maxSimultaneous>1</maxSimultaneous>
+		<subSounds>
+			<li>
+				<grains>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Shared/Reload</clipPath></li>
+				</grains>
+				<pitchRange>0.96~1.04</pitchRange>
+				<volumeRange>40~40</volumeRange>
+				<sustainLoop>False</sustainLoop>
+			</li>
+		</subSounds>
+	</SoundDef>
+
+	<!-- === Helios and truck cannons === -->
+	<SoundDef>
+		<defName>Shot_BOR_Helios</defName>
+		<context>MapOnly</context>
+		<maxVoices>8</maxVoices>
+		<maxSimultaneous>1</maxSimultaneous>
+		<subSounds>
+			<li>
+				<grains>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Turrets/HeliosCannon_1</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Turrets/HeliosCannon_2</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Turrets/HeliosCannon_3</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Turrets/HeliosCannon_4</clipPath></li>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Turrets/HeliosCannon_5</clipPath></li>
+				</grains>
+				<pitchRange>0.96~1.04</pitchRange>
+				<volumeRange>55~55</volumeRange>
+				<sustainLoop>False</sustainLoop>
+			</li>
+		</subSounds>
+	</SoundDef>
+
+	<SoundDef>
+		<defName>Shot_BOR_TruckCannon</defName>
+		<context>MapOnly</context>
+		<maxVoices>8</maxVoices>
+		<maxSimultaneous>1</maxSimultaneous>
+		<subSounds>
+			<li>
+				<grains>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Turrets/TruckCannon</clipPath></li>
+				</grains>
+				<pitchRange>0.96~1.04</pitchRange>
+				<volumeRange>60~60</volumeRange>
+				<sustainLoop>False</sustainLoop>
+			</li>
+		</subSounds>
+	</SoundDef>
+
+	<!-- === Reloads. Like BOR_Interact_Gun, they play on equipping too; turrets and the truck only play them on a reload. === -->
+	<SoundDef>
+		<defName>BOR_Interact_Sniper</defName>
+		<context>MapOnly</context>
+		<maxSimultaneous>1</maxSimultaneous>
+		<subSounds>
+			<li>
+				<grains>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Shared/ReloadSniper</clipPath></li>
+				</grains>
+				<pitchRange>0.96~1.04</pitchRange>
+				<volumeRange>40~40</volumeRange>
+				<sustainLoop>False</sustainLoop>
+			</li>
+		</subSounds>
+	</SoundDef>
+
+	<SoundDef>
+		<defName>BOR_Interact_Gauss</defName>
+		<context>MapOnly</context>
+		<maxSimultaneous>1</maxSimultaneous>
+		<subSounds>
+			<li>
+				<grains>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Shared/ReloadGauss</clipPath></li>
+				</grains>
+				<pitchRange>0.96~1.04</pitchRange>
+				<volumeRange>40~40</volumeRange>
+				<sustainLoop>False</sustainLoop>
+			</li>
+		</subSounds>
+	</SoundDef>
+
+	<SoundDef>
+		<defName>BOR_Interact_GaussCannon</defName>
+		<context>MapOnly</context>
+		<maxSimultaneous>1</maxSimultaneous>
+		<subSounds>
+			<li>
+				<grains>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Shared/ReloadGaussCannon</clipPath></li>
+				</grains>
+				<pitchRange>0.96~1.04</pitchRange>
+				<volumeRange>45~45</volumeRange>
+				<sustainLoop>False</sustainLoop>
+			</li>
+		</subSounds>
+	</SoundDef>
+
+	<SoundDef>
+		<defName>BOR_Interact_Beam</defName>
+		<context>MapOnly</context>
+		<maxSimultaneous>1</maxSimultaneous>
+		<subSounds>
+			<li>
+				<grains>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Shared/ReloadBeam</clipPath></li>
+				</grains>
+				<pitchRange>0.96~1.04</pitchRange>
+				<volumeRange>40~40</volumeRange>
+				<sustainLoop>False</sustainLoop>
+			</li>
+		</subSounds>
+	</SoundDef>
+
+	<SoundDef>
+		<defName>BOR_Interact_Tenebral</defName>
+		<context>MapOnly</context>
+		<maxSimultaneous>1</maxSimultaneous>
+		<subSounds>
+			<li>
+				<grains>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Shared/ReloadTenebral</clipPath></li>
+				</grains>
+				<pitchRange>0.96~1.04</pitchRange>
+				<volumeRange>40~40</volumeRange>
+				<sustainLoop>False</sustainLoop>
+			</li>
+		</subSounds>
+	</SoundDef>
+
+	<SoundDef>
+		<defName>BOR_Interact_Orientis</defName>
+		<context>MapOnly</context>
+		<maxSimultaneous>1</maxSimultaneous>
+		<subSounds>
+			<li>
+				<grains>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Shared/ReloadOrientis</clipPath></li>
+				</grains>
+				<pitchRange>0.96~1.04</pitchRange>
+				<volumeRange>50~50</volumeRange>
+				<sustainLoop>False</sustainLoop>
+			</li>
+		</subSounds>
+	</SoundDef>
+
+	<SoundDef>
+		<defName>BOR_Interact_ShipGun</defName>
+		<context>MapOnly</context>
+		<maxSimultaneous>1</maxSimultaneous>
+		<subSounds>
+			<li>
+				<grains>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Shared/ReloadShipGun</clipPath></li>
+				</grains>
+				<pitchRange>0.96~1.04</pitchRange>
+				<volumeRange>60~60</volumeRange>
+				<sustainLoop>False</sustainLoop>
+			</li>
+		</subSounds>
+	</SoundDef>
+
+	<SoundDef>
+		<defName>BOR_Interact_Turret</defName>
+		<context>MapOnly</context>
+		<maxSimultaneous>1</maxSimultaneous>
+		<subSounds>
+			<li>
+				<grains>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Shared/ReloadTurret</clipPath></li>
+				</grains>
+				<pitchRange>0.96~1.04</pitchRange>
+				<volumeRange>45~45</volumeRange>
+				<sustainLoop>False</sustainLoop>
+			</li>
+		</subSounds>
+	</SoundDef>
+
+	<!-- === Charge-ups. Each clip ends in silence, so it can wait for a slow shooter without playing twice. === -->
+	<SoundDef>
+		<defName>BOR_Aiming_Beam</defName>
+		<sustain>True</sustain>
+		<context>MapOnly</context>
+		<maxSimultaneous>3</maxSimultaneous>
+		<priorityMode>PrioritizeNearest</priorityMode>
+		<sustainFadeoutTime>0.12</sustainFadeoutTime>
+		<subSounds>
+			<li>
+				<tempoAffectedByGameSpeed>True</tempoAffectedByGameSpeed>
+				<grains>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>ChargeUp/Beam</clipPath></li>
+				</grains>
+				<pitchRange>0.98~1.02</pitchRange>
+				<volumeRange>32~32</volumeRange>
+			</li>
+		</subSounds>
+	</SoundDef>
+
+	<!-- Slowed to fill the 3.4 s the Kwazaari beam sniper aims for -->
+	<SoundDef>
+		<defName>BOR_Aiming_BeamLong</defName>
+		<sustain>True</sustain>
+		<context>MapOnly</context>
+		<maxSimultaneous>3</maxSimultaneous>
+		<priorityMode>PrioritizeNearest</priorityMode>
+		<sustainFadeoutTime>0.12</sustainFadeoutTime>
+		<subSounds>
+			<li>
+				<tempoAffectedByGameSpeed>True</tempoAffectedByGameSpeed>
+				<grains>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>ChargeUp/Beam</clipPath></li>
+				</grains>
+				<pitchRange>0.65~0.67</pitchRange>
+				<volumeRange>36~36</volumeRange>
+			</li>
+		</subSounds>
+	</SoundDef>
+
+	<SoundDef>
+		<defName>BOR_Aiming_SolarGaussSniper</defName>
+		<sustain>True</sustain>
+		<context>MapOnly</context>
+		<maxSimultaneous>3</maxSimultaneous>
+		<priorityMode>PrioritizeNearest</priorityMode>
+		<sustainFadeoutTime>0.12</sustainFadeoutTime>
+		<subSounds>
+			<li>
+				<tempoAffectedByGameSpeed>True</tempoAffectedByGameSpeed>
+				<grains>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>ChargeUp/SolarGaussSniper</clipPath></li>
+				</grains>
+				<pitchRange>0.99~1.01</pitchRange>
+				<volumeRange>32~32</volumeRange>
+			</li>
+		</subSounds>
+	</SoundDef>
+
+	<SoundDef>
+		<defName>BOR_Aiming_KwazaariGaussSniper</defName>
+		<sustain>True</sustain>
+		<context>MapOnly</context>
+		<maxSimultaneous>3</maxSimultaneous>
+		<priorityMode>PrioritizeNearest</priorityMode>
+		<sustainFadeoutTime>0.12</sustainFadeoutTime>
+		<subSounds>
+			<li>
+				<tempoAffectedByGameSpeed>True</tempoAffectedByGameSpeed>
+				<grains>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>ChargeUp/KwazaariGaussSniper</clipPath></li>
+				</grains>
+				<pitchRange>0.99~1.01</pitchRange>
+				<volumeRange>32~32</volumeRange>
+			</li>
+		</subSounds>
+	</SoundDef>
+
+	<!-- Turret charge-ups, played by CompTurretChargeUp -->
+	<SoundDef>
+		<defName>BOR_Aiming_Ranger</defName>
+		<sustain>True</sustain>
+		<context>MapOnly</context>
+		<maxSimultaneous>3</maxSimultaneous>
+		<priorityMode>PrioritizeNearest</priorityMode>
+		<sustainFadeoutTime>0.12</sustainFadeoutTime>
+		<subSounds>
+			<li>
+				<tempoAffectedByGameSpeed>True</tempoAffectedByGameSpeed>
+				<grains>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>ChargeUp/Ranger</clipPath></li>
+				</grains>
+				<pitchRange>0.75~0.75</pitchRange>
+				<volumeRange>50~50</volumeRange>
+			</li>
+		</subSounds>
+	</SoundDef>
+
+	<SoundDef>
+		<defName>BOR_Aiming_Negotiator</defName>
+		<sustain>True</sustain>
+		<context>MapOnly</context>
+		<maxSimultaneous>3</maxSimultaneous>
+		<priorityMode>PrioritizeNearest</priorityMode>
+		<sustainFadeoutTime>0.12</sustainFadeoutTime>
+		<subSounds>
+			<li>
+				<tempoAffectedByGameSpeed>True</tempoAffectedByGameSpeed>
+				<grains>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>ChargeUp/Negotiator</clipPath></li>
+				</grains>
+				<pitchRange>1~1</pitchRange>
+				<volumeRange>60~60</volumeRange>
+			</li>
+		</subSounds>
+	</SoundDef>
+
+	<SoundDef>
+		<defName>BOR_Aiming_NegotiatorCE</defName>
+		<sustain>True</sustain>
+		<context>MapOnly</context>
+		<maxSimultaneous>3</maxSimultaneous>
+		<priorityMode>PrioritizeNearest</priorityMode>
+		<sustainFadeoutTime>0.12</sustainFadeoutTime>
+		<subSounds>
+			<li>
+				<tempoAffectedByGameSpeed>True</tempoAffectedByGameSpeed>
+				<grains>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>ChargeUp/NegotiatorCE</clipPath></li>
+				</grains>
+				<pitchRange>1~1</pitchRange>
+				<volumeRange>60~60</volumeRange>
+			</li>
+		</subSounds>
+	</SoundDef>
+
+	<!-- === Explosions === -->
+	<SoundDef>
+		<defName>BOR_Explosion_Plasma</defName>
+		<context>MapOnly</context>
+		<maxVoices>8</maxVoices>
+		<maxSimultaneous>1</maxSimultaneous>
+		<subSounds>
+			<li>
+				<grains>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Explosions/Plasma</clipPath></li>
+				</grains>
+				<pitchRange>0.96~1.04</pitchRange>
+				<volumeRange>50~50</volumeRange>
+				<sustainLoop>False</sustainLoop>
+			</li>
+		</subSounds>
+	</SoundDef>
+
+	<SoundDef>
+		<defName>BOR_Explosion_Judgment</defName>
+		<context>MapOnly</context>
+		<maxVoices>8</maxVoices>
+		<maxSimultaneous>1</maxSimultaneous>
+		<subSounds>
+			<li>
+				<grains>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Explosions/Judgment</clipPath></li>
+				</grains>
+				<pitchRange>0.96~1.04</pitchRange>
+				<volumeRange>80~80</volumeRange>
+				<sustainLoop>False</sustainLoop>
+			</li>
+		</subSounds>
+	</SoundDef>
+
+	<SoundDef>
+		<defName>BOR_Explosion_Negotiator</defName>
+		<context>MapOnly</context>
+		<maxVoices>8</maxVoices>
+		<maxSimultaneous>1</maxSimultaneous>
+		<subSounds>
+			<li>
+				<grains>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Explosions/Negotiator</clipPath></li>
+				</grains>
+				<pitchRange>0.96~1.04</pitchRange>
+				<volumeRange>100~100</volumeRange>
+				<sustainLoop>False</sustainLoop>
+			</li>
+		</subSounds>
+	</SoundDef>
+
+	<SoundDef>
+		<defName>BOR_Explosion_Neutronium</defName>
+		<context>MapOnly</context>
+		<maxVoices>8</maxVoices>
+		<maxSimultaneous>1</maxSimultaneous>
+		<subSounds>
+			<li>
+				<grains>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Explosions/Neutronium</clipPath></li>
+				</grains>
+				<pitchRange>0.96~1.04</pitchRange>
+				<volumeRange>80~80</volumeRange>
+				<sustainLoop>False</sustainLoop>
+			</li>
+		</subSounds>
+	</SoundDef>
+
+	<SoundDef>
+		<defName>BOR_Explosion_Incendiary</defName>
+		<context>MapOnly</context>
+		<maxVoices>8</maxVoices>
+		<maxSimultaneous>1</maxSimultaneous>
+		<subSounds>
+			<li>
+				<grains>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Explosions/Incendiary</clipPath></li>
+				</grains>
+				<pitchRange>0.96~1.04</pitchRange>
+				<volumeRange>75~75</volumeRange>
+				<sustainLoop>False</sustainLoop>
+			</li>
+		</subSounds>
+	</SoundDef>
+
+	<SoundDef>
+		<defName>BOR_Explosion_EMP</defName>
+		<context>MapOnly</context>
+		<maxVoices>8</maxVoices>
+		<maxSimultaneous>1</maxSimultaneous>
+		<subSounds>
+			<li>
+				<grains>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Explosions/EMP</clipPath></li>
+				</grains>
+				<pitchRange>0.96~1.04</pitchRange>
+				<volumeRange>75~75</volumeRange>
+				<sustainLoop>False</sustainLoop>
 			</li>
 		</subSounds>
 	</SoundDef>

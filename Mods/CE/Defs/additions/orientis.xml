@@ -134,6 +134,7 @@
 			<damageDef>BOR_OrientisBlast</damageDef>
 			<damageAmountBase>30</damageAmountBase>
 			<explosionRadius>1.9</explosionRadius>
+			<soundExplode>BOR_Explosion_Plasma</soundExplode>
 			<speed>40</speed>
 		</projectile>
 	</ThingDef>

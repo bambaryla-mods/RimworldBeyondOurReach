@@ -26,7 +26,7 @@
 					<minRange>7</minRange>
 					<ticksBetweenBurstShots>1</ticksBetweenBurstShots>
 					<burstShotCount>30</burstShotCount>
-					<soundCast>Shot_SniperRifle</soundCast>
+					<soundCast>Shot_BOR_SolarDefender</soundCast>
 					<soundCastTail>GunTail_Heavy</soundCastTail>
 					<muzzleFlashScale>9</muzzleFlashScale>
 					<recoilPattern>Mounted</recoilPattern>
@@ -61,7 +61,7 @@
 						<minRange>7</minRange>
 						<ticksBetweenBurstShots>1</ticksBetweenBurstShots>
 						<burstShotCount>30</burstShotCount>
-						<soundCast>Shot_SniperRifle</soundCast>
+						<soundCast>Shot_BOR_SolarDefender</soundCast>
 						<soundCastTail>GunTail_Heavy</soundCastTail>
 						<muzzleFlashScale>9</muzzleFlashScale>
 						<recoilPattern>Mounted</recoilPattern>
@@ -78,7 +78,7 @@
 						<minRange>7</minRange>
 						<ticksBetweenBurstShots>1</ticksBetweenBurstShots>
 						<burstShotCount>30</burstShotCount>
-						<soundCast>Shot_SniperRifle</soundCast>
+						<soundCast>Shot_BOR_SolarDefender</soundCast>
 						<soundCastTail>GunTail_Heavy</soundCastTail>
 						<muzzleFlashScale>9</muzzleFlashScale>
 						<recoilPattern>Mounted</recoilPattern>

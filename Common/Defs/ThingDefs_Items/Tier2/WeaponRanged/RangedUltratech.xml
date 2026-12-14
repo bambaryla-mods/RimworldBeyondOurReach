@@ -91,7 +91,7 @@
 			<graphicClass>Graphic_Single</graphicClass>
 		</graphicData>
 		<uiIconScale>1.50</uiIconScale>
-		<soundInteract>Interact_Autopistol</soundInteract>
+		<soundInteract>BOR_Interact_Gun</soundInteract>
 		<thingCategories>
 			<li>BOR_Weapons_II</li>
 		</thingCategories>
@@ -140,7 +140,7 @@
 				<defaultProjectile>BOR_Bullet_Autopistol_TII</defaultProjectile>
 				<warmupTime>0.23</warmupTime>
 				<range>31.9</range>
-				<soundCast>Shot_Autopistol</soundCast>
+				<soundCast>Shot_BOR_KwazaariPistol</soundCast>
 				<soundCastTail>GunTail_Light</soundCastTail>
 				<muzzleFlashScale>9</muzzleFlashScale>
 			</li>
@@ -175,7 +175,7 @@
 			<texPath>BOR/Things/Item/Equipment/weaponranged/gen2/shotgun</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
 		</graphicData>
-		<soundInteract>Interact_Shotgun</soundInteract>
+		<soundInteract>BOR_Interact_Gun</soundInteract>
 		<thingCategories>
 			<li>BOR_Weapons_II</li>
 		</thingCategories>
@@ -224,7 +224,7 @@
 				<range>20.9</range>
 				<burstShotCount>3</burstShotCount>
 				<ticksBetweenBurstShots>7</ticksBetweenBurstShots>
-				<soundCast>Shot_Shotgun</soundCast>
+				<soundCast>Shot_BOR_KwazaariShotgun</soundCast>
 				<soundCastTail>GunTail_Heavy</soundCastTail>
 				<muzzleFlashScale>9</muzzleFlashScale>
 			</li>
@@ -265,7 +265,7 @@
 			<texPath>BOR/Things/Item/Equipment/weaponranged/gen2/rifle</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
 		</graphicData>
-		<soundInteract>Interact_Rifle</soundInteract>
+		<soundInteract>BOR_Interact_Gun</soundInteract>
 		<thingCategories>
 			<li>BOR_Weapons_II</li>
 		</thingCategories>
@@ -310,7 +310,7 @@
 				<range>34.9</range>
 				<burstShotCount>4</burstShotCount>
 				<ticksBetweenBurstShots>7</ticksBetweenBurstShots>
-				<soundCast>Shot_AssaultRifle</soundCast>
+				<soundCast>Shot_BOR_KwazaariRifle</soundCast>
 				<soundCastTail>GunTail_Medium</soundCastTail>
 				<muzzleFlashScale>9</muzzleFlashScale>
 			</li>
@@ -352,7 +352,7 @@
 			<texPath>BOR/Things/Item/Equipment/weaponranged/gen2/sniper</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
 		</graphicData>
-		<soundInteract>Interact_Rifle</soundInteract>
+		<soundInteract>BOR_Interact_Sniper</soundInteract>
 		<thingCategories>
 			<li>BOR_Weapons_II</li>
 		</thingCategories>
@@ -399,7 +399,7 @@
 				<defaultProjectile>BOR_Bullet_SniperRifle_TII</defaultProjectile>
 				<warmupTime>2.67</warmupTime>
 				<range>47.9</range>
-				<soundCast>Shot_SniperRifle</soundCast>
+				<soundCast>Shot_BOR_KwazaariSniper</soundCast>
 				<soundCastTail>GunTail_Heavy</soundCastTail>
 				<muzzleFlashScale>9</muzzleFlashScale>
 			</li>
@@ -442,7 +442,7 @@
 			<graphicClass>Graphic_Single</graphicClass>
 			<drawSize>1.1</drawSize>
 		</graphicData>
-		<soundInteract>Interact_Rifle</soundInteract>
+		<soundInteract>BOR_Interact_Gun</soundInteract>
 		<thingCategories>
 			<li>BOR_Weapons_II</li>
 		</thingCategories>
@@ -486,7 +486,7 @@
 				<range>33.9</range>
 				<ticksBetweenBurstShots>6</ticksBetweenBurstShots>
 				<burstShotCount>8</burstShotCount>
-				<soundCast>Shot_Minigun</soundCast>
+				<soundCast>Shot_BOR_KwazaariLMG</soundCast>
 				<soundCastTail>GunTail_Medium</soundCastTail>
 				<muzzleFlashScale>9</muzzleFlashScale>
 			</li>
@@ -542,7 +542,7 @@
 			<texPath>BOR/Things/Item/Equipment/weaponranged/gen2/conv/pistol-conv</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
 		</graphicData>
-		<soundInteract>Interact_Autopistol</soundInteract>
+		<soundInteract>BOR_Interact_Gauss</soundInteract>
 		<thingCategories>
 			<li>BOR_Weapons_II</li>
 		</thingCategories>
@@ -589,7 +589,7 @@
 				<defaultProjectile>BOR_Bullet_GaussPistol_TII</defaultProjectile>
 				<warmupTime>1.32</warmupTime>
 				<range>30.9</range>
-				<soundCast>Shot_BOR_RailgunLow</soundCast>
+				<soundCast>Shot_BOR_KwazaariGaussPistol</soundCast>
 				<soundCastTail>GunTail_Light</soundCastTail>
 				<muzzleFlashScale>9</muzzleFlashScale>
 			</li>
@@ -641,7 +641,7 @@
 			<graphicClass>Graphic_Single</graphicClass>
 			<drawSize>1.1</drawSize>
 		</graphicData>
-		<soundInteract>Interact_Shotgun</soundInteract>
+		<soundInteract>BOR_Interact_Gauss</soundInteract>
 		<thingCategories>
 			<li>BOR_Weapons_II</li>
 		</thingCategories>
@@ -687,7 +687,7 @@
 				<defaultProjectile>BOR_Bullet_GaussShotgun_TII</defaultProjectile>
 				<warmupTime>1.08</warmupTime>
 				<range>20.9</range>
-				<soundCast>Shot_BOR_RailgunMed</soundCast>
+				<soundCast>Shot_BOR_KwazaariGaussShotgun</soundCast>
 				<soundCastTail>GunTail_Heavy</soundCastTail>
 				<muzzleFlashScale>9</muzzleFlashScale>
 			</li>
@@ -739,7 +739,7 @@
 			<graphicClass>Graphic_Single</graphicClass>
 			<drawSize>1.2</drawSize>
 		</graphicData>
-		<soundInteract>Interact_Rifle</soundInteract>
+		<soundInteract>BOR_Interact_Gauss</soundInteract>
 		<thingCategories>
 			<li>BOR_Weapons_II</li>
 		</thingCategories>
@@ -783,7 +783,7 @@
 				<range>33.9</range>
 				<burstShotCount>6</burstShotCount>
 				<ticksBetweenBurstShots>9</ticksBetweenBurstShots>
-				<soundCast>Shot_BOR_RailgunMed</soundCast>
+				<soundCast>Shot_BOR_KwazaariGaussRifle</soundCast>
 				<soundCastTail>GunTail_Medium</soundCastTail>
 				<muzzleFlashScale>9</muzzleFlashScale>
 			</li>
@@ -842,7 +842,7 @@
 			<drawSize>1.3</drawSize>
 		</graphicData>
 		<rotatable>true</rotatable>
-		<soundInteract>Interact_Rifle</soundInteract>
+		<soundInteract>BOR_Interact_Gauss</soundInteract>
 		<thingCategories>
 			<li>BOR_Weapons_II</li>
 		</thingCategories>
@@ -884,7 +884,7 @@
 				<defaultProjectile>BOR_Bullet_GaussDMR_TII</defaultProjectile>
 				<warmupTime>1.13</warmupTime>
 				<range>33.9</range>
-				<soundCast>Shot_BOR_RailgunMed</soundCast>
+				<soundCast>Shot_BOR_KwazaariGaussRifle</soundCast>
 				<soundCastTail>GunTail_Medium</soundCastTail>
 				<muzzleFlashScale>9</muzzleFlashScale>
 			</li>
@@ -940,7 +940,7 @@
 			<texPath>BOR/Things/Item/Equipment/weaponranged/gen2/conv/bullpup-conv</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
 		</graphicData>
-		<soundInteract>Interact_Rifle</soundInteract>
+		<soundInteract>BOR_Interact_Gauss</soundInteract>
 		<thingCategories>
 			<li>BOR_Weapons_II</li>
 		</thingCategories>
@@ -984,7 +984,7 @@
 				<range>32.9</range>
 				<burstShotCount>6</burstShotCount>
 				<ticksBetweenBurstShots>8</ticksBetweenBurstShots>
-				<soundCast>Shot_BOR_RailgunMed</soundCast>
+				<soundCast>Shot_BOR_KwazaariGaussRifle</soundCast>
 				<soundCastTail>GunTail_Medium</soundCastTail>
 				<muzzleFlashScale>9</muzzleFlashScale>
 			</li>
@@ -1046,7 +1046,7 @@
 			<drawSize>1.3</drawSize>
 		</graphicData>
 		<rotatable>true</rotatable>
-		<soundInteract>Interact_Rifle</soundInteract>
+		<soundInteract>BOR_Interact_Gauss</soundInteract>
 		<equippedAngleOffset>45</equippedAngleOffset>
 		<weaponClasses>
 			<li>LongShots</li>
@@ -1089,7 +1089,8 @@
 				<defaultProjectile>BOR_Bullet_GaussSniperRifle_TII</defaultProjectile>
 				<warmupTime>2.0</warmupTime>
 				<range>45.9</range>
-				<soundCast>Shot_BOR_RailgunHigh</soundCast>
+				<soundCast>Shot_BOR_KwazaariGaussSniper</soundCast>
+				<soundAiming>BOR_Aiming_KwazaariGaussSniper</soundAiming>
 				<soundCastTail>GunTail_Heavy</soundCastTail>
 				<muzzleFlashScale>9</muzzleFlashScale>
 			</li>
@@ -1153,7 +1154,7 @@
 			<drawSize>1.35</drawSize>
 		</graphicData>
 		<rotatable>true</rotatable>
-		<soundInteract>Interact_Rifle</soundInteract>
+		<soundInteract>BOR_Interact_GaussCannon</soundInteract>
 		<weaponClasses>
 			<li>RangedHeavy</li>
 		</weaponClasses>
@@ -1196,7 +1197,7 @@
 				<range>44.9</range>
 				<burstShotCount>33</burstShotCount>
 				<ticksBetweenBurstShots>8</ticksBetweenBurstShots>
-				<soundCast>Shot_BOR_RailgunHigh</soundCast>
+				<soundCast>Shot_BOR_KwazaariGaussCannon</soundCast>
 				<soundCastTail>GunTail_Heavy</soundCastTail>
 				<muzzleFlashScale>12</muzzleFlashScale>
 			</li>

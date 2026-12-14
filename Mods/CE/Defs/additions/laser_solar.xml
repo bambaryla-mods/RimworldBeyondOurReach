@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Defs>
-	<!-- Beam guns fire BOR's laser shots: Shot_BOR_LaserLow (pistol), Shot_BOR_LaserMed (rifle, shotgun, bullpup, DMR), Shot_BOR_LaserHigh (sniper, cannon). Keep them when regenerating this file. -->
+	<!-- Beam guns fire BOR's laser shots: Shot_BOR_SolarLaserLow (pistol), Shot_BOR_SolarLaserMed (rifle, shotgun, bullpup, DMR), Shot_BOR_SolarLaserHigh (sniper, cannon). Keep them when regenerating this file. -->
 	<CombatExtended.AmmoCategoryDef>
 		<defName>BOR_XCOM_Laser_Solar</defName>
 		<label>solar neuralizer</label>
@@ -462,7 +462,7 @@
 			<texPath>BOR/Things/Item/Equipment/weaponranged/gen1/laz0r/rifle-laser</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
 		</graphicData>
-		<soundInteract>Interact_ChargeRifle</soundInteract>
+		<soundInteract>BOR_Interact_Beam</soundInteract>
 		<thingCategories>
 			<li>BOR_Weapons_I</li>
 		</thingCategories>
@@ -489,7 +489,8 @@
 				<burstShotCount>5</burstShotCount>
 				<ticksBetweenBurstShots>2</ticksBetweenBurstShots>
 				<range>37.9</range>
-				<soundCast>Shot_BOR_LaserMed</soundCast>
+				<soundCast>Shot_BOR_SolarLaserMed</soundCast>
+				<soundAiming>BOR_Aiming_Beam</soundAiming>
 				<soundCastTail>GunTail_Medium</soundCastTail>
 				<muzzleFlashScale>9</muzzleFlashScale>
 			</li>
@@ -517,7 +518,8 @@
 					<defaultProjectile>BOR_XCOM_Bullet_LaserRifleCEEMP_N</defaultProjectile>
 					<warmupTime>0.99</warmupTime>
 					<range>37.9</range>
-					<soundCast>Shot_BOR_LaserMed</soundCast>
+					<soundCast>Shot_BOR_SolarLaserMed</soundCast>
+					<soundAiming>BOR_Aiming_Beam</soundAiming>
 					<soundCastTail>GunTail_Medium</soundCastTail>
 					<muzzleFlashScale>9</muzzleFlashScale>
 				</verbPropsUnderBarrel>
@@ -585,7 +587,7 @@
 			<texPath>BOR/Things/Item/Equipment/weaponranged/gen1/laz0r/sniper-laser</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
 		</graphicData>
-		<soundInteract>Interact_ChargeRifle</soundInteract>
+		<soundInteract>BOR_Interact_Beam</soundInteract>
 		<thingCategories>
 			<li>BOR_Weapons_I</li>
 		</thingCategories>
@@ -614,7 +616,8 @@
 				<defaultProjectile>BOR_XCOM_Bullet_LaserSniperRifle_solar</defaultProjectile>
 				<warmupTime>2</warmupTime>
 				<range>60.9</range>
-				<soundCast>Shot_BOR_LaserHigh</soundCast>
+				<soundCast>Shot_BOR_SolarLaserHigh</soundCast>
+				<soundAiming>BOR_Aiming_Beam</soundAiming>
 				<soundCastTail>GunTail_Heavy</soundCastTail>
 				<muzzleFlashScale>9</muzzleFlashScale>
 			</li>
@@ -642,7 +645,8 @@
 					<defaultProjectile>BOR_XCOM_Bullet_LaserSniperRifleCEEMP_N</defaultProjectile>
 					<warmupTime>2</warmupTime>
 					<range>60.9</range>
-					<soundCast>Shot_BOR_LaserHigh</soundCast>
+					<soundCast>Shot_BOR_SolarLaserHigh</soundCast>
+					<soundAiming>BOR_Aiming_Beam</soundAiming>
 					<soundCastTail>GunTail_Heavy</soundCastTail>
 					<muzzleFlashScale>9</muzzleFlashScale>
 				</verbPropsUnderBarrel>
@@ -710,7 +714,7 @@
 			<texPath>BOR/Things/Item/Equipment/weaponranged/gen1/laz0r/shotgun-laser</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
 		</graphicData>
-		<soundInteract>Interact_ChargeRifle</soundInteract>
+		<soundInteract>BOR_Interact_Beam</soundInteract>
 		<thingCategories>
 			<li>BOR_Weapons_I</li>
 		</thingCategories>
@@ -735,7 +739,8 @@
 				<defaultProjectile>BOR_XCOM_Bullet_LaserShotgun_solar</defaultProjectile>
 				<warmupTime>1</warmupTime>
 				<range>18.9</range>
-				<soundCast>Shot_BOR_LaserMed</soundCast>
+				<soundCast>Shot_BOR_SolarLaserMed</soundCast>
+				<soundAiming>BOR_Aiming_Beam</soundAiming>
 				<soundCastTail>GunTail_Medium</soundCastTail>
 				<muzzleFlashScale>9</muzzleFlashScale>
 			</li>
@@ -763,7 +768,8 @@
 					<defaultProjectile>BOR_XCOM_Bullet_LaserShotgunCEEMP_N</defaultProjectile>
 					<warmupTime>1</warmupTime>
 					<range>18.9</range>
-					<soundCast>Shot_BOR_LaserMed</soundCast>
+					<soundCast>Shot_BOR_SolarLaserMed</soundCast>
+					<soundAiming>BOR_Aiming_Beam</soundAiming>
 					<soundCastTail>GunTail_Medium</soundCastTail>
 					<muzzleFlashScale>9</muzzleFlashScale>
 				</verbPropsUnderBarrel>
@@ -831,7 +837,7 @@
 			<texPath>BOR/Things/Item/Equipment/weaponranged/gen1/laz0r/lmg-laser</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
 		</graphicData>
-		<soundInteract>Interact_ChargeRifle</soundInteract>
+		<soundInteract>BOR_Interact_Beam</soundInteract>
 		<thingCategories>
 			<li>BOR_Weapons_I</li>
 		</thingCategories>
@@ -859,7 +865,8 @@
 				<burstShotCount>13</burstShotCount>
 				<ticksBetweenBurstShots>7</ticksBetweenBurstShots>
 				<range>37.9</range>
-				<soundCast>Shot_BOR_LaserHigh</soundCast>
+				<soundCast>Shot_BOR_SolarLaserHigh</soundCast>
+				<soundAiming>BOR_Aiming_Beam</soundAiming>
 				<soundCastTail>GunTail_Heavy</soundCastTail>
 				<muzzleFlashScale>9</muzzleFlashScale>
 			</li>
@@ -888,7 +895,8 @@
 					<defaultProjectile>BOR_XCOM_Bullet_LaserCannonCEEMP_N</defaultProjectile>
 					<warmupTime>1.93</warmupTime>
 					<range>37.9</range>
-					<soundCast>Shot_BOR_LaserHigh</soundCast>
+					<soundCast>Shot_BOR_SolarLaserHigh</soundCast>
+					<soundAiming>BOR_Aiming_Beam</soundAiming>
 					<soundCastTail>GunTail_Heavy</soundCastTail>
 					<muzzleFlashScale>9</muzzleFlashScale>
 				</verbPropsUnderBarrel>
@@ -956,7 +964,7 @@
 			<texPath>BOR/Things/Item/Equipment/weaponranged/gen1/laz0r/pistol-laser</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
 		</graphicData>
-		<soundInteract>Interact_ChargeRifle</soundInteract>
+		<soundInteract>BOR_Interact_Beam</soundInteract>
 		<thingCategories>
 			<li>BOR_Weapons_I</li>
 		</thingCategories>
@@ -983,7 +991,8 @@
 				<defaultProjectile>BOR_XCOM_Bullet_Laser_Pistol_solar</defaultProjectile>
 				<warmupTime>0.88</warmupTime>
 				<range>14.9</range>
-				<soundCast>Shot_BOR_LaserLow</soundCast>
+				<soundCast>Shot_BOR_SolarLaserLow</soundCast>
+				<soundAiming>BOR_Aiming_Beam</soundAiming>
 				<soundCastTail>GunTail_Light</soundCastTail>
 				<muzzleFlashScale>7</muzzleFlashScale>
 			</li>
@@ -1011,7 +1020,8 @@
 					<defaultProjectile>BOR_XCOM_Bullet_Laser_PistolCEEMP_N</defaultProjectile>
 					<warmupTime>0.88</warmupTime>
 					<range>14.9</range>
-					<soundCast>Shot_BOR_LaserLow</soundCast>
+					<soundCast>Shot_BOR_SolarLaserLow</soundCast>
+					<soundAiming>BOR_Aiming_Beam</soundAiming>
 					<soundCastTail>GunTail_Light</soundCastTail>
 					<muzzleFlashScale>7</muzzleFlashScale>
 				</verbPropsUnderBarrel>
@@ -1069,7 +1079,7 @@
 			<texPath>BOR/Things/Item/Equipment/weaponranged/gen1/laz0r/bullpup-laser</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
 		</graphicData>
-		<soundInteract>Interact_ChargeRifle</soundInteract>
+		<soundInteract>BOR_Interact_Beam</soundInteract>
 		<thingCategories>
 			<li>BOR_Weapons_I</li>
 		</thingCategories>
@@ -1096,7 +1106,8 @@
 				<burstShotCount>8</burstShotCount>
 				<ticksBetweenBurstShots>7</ticksBetweenBurstShots>
 				<range>24.9</range>
-				<soundCast>Shot_BOR_LaserMed</soundCast>
+				<soundCast>Shot_BOR_SolarLaserMed</soundCast>
+				<soundAiming>BOR_Aiming_Beam</soundAiming>
 				<soundCastTail>GunTail_Medium</soundCastTail>
 				<muzzleFlashScale>9</muzzleFlashScale>
 			</li>
@@ -1124,7 +1135,8 @@
 					<defaultProjectile>BOR_XCOM_Bullet_LaserBullpupCEEMP_N</defaultProjectile>
 					<warmupTime>0.83</warmupTime>
 					<range>24.9</range>
-					<soundCast>Shot_BOR_LaserMed</soundCast>
+					<soundCast>Shot_BOR_SolarLaserMed</soundCast>
+					<soundAiming>BOR_Aiming_Beam</soundAiming>
 					<soundCastTail>GunTail_Medium</soundCastTail>
 					<muzzleFlashScale>9</muzzleFlashScale>
 				</verbPropsUnderBarrel>
@@ -1192,7 +1204,7 @@
 			<texPath>BOR/Things/Item/Equipment/weaponranged/gen1/laz0r/DMR-laser</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
 		</graphicData>
-		<soundInteract>Interact_ChargeRifle</soundInteract>
+		<soundInteract>BOR_Interact_Beam</soundInteract>
 		<thingCategories>
 			<li>BOR_Weapons_I</li>
 		</thingCategories>
@@ -1220,7 +1232,8 @@
 				<burstShotCount>2</burstShotCount>
 				<ticksBetweenBurstShots>4</ticksBetweenBurstShots>
 				<range>49.9</range>
-				<soundCast>Shot_BOR_LaserMed</soundCast>
+				<soundCast>Shot_BOR_SolarLaserMed</soundCast>
+				<soundAiming>BOR_Aiming_Beam</soundAiming>
 				<soundCastTail>GunTail_Heavy</soundCastTail>
 				<muzzleFlashScale>9</muzzleFlashScale>
 			</li>
@@ -1248,7 +1261,8 @@
 					<defaultProjectile>BOR_XCOM_Bullet_LaserDMRCEEMP_N</defaultProjectile>
 					<warmupTime>2.20</warmupTime>
 					<range>49.9</range>
-					<soundCast>Shot_BOR_LaserMed</soundCast>
+					<soundCast>Shot_BOR_SolarLaserMed</soundCast>
+					<soundAiming>BOR_Aiming_Beam</soundAiming>
 					<soundCastTail>GunTail_Heavy</soundCastTail>
 					<muzzleFlashScale>9</muzzleFlashScale>
 				</verbPropsUnderBarrel>

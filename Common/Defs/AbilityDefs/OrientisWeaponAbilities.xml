@@ -67,7 +67,7 @@
 			<verbClass>Verb_CastAbility</verbClass>
 			<range>34.9</range>
 			<warmupTime>1.5</warmupTime>
-			<soundCast>Shot_ChargeRifle</soundCast>
+			<soundCast>Shot_BOR_OrientisHandcannon</soundCast>
 			<soundCastTail>GunTail_Medium</soundCastTail>
 			<targetParams>
 				<canTargetLocations>true</canTargetLocations>

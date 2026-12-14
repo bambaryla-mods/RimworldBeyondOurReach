@@ -92,7 +92,7 @@
 			<graphicClass>Graphic_Single</graphicClass>
 		</graphicData>
 		<uiIconScale>1.5</uiIconScale>
-		<soundInteract>Interact_Autopistol</soundInteract>
+		<soundInteract>BOR_Interact_Gun</soundInteract>
 		<thingCategories>
 			<li>BOR_Weapons_I</li>
 		</thingCategories>
@@ -147,7 +147,7 @@
 				<defaultProjectile>BOR_Bullet_Autopistol_TI</defaultProjectile>
 				<warmupTime>0.28</warmupTime>
 				<range>30.0</range>
-				<soundCast>Shot_Autopistol</soundCast>
+				<soundCast>Shot_BOR_SolarPistol</soundCast>
 				<soundCastTail>GunTail_Light</soundCastTail>
 				<muzzleFlashScale>9</muzzleFlashScale>
 			</li>
@@ -186,7 +186,7 @@
 			<graphicClass>Graphic_Single</graphicClass>
 			<drawSize>1.1</drawSize>
 		</graphicData>
-		<soundInteract>Interact_Rifle</soundInteract>
+		<soundInteract>BOR_Interact_Gun</soundInteract>
 		<thingCategories>
 			<li>BOR_Weapons_I</li>
 		</thingCategories>
@@ -229,7 +229,7 @@
 				<range>31.9</range>
 				<ticksBetweenBurstShots>6</ticksBetweenBurstShots>
 				<burstShotCount>8</burstShotCount>
-				<soundCast>Shot_Minigun</soundCast>
+				<soundCast>Shot_BOR_SolarLMG</soundCast>
 				<soundCastTail>GunTail_Medium</soundCastTail>
 				<muzzleFlashScale>9</muzzleFlashScale>
 			</li>
@@ -275,7 +275,7 @@
 			<li>BOR_Weapons_I</li>
 			<li>BOR_Tech_I</li>
 		</tradeTags>
-		<soundInteract>Interact_Shotgun</soundInteract>
+		<soundInteract>BOR_Interact_Gun</soundInteract>
 		<weaponClasses>
 			<li>ShortShots</li>
 		</weaponClasses>
@@ -316,7 +316,7 @@
 				<range>18.9</range>
 				<burstShotCount>3</burstShotCount>
 				<ticksBetweenBurstShots>8</ticksBetweenBurstShots>
-				<soundCast>Shot_Shotgun</soundCast>
+				<soundCast>Shot_BOR_SolarShotgun</soundCast>
 				<soundCastTail>GunTail_Heavy</soundCastTail>
 				<muzzleFlashScale>9</muzzleFlashScale>
 			</li>
@@ -364,7 +364,7 @@
 			<li>BOR_Weapons_I</li>
 			<li>BOR_Tech_I</li>
 		</tradeTags>
-		<soundInteract>Interact_Rifle</soundInteract>
+		<soundInteract>BOR_Interact_Gun</soundInteract>
 		<recipeMaker>
 			<researchPrerequisite>BOR_Research_Weapons_I</researchPrerequisite>
 			<skillRequirements>
@@ -401,7 +401,7 @@
 				<range>32.9</range>
 				<burstShotCount>4</burstShotCount>
 				<ticksBetweenBurstShots>8</ticksBetweenBurstShots>
-				<soundCast>Shot_AssaultRifle</soundCast>
+				<soundCast>Shot_BOR_SolarRifle</soundCast>
 				<soundCastTail>GunTail_Medium</soundCastTail>
 				<muzzleFlashScale>9</muzzleFlashScale>
 			</li>
@@ -445,7 +445,7 @@
 			<texPath>BOR/Things/Item/Equipment/weaponranged/gen1/sniper</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
 		</graphicData>
-		<soundInteract>Interact_Rifle</soundInteract>
+		<soundInteract>BOR_Interact_Sniper</soundInteract>
 		<equippedAngleOffset>45</equippedAngleOffset>
 		<weaponClasses>
 			<li>LongShots</li>
@@ -488,7 +488,7 @@
 				<defaultProjectile>BOR_Bullet_SniperRifle_TI</defaultProjectile>
 				<warmupTime>1.5</warmupTime>
 				<range>45.9</range>
-				<soundCast>Shot_SniperRifle</soundCast>
+				<soundCast>Shot_BOR_SolarSniper</soundCast>
 				<soundCastTail>GunTail_Heavy</soundCastTail>
 				<muzzleFlashScale>9</muzzleFlashScale>
 			</li>
@@ -542,7 +542,7 @@
 			<texPath>BOR/Things/Item/Equipment/weaponranged/gen1/dmr</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
 		</graphicData>
-		<soundInteract>Interact_Rifle</soundInteract>
+		<soundInteract>BOR_Interact_Gun</soundInteract>
 		<thingCategories>
 			<li>BOR_Weapons_I</li>
 		</thingCategories>
@@ -584,7 +584,7 @@
 				<defaultProjectile>BOR_Bullet_DMR_TI</defaultProjectile>
 				<warmupTime>1.1</warmupTime>
 				<range>38.9</range>
-				<soundCast>Shot_AssaultRifle</soundCast>
+				<soundCast>Shot_BOR_SolarRifle</soundCast>
 				<soundCastTail>GunTail_Medium</soundCastTail>
 				<muzzleFlashScale>9</muzzleFlashScale>
 			</li>
@@ -638,7 +638,7 @@
 			<texPath>BOR/Things/Item/Equipment/weaponranged/gen1/bullpup</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
 		</graphicData>
-		<soundInteract>Interact_Rifle</soundInteract>
+		<soundInteract>BOR_Interact_Gun</soundInteract>
 		<thingCategories>
 			<li>BOR_Weapons_I</li>
 		</thingCategories>
@@ -682,7 +682,7 @@
 				<range>28.9</range>
 				<burstShotCount>5</burstShotCount>
 				<ticksBetweenBurstShots>6</ticksBetweenBurstShots>
-				<soundCast>Shot_AssaultRifle</soundCast>
+				<soundCast>Shot_BOR_SolarRifle</soundCast>
 				<soundCastTail>GunTail_Medium</soundCastTail>
 				<muzzleFlashScale>9</muzzleFlashScale>
 			</li>
@@ -739,7 +739,7 @@
 			<texPath>BOR/Things/Item/Equipment/weaponranged/gen1/mag/pistol-mag</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
 		</graphicData>
-		<soundInteract>Interact_Autopistol</soundInteract>
+		<soundInteract>BOR_Interact_Gauss</soundInteract>
 		<thingCategories>
 			<li>BOR_Weapons_I</li>
 		</thingCategories>
@@ -786,7 +786,7 @@
 				<defaultProjectile>BOR_Bullet_GaussPistol_TI</defaultProjectile>
 				<warmupTime>1.10</warmupTime>
 				<range>28.9</range>
-				<soundCast>Shot_BOR_RailgunLow</soundCast>
+				<soundCast>Shot_BOR_SolarGaussPistol</soundCast>
 				<soundCastTail>GunTail_Light</soundCastTail>
 				<muzzleFlashScale>9</muzzleFlashScale>
 			</li>
@@ -838,7 +838,7 @@
 			<graphicClass>Graphic_Single</graphicClass>
 			<drawSize>1.2</drawSize>
 		</graphicData>
-		<soundInteract>Interact_Rifle</soundInteract>
+		<soundInteract>BOR_Interact_Gauss</soundInteract>
 		<thingCategories>
 			<li>BOR_Weapons_I</li>
 		</thingCategories>
@@ -882,7 +882,7 @@
 				<range>31.9</range>
 				<burstShotCount>4</burstShotCount>
 				<ticksBetweenBurstShots>9</ticksBetweenBurstShots>
-				<soundCast>Shot_BOR_RailgunMed</soundCast>
+				<soundCast>Shot_BOR_SolarGaussRifle</soundCast>
 				<soundCastTail>GunTail_Medium</soundCastTail>
 				<muzzleFlashScale>9</muzzleFlashScale>
 			</li>
@@ -940,7 +940,7 @@
 			<graphicClass>Graphic_Single</graphicClass>
 			<drawSize>1.1</drawSize>
 		</graphicData>
-		<soundInteract>Interact_Shotgun</soundInteract>
+		<soundInteract>BOR_Interact_Gauss</soundInteract>
 		<thingCategories>
 			<li>BOR_Weapons_I</li>
 		</thingCategories>
@@ -987,7 +987,7 @@
 				<defaultProjectile>BOR_Bullet_GaussShotgun_TI</defaultProjectile>
 				<warmupTime>1.15</warmupTime>
 				<range>18.9</range>
-				<soundCast>Shot_BOR_RailgunMed</soundCast>
+				<soundCast>Shot_BOR_SolarGaussShotgun</soundCast>
 				<soundCastTail>GunTail_Heavy</soundCastTail>
 				<muzzleFlashScale>9</muzzleFlashScale>
 			</li>
@@ -1040,7 +1040,7 @@
 			<drawSize>1.3</drawSize>
 		</graphicData>
 		<rotatable>true</rotatable>
-		<soundInteract>Interact_Rifle</soundInteract>
+		<soundInteract>BOR_Interact_Gauss</soundInteract>
 		<thingCategories>
 			<li>BOR_Weapons_I</li>
 		</thingCategories>
@@ -1082,7 +1082,7 @@
 				<defaultProjectile>BOR_Bullet_GaussDMR_TI</defaultProjectile>
 				<warmupTime>1.19</warmupTime>
 				<range>32.9</range>
-				<soundCast>Shot_BOR_RailgunMed</soundCast>
+				<soundCast>Shot_BOR_SolarGaussRifle</soundCast>
 				<soundCastTail>GunTail_Medium</soundCastTail>
 				<muzzleFlashScale>9</muzzleFlashScale>
 			</li>
@@ -1138,7 +1138,7 @@
 			<texPath>BOR/Things/Item/Equipment/weaponranged/gen1/mag/bullpup-mag</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
 		</graphicData>
-		<soundInteract>Interact_Rifle</soundInteract>
+		<soundInteract>BOR_Interact_Gauss</soundInteract>
 		<thingCategories>
 			<li>BOR_Weapons_I</li>
 		</thingCategories>
@@ -1182,7 +1182,7 @@
 				<range>30.9</range>
 				<burstShotCount>5</burstShotCount>
 				<ticksBetweenBurstShots>6</ticksBetweenBurstShots>
-				<soundCast>Shot_BOR_RailgunMed</soundCast>
+				<soundCast>Shot_BOR_SolarGaussRifle</soundCast>
 				<soundCastTail>GunTail_Medium</soundCastTail>
 				<muzzleFlashScale>9</muzzleFlashScale>
 			</li>
@@ -1244,7 +1244,7 @@
 			<drawSize>1.3</drawSize>
 		</graphicData>
 		<rotatable>true</rotatable>
-		<soundInteract>Interact_Rifle</soundInteract>
+		<soundInteract>BOR_Interact_Gauss</soundInteract>
 		<equippedAngleOffset>45</equippedAngleOffset>
 		<weaponClasses>
 			<li>LongShots</li>
@@ -1287,7 +1287,8 @@
 				<defaultProjectile>BOR_Bullet_GaussSniperRifle_TI</defaultProjectile>
 				<warmupTime>2.1</warmupTime>
 				<range>43.9</range>
-				<soundCast>Shot_BOR_RailgunHigh</soundCast>
+				<soundCast>Shot_BOR_SolarGaussSniper</soundCast>
+				<soundAiming>BOR_Aiming_SolarGaussSniper</soundAiming>
 				<soundCastTail>GunTail_Heavy</soundCastTail>
 				<muzzleFlashScale>9</muzzleFlashScale>
 			</li>
@@ -1351,7 +1352,7 @@
 			<drawSize>1.35</drawSize>
 		</graphicData>
 		<rotatable>true</rotatable>
-		<soundInteract>Interact_Rifle</soundInteract>
+		<soundInteract>BOR_Interact_GaussCannon</soundInteract>
 		<weaponClasses>
 			<li>RangedHeavy</li>
 		</weaponClasses>
@@ -1394,7 +1395,7 @@
 				<range>42.9</range>
 				<burstShotCount>27</burstShotCount>
 				<ticksBetweenBurstShots>6</ticksBetweenBurstShots>
-				<soundCast>Shot_BOR_RailgunHigh</soundCast>
+				<soundCast>Shot_BOR_SolarGaussCannon</soundCast>
 				<soundCastTail>GunTail_Heavy</soundCastTail>
 				<muzzleFlashScale>12</muzzleFlashScale>
 			</li>

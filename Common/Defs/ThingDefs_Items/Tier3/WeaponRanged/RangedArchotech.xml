@@ -165,7 +165,7 @@
 			<graphicClass>Graphic_Single</graphicClass>
 		</graphicData>
 		<uiIconScale>1.5</uiIconScale>
-		<soundInteract>Interact_Autopistol</soundInteract>
+		<soundInteract>BOR_Interact_Tenebral</soundInteract>
 		<thingCategories>
 			<li>BOR_Weapons_III</li>
 		</thingCategories>
@@ -201,7 +201,7 @@
 				<defaultProjectile>BOR_Bullet_Autopistol_TIII</defaultProjectile>
 				<warmupTime>0.175</warmupTime>
 				<range>32.9</range>
-				<soundCast>Shot_Autopistol</soundCast>
+				<soundCast>Shot_BOR_TenebralPistol</soundCast>
 				<soundCastTail>GunTail_Light</soundCastTail>
 				<muzzleFlashScale>9</muzzleFlashScale>
 			</li>
@@ -246,7 +246,7 @@
 			<texPath>BOR/Things/Item/Equipment/weaponranged/gen3/shotgun</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
 		</graphicData>
-		<soundInteract>Interact_Shotgun</soundInteract>
+		<soundInteract>BOR_Interact_Tenebral</soundInteract>
 		<thingCategories>
 			<li>BOR_Weapons_III</li>
 		</thingCategories>
@@ -283,7 +283,7 @@
 				<range>22.9</range>
 				<burstShotCount>3</burstShotCount>
 				<ticksBetweenBurstShots>6</ticksBetweenBurstShots>
-				<soundCast>Shot_Shotgun</soundCast>
+				<soundCast>Shot_BOR_TenebralShotgun</soundCast>
 				<soundCastTail>GunTail_Heavy</soundCastTail>
 				<muzzleFlashScale>9</muzzleFlashScale>
 			</li>
@@ -338,7 +338,7 @@
 			<li>BOR_Weapons_III</li>
 			<li>BOR_Tech_III</li>
 		</tradeTags>
-		<soundInteract>Interact_Rifle</soundInteract>
+		<soundInteract>BOR_Interact_Tenebral</soundInteract>
 		<thingSetMakerTags>
 			<li>RewardStandardQualitySuper</li>
 		</thingSetMakerTags>
@@ -365,7 +365,7 @@
 				<range>36.9</range>
 				<burstShotCount>4</burstShotCount>
 				<ticksBetweenBurstShots>6</ticksBetweenBurstShots>
-				<soundCast>Shot_AssaultRifle</soundCast>
+				<soundCast>Shot_BOR_TenebralRifle</soundCast>
 				<soundCastTail>GunTail_Medium</soundCastTail>
 				<muzzleFlashScale>9</muzzleFlashScale>
 			</li>
@@ -421,7 +421,7 @@
 			<texPath>BOR/Things/Item/Equipment/weaponranged/gen3/sniper</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
 		</graphicData>
-		<soundInteract>Interact_Rifle</soundInteract>
+		<soundInteract>BOR_Interact_Tenebral</soundInteract>
 		<weaponClasses>
 			<li>LongShots</li>
 			<li>RangedHeavy</li>
@@ -450,7 +450,7 @@
 				<defaultProjectile>BOR_Bullet_SniperRifle_TIII</defaultProjectile>
 				<warmupTime>2.025</warmupTime>
 				<range>50.9</range>
-				<soundCast>Shot_SniperRifle</soundCast>
+				<soundCast>Shot_BOR_TenebralSniper</soundCast>
 				<soundCastTail>GunTail_Heavy</soundCastTail>
 				<muzzleFlashScale>9</muzzleFlashScale>
 			</li>
@@ -503,7 +503,7 @@
 			<graphicClass>Graphic_Single</graphicClass>
 			<drawSize>1.1</drawSize>
 		</graphicData>
-		<soundInteract>Interact_Rifle</soundInteract>
+		<soundInteract>BOR_Interact_Tenebral</soundInteract>
 		<thingCategories>
 			<li>BOR_Weapons_III</li>
 		</thingCategories>
@@ -536,7 +536,7 @@
 				<range>35.9</range>
 				<ticksBetweenBurstShots>4</ticksBetweenBurstShots>
 				<burstShotCount>9</burstShotCount>
-				<soundCast>Shot_Minigun</soundCast>
+				<soundCast>Shot_BOR_TenebralLMG</soundCast>
 				<soundCastTail>GunTail_Medium</soundCastTail>
 				<muzzleFlashScale>9</muzzleFlashScale>
 			</li>

@@ -92,7 +92,7 @@
                         <explosionRadius>5.75</explosionRadius>
                         <flyOverhead>true</flyOverhead>
                         <soundHitThickRoof>Artillery_HitThickRoof</soundHitThickRoof>
-                        <soundExplode>MortarBomb_Explode</soundExplode>
+                        <soundExplode>BOR_Explosion_Neutronium</soundExplode>
                         <soundImpactAnticipate>MortarRound_PreImpact</soundImpactAnticipate>
                         <soundAmbient>MortarRound_Ambient</soundAmbient>
                     </projectile>
@@ -153,7 +153,7 @@
                         <preExplosionSpawnChance>0.25</preExplosionSpawnChance>
                         <flyOverhead>true</flyOverhead>
                         <soundHitThickRoof>Artillery_HitThickRoof</soundHitThickRoof>
-                        <soundExplode>MortarIncendiary_Explode</soundExplode>
+                        <soundExplode>BOR_Explosion_Incendiary</soundExplode>
                         <soundImpactAnticipate>MortarRound_PreImpact</soundImpactAnticipate>
                         <soundAmbient>MortarRound_Ambient</soundAmbient>
                         <ai_IsIncendiary>true</ai_IsIncendiary>
@@ -213,7 +213,7 @@
                         <explosionRadius>15.75</explosionRadius>
                         <flyOverhead>true</flyOverhead>
                         <soundHitThickRoof>Artillery_HitThickRoof</soundHitThickRoof>
-                        <soundExplode>Explosion_EMP</soundExplode>
+                        <soundExplode>BOR_Explosion_EMP</soundExplode>
                         <soundImpactAnticipate>MortarRound_PreImpact</soundImpactAnticipate>
                         <soundAmbient>MortarRound_Ambient</soundAmbient>
                     </projectile>

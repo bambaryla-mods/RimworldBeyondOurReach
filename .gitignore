@@ -2,6 +2,10 @@
 *zip
 Assets.zip.*
 
+# Licensed audio and its key (Scripts/PackSounds.cs)
+SoundPack/
+Source/Core/SoundPackKey.cs
+
 # Player site build output (site/build.py)
 site/_build/
 

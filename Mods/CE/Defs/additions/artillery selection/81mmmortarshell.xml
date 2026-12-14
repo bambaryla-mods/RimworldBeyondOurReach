@@ -95,7 +95,7 @@
 			<damageAmountBase>188</damageAmountBase>
 			<explosionRadius>3.13</explosionRadius>
 			<flyOverhead>true</flyOverhead>
-			<soundExplode>MortarBomb_Explode</soundExplode>
+			<soundExplode>BOR_Explosion_Neutronium</soundExplode>
 			<applyDamageToExplosionCellsNeighbors>true</applyDamageToExplosionCellsNeighbors>
 			<ai_IsIncendiary>true</ai_IsIncendiary>
 		</projectile>
@@ -123,7 +123,7 @@
 			<flyOverhead>true</flyOverhead>
 			<preExplosionSpawnThingDef>FilthPrometheum</preExplosionSpawnThingDef>
 			<preExplosionSpawnChance>0.07</preExplosionSpawnChance>
-			<soundExplode>MortarIncendiary_Explode</soundExplode>
+			<soundExplode>BOR_Explosion_Incendiary</soundExplode>
 		</projectile>
 	</ThingDef>
 
@@ -139,6 +139,7 @@
 			<damageAmountBase>188</damageAmountBase>
 			<flyOverhead>true</flyOverhead>
 			<explosionRadius>6.46</explosionRadius>
+			<soundExplode>BOR_Explosion_EMP</soundExplode>
 		</projectile>
 	</ThingDef>
 

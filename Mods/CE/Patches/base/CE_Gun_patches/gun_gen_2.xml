@@ -97,7 +97,7 @@
 					<range>22.9</range>
 					<burstShotCount>3</burstShotCount>
 					<ticksBetweenBurstShots>5</ticksBetweenBurstShots>
-					<soundCast>Shot_ChargeRifle</soundCast>
+					<soundCast>Shot_BOR_KwazaariPistol</soundCast>
 					<soundCastTail>GunTail_Light</soundCastTail>
 					<muzzleFlashScale>9</muzzleFlashScale>
 				</Properties>
@@ -136,7 +136,7 @@
 					<range>68</range>
 					<burstShotCount>6</burstShotCount>
 					<ticksBetweenBurstShots>3</ticksBetweenBurstShots>
-					<soundCast>Shot_ChargeRifle</soundCast>
+					<soundCast>Shot_BOR_KwazaariRifle</soundCast>
 					<soundCastTail>GunTail_Medium</soundCastTail>
 					<muzzleFlashScale>9</muzzleFlashScale>
 				</Properties>
@@ -173,7 +173,7 @@
 					<defaultProjectile>BOR_Bullet_Gen2Sniper_QaP</defaultProjectile>
 					<warmupTime>1.024</warmupTime>
 					<range>95</range>
-					<soundCast>ChargeLance_Fire</soundCast>
+					<soundCast>Shot_BOR_KwazaariSniper</soundCast>
 					<soundCastTail>GunTail_Heavy</soundCastTail>
 					<muzzleFlashScale>9</muzzleFlashScale>
 				</Properties>
@@ -210,7 +210,7 @@
 					<burstShotCount>4</burstShotCount>
 					<warmupTime>0.32</warmupTime>
 					<range>30</range>
-					<soundCast>ChargeLance_Fire</soundCast>
+					<soundCast>Shot_BOR_KwazaariShotgun</soundCast>
 					<soundCastTail>GunTail_Medium</soundCastTail>
 					<muzzleFlashScale>9</muzzleFlashScale>
 					<recoilPattern>Regular</recoilPattern>
@@ -247,7 +247,7 @@
 					<burstShotCount>30</burstShotCount>
 					<ticksBetweenBurstShots>5</ticksBetweenBurstShots>
 					<range>86</range>
-					<soundCast>ChargeLance_Fire</soundCast>
+					<soundCast>Shot_BOR_KwazaariLMG</soundCast>
 					<soundCastTail>GunTail_Heavy</soundCastTail>
 					<muzzleFlashScale>9</muzzleFlashScale>
 					<targetParams>
