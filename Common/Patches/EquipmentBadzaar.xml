@@ -62,6 +62,7 @@
                             <verbs>
                                 <li>
                                     <verbClass>Verb_Shoot</verbClass>
+                                    <hasStandardCommand>true</hasStandardCommand>
                                     <defaultProjectile>BOR_Bullet_Badzaar_Pistol</defaultProjectile>
                                     <warmupTime>0.5</warmupTime>
                                     <range>22.4</range>
@@ -143,6 +144,7 @@
                             <verbs>
                                 <li>
                                     <verbClass>Verb_Shoot</verbClass>
+                                    <hasStandardCommand>true</hasStandardCommand>
                                     <defaultProjectile>BOR_Bullet_Badzaar_Rifle</defaultProjectile>
                                     <warmupTime>0.7</warmupTime>
                                     <range>32.2</range>
@@ -226,6 +228,7 @@
                             <verbs>
                                 <li>
                                     <verbClass>Verb_Shoot</verbClass>
+                                    <hasStandardCommand>true</hasStandardCommand>
                                     <defaultProjectile>BOR_Bullet_Badzaar_Sniper</defaultProjectile>
                                     <warmupTime>1.2</warmupTime>
                                     <range>45.5</range>
@@ -310,6 +313,7 @@
                             <verbs>
                                 <li>
                                     <verbClass>Verb_Shoot</verbClass>
+                                    <hasStandardCommand>true</hasStandardCommand>
                                     <defaultProjectile>BOR_Bullet_Badzaar_LMG</defaultProjectile>
                                     <warmupTime>0.9</warmupTime>
                                     <range>32.0</range>
@@ -392,6 +396,7 @@
                             <verbs>
                                 <li>
                                     <verbClass>Verb_Shoot</verbClass>
+                                    <hasStandardCommand>true</hasStandardCommand>
                                     <defaultProjectile>BOR_Bullet_Badzaar_Shotgun</defaultProjectile>
                                     <warmupTime>0.7</warmupTime>
                                     <range>18.0</range>
