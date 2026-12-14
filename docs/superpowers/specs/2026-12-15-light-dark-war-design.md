@@ -20,6 +20,8 @@ Umbrals and Orientis stand at opposite ends of good and evil, but today the choi
 - "Long and arduous": about five years for a colony that is doing well.
 - The story stays hidden until the player reaches it.
 - BOR's first ending, with credits.
+- A Light colony can gather allies for the final battle and choose what each one does in it.
+- Testers can play it as a separate mod, which is later merged into BOR without breaking their saves.
 
 ## Non-goals
 
@@ -28,6 +30,8 @@ Umbrals and Orientis stand at opposite ends of good and evil, but today the choi
 - Both sides in one save.
 - Putting the crusaders or Umbrals on the world map as settlements.
 - The Schism's countermeasures (Veil and Ward) and its repeating cycles.
+- Allies for the Dark side. The user asked for them on the Orientis side.
+- Keeping the test mod alive after the merge.
 
 ## Anti-goals
 
@@ -36,6 +40,8 @@ Umbrals and Orientis stand at opposite ends of good and evil, but today the choi
 - A war that can no longer be finished, such as a Light colony on the final timer with no way to reach the site in time.
 - Five years of the same two missions.
 - A finale that resolves as a report instead of a battle.
+- A final battle that can't be won without allies. They make it easier, and change how it is fought.
+- A tester's save that breaks when the war moves into the main mod.
 
 ## Approaches
 
@@ -61,7 +67,7 @@ Decided: the offer comes once, at a certain point in the colony's progress. "Not
 
 ## 2. The tracker
 
-`GameComponent_War`, in a new `Source/War/` folder, `BeyondOurReach` namespace. It saves: the side, the state (not offered, offered, running, upload, won, lost), wrath, intel, the chapter, the next mission roll, the next attack, the recent changes, the upload site's tile, and which champion is alive.
+`GameComponent_War`, in the test mod's `Source/War/` folder (section 8), `BeyondOurReach` namespace. It saves: the side, the state (not offered, offered, running, upload, won, lost), wrath, intel, the chapter, the next mission roll, the next attack, the recent changes, the upload site's tile, and which champion is alive.
 
 All numbers live in one def (`BOR_WarSettings`), so a balance update reaches running wars.
 
@@ -149,6 +155,22 @@ Expeditions already offers quest sites from the world map on its board: a site d
 - The finale has no site def, so it can't be sent to a squad.
 - The existing umbral hunt site gets the wrath effect that is commented out in its def today: -3 wrath while a war runs.
 
+### Gathering allies, Light only
+
+Decided: Orientis can gather allies for the final battle.
+
+From chapter 3, Light can win over three allies, with one mission each. The missions come on top of the normal rotation, stay open until done, and can be retried after 10 days if failed (call). An ally who has been won over is shown on the war screen. What they are needed for stays hidden until the site is found.
+
+| Ally | How to win them over (call) | Needs |
+|---|---|---|
+| **Outlanders** | Defend one of their settlements from an Umbral attack | An outlander faction that isn't hostile |
+| **Solar Republic** | Recover a downed Harbinger's wreck and hand it to them, so they learn to track them | `BOR_SolarRepublic` isn't hostile |
+| **Kwazaari** | They don't do favors. Recover a piece of their stolen tech, then pay 72 scrip: twice the price of their elite squad, for twice the troops | Contact through the comm console |
+
+- If the faction turns hostile or is destroyed, the ally is lost until relations are mended.
+- If a faction isn't in the world, its mission never appears.
+- With Expeditions, a squad can do the mission part, as with the others.
+
 ## 4. The enemy
 
 Decided: enemies attack on both paths, attacks grow with wrath, and each side has one champion, kept for the finale.
@@ -180,10 +202,21 @@ BOR chooses by hand which pawn kind carries which gun, and the Orientis weapons 
 | Champion | Domitor, legendary | Pole hammer |
 
 - The plasma crossbow and the power dagger stay player-only.
-- Tags follow the existing pattern: `BOR_Kind_Orientis_<Role>`. Combat Extended loadouts go in `Mods/CE`.
+- Tags follow the existing pattern: `BOR_Kind_Orientis_<Role>`. The test mod adds them to the weapons with an XML patch. Combat Extended loadouts go in `Mods/CE`.
 - When a crusader dies, their gear burns away in light and leaves a little gold (call). Dark colonies can't use it anyway.
 
 Umbral attacks use the existing `BOR_Umbral` kind and its AI. The Umbral champion is a stronger version of it.
+
+### Anomaly creatures
+
+Decided: with Anomaly loaded, its creatures are part of the Umbral defenses a Light colony faces.
+
+- They guard the final spire and the lesser spires (call: not the smaller missions, and not raids on the colony).
+- They replace part of the Umbral force and don't add to it: about a third of the threat points at low wrath, up to half at high wrath (call).
+- Kinds used: shamblers, gorehulks, fleshbeasts, devourers, noctols, chimeras. Metalhorrors are left out, because they would infect colonists long after the battle (call).
+- **They must be spawned in the `BOR_Umbrals` faction.** The game's own `Entities` faction is hostile to everyone, so its creatures would attack the Umbrals. The builder tests each kind for this, and drops any kind that can't be made to hold its side.
+- Orientis weapons already stun these creatures harder than others, so the gear fits the fight.
+- It needs only the DLC. The colony doesn't have to have started the Anomaly story. Without Anomaly, Umbrals fill the whole force.
 
 ## 5. The finale
 
@@ -198,6 +231,20 @@ Umbral attacks use the existing `BOR_Umbral` kind and its AI. The Umbral champio
 ### Light: stop the upload
 
 **By choice.** At 100 intel the site appears on the map, at most 25 tiles from a home map. The colony can strike whenever it wants. Wrath sets the number of defenders, and the Umbral champion guards the spire. Destroying the spire wins.
+
+**Reinforcements.** Until the spire falls, more enemies arrive about every two hours, in turn by road (on foot from the map edge) and by Harbinger. Wrath sets their size. They are what makes the choice of allies matter (call).
+
+**The battle plan.** Decided: the player chooses what to use each ally for. Before the colony enters the site, a window shows the allies won over, and the player gives each one a job. Each ally can do one of two (the first job of each is the user's; the second is a call):
+
+| Ally | One job | Or the other |
+|---|---|---|
+| **Outlanders** | **Hold the road:** no reinforcements come on foot | **Supply run:** drops medicine and food, and carries the badly wounded home |
+| **Solar Republic** | **Intercept Harbingers:** no reinforcements come by air | **Orbital fire:** three strikes the player aims |
+| **Kwazaari** | **Ground troops:** eight elite soldiers under the player's command | **Sabotage:** the spire starts the battle with a quarter of its health gone |
+
+- The troops and the strikes build on the Kwazaari loan and bombardment favors that exist today.
+- After a failed strike, allies need five days before they can help again (call).
+- In the forced version the same window opens, with whatever allies the colony has.
 
 **Forced.** At 100 wrath the upload starts, whatever the chapter, and chapter 5 opens at once. If the site is still unknown, the blast gives it away. The colony has **10 days** to destroy the spire, at full strength. If the colony has moved, the site is picked again within reach at that moment.
 
@@ -225,6 +272,8 @@ Mockups: https://claude.ai/artifact/85zX76gH7ChNyTGJm2wHkU (private to the user)
 - the last changes to wrath and intel;
 - the war pact button, and "Build the dark spire" or "Strike the site" once they exist.
 
+**Battle plan.** Opens from "Strike the site", and again when the caravan reaches the site. One row per ally with its two jobs, what each job does, and the enemy's strength at the current wrath. Allies who weren't won over are listed as absent.
+
 **Last battle bar.** On screen during the finale only: the upload or the time left, the spire's health, and the next assault or the champion.
 
 **Offer letter.** Cannot be right-clicked away, like the path letter. Its two choices are "Accept the war" and "Not yet".
@@ -233,18 +282,33 @@ Mockups: https://claude.ai/artifact/85zX76gH7ChNyTGJm2wHkU (private to the user)
 
 ## 7. Build order
 
-Each stage can be played and tested on its own. The offer stays behind dev mode until stage 3 is done, so no player can start a war that has no ending.
+Each stage can be played and tested on its own.
 
-1. **The war.** Tracker, offer, war pact, pact hooks, crusader faction and kinds, omens, hunters, raids, war screen.
-2. **The missions.** The seven missions (eleven quests, since four are played from both sides) and their sites, then the Expeditions links.
-3. **The finale.** Dark spire, defence, strike, timer, champions, battle bar, credits. Then the website pages, and removal of the Schism spec and the mentions of it.
+1. **The war.** The test mod itself, tracker, offer, war pact, pact hooks, crusader faction and kinds, omens, hunters, raids, war screen.
+2. **The missions.** The seven missions (eleven quests, since four are played from both sides) and their sites, the three ally missions, then the Expeditions links.
+3. **The finale.** Dark spire, defence, strike, reinforcements, battle plan, Anomaly creatures, timer, champions, battle bar, credits.
+4. **The merge** into BOR, once testing is done: section 8, the website pages, and removal of the Schism spec and the mentions of it.
 
-Each stage gets its own plan. Dev actions are needed from the start: start a war, set wrath and intel, jump to a chapter, force a mission or attack, start the finale.
+Testers can get each stage as it is finished. Until stage 3, the offer letter says that the ending isn't built yet. The main mod gets the war only at stage 4, with its ending in place.
+
+Each stage gets its own plan. Dev actions are needed from the start: start a war, set wrath and intel, jump to a chapter, force a mission or attack, win an ally, start the finale.
+
+## 8. The test mod
+
+Decided: the war is built as a separate mod that testers can install, and is rolled back into the main mod afterwards.
+
+- **Where:** a sibling folder, `Mods/BeyondOurReachWar`, with its own git repo like the other mods. Package id `bambaryla.bor.war`, name "Beyond Our Reach: War (test)" (call). It depends on BOR and loads after it.
+- **The main mod doesn't change until the merge.** Testers can run it with the released BOR. The test mod hooks in from outside: Harmony patches on the pacts' public `Succeed` methods, on the Pacts tabs for the war buttons, and an XML patch for the umbral hunt site.
+- **It is laid out like BOR,** so merging is moving files: `Common/`, `Mods/Expeditions`, `Mods/Anomaly`, `Mods/CE`, `Source/War/`, `Languages/`.
+- **Saves survive the merge.** RimWorld stores class names and def names, not which mod they came from. So the test mod uses the `BeyondOurReach` namespace from the start, every def is named `BOR_War_*` or as given in this document, and no name changes at the merge.
+- **File names** carry "War", so none shares a relative path with a BOR file after the merge.
+- **At the merge:** files move over, the patches on BOR's own code become direct calls, and BOR lists the test mod under `incompatibleWith` so nobody runs both.
+- One check before the first release to testers, and again at the merge: save with the test mod, move the files into a copy of BOR, load, and confirm that the war carries on.
 
 ## Constraints
 
-- RimWorld 1.7 only. No DLC required: Biotech and Ideology content needs its fallbacks, as elsewhere in BOR.
-- The core never references Expeditions.
+- RimWorld 1.7 only. No DLC required: Biotech, Ideology and Anomaly content needs its fallbacks, as elsewhere in BOR.
+- The war's own assembly never references Expeditions.
 - Text in English and Polish, as the pacts have.
 - Files in different load folders must not share a relative path.
 - New art: the dark spire, the lesser spire, the planted crystal, a crusader faction icon. Placeholders until it exists.
@@ -266,4 +330,7 @@ These were not decided in conversation. The ones most worth a look:
 4. Dark can always rebuild the spire, so it can't lose for good.
 5. Undone missions raise wrath for Light. For Dark they only cost the gain.
 6. The save can be played on after the credits.
-7. Nothing is offered to players until all three stages are built.
+7. Testers can start the war before its ending exists. Players of the main mod can't.
+8. How each ally is won over, and each ally's second job.
+9. Enemy reinforcements about every two hours during the strike, by road and by Harbinger.
+10. Anomaly creatures guard the spires only, and replace part of the Umbral force.
