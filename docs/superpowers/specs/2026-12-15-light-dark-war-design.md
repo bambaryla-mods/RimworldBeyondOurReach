@@ -20,7 +20,7 @@ Umbrals and Orientis stand at opposite ends of good and evil, but today the choi
 - "Long and arduous": about five years for a colony that is doing well.
 - The story stays hidden until the player reaches it.
 - BOR's first ending, with credits.
-- A Light colony can gather allies for the final battle and choose what each one does in it.
+- Each side can gather its own allies for the final battle, and choose what each one does in it.
 - Testers can play it as a separate mod, which is later merged into BOR without breaking their saves.
 
 ## Non-goals
@@ -30,7 +30,6 @@ Umbrals and Orientis stand at opposite ends of good and evil, but today the choi
 - Both sides in one save.
 - Putting the crusaders or Umbrals on the world map as settlements.
 - The Schism's countermeasures (Veil and Ward) and its repeating cycles.
-- Allies for the Dark side. The user asked for them on the Orientis side.
 - Keeping the test mod alive after the merge.
 
 ## Anti-goals
@@ -155,21 +154,28 @@ Expeditions already offers quest sites from the world map on its board: a site d
 - The finale has no site def, so it can't be sent to a squad.
 - The existing umbral hunt site gets the wrath effect that is commented out in its def today: -3 wrath while a war runs.
 
-### Gathering allies, Light only
+### Gathering allies
 
-Decided: Orientis can gather allies for the final battle.
+Decided: each side gathers its own allies for the final battle. Light has the Outlanders, the Solar Republic, the Kwazaari and the Empire. Dark has pirates and tribals. No ally asks for payment: with life as they know it about to end, nobody haggles.
 
-From chapter 3, Light can win over three allies, with one mission each. The missions come on top of the normal rotation, stay open until done, and can be retried after 10 days if failed (call). An ally who has been won over is shown on the war screen. What they are needed for stays hidden until the site is found.
+From chapter 3, each ally can be won over with one mission. The missions come on top of the normal rotation, stay open until done, and can be retried after 10 days if failed (call). An ally who has been won over is shown on the war screen. What they are needed for stays hidden until chapter 5.
 
-| Ally | How to win them over (call) | Needs |
-|---|---|---|
-| **Outlanders** | Defend one of their settlements from an Umbral attack | An outlander faction that isn't hostile |
-| **Solar Republic** | Recover a downed Harbinger's wreck and hand it to them, so they learn to track them | `BOR_SolarRepublic` isn't hostile |
-| **Kwazaari** | They don't do favors. Recover a piece of their stolen tech, then pay 72 scrip: twice the price of their elite squad, for twice the troops | Contact through the comm console |
+How each is won over is a call:
 
-- If the faction turns hostile or is destroyed, the ally is lost until relations are mended.
-- If a faction isn't in the world, its mission never appears.
-- With Expeditions, a squad can do the mission part, as with the others.
+| Side | Ally | Mission | Needs |
+|---|---|---|---|
+| Light | **Outlanders** | Defend one of their settlements from an Umbral attack | An outlander faction that isn't hostile |
+| Light | **Solar Republic** | Recover a downed Harbinger's wreck and hand it over, so they learn to track them | `BOR_SolarRepublic` isn't hostile |
+| Light | **Kwazaari** | Recover a piece of their stolen tech that shows what the Umbrals are building. Once they've seen it, they join | Contact through the comm console |
+| Light | **Empire** | Save a noble's retinue from an Umbral attack | Royalty, and an Empire that isn't hostile |
+| Dark | **Pirates** | Raid a settlement together with them, and let them keep the loot | A pirate band in the world |
+| Dark | **Tribals** | Have an Umbral kill the beast that hunts their people, while they watch | A tribe in the world |
+
+- **Hostility.** Light's allies must not be hostile. If one turns hostile or is destroyed, they are lost until relations are mended. Dark's allies can be hostile: RimWorld makes pirates and some tribes permanent enemies, and fear is reason enough to follow an Umbral.
+- **A truce for Dark's allies.** A band or tribe won over stops raiding the colony while the war runs (call). The tracker remembers this and keeps the faction out of raids. Its goodwill doesn't change.
+- **Which factions count.** Tribes are found by the game's `Tribal` category. Pirates have no such category, so the war settings list the pirate faction defs, including those of the DLCs. If several fit, the nearest one is asked.
+- If no fitting faction is in the world, its mission never appears.
+- With Expeditions, a squad can do the mission, as with the others.
 
 ## 4. The enemy
 
@@ -224,9 +230,15 @@ Decided: with Anomaly loaded, its creatures are part of the Umbral defenses a Li
 
 1. At 100 wrath, chapter 5 opens and the war screen offers the **dark spire**: a new, very large building, separate from the umbral spire research bench. It is placed from the war screen and never listed in the Architect menu.
 2. An Umbral activates it. The spire pulses and lets out a blast: a red shockwave across the map, and a letter that tells of burning land and boiling seas. The colony is not harmed.
-3. The upload runs for three days. Crusaders assault about every 10 hours. Their champion leads the last assault.
-4. If the spire stands at the end, the credits roll.
-5. If it falls, wrath drops to 60 and the player can gather, rebuild and try again. Chapters stay open. Dark can be set back, but never loses the war for good.
+3. Before activation, the battle plan window opens: the player gives each ally won over a job.
+4. The upload runs for three days. Crusaders assault about every 10 hours. Their champion leads the last assault.
+5. If the spire stands at the end, the credits roll.
+6. If it falls, wrath drops to 60 and the player can gather, rebuild and try again. Chapters stay open. Dark can be set back, but never loses the war for good.
+
+| Ally | One job (call) | Or the other (call) |
+|---|---|---|
+| **Pirates** | **Ambush the road:** every assault arrives a third smaller | **Raiding party:** ten pirates under the player's command |
+| **Tribals** | **Warband:** tribal warriors meet every assault at the edge of the map | **Blood rite:** their shamans feed the spire, and the upload ends half a day sooner |
 
 ### Light: stop the upload
 
@@ -234,15 +246,17 @@ Decided: with Anomaly loaded, its creatures are part of the Umbral defenses a Li
 
 **Reinforcements.** Until the spire falls, more enemies arrive about every two hours, in turn by road (on foot from the map edge) and by Harbinger. Wrath sets their size. They are what makes the choice of allies matter (call).
 
-**The battle plan.** Decided: the player chooses what to use each ally for. Before the colony enters the site, a window shows the allies won over, and the player gives each one a job. Each ally can do one of two (the first job of each is the user's; the second is a call):
+**The battle plan.** Decided: the player chooses what to use each ally for. Before the colony enters the site, a window shows the allies won over, and the player gives each one a job. Each ally can do one of two (the first job of the first three is the user's; the rest are calls):
 
 | Ally | One job | Or the other |
 |---|---|---|
 | **Outlanders** | **Hold the road:** no reinforcements come on foot | **Supply run:** drops medicine and food, and carries the badly wounded home |
 | **Solar Republic** | **Intercept Harbingers:** no reinforcements come by air | **Orbital fire:** three strikes the player aims |
 | **Kwazaari** | **Ground troops:** eight elite soldiers under the player's command | **Sabotage:** the spire starts the battle with a quarter of its health gone |
+| **Empire** | **Shuttle assault:** the colony's squad lands inside the outer defenses | **Cataphract guard:** four cataphracts under the player's command |
 
-- The troops and the strikes build on the Kwazaari loan and bombardment favors that exist today.
+- Troops, on both sides, build on the Kwazaari loan that exists today: lent soldiers join the colony for the battle and leave after it. That is also how fighters from a hostile faction can stand beside the player. Nobody is charged for the fallen.
+- The strikes build on the existing bombardment favor.
 - After a failed strike, allies need five days before they can help again (call).
 - In the forced version the same window opens, with whatever allies the colony has.
 
@@ -272,7 +286,7 @@ Mockups: https://claude.ai/artifact/85zX76gH7ChNyTGJm2wHkU (private to the user)
 - the last changes to wrath and intel;
 - the war pact button, and "Build the dark spire" or "Strike the site" once they exist.
 
-**Battle plan.** Opens from "Strike the site", and again when the caravan reaches the site. One row per ally with its two jobs, what each job does, and the enemy's strength at the current wrath. Allies who weren't won over are listed as absent.
+**Battle plan.** For Light it opens from "Strike the site", and again when the caravan reaches the site. For Dark it opens before the spire is activated. One row per ally with its two jobs, what each job does, and the enemy's strength at the current wrath. Allies who weren't won over are listed as absent.
 
 **Last battle bar.** On screen during the finale only: the upload or the time left, the spire's health, and the next assault or the champion.
 
@@ -285,7 +299,7 @@ Mockups: https://claude.ai/artifact/85zX76gH7ChNyTGJm2wHkU (private to the user)
 Each stage can be played and tested on its own.
 
 1. **The war.** The test mod itself, tracker, offer, war pact, pact hooks, crusader faction and kinds, omens, hunters, raids, war screen.
-2. **The missions.** The seven missions (eleven quests, since four are played from both sides) and their sites, the three ally missions, then the Expeditions links.
+2. **The missions.** The seven missions (eleven quests, since four are played from both sides) and their sites, the six ally missions, then the Expeditions links.
 3. **The finale.** Dark spire, defence, strike, reinforcements, battle plan, Anomaly creatures, timer, champions, battle bar, credits.
 4. **The merge** into BOR, once testing is done: section 8, the website pages, and removal of the Schism spec and the mentions of it.
 
@@ -307,7 +321,7 @@ Decided: the war is built as a separate mod that testers can install, and is rol
 
 ## Constraints
 
-- RimWorld 1.7 only. No DLC required: Biotech, Ideology and Anomaly content needs its fallbacks, as elsewhere in BOR.
+- RimWorld 1.7 only. No DLC required: Royalty, Biotech, Ideology and Anomaly content needs its fallbacks, as elsewhere in BOR.
 - The war's own assembly never references Expeditions.
 - Text in English and Polish, as the pacts have.
 - Files in different load folders must not share a relative path.
@@ -331,6 +345,7 @@ These were not decided in conversation. The ones most worth a look:
 5. Undone missions raise wrath for Light. For Dark they only cost the gain.
 6. The save can be played on after the credits.
 7. Testers can start the war before its ending exists. Players of the main mod can't.
-8. How each ally is won over, and each ally's second job.
+8. How each ally is won over, and the jobs the user didn't name.
 9. Enemy reinforcements about every two hours during the strike, by road and by Harbinger.
 10. Anomaly creatures guard the spires only, and replace part of the Umbral force.
+11. Pirates and tribes won over by Dark stop raiding the colony while the war runs.
