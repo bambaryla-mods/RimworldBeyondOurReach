@@ -166,7 +166,7 @@ How each is won over is a call:
 |---|---|---|---|
 | Light | **Outlanders** | Defend one of their settlements from an Umbral attack | An outlander faction that isn't hostile |
 | Light | **Solar Republic** | Recover a downed Harbinger's wreck and hand it over, so they learn to track them | `BOR_SolarRepublic` isn't hostile |
-| Light | **Kwazaari** | Recover a piece of their stolen tech that shows what the Umbrals are building. Once they've seen it, they join | Contact through the comm console |
+| Light | **Kwazaari** | Recover a stolen data core of theirs. What is on it frightens them enough to join, but they don't say why until chapter 5 | Contact through the comm console |
 | Light | **Empire** | Save a noble's retinue from an Umbral attack | Royalty, and an Empire that isn't hostile |
 | Dark | **Pirates** | Raid a settlement together with them, and let them keep the loot | A pirate band in the world |
 | Dark | **Tribals** | Have an Umbral kill the beast that hunts their people, while they watch | A tribe in the world |
@@ -229,8 +229,8 @@ Decided: with Anomaly loaded, its creatures are part of the Umbral defenses a Li
 ### Dark: hold the spire
 
 1. At 100 wrath, chapter 5 opens and the war screen offers the **dark spire**: a new, very large building, separate from the umbral spire research bench. It is placed from the war screen and never listed in the Architect menu.
-2. An Umbral activates it. The spire pulses and lets out a blast: a red shockwave across the map, and a letter that tells of burning land and boiling seas. The colony is not harmed.
-3. Before activation, the battle plan window opens: the player gives each ally won over a job.
+2. Before it can be lit, the battle plan window opens: the player gives each ally won over a job.
+3. An Umbral activates it. The spire pulses and lets out a blast: a red shockwave across the map, and a letter that tells of burning land and boiling seas. The colony is not harmed.
 4. The upload runs for three days. Crusaders assault about every 10 hours. Their champion leads the last assault.
 5. If the spire stands at the end, the credits roll.
 6. If it falls, wrath drops to 60 and the player can gather, rebuild and try again. Chapters stay open. Dark can be set back, but never loses the war for good.
