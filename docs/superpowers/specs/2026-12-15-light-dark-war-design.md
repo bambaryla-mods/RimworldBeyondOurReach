@@ -1,6 +1,6 @@
 # The war of light and dark
 
-Status: approved. Built in `Mods/BeyondOurReachWar`. Stage 1 is done (`docs/superpowers/plans/2026-12-15-war-stage-1.md`). Stage 2 is planned in `docs/superpowers/plans/2026-12-15-war-stage-2.md`.
+Status: approved. Built in `Mods/BeyondOurReachWar`. All three stages are built, and not yet played through in the game (`docs/superpowers/plans/2026-12-15-war-stage-1.md`, `-2.md` and `-3.md`).
 
 An optional late-game campaign. A colony that has chosen its path can join the war against the other side. The war takes about five years, runs through missions, and ends the game like any other RimWorld ending.
 
@@ -252,7 +252,7 @@ Decided: with Anomaly loaded, its creatures are part of the Umbral defenses a Li
 |---|---|---|
 | **Outlanders** | **Hold the road:** no reinforcements come on foot | **Supply run:** drops medicine and food, and carries the badly wounded home |
 | **Solar Republic** | **Intercept Harbingers:** no reinforcements come by air | **Orbital fire:** three strikes the player aims |
-| **Kwazaari** | **Ground troops:** eight elite soldiers under the player's command | **Sabotage:** the spire starts the battle with a quarter of its health gone |
+| **Kwazaari** | **Ground troops:** eight elite soldiers under the player's command | **Sabotage:** the spire starts the battle with a quarter of its health gone (once in a war) |
 | **Empire** | **Shuttle assault:** the colony's squad lands inside the outer defenses | **Cataphract guard:** four cataphracts under the player's command |
 
 - Troops, on both sides, build on the Kwazaari loan that exists today: lent soldiers join the colony for the battle and leave after it. That is also how fighters from a hostile faction can stand beside the player. Nobody is charged for the fallen.
@@ -260,7 +260,7 @@ Decided: with Anomaly loaded, its creatures are part of the Umbral defenses a Li
 - After a failed strike, allies need five days before they can help again (call).
 - In the forced version the same window opens, with whatever allies the colony has.
 
-**Forced.** At 100 wrath the upload starts, whatever the chapter, and chapter 5 opens at once. If the site is still unknown, the blast gives it away. The colony has **10 days** to destroy the spire, at full strength. If the colony has moved, the site is picked again within reach at that moment.
+**Forced.** At 100 wrath the upload starts, whatever the chapter, and chapter 5 opens at once. If the site is still unknown, the blast gives it away. The colony has **10 days** to destroy the spire, at full strength. That time waits for the first day of a strike (call). If the colony has moved, the site is picked again within reach at that moment.
 
 **Warning.** Decided: the bar only says "Nobody knows what happens when it fills." A letter at 80 wrath says something huge is close.
 
