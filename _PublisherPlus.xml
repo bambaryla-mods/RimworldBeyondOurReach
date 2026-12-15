@@ -6,6 +6,7 @@
     <exclude>.github</exclude>
     <exclude>.gitignore</exclude>
     <exclude>.vs</exclude>
+    <exclude>.vscode</exclude>
     <!-- AI tooling -->
     <exclude>.claude</exclude>
     <exclude>.codex</exclude>
