@@ -71,6 +71,9 @@
 		<description>What remains of people who listened to the Dark Archotech for too long. Umbrals share no homeland, language or banner, only the changes killing has made in them.</description>
 		<pawnNameMaker>NamerPersonUmbral</pawnNameMaker>
 		<ideoNameMaker>NamerIdeoUmbral</ideoNameMaker>
+		<!-- Every culture needs both: a structure with deities fails without them, and the ideoligion editor offers every culture. -->
+		<deityNameMaker MayRequire="Ludeon.RimWorld.Ideology">NamerDeityAstropolitan</deityNameMaker>
+		<deityTypeMaker MayRequire="Ludeon.RimWorld.Ideology">DeityTypeMakerAstropolitan</deityTypeMaker>
 		<festivalNameMaker>NamerFestivalUmbral</festivalNameMaker>
 		<leaderTitleMaker>NamerLeaderUmbral</leaderTitleMaker>
 		<allowedPlaceTags>

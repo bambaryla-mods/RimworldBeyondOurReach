@@ -56,6 +56,8 @@
 		<description>.</description>
 		<pawnNameMaker>NamerPersonTenebral</pawnNameMaker>
 		<ideoNameMaker>NamerIdeoTenebral</ideoNameMaker>
+		<deityNameMaker MayRequire="Ludeon.RimWorld.Ideology">NamerDeityAstropolitan</deityNameMaker>
+		<deityTypeMaker MayRequire="Ludeon.RimWorld.Ideology">DeityTypeMakerAstropolitan</deityTypeMaker>
 		<festivalNameMaker MayRequire="Ludeon.RimWorld.Ideology">NamerFestivalRustican</festivalNameMaker>
 		<leaderTitleMaker>NamerLeaderTenebral</leaderTitleMaker>
 		<allowedPlaceTags>

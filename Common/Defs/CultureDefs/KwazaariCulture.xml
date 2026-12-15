@@ -25,6 +25,8 @@
 		<label>solarism</label>
 		<description>.</description>
 		<ideoNameMaker>NamerIdeoKwazaari</ideoNameMaker>
+		<deityNameMaker MayRequire="Ludeon.RimWorld.Ideology">NamerDeityAstropolitan</deityNameMaker>
+		<deityTypeMaker MayRequire="Ludeon.RimWorld.Ideology">DeityTypeMakerAstropolitan</deityTypeMaker>
 		<festivalNameMaker MayRequire="Ludeon.RimWorld.Ideology">NamerFestivalRustican</festivalNameMaker>
 		<leaderTitleMaker>NamerLeaderKwazaari</leaderTitleMaker>
 		<allowedPlaceTags>
