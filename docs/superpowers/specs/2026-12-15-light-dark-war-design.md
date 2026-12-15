@@ -1,6 +1,6 @@
 # The war of light and dark
 
-Status: approved. Stage 1 is planned in `docs/superpowers/plans/2026-12-15-war-stage-1.md` and built in `Mods/BeyondOurReachWar`.
+Status: approved. Built in `Mods/BeyondOurReachWar`. Stage 1 is done (`docs/superpowers/plans/2026-12-15-war-stage-1.md`). Stage 2 is planned in `docs/superpowers/plans/2026-12-15-war-stage-2.md`.
 
 An optional late-game campaign. A colony that has chosen its path can join the war against the other side. The war takes about five years, runs through missions, and ends the game like any other RimWorld ending.
 
