@@ -22,7 +22,7 @@
 	</RulePackDef>
 	<CultureDef>
 		<defName>BOR_Kwazaari_Culture</defName>
-		<label>solarism</label>
+		<label>kwazaari</label>
 		<description>.</description>
 		<ideoNameMaker>NamerIdeoKwazaari</ideoNameMaker>
 		<deityNameMaker MayRequire="Ludeon.RimWorld.Ideology">NamerDeityAstropolitan</deityNameMaker>
