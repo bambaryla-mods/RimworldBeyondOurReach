@@ -1,1 +1,3 @@
-Beyond our Reach :: Redux © 2026 by Mateusz Kotas is licensed under Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International. To view a copy of this license, visit https://creativecommons.org/licenses/by-nc-sa/4.0/
+Beyond our Reach © 2023-2024 by Mateusz Kotas and Holden Bailey, © 2025-present by Mateusz Kotas, is licensed under Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International. To view a copy of this license, visit https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+Third-party audio in SoundPack/ is used under its own license. It is not covered by this Creative Commons license and may not be extracted or redistributed.
