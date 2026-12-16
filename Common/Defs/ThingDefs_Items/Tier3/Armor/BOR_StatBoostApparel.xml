@@ -72,6 +72,28 @@
     </graphicData>
     <apparel>
       <wornGraphicData>
+        <north>
+          <offset>(0,-0.02)</offset>
+          <thin><offset>(0,0.02)</offset></thin>
+          <hulk><offset>(0,-0.07)</offset></hulk>
+          <fat><offset>(0,-0.03)</offset></fat>
+        </north>
+        <south>
+          <hulk><offset>(0,-0.05)</offset></hulk>
+          <thin><offset>(0,-0.2)</offset></thin>
+        </south>
+        <east>
+          <female><offset>(0.04,0)</offset></female>
+          <thin><offset>(-0.01,0)</offset></thin>
+          <hulk><offset>(-0.05,-0.05)</offset></hulk>
+          <fat><offset>(-0.09,-0.05)</offset></fat>
+        </east>
+        <west>
+          <female><offset>(-0.04,0)</offset></female>
+          <thin><offset>(0.01,0)</offset></thin>
+          <hulk><offset>(0.05,-0.05)</offset></hulk>
+          <fat><offset>(0.09,-0.05)</offset></fat>
+        </west>
         <male>
           <scale>(1.3,1.3)</scale>
         </male> <!-- // (0.75,0.75) //-->
@@ -79,13 +101,13 @@
           <scale>(1.3,1.3)</scale>
         </female> <!-- // (0.75,0.75) //-->
         <thin>
-          <scale>(1.3,1.3)</scale>
+          <scale>(0.9,0.9)</scale>
         </thin> <!-- // (0.7,0.7) //-->
         <hulk>
-          <scale>(1.3,1.3)</scale>
+          <scale>(1.6,1.6)</scale>
         </hulk> <!-- // (0.9,0.9) //-->
         <fat>
-          <scale>(1.3,1.3)</scale>
+          <scale>(1.6,1.4)</scale>
         </fat> <!-- // (0.9,0.9) //-->
         <renderUtilityAsPack>true</renderUtilityAsPack>
       </wornGraphicData>
