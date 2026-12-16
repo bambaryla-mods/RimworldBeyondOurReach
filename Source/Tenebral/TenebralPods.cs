@@ -231,10 +231,13 @@ public partial class Building_TenebralPod : Building_TenebralCasket
     public override bool CanOpen => !Transforming && base.CanOpen;
 
     // Operation recipes: anything installed from a tenebral organ or appendage. Not RecipeDef.IsSurgery, which is
-    // only true for recipes linked to a race and so misses most of the tenebral installs.
+    // only true for recipes linked to a race and so misses most of the tenebral installs. Checks workerClass, not Worker:
+    // another mod's recipe can have a null workerClass, and Worker throws on it.
     public static bool IsTenebralOperation(RecipeDef recipe) =>
         recipe.addsHediff != null
-        && recipe.Worker is Recipe_InstallArtificialBodyPart or Recipe_InstallNaturalBodyPart or Recipe_InstallImplant
+        && (typeof(Recipe_InstallArtificialBodyPart).IsAssignableFrom(recipe.workerClass)
+            || typeof(Recipe_InstallNaturalBodyPart).IsAssignableFrom(recipe.workerClass)
+            || typeof(Recipe_InstallImplant).IsAssignableFrom(recipe.workerClass))
         && recipe.ingredients.Any(i => i.filter.Allows(BOR_TenebralDefOf.BOR_TenebralOrgan) || i.filter.Allows(BOR_TenebralDefOf.BOR_TenebralAppendage));
 
     public static string PrerequisitesLabel(RecipeDef recipe)
