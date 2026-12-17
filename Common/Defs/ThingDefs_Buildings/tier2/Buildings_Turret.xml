@@ -278,6 +278,10 @@
             <drawSize>1.2</drawSize>
         </graphicData>
         <stackLimit>10</stackLimit>
+        <!-- Not MortarShells: ordinary mortars load anything in that category. -->
+        <thingCategories>
+            <li>Manufactured</li>
+        </thingCategories>
         <statBases>
           <RoyalFavorValue>1</RoyalFavorValue>
             <MaxHitPoints>100</MaxHitPoints>
