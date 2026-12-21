@@ -1,6 +1,7 @@
 #if DEBUG
 using System.Text;
 using RimWorld;
+using UnityEngine;
 using Verse;
 
 namespace BeyondOurReach;
@@ -11,7 +12,17 @@ namespace BeyondOurReach;
 // list without Ideology or Biotech, where the feature must be absent.
 public class GameComponent_SkipGateSelfTest : GameComponent
 {
-    private readonly List<(string name, Func<string?> check)> steps = new();
+    private sealed class TestStep
+    {
+        public string name = "";
+        public Func<string?>? check;
+        public Func<bool>? until;
+        public int maxTicks;
+        public int deadline = -1;
+        public Func<string>? detail;
+    }
+
+    private readonly List<TestStep> steps = new();
     private readonly StringBuilder report = new();
     private int next;
     private int waitUntilTick;
@@ -31,21 +42,30 @@ public class GameComponent_SkipGateSelfTest : GameComponent
         }
     }
 
-    public void Step(string name, Func<string?> check) => steps.Add((name, check));
+    // Passes when the check returns null; anything else is the failure text.
+    public void Step(string name, Func<string?> check) => steps.Add(new TestStep { name = name, check = check });
+
+    // Lets the game run until the condition holds; fails after maxTicks.
+    public void Until(string name, int maxTicks, Func<bool> condition, Func<string>? detail = null) =>
+        steps.Add(new TestStep { name = name, until = condition, maxTicks = maxTicks, detail = detail });
 
     // Lets the game run for this many ticks before the next step.
-    public void Wait(int ticks) => steps.Add(("", () =>
+    public void Wait(int ticks) => steps.Add(new TestStep { check = () =>
     {
         waitUntilTick = Find.TickManager.TicksGame + ticks;
-        Find.TickManager.CurTimeSpeed = TimeSpeed.Ultrafast;
         return null;
-    }));
+    } });
 
     public override void GameComponentUpdate()
     {
         // The first frames belong to map generation and the letters it sends.
-        if (!Requested || done || Find.CurrentMap == null || ++frames < 120 || Find.TickManager.TicksGame < waitUntilTick)
+        if (!Requested || done || Find.CurrentMap == null || ++frames < 120)
         {
+            return;
+        }
+        if (Find.TickManager.TicksGame < waitUntilTick)
+        {
+            Find.TickManager.CurTimeSpeed = TimeSpeed.Ultrafast;
             return;
         }
         if (next >= steps.Count)
@@ -53,19 +73,43 @@ public class GameComponent_SkipGateSelfTest : GameComponent
             Finish();
             return;
         }
-        (string name, Func<string?> check) = steps[next++];
+        TestStep step = steps[next];
         string? failure;
         try
         {
-            failure = check();
+            if (step.until != null)
+            {
+                if (step.deadline < 0)
+                {
+                    step.deadline = Find.TickManager.TicksGame + step.maxTicks;
+                }
+                if (step.until())
+                {
+                    failure = null;
+                }
+                else if (Find.TickManager.TicksGame < step.deadline)
+                {
+                    Find.TickManager.CurTimeSpeed = TimeSpeed.Ultrafast;
+                    return;
+                }
+                else
+                {
+                    failure = "still not true after " + step.maxTicks + " ticks" + (step.detail == null ? "" : "; " + step.detail());
+                }
+            }
+            else
+            {
+                failure = step.check!();
+            }
         }
         catch (Exception e)
         {
-            failure = "threw " + e;
+            failure = "threw " + e.GetType().Name + ": " + e.Message + " at " + e.StackTrace?.Split('\n').FirstOrDefault()?.Trim();
         }
-        if (name != "")
+        next++;
+        if (step.name != "")
         {
-            report.AppendLine(failure == null ? "PASS " + name : "FAIL " + name + ": " + failure);
+            report.AppendLine(failure == null ? "PASS " + step.name : "FAIL " + step.name + ": " + failure);
         }
     }
 
@@ -91,7 +135,53 @@ public class GameComponent_SkipGateSelfTest : GameComponent
 
 public static class SkipGateSelfTestSteps
 {
+    private static Map Map => Find.CurrentMap;
+
+    private static Pawn Researcher =>
+        Map.mapPawns.FreeColonistsSpawned.First(p => !StatDefOf.ResearchSpeed.Worker.IsDisabledFor(p) && !p.Downed);
+
+    private static ThingDef Def(string name) => DefDatabase<ThingDef>.GetNamed(name);
+
+    // A clear spot near the colonists for a thing of this size, with a cell of room around it.
+    private static IntVec3 FreeSpot(IntVec2 size)
+    {
+        IntVec3 origin = Map.mapPawns.FreeColonistsSpawned.First().Position;
+        foreach (IntVec3 c in GenRadial.RadialCellsAround(origin, 40f, true))
+        {
+            CellRect rect = GenAdj.OccupiedRect(c, Rot4.North, size).ExpandedBy(1);
+            if (rect.InBounds(Map) && rect.Cells.All(x => x.Standable(Map) && x.GetEdifice(Map) == null && x.GetFirstPawn(Map) == null
+                && x.GetFirstItem(Map) == null && !x.Fogged(Map)))
+            {
+                return c;
+            }
+        }
+        throw new InvalidOperationException("no free spot of " + size);
+    }
+
+    private static Thing Build(string defName, ThingDef? stuff = null)
+    {
+        ThingDef def = Def(defName);
+        Thing thing = ThingMaker.MakeThing(def, def.MadeFromStuff ? stuff ?? GenStuff.DefaultStuffFor(def) : null);
+        thing.SetFactionDirect(Faction.OfPlayer);
+        return GenSpawn.Spawn(thing, FreeSpot(def.size), Map, Rot4.North);
+    }
+
+    private static Corpse KillOne(string raceDefName)
+    {
+        PawnKindDef kind = DefDatabase<PawnKindDef>.AllDefs.First(k => k.race?.defName == raceDefName);
+        Pawn pawn = PawnGenerator.GeneratePawn(kind, Faction.OfMechanoids);
+        GenSpawn.Spawn(pawn, FreeSpot(new IntVec2(3, 3)), Map);
+        pawn.Kill(null);
+        return pawn.Corpse ?? throw new InvalidOperationException(raceDefName + " left no corpse");
+    }
+
     public static void Add(GameComponent_SkipGateSelfTest t, bool expectActive)
+    {
+        Tracker(t, expectActive);
+        Findings(t, expectActive);
+    }
+
+    private static void Tracker(GameComponent_SkipGateSelfTest t, bool expectActive)
     {
         t.Step("settings def " + (expectActive ? "loaded" : "absent"), () =>
             SkipGateSettings.Active == expectActive ? null : "Active = " + SkipGateSettings.Active);
@@ -114,6 +204,136 @@ public static class SkipGateSelfTestSteps
                 }
             }
             return null;
+        });
+    }
+
+    private static void Findings(GameComponent_SkipGateSelfTest t, bool expectActive)
+    {
+        ResearchProjectDef? Research() => DefDatabase<ResearchProjectDef>.GetNamedSilentFail("BOR_Research_SolarDropPods");
+        CompProperties_CompAnalyzableUnlockResearch? Props(string corpse) =>
+            Def(corpse).GetCompProperties<CompProperties_CompAnalyzableUnlockResearch>();
+
+        if (!expectActive)
+        {
+            t.Step("without the feature, boss corpses are plain and the research is absent", () =>
+                Props("Corpse_Mech_Diabolus") != null ? "diabolus corpse is analyzable"
+                : Research() != null ? "research def is loaded" : null);
+            return;
+        }
+
+        t.Step("the three boss corpses carry their analysis", () =>
+        {
+            (string corpse, int id)[] expected =
+                { ("Corpse_Mech_Diabolus", 839427201), ("Corpse_Mech_Warqueen", 839427202), ("Corpse_Mech_Apocriton", 839427203) };
+            foreach ((string corpse, int id) in expected)
+            {
+                CompProperties_CompAnalyzableUnlockResearch? p = Props(corpse);
+                if (p == null)
+                {
+                    return corpse + " has no analysis";
+                }
+                if (p.analysisID != id || p.destroyedOnAnalyzed || p.requiresMechanitor || !Mathf.Approximately(p.analysisDurationHours, 4f))
+                {
+                    return corpse + $": id {p.analysisID}, destroyed {p.destroyedOnAnalyzed}, mechanitor {p.requiresMechanitor}, hours {p.analysisDurationHours}";
+                }
+                if (Def(corpse).GetModExtension<DefModExtension_AnalysisBench>()?.benches.Contains(Def("BOR_Research_Unlocker_I")) != true)
+                {
+                    return corpse + " is not tied to the solar array";
+                }
+                foreach (string? s in new[] { p.activateLabelString, p.activateDescString, p.jobString, p.guiLabelString, p.inspectString,
+                             p.completedLetterLabel, p.completedLetter })
+                {
+                    if (s.NullOrEmpty() || s!.StartsWith("BOR_SkipGate"))
+                    {
+                        return corpse + " has a missing text: " + s;
+                    }
+                }
+            }
+            return null;
+        });
+        t.Step("a centipede corpse has no analysis", () => Props("Corpse_Mech_CentipedeBlaster") == null ? null : "it has");
+        t.Step("solar drop pod research is locked behind the diabolus", () =>
+        {
+            ResearchProjectDef? r = Research();
+            if (r == null)
+            {
+                return "no research def";
+            }
+            if (r.requiredAnalyzed?.Contains(Def("Corpse_Mech_Diabolus")) != true)
+            {
+                return "does not require the diabolus corpse";
+            }
+            return r.AnalyzedThingsRequirementsMet ? "already unlocked" : null;
+        });
+
+        Corpse? corpse = null;
+        Thing? array = null;
+        Pawn? researcher = null;
+        CompAnalyzableUnlockResearch Comp() => corpse!.GetComp<CompAnalyzableUnlockResearch>();
+        void KeepPowered()
+        {
+            CompPowerTrader? power = array?.TryGetComp<CompPowerTrader>();
+            if (power != null && !power.PowerOn)
+            {
+                power.PowerOn = true;
+            }
+        }
+
+        t.Step("with no solar array the analysis is refused", () =>
+        {
+            corpse = KillOne("Mech_Diabolus");
+            researcher = Researcher;
+            if (Comp() == null)
+            {
+                return "the corpse has no analysis comp";
+            }
+            // A killed enemy's corpse starts forbidden, and the game refuses orders on forbidden things: allow it, as a player would.
+            corpse.SetForbidden(false);
+            AcceptanceReport report = Comp().CanInteract(researcher);
+            return report.Accepted ? "accepted" : report.Reason == "NoResearchBench".Translate() ? null : "refused for another reason: " + report.Reason;
+        });
+        t.Step("with a powered solar array a colonist takes the analysis job", () =>
+        {
+            DebugSettings.unlimitedPower = true;
+            array = Build("BOR_Research_Unlocker_I");
+            KeepPowered();
+            AcceptanceReport report = Comp().CanInteract(researcher);
+            if (!report.Accepted)
+            {
+                return "refused: " + report.Reason;
+            }
+            Comp().OrderForceTarget(researcher);
+            return researcher!.CurJobDef == JobDefOf.AnalyzeItem ? null : "job is " + researcher.CurJobDef;
+        });
+        t.Until("the colonist finishes and the drop pod finding is recorded", 40000, () =>
+        {
+            KeepPowered();
+            return GameComponent_SkipGateMission.HasFinding(SkipGateFinding.DropPods);
+        }, () => $"researcher job {researcher?.CurJobDef}, downed {researcher?.Downed}, mental {researcher?.MentalStateDef}, array power {array?.TryGetComp<CompPowerTrader>()?.PowerOn}, corpse at {corpse?.PositionHeld} held by {corpse?.ParentHolder}");
+        t.Step("the corpse is kept, the research opens and the letter arrives", () =>
+        {
+            if (corpse!.Destroyed)
+            {
+                return "corpse destroyed";
+            }
+            if (!Research()!.AnalyzedThingsRequirementsMet)
+            {
+                return "research still locked";
+            }
+            string label = "BOR_SkipGate_Found_DropPods_Label".Translate();
+            List<string> labels = Find.LetterStack.LettersListForReading.Select(l => l.Label.ToString()).ToList();
+            return labels.Contains(label) ? null : "no letter labelled " + label + "; letters: " + string.Join(" | ", labels);
+        });
+        t.Step("the same corpse cannot be analyzed twice", () => Comp().CanInteract(researcher).Accepted ? "accepted again" : null);
+        t.Step("war queen and apocriton corpses give the other two findings", () =>
+        {
+            KillOne("Mech_Warqueen").GetComp<CompAnalyzableUnlockResearch>().OnAnalyzed(researcher);
+            if (!GameComponent_SkipGateMission.HasFinding(SkipGateFinding.Mothership) || GameComponent_SkipGateMission.HasFinding(SkipGateFinding.SkipGate))
+            {
+                return "war queen did not give exactly the mothership";
+            }
+            KillOne("Mech_Apocriton").GetComp<CompAnalyzableUnlockResearch>().OnAnalyzed(researcher);
+            return GameComponent_SkipGateMission.HasFinding(SkipGateFinding.SkipGate) ? null : "apocriton did not give the Skip Gate";
         });
     }
 }

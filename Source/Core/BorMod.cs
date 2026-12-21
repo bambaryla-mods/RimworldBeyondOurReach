@@ -20,5 +20,15 @@ public sealed class BorMod : Mod
         {
             Log.Error("[BOR] Could not hook def loading; forges will use the current stack sizes. " + e);
         }
+        try
+        {
+            new Harmony("bambaryla.bor.redux.skipgatefindings").Patch(
+                AccessTools.Method(typeof(RimWorld.ThingDefGenerator_Corpses), "GenerateCorpseDef"),
+                postfix: new HarmonyMethod(typeof(SkipGateFindings), nameof(SkipGateFindings.AddAnalysisToCorpse)));
+        }
+        catch (System.Exception e)
+        {
+            Log.Error("[BOR] Could not hook corpse defs; boss corpses cannot be analyzed for the Skip Gate mission. " + e);
+        }
     }
 }

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+	<!-- Opened by studying a diabolus corpse at the solar array (the analysis is added in SkipGateFindings.cs). -->
+	<ResearchProjectDef ParentName="BOR_Research_Base_I">
+		<defName>BOR_Research_SolarDropPods</defName>
+		<label>solar drop pods</label>
+		<description>Build sunsteel docking beams for a ship, and the solar drop pods that hang from them. The pods copy the diabolus's own descent system: they hold three times what a transport pod holds, need no launcher, and let go of the ship when it passes over the target.</description>
+		<baseCost>20000</baseCost>
+		<techLevel>Ultra</techLevel>
+		<prerequisites>
+			<li>BOR_Research_Production_I</li>
+			<li>ShipBasics</li>
+		</prerequisites>
+		<requiredAnalyzed>
+			<li>Corpse_Mech_Diabolus</li>
+		</requiredAnalyzed>
+		<researchViewX>1.00</researchViewX>
+		<researchViewY>3.60</researchViewY>
+	</ResearchProjectDef>
+
+</Defs>

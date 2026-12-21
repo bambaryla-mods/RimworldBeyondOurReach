@@ -1,4 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
 
+	<!-- Studying a boss corpse at the solar array. {0} is the boss's name, or the array's in the inspect line. -->
+	<BOR_SkipGate_AnalyzeLabel>Analizuj...</BOR_SkipGate_AnalyzeLabel>
+	<BOR_SkipGate_AnalyzeDesc>Zbadaj wrak ({0}) przy solarowej matrycy symulacji płynów. Wrak zostaje.</BOR_SkipGate_AnalyzeDesc>
+	<BOR_SkipGate_AnalyzeJob>Analiza wraku ({0})</BOR_SkipGate_AnalyzeJob>
+	<BOR_SkipGate_AnalyzeChoose>Wybierz, kto ma to przeanalizować</BOR_SkipGate_AnalyzeChoose>
+	<BOR_SkipGate_AnalyzeInspect>Kolonista może to przeanalizować przy: {0}.</BOR_SkipGate_AnalyzeInspect>
+
+	<BOR_SkipGate_Found_DropPods_Label>Diabolus zbadany</BOR_SkipGate_Found_DropPods_Label>
+	<BOR_SkipGate_Found_DropPods_Text>{PAWN_labelShort} rozbiera diabolusa aż do kołyski, która zniosła go na ziemię. Tak ciężka maszyna nie spada z orbity, tylko jest opuszczana: kołyska hamuje, puszcza ładunek i sama się spala.\n\nTaka sama kołyska uniosłaby ludzi. Badacze mogą zacząć pracę nad solarnymi kapsułami desantowymi.</BOR_SkipGate_Found_DropPods_Text>
+	<BOR_SkipGate_Found_Mothership_Label>Matka wojny zbadana</BOR_SkipGate_Found_Mothership_Label>
+	<BOR_SkipGate_Found_Mothership_Text>{PAWN_labelShort} odczytuje dzienniki produkcyjne matki wojny. Każdą zbudowaną maszynę zgłaszała pod jeden adres, a żadna odpowiedź nie przyszła z tego świata ani z jego okolic.\n\nIstnieje statek-matka i już wiadomo, gdzie jest. Szczegóły zna komputer główny solarowej matrycy.</BOR_SkipGate_Found_Mothership_Text>
+	<BOR_SkipGate_Found_SkipGate_Label>Apokryt zbadany</BOR_SkipGate_Found_SkipGate_Label>
+	<BOR_SkipGate_Found_SkipGate_Text>{PAWN_labelShort} wyjmuje rdzeń dowodzenia apokryta. Nigdy nie tracił łączności: rozkazy docierały przez boję na orbicie, wrota, które zwijają odległość do miejsca, skąd te rozkazy płyną.\n\nMechanoidy nie mają na nie nazwy. Twoi ludzie mówią Wrota Skoku, a statek mógłby przez nie przelecieć. Szczegóły zna komputer główny solarowej matrycy.</BOR_SkipGate_Found_SkipGate_Text>
+
 </LanguageData>

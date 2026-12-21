@@ -1,4 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
 
+	<!-- Studying a boss corpse at the solar array. {0} is the boss's name, or the array's in the inspect line. -->
+	<BOR_SkipGate_AnalyzeLabel>Analyze...</BOR_SkipGate_AnalyzeLabel>
+	<BOR_SkipGate_AnalyzeDesc>Study the {0}'s wreck at a solar fluid simulation array. The wreck is kept.</BOR_SkipGate_AnalyzeDesc>
+	<BOR_SkipGate_AnalyzeJob>Analyze {0} wreck</BOR_SkipGate_AnalyzeJob>
+	<BOR_SkipGate_AnalyzeChoose>Choose who should analyze this</BOR_SkipGate_AnalyzeChoose>
+	<BOR_SkipGate_AnalyzeInspect>Can be analyzed by a colonist at a {0}.</BOR_SkipGate_AnalyzeInspect>
+
+	<BOR_SkipGate_Found_DropPods_Label>Diabolus analyzed</BOR_SkipGate_Found_DropPods_Label>
+	<BOR_SkipGate_Found_DropPods_Text>{PAWN_labelShort} has taken the diabolus apart down to the cradle that carried it to the ground. A machine this heavy does not fall from orbit, it is lowered: the cradle brakes, lets go and burns up on its own.\n\nThe same cradle would carry people. Your researchers can now begin work on solar drop pods.</BOR_SkipGate_Found_DropPods_Text>
+	<BOR_SkipGate_Found_Mothership_Label>War queen analyzed</BOR_SkipGate_Found_Mothership_Label>
+	<BOR_SkipGate_Found_Mothership_Text>{PAWN_labelShort} has read the war queen's fabrication logs. Every machine it built was reported to a single address, and none of the answers came from this world, or from anywhere near it.\n\nThere is a mothership, and now you know where it is. The solar array's mainframe has the details.</BOR_SkipGate_Found_Mothership_Text>
+	<BOR_SkipGate_Found_SkipGate_Label>Apocriton analyzed</BOR_SkipGate_Found_SkipGate_Label>
+	<BOR_SkipGate_Found_SkipGate_Text>{PAWN_labelShort} has pulled the apocriton's command core. It was never out of contact: its orders arrived through a beacon in orbit, a gate that folds the distance to wherever the orders come from.\n\nThe mechanoids call it nothing. Your people call it the Skip Gate, and a ship could go through it. The solar array's mainframe has the details.</BOR_SkipGate_Found_SkipGate_Text>
+
 </LanguageData>
