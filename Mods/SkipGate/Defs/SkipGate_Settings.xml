@@ -34,6 +34,8 @@
 		<complexBlocksPerSide>1</complexBlocksPerSide>
 		<complexBlockSize>130</complexBlockSize>
 		<complexBlockGap>0</complexBlockGap>
+		<!-- Ship engines stand in a row along the west face of the hull, this many cells apart. 0 for none. -->
+		<engineSpacing>10</engineSpacing>
 		<consoleCount>3</consoleCount>
 		<!-- Twice the ancient terminal's 5000. -->
 		<consoleHackDefence>10000</consoleHackDefence>
@@ -55,6 +57,8 @@
 			<li>Turret_AutoChargeBlaster</li>
 			<li>Turret_AutoInferno</li>
 		</turretDefs>
+		<!-- This share of the turret points is spent on turrets outside, against the hull. -->
+		<outerTurretShare>0.3</outerTurretShare>
 		<mortarDef>Turret_AutoMortar</mortarDef>
 		<mortarCount>4</mortarCount>
 		<mortarDelayHours>1</mortarDelayHours>

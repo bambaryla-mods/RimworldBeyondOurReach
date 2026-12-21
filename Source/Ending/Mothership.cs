@@ -60,6 +60,65 @@ public static class SkipGateMothership
         return blocks;
     }
 
+    // Every cell of the complex's rooms, walls included.
+    public static HashSet<IntVec3> Hull(Map map) => Rooms(map).SelectMany(r => r.rects).SelectMany(r => r.Cells).ToHashSet();
+
+    // The mothership's own engines: a row of ship engines along the west face of the hull, each against the outer wall
+    // and facing east, the way the mothership flies, so its nozzle end points away from the hull.
+    public static List<Thing> PlaceEngines(Map map)
+    {
+        List<Thing> placed = new();
+        SkipGateSettingsDef? s = SkipGateSettings.Def;
+        if (s == null || s.engineSpacing <= 0)
+        {
+            return placed;
+        }
+        ThingDef def = ThingDefOf.Ship_Engine;
+        HashSet<IntVec3> hull = Hull(map);
+        CellRect complex = ComplexRect(map);
+        // Facing east an engine lies along x.
+        int length = def.size.z;
+        int width = def.size.x;
+        int nextZ = complex.minZ;
+        for (int z = complex.minZ; z + width - 1 <= complex.maxZ; z++)
+        {
+            if (z < nextZ)
+            {
+                continue;
+            }
+            // The first cell of the hull from the west, on the engine's middle row.
+            int wallX = -1;
+            for (int x = complex.minX; x <= complex.CenterCell.x && wallX < 0; x++)
+            {
+                if (hull.Contains(new IntVec3(x, 0, z + width / 2)))
+                {
+                    wallX = x;
+                }
+            }
+            if (wallX < 0)
+            {
+                continue;
+            }
+            CellRect rect = new(wallX - length, z, length, width);
+            bool free = rect.Cells.All(c => c.InBounds(map) && !hull.Contains(c) && c.GetEdifice(map) == null);
+            bool onWall = Enumerable.Range(z, width).All(row => new IntVec3(wallX, 0, row).GetEdifice(map)?.def == ThingDefOf.Wall);
+            bool byDoor = rect.ExpandedBy(1).Cells.Any(c => c.InBounds(map) && c.GetDoor(map) != null);
+            IntVec3 center = rect.Cells.FirstOrFallback(c => GenAdj.OccupiedRect(c, Rot4.East, def.size) == rect, IntVec3.Invalid);
+            if (!free || !onWall || byDoor || !center.IsValid)
+            {
+                continue;
+            }
+            Thing engine = ThingMaker.MakeThing(def);
+            if (Faction.OfMechanoids != null)
+            {
+                engine.SetFactionDirect(Faction.OfMechanoids);
+            }
+            placed.Add(GenSpawn.Spawn(engine, center, map, Rot4.East));
+            nextZ = z + s.engineSpacing;
+        }
+        return placed;
+    }
+
     public static List<Thing> Consoles(Map map)
     {
         ThingDef? def = DefDatabase<ThingDef>.GetNamedSilentFail(MothershipConsole.DefName);
@@ -115,6 +174,7 @@ public class GenStep_MothershipComplex : GenStep
             layout.Worker.Spawn(sketch, map, block.Min, null, null, roofs: true, canReuseSketch: false, mechanoids);
         }
         MothershipConsole.PlaceConsoles(map);
+        SkipGateMothership.PlaceEngines(map);
     }
 }
 

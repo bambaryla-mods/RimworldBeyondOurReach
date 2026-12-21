@@ -310,6 +310,60 @@ public static partial class SkipGateSelfTestSteps
             }
             return m.listerThings.AllThings.Any(x => x.def.defName == "AncientCommsConsole") ? "an ancient comms console was placed" : null;
         });
+        t.Step("the rooms hold the mothership's machinery: rechargers, generators and comms consoles, all of it the mechanoids' and none of it in front of a door", () =>
+        {
+            Map m = mother!;
+            List<Thing> machines = m.listerThings.AllThings.Where(x => x.def.category == ThingCategory.Building && x.def != ThingDefOf.Wall
+                && x is not Building_Door && x.def.defName != MothershipConsole.DefName && x.def != ThingDefOf.Ship_Engine).ToList();
+            int rechargers = machines.Count(x => x is Building_MechCharger);
+            int generators = machines.Count(x => x.TryGetComp<CompPowerPlant>() != null);
+            int comms = machines.Count(x => x is Building_CommsConsole);
+            List<LayoutRoom> halls = SkipGateMothership.Rooms(m).Where(r => !SkipGateMothership.IsCorridor(r)).ToList();
+            int furnished = halls.Count(r => machines.Any(x => r.Contains(x.Position)));
+            if (rechargers < 3 || generators < 3 || comms < 1 || furnished < halls.Count / 3 || furnished == halls.Count)
+            {
+                return $"rechargers {rechargers}, generators {generators}, comms consoles {comms}; {furnished} of {halls.Count} rooms furnished (some must stay bare)";
+            }
+            foreach (Thing machine in machines)
+            {
+                LayoutRoom? room = RoomOf(m, machine.Position);
+                if (room == null || SkipGateMothership.IsCorridor(room) || (Faction.OfMechanoids != null && machine.def.CanHaveFaction && machine.Faction != Faction.OfMechanoids))
+                {
+                    return $"{machine} at {machine.Position}: in a room {room != null}, in a corridor {room != null && SkipGateMothership.IsCorridor(room)}, faction {machine.Faction?.Name ?? "none"}";
+                }
+                // The cell in front of a door stays free; beside that cell a machine may stand.
+                if (machine.OccupiedRect().Cells.Any(c => GenAdj.CardinalDirections.Any(d => (c + d).GetDoor(m) != null)))
+                {
+                    return $"{machine} at {machine.Position} stands in front of a door";
+                }
+            }
+            return null;
+        });
+        t.Step("a bank of engines lines the west face of the hull, nozzles outward", () =>
+        {
+            Map m = mother!;
+            List<Thing> engines = m.listerThings.ThingsOfDef(ThingDefOf.Ship_Engine).OrderBy(x => x.Position.z).ToList();
+            if (engines.Count < 4)
+            {
+                return "engines: " + engines.Count;
+            }
+            for (int i = 0; i < engines.Count; i++)
+            {
+                Thing engine = engines[i];
+                CellRect rect = engine.OccupiedRect();
+                bool onHull = rect.Cells.Any(c => RoomOf(m, c) != null);
+                bool againstWall = Enumerable.Range(rect.minZ, rect.Height).All(z => new IntVec3(rect.maxX + 1, 0, z).GetEdifice(m)?.def == ThingDefOf.Wall);
+                bool byDoor = rect.ExpandedBy(1).Cells.Any(c => c.InBounds(m) && c.GetDoor(m) != null);
+                bool crowded = i > 0 && engine.Position.z - engines[i - 1].Position.z < settings.engineSpacing;
+                // An engine pushes the way it faces: facing east, its nozzle end is to the west, away from the hull.
+                if (engine.Rotation != Rot4.East || onHull || !againstWall || byDoor || crowded || rect.maxX >= m.Center.x)
+                {
+                    return $"engine at {engine.Position} facing {engine.Rotation.ToStringHuman()}: on the hull {onHull}, against its wall {againstWall}, by a door {byDoor}, "
+                        + $"closer than {settings.engineSpacing} cells to the last {crowded}";
+                }
+            }
+            return null;
+        });
         t.Step("vacuum only with Odyssey", () =>
             mother!.Biome.inVacuum == ModsConfig.OdysseyActive ? null : "inVacuum " + mother.Biome.inVacuum + ", Odyssey " + ModsConfig.OdysseyActive);
         t.Step("asking for threat points at the mothership does not throw", () =>
@@ -326,6 +380,29 @@ public static partial class SkipGateSelfTestSteps
         });
         t.Frames(20);
         t.Shot("mothership-map");
+        // For the close-ups the rooms are shown as they are: no fog over them and no darkness under the roof.
+        t.Step("", () =>
+        {
+            mother!.fogGrid.ClearAllFog();
+            DebugViewSettings.drawLightingOverlay = false;
+            LookAt(mother!, mother!.Center, 24f);
+            return null;
+        });
+        t.Frames(20);
+        t.Shot("mothership-rooms");
+        t.Step("", () =>
+        {
+            CellRect complex = SkipGateMothership.ComplexRect(mother!);
+            LookAt(mother!, new IntVec3(complex.minX + 14, 0, mother!.Center.z), 24f);
+            return null;
+        });
+        t.Frames(20);
+        t.Shot("mothership-engines");
+        t.Step("", () =>
+        {
+            DebugViewSettings.drawLightingOverlay = true;
+            return null;
+        });
         t.Step("a console's room too crowded for a free-standing turret still gets one, clear of the console and the doors", () =>
         {
             Map map = mother!;
@@ -1144,22 +1221,21 @@ public static partial class SkipGateSelfTestSteps
             savedArrivalTick = Find.TickManager.TicksGame;
             return mechs.All(m => m.GetLord()?.LordJob is LordJob_MothershipGarrison) ? null : "a mechanoid is not under the garrison's orders";
         });
-        t.Step("charge and inferno turrets stand in the rooms", () =>
+        t.Step("charge and inferno turrets stand in the rooms, and a share of them outside against the hull", () =>
         {
             Map m = MotherMap!;
-            List<Thing> turrets = MothershipAssault.Turrets(m);
+            List<Thing> all = MothershipAssault.Turrets(m);
             float budget = settings.turretPoints * ThreatScale;
-            float total = turrets.Sum(x => x.def.building.combatPower);
-            if (total > budget || total < budget * 0.85f || settings.turretDefs.Any(d => turrets.All(x => x.def != d)))
+            float total = all.Sum(x => x.def.building.combatPower);
+            if (total > budget || total < budget * 0.85f || settings.turretDefs.Any(d => all.All(x => x.def != d)))
             {
-                return $"turret power {total} of {budget}: " + turrets.GroupBy(x => x.def.defName).Select(g => g.Key + " x" + g.Count()).ToCommaList();
+                return $"turret power {total} of {budget}: " + all.GroupBy(x => x.def.defName).Select(g => g.Key + " x" + g.Count()).ToCommaList();
             }
-            foreach (Thing turret in turrets)
+            foreach (Thing turret in all)
             {
-                LayoutRoom? room = RoomOf(m, turret.Position);
-                if (!settings.turretDefs.Contains(turret.def) || turret.Faction != Faction.OfMechanoids || turret.TryGetComp<CompCanBeDormant>()?.Awake == false || room == null)
+                if (!settings.turretDefs.Contains(turret.def) || turret.Faction != Faction.OfMechanoids || turret.TryGetComp<CompCanBeDormant>()?.Awake == false)
                 {
-                    return $"{turret} at {turret.Position}: faction {turret.Faction?.Name}, awake {turret.TryGetComp<CompCanBeDormant>()?.Awake}, in a room {room != null}";
+                    return $"{turret} at {turret.Position}: faction {turret.Faction?.Name}, awake {turret.TryGetComp<CompCanBeDormant>()?.Awake}";
                 }
                 if (turret.OccupiedRect().ExpandedBy(1).Cells.Any(c => c.GetDoor(m) != null))
                 {
@@ -1167,6 +1243,28 @@ public static partial class SkipGateSelfTestSteps
                 }
             }
             IntVec3 start = new(m.Size.x / 2, 0, 2);
+            List<Thing> outside = all.Where(x => x.OccupiedRect().Cells.All(c => RoomOf(m, c) == null)).ToList();
+            List<Thing> turrets = all.Except(outside).ToList();
+            float outerBudget = budget * settings.outerTurretShare;
+            float outer = outside.Sum(x => x.def.building.combatPower);
+            if (outer > outerBudget || outer < outerBudget - settings.turretDefs.Max(d => d.building.combatPower))
+            {
+                return $"turret power outside {outer} of {outerBudget}: " + outside.GroupBy(x => x.def.defName).Select(g => g.Key + " x" + g.Count()).ToCommaList();
+            }
+            foreach (Thing turret in outside)
+            {
+                CellRect rect = turret.OccupiedRect();
+                bool touching = rect.ExpandedBy(1).Cells.Any(c => RoomOf(m, c) != null || c.GetEdifice(m) is { } e && e != turret);
+                bool near = rect.ExpandedBy(3).Cells.Any(c => RoomOf(m, c) != null);
+                // In the open: the ground beside it can be walked to from the landing without opening a door.
+                bool open = m.reachability.CanReach(start, turret, PathEndMode.Touch, TraverseParms.For(TraverseMode.NoPassClosedDoors));
+                bool crowded = outside.Any(x => x != turret && x.Position.InHorDistOf(turret.Position, 10f));
+                if (touching || !near || !open || crowded || turret.Position.Roofed(m))
+                {
+                    return $"turret outside at {turret.Position}: touching the hull or a building {touching}, within 3 cells of the hull {near}, in the open {open}, "
+                        + $"within 10 cells of another {crowded}, roofed {turret.Position.Roofed(m)}";
+                }
+            }
             foreach (Thing console in SkipGateMothership.Consoles(m))
             {
                 if (!turrets.Any(x => RoomOf(m, x.Position) == RoomOf(m, console.Position)))

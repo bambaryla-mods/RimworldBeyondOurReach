@@ -51,7 +51,7 @@
 	</GenStepDef>
 
 	<!-- Built by Ideology's complex generator: rooms and corridors generated fresh every time. No threats and no loot
-	     here; BOR places the consoles, the garrison and the turrets itself. -->
+	     here; BOR places the consoles, the engines on the hull, the garrison and the turrets itself. -->
 	<ComplexLayoutDef>
 		<defName>BOR_MothershipComplex</defName>
 		<workerClass>BeyondOurReach.LayoutWorker_MothershipComplex</workerClass>
@@ -65,8 +65,14 @@
 		<corridorDef>BOR_MothershipCorridor</corridorDef>
 		<canDisconnectRooms>false</canDisconnectRooms>
 		<areaPrunePercent>0.1</areaPrunePercent>
+		<!-- What each room is, picked at random by these weights. About a quarter stay bare. -->
 		<roomDefs>
-			<BOR_MothershipHall>1</BOR_MothershipHall>
+			<BOR_MothershipHall>3</BOR_MothershipHall>
+			<BOR_MothershipRechargeBay>2</BOR_MothershipRechargeBay>
+			<BOR_MothershipPowerRoom>1.5</BOR_MothershipPowerRoom>
+			<BOR_MothershipReactorRoom>0.75</BOR_MothershipReactorRoom>
+			<BOR_MothershipCommsRoom>1</BOR_MothershipCommsRoom>
+			<BOR_MothershipGestationHall>1.5</BOR_MothershipGestationHall>
 		</roomDefs>
 	</ComplexLayoutDef>
 
@@ -77,12 +83,108 @@
 		<spawnJunk>false</spawnJunk>
 	</LayoutRoomDef>
 
-	<LayoutRoomDef>
-		<defName>BOR_MothershipHall</defName>
+	<LayoutRoomDef Name="BOR_MothershipRoomBase" Abstract="True">
 		<spawnJunk>false</spawnJunk>
 		<floorTypes Inherit="false">
 			<li>MetalTile</li>
 		</floorTypes>
+	</LayoutRoomDef>
+
+	<!-- A bare hall. -->
+	<LayoutRoomDef ParentName="BOR_MothershipRoomBase">
+		<defName>BOR_MothershipHall</defName>
+	</LayoutRoomDef>
+
+	<!-- The furnished rooms hold the mothership's own machinery: ordinary buildings of the game and of Biotech, owned by
+	     the mechanoids like the walls. None of it is powered or does anything; it is there to be looked at, to hide
+	     behind and, for the generators, to blow up when shot. The game keeps it off the doors and off the way through. -->
+
+	<!-- Where the mechanoids charge: rechargers along the walls. -->
+	<LayoutRoomDef ParentName="BOR_MothershipRoomBase">
+		<defName>BOR_MothershipRechargeBay</defName>
+		<fillEdges>
+			<BasicRecharger>
+				<groupsPerTenEdgeCells>1~2</groupsPerTenEdgeCells>
+				<groupCountRange>1~2</groupCountRange>
+			</BasicRecharger>
+			<StandardRecharger>
+				<groupsPerTenEdgeCells>0.5~1</groupsPerTenEdgeCells>
+				<groupCountRange>1~1</groupCountRange>
+			</StandardRecharger>
+		</fillEdges>
+	</LayoutRoomDef>
+
+	<!-- Chemfuel generators in rows, power cells along the walls. -->
+	<LayoutRoomDef ParentName="BOR_MothershipRoomBase">
+		<defName>BOR_MothershipPowerRoom</defName>
+		<fillEdges>
+			<VanometricPowerCell>
+				<groupsPerTenEdgeCells>0.6~1.2</groupsPerTenEdgeCells>
+				<groupCountRange>1~2</groupCountRange>
+			</VanometricPowerCell>
+		</fillEdges>
+		<fillInterior>
+			<ChemfuelPoweredGenerator>
+				<thingsPerHundredCells>3~5</thingsPerHundredCells>
+				<alignWithRect>true</alignWithRect>
+			</ChemfuelPoweredGenerator>
+		</fillInterior>
+	</LayoutRoomDef>
+
+	<!-- A ship reactor in the middle of a room large enough to walk round it. -->
+	<LayoutRoomDef ParentName="BOR_MothershipRoomBase">
+		<defName>BOR_MothershipReactorRoom</defName>
+		<minSingleRectWidth>13</minSingleRectWidth>
+		<minSingleRectHeight>13</minSingleRectHeight>
+		<fillEdges>
+			<VanometricPowerCell>
+				<groupsPerTenEdgeCells>0.5~1</groupsPerTenEdgeCells>
+				<groupCountRange>1~1</groupCountRange>
+			</VanometricPowerCell>
+		</fillEdges>
+		<fillInterior>
+			<Ship_Reactor>
+				<countRange>1~1</countRange>
+				<alignWithRect>true</alignWithRect>
+			</Ship_Reactor>
+		</fillInterior>
+	</LayoutRoomDef>
+
+	<!-- Comms consoles along the walls, sensor clusters on the floor. -->
+	<LayoutRoomDef ParentName="BOR_MothershipRoomBase">
+		<defName>BOR_MothershipCommsRoom</defName>
+		<fillEdges>
+			<CommsConsole>
+				<groupsPerTenEdgeCells>0.6~1</groupsPerTenEdgeCells>
+				<groupCountRange>1~1</groupCountRange>
+			</CommsConsole>
+		</fillEdges>
+		<fillInterior>
+			<Ship_SensorCluster>
+				<countRange>2~3</countRange>
+			</Ship_SensorCluster>
+		</fillInterior>
+	</LayoutRoomDef>
+
+	<!-- Where mechanoids are made: gestators on the floor, subcore encoders and band nodes along the walls. -->
+	<LayoutRoomDef ParentName="BOR_MothershipRoomBase">
+		<defName>BOR_MothershipGestationHall</defName>
+		<fillEdges>
+			<SubcoreEncoder>
+				<groupsPerTenEdgeCells>0.4~0.8</groupsPerTenEdgeCells>
+				<groupCountRange>1~1</groupCountRange>
+			</SubcoreEncoder>
+			<BandNode>
+				<groupsPerTenEdgeCells>0.4~0.8</groupsPerTenEdgeCells>
+				<groupCountRange>1~1</groupCountRange>
+			</BandNode>
+		</fillEdges>
+		<fillInterior>
+			<MechGestator>
+				<thingsPerHundredCells>2~3</thingsPerHundredCells>
+				<alignWithRect>true</alignWithRect>
+			</MechGestator>
+		</fillInterior>
 	</LayoutRoomDef>
 
 </Defs>

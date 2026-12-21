@@ -413,6 +413,10 @@ Screenshots from the automated run: `mothership-map`, `flyover`, `garrison`, `ma
 - [ ] Making it takes several seconds behind a loading screen that says "Coming out of the Skip Gate...". *(auto: about 7 seconds)*
 - [ ] Every room of the complex can be reached through its doors, and the doors belong to the mechanoids. *(auto)*
 - [ ] There is no loot inside: no crates, no shelves, nothing to carry off. *(auto)*
+- [ ] The rooms are furnished, a different kind from room to room: rechargers along the walls, rows of chemfuel generators with power cells, a ship reactor in a large room, comms consoles with sensor clusters, mech gestators with subcore encoders and band nodes. About a quarter of the rooms and all the corridors are bare. *(auto: that the machinery is there, the mechanoids' own, and blocks no door; the look by screenshot)*
+- [ ] None of the machinery can be used: selecting a comms console or a gestator there offers the team nothing.
+- [ ] Shoot a chemfuel generator until it is destroyed. It explodes, and others beside it may follow.
+- [ ] A row of ship engines stands outside along the west face of the hull, each against the wall with its nozzle end pointing away, none in front of a door. *(auto, with a screenshot)*
 - [ ] The inside is hidden until the team sees into it. *(auto)*
 - [ ] With Odyssey the whole map is in vacuum. Without it there is air. *(auto)*
 - [ ] Spend a day there. No raid, trader, visitor or weather event arrives.
@@ -451,7 +455,9 @@ Screenshots from the automated run: `mothership-map`, `flyover`, `garrison`, `ma
 - [ ] The ordinary mechanoids are spread over many rooms, awake, and none is outside the complex at the landing. *(auto, with a screenshot)*
 - [ ] While the team stays out of sight they keep to their posts and do not come out to the landing site. *(auto, over 2,000 ticks and again after a load)*
 - [ ] Walk into a room. Its mechanoids fight: the ones with guns stay near their posts, the ones without charge.
-- [ ] Charge and inferno turrets stand in the rooms, worth the turret points in the table: at least one in each console's room, at most two in a room, none against a door, and every console can still be walked up to. *(auto)*
+- [ ] Charge and inferno turrets are worth the turret points in the table, inside and outside together. In the rooms: at least one in each console's room, at most two in a room, none against a door, and every console can still be walked up to. *(auto)*
+- [ ] About 30% of those points stand outside: turrets in the open two or three cells from the hull, spread round it, none in front of a door. They are visible from the landing. *(auto)*
+- [ ] Walk the team towards the complex. The outside turrets open fire when it comes into their range, not before.
 - [ ] Four auto mortars stand inside the complex, one in each quarter, each under a hole in the roof and none in a console's room. *(auto)*
 - [ ] The mortars are silent for the first hour after the landing. Then they shell the team, wherever it is. *(auto)*
 - [ ] With Odyssey, destroy the cerebrex core so the mechanoids shut down, then fly a mission. At the mothership the garrison, the turrets and every later drop are awake, while mechanoids at the colony stay shut down. *(auto, by switching the faction off during the mission)*

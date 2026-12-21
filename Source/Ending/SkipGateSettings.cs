@@ -48,6 +48,10 @@ public class SkipGateSettingsDef : Def
     public float garrisonPostRadius = 9f;
     public float turretPoints = 2500f;
     public List<ThingDef> turretDefs = new();
+    // The share of the turret points spent on turrets outside, against the hull.
+    public float outerTurretShare = 0.3f;
+    // Ship engines stand in a row along the west face of the hull, this many cells apart; none at 0.
+    public int engineSpacing = 10;
     public ThingDef? mortarDef;
     public int mortarCount = 4;
     public float mortarDelayHours = 1f;

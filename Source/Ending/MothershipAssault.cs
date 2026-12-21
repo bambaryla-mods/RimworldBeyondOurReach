@@ -145,9 +145,50 @@ public static class MothershipAssault
         return turret;
     }
 
+    // How far apart the turrets outside stand.
+    private const float OuterTurretSpacing = 12f;
+
+    // A turret outside: in the open two or three cells from the hull, with a clear cell all round it, away from the
+    // doorways and from the other turrets outside. Null when no such place is left.
+    private static Thing? PlaceOutside(ThingDef def, Map map, HashSet<IntVec3> hull, List<Thing> others, Faction faction)
+    {
+        IntVec3 landing = new(map.Size.x / 2, 0, 2);
+        bool Fits(IntVec3 c)
+        {
+            CellRect rect = GenAdj.OccupiedRect(c, Rot4.North, def.size);
+            CellRect around = rect.ExpandedBy(1);
+            if (!around.InBounds(map) || others.Any(o => o.Position.InHorDistOf(c, OuterTurretSpacing)))
+            {
+                return false;
+            }
+            if (around.Cells.Any(x => hull.Contains(x) || x.GetEdifice(map) != null || !x.Standable(map) || x.Roofed(map)))
+            {
+                return false;
+            }
+            if (!rect.ExpandedBy(3).Cells.Any(hull.Contains) || rect.ExpandedBy(4).Cells.Any(x => x.InBounds(map) && x.GetDoor(map) != null))
+            {
+                return false;
+            }
+            // Not in a yard closed in by the complex, where it could shoot at nothing.
+            return map.reachability.CanReach(landing, c, PathEndMode.OnCell, TraverseParms.For(TraverseMode.NoPassClosedDoors));
+        }
+        foreach (IntVec3 c in SkipGateMothership.ComplexRect(map).ExpandedBy(5).ClipInsideMap(map).Cells.InRandomOrder())
+        {
+            if (!hull.Contains(c) && Fits(c))
+            {
+                Thing turret = ThingMaker.MakeThing(def);
+                turret.SetFaction(faction);
+                GenSpawn.Spawn(turret, c, map, Rot4.North);
+                Activate(turret);
+                return turret;
+            }
+        }
+        return null;
+    }
+
     // The fixed defences. The mortars go in first, one in each quarter of the complex under a hole in the roof, and stay
-    // silent for a while after the landing. Then charge and inferno turrets are bought with the turret points: one for
-    // each console's room, the rest anywhere.
+    // silent for a while after the landing. Then charge and inferno turrets are bought with the turret points: a share
+    // of them outside against the hull, then one for each console's room, the rest in any room.
     public static List<Thing> SpawnTurrets(Map map)
     {
         List<Thing> placed = new();
@@ -205,6 +246,27 @@ public static class MothershipAssault
         Queue<LayoutRoom> first = new(consoleRooms);
         float left = TurretPoints;
         int next = Rand.Range(0, 100);
+        float outerLeft = TurretPoints * settings.outerTurretShare;
+        HashSet<IntVec3> hull = SkipGateMothership.Hull(map);
+        List<Thing> outer = new();
+        while (defs.Any(d => d.building.combatPower <= outerLeft))
+        {
+            ThingDef def = defs[next % defs.Count];
+            if (def.building.combatPower > outerLeft)
+            {
+                def = defs.First(d => d.building.combatPower <= outerLeft);
+            }
+            Thing? turret = PlaceOutside(def, map, hull, outer, faction);
+            if (turret == null)
+            {
+                break;
+            }
+            outerLeft -= def.building.combatPower;
+            left -= def.building.combatPower;
+            next++;
+            outer.Add(turret);
+            placed.Add(turret);
+        }
         int failures = 0;
         while (failures < 30 && defs.Any(d => d.building.combatPower <= left))
         {
