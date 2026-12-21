@@ -408,6 +408,7 @@ public static partial class SkipGateSelfTestSteps
             }
             return HasLetter("BOR_SkipGate_Arrived_Label") ? null : "no arrival letter";
         });
+        t.StopPoint("arrival");
         GarrisonAtLanding(t);
         t.Step("the crew is still counted while the pods are aboard", () =>
         {

@@ -10,7 +10,9 @@ namespace BeyondOurReach;
 // Scripted in-game checks for the Skip Gate mission. Debug builds only, so it is never in the released assembly.
 // Start the game with -quicktest -borselftest -borselftestout=<file>: once the test map is up it runs every check,
 // writes one PASS/FAIL line each plus any errors the game logged, and quits. -borselftestexpect=inactive is for a mod
-// list without Ideology or Biotech, where the feature must be absent.
+// list without Ideology or Biotech, where the feature must be absent. -borselfteststop=<name> ends the test at the stop
+// point of that name instead ("arrival": the ship has just reached the mothership): the report so far is written and
+// the game is left running, paused, for a person to play on from there.
 public class GameComponent_SkipGateSelfTest : GameComponent
 {
     private sealed class TestStep
@@ -33,7 +35,11 @@ public class GameComponent_SkipGateSelfTest : GameComponent
     private int frames;
     private bool done;
 
-    private static bool Requested => GenCommandLine.CommandLineArgPassed("borselftest");
+    // Set once the test has handed the game over at a stop point: from then on it does nothing, in this game or in one
+    // loaded later.
+    private static bool stopped;
+
+    private static bool Requested => GenCommandLine.CommandLineArgPassed("borselftest") && !stopped;
 
     private static bool ExpectActive =>
         !GenCommandLine.TryGetCommandLineArg("borselftestexpect", out string value) || value != "inactive";
@@ -83,6 +89,19 @@ public class GameComponent_SkipGateSelfTest : GameComponent
         } });
         Frames(5);
     }
+
+    // A place where a person can take the game over: see -borselfteststop above.
+    public void StopPoint(string name) => steps.Add(new TestStep { check = () =>
+    {
+        if (GenCommandLine.TryGetCommandLineArg("borselfteststop", out string at) && at == name)
+        {
+            report.AppendLine("STOPPED at " + name + ": the game is left running");
+            Finish(false);
+            stopped = true;
+            Find.TickManager.CurTimeSpeed = TimeSpeed.Paused;
+        }
+        return null;
+    } });
 
     // Lets the game run for this many ticks before the next step.
     public void Wait(int ticks) => steps.Add(new TestStep { check = () =>
@@ -157,7 +176,7 @@ public class GameComponent_SkipGateSelfTest : GameComponent
     // Errors a step sets off on purpose. Any other logged error fails the run.
     public static readonly List<string> ExpectedErrors = new();
 
-    private void Finish()
+    private void Finish(bool shutDown = true)
     {
         done = true;
         foreach (LogMessage m in Log.Messages)
@@ -182,7 +201,10 @@ public class GameComponent_SkipGateSelfTest : GameComponent
         {
             File.WriteAllText(path, report.ToString());
         }
-        Root.Shutdown();
+        if (shutDown)
+        {
+            Root.Shutdown();
+        }
     }
 }
 
