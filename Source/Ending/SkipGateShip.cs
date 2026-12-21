@@ -183,9 +183,10 @@ public static class Building_ShipComputerCore_GetGizmos_Patch
         {
             yield break;
         }
-        // Hidden until both findings are made, so the button does not give the story away.
-        if (SkipGateUtility.LaunchOffered && GameComponent_SkipGateMission.HasFinding(SkipGateFinding.Mothership)
-            && GameComponent_SkipGateMission.HasFinding(SkipGateFinding.SkipGate))
+        // Hidden until both findings are made, so the button does not give the story away, and gone for good once a
+        // mission has been won: the Skip Gate does not open twice.
+        if (GameComponent_SkipGateMission.Instance.State != SkipGateState.Won
+            && GameComponent_SkipGateMission.HasFinding(SkipGateFinding.Mothership) && GameComponent_SkipGateMission.HasFinding(SkipGateFinding.SkipGate))
         {
             Command_Action launch = new()
             {

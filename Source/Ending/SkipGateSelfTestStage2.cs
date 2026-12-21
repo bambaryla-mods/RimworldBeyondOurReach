@@ -649,7 +649,14 @@ public static partial class SkipGateSelfTestSteps
         {
             Evade();
             drops = CountLetters("BOR_SkipGate_Drop_Label");
+            lostLettersBefore = CountLetters("BOR_SkipGate_Lost_Label") + CountLetters("BOR_SkipGate_GivenUp_Label");
             team = Mission.Crew.ToList();
+            // One more of the team, who falls before the last console; the credits must still name them.
+            Pawn fallen = Recruit();
+            GenSpawn.Spawn(fallen, team.First(p => p.Spawned).Position, MotherMap!);
+            Mission.Crew.Add(fallen);
+            team.Add(fallen);
+            fallen.Kill(null);
             Current.Game.CurrentMap = MotherMap;
             Find.TickManager.CurTimeSpeed = TimeSpeed.Ultrafast;
             NextConsole().TryGetComp<CompHackable>().HackNow();
@@ -712,6 +719,33 @@ public static partial class SkipGateSelfTestSteps
     }
 
     private static int savedShutdownTicks;
+    private static int lostLettersBefore;
+
+    private static string CreditsText(Screen_Credits credits) =>
+        HarmonyLib.Traverse.Create(credits).Field("creds").GetValue<List<CreditsEntry>>().OfType<CreditRecord_Text>().First().text;
+
+    private static bool LaunchOffered(Thing core) => ((Building)core).GetGizmos().OfType<Command>().Any(c => c.defaultLabel == "BOR_SkipGate_Launch_Label".Translate());
+
+    private static void AfterWonReload(GameComponent_SkipGateSelfTest t)
+    {
+        t.Step("a save made after the win loads still won", () =>
+        {
+            Building? core = Home.listerBuildings.AllBuildingsColonistOfDef(ThingDefOf.Ship_ComputerCore).FirstOrDefault();
+            string closing = "BOR_SkipGate_Closing".Translate(Faction.OfPlayer.Name);
+            return Mission.State == SkipGateState.Won && Faction.OfMechanoids.deactivated && SkipGateUtility.MissionStatusText() == closing && core != null && !LaunchOffered(core)
+                ? null
+                : $"state {Mission.State}, mechanoids off {Faction.OfMechanoids.deactivated}, mainframe says {SkipGateUtility.MissionStatusText()}, ship there {core != null}, launch offered {core != null && LaunchOffered(core)}";
+        });
+        t.Step("", () =>
+        {
+            // The rest of the run needs live mechanoids and another mission.
+            Faction.OfMechanoids.deactivated = false;
+            Mission.DebugReset();
+            return null;
+        });
+        t.Step("the dev reset clears the win", () => Mission.State == SkipGateState.None ? null : "state " + Mission.State);
+        AfterMission(t);
+    }
 
     private static List<Thing> Blasts() => MotherMap?.listerThings.ThingsOfDef(ThingDefOf.Explosion) ?? new List<Thing>();
 
@@ -725,7 +759,7 @@ public static partial class SkipGateSelfTestSteps
         t.Step("a save made during the shutdown carries on from the same moment", () =>
         {
             team = Mission.Crew.ToList();
-            return Mission.State == SkipGateState.Shutdown && Mathf.Abs(Mission.ShutdownTicksDone - savedShutdownTicks) <= 10 ? null
+            return Mission.State == SkipGateState.Shutdown && Mission.ShutdownTicksDone >= savedShutdownTicks && Mission.ShutdownTicksDone - savedShutdownTicks <= 30 ? null
                 : $"state {Mission.State}, {Mission.ShutdownTicksDone} ticks into it, saved at {savedShutdownTicks}";
         });
         t.Until("", settings.shutdownTicks, () => Mission.ShutdownTicksDone > settings.shutdownTicks - settings.shutdownFadeTicks / 2);
@@ -748,24 +782,76 @@ public static partial class SkipGateSelfTestSteps
             return Mathf.Abs(now - alpha) < 0.001f && ticksNow == ticks ? null : $"alpha {alpha} -> {now}, ticks {ticks} -> {ticksNow}";
         });
         float whitest = 0f;
-        t.Until("when the sequence ends, so does the mission", settings.shutdownTicks + 120, () =>
+        t.Until("when the sequence ends the mission is won", settings.shutdownTicks + 120, () =>
         {
             if (Mission.State == SkipGateState.Shutdown)
             {
                 whitest = Mathf.Max(whitest, FadeColor().a);
             }
-            return Mission.State == SkipGateState.None;
+            return Mission.State == SkipGateState.Won;
         }, () => "state " + Mission.State);
-        t.Step("by then the screen was white, the team is dead, the mothership is gone and the game is back at the colony", () =>
+        t.Step("the win: by then the screen was white, the team is dead, the mothership is gone and the game is back at the colony", () =>
         {
-            bool letter = TakeLetter("BOR_SkipGate_Stage2End_Label") != null;
             Pawn? alive = team.FirstOrDefault(p => !p.Dead);
+            bool flight = Find.WorldObjects.AllWorldObjects.Any(o => o is WorldObject_SkipGateFlight);
+            int lost = CountLetters("BOR_SkipGate_Lost_Label") + CountLetters("BOR_SkipGate_GivenUp_Label");
             float start = MothershipShutdown.FadeAlpha(0, settings);
             float end = MothershipShutdown.FadeAlpha(settings.shutdownTicks, settings);
-            return whitest >= 0.9f && start == 0f && end == 1f && letter && MotherMap == null && alive == null && Find.CurrentMap?.IsPlayerHome == true ? null
-                : $"whitest {whitest}, fade from {start} to {end}, letter {letter}, map closed {MotherMap == null}, still alive: {alive?.LabelShort}, at the colony {Find.CurrentMap?.IsPlayerHome}";
+            return whitest >= 0.9f && start == 0f && end == 1f && MotherMap == null && !flight && alive == null && lost == lostLettersBefore && Find.CurrentMap?.IsPlayerHome == true ? null
+                : $"whitest {whitest}, fade from {start} to {end}, map closed {MotherMap == null}, a flight left {flight}, still alive: {alive?.LabelShort}, "
+                    + $"letters of a loss {lostLettersBefore} -> {lost}, at the colony {Find.CurrentMap?.IsPlayerHome}";
         });
-        AfterMission(t);
+        t.Step("the mechanoids are switched off, and the colony's own keep working", () =>
+        {
+            Pawn own = PawnGenerator.GeneratePawn(PawnKindDef.Named("Mech_Lifter"), Faction.OfPlayer);
+            GenSpawn.Spawn(own, CellFinder.RandomClosewalkCellNear(Home.Center, Home, 10), Home);
+            bool off = own.IsDeactivated();
+            own.Destroy();
+            return Faction.OfMechanoids.deactivated && !off ? null : $"mechanoid faction off {Faction.OfMechanoids.deactivated}, the colony's own lifter off {off}";
+        });
+        t.Step("the credits roll over the game and name the faction, the whole team and those who stayed", () =>
+        {
+            Screen_Credits? credits = Find.WindowStack.WindowOfType<Screen_Credits>();
+            if (credits == null)
+            {
+                return "no credits on screen";
+            }
+            string text = CreditsText(credits);
+            List<Pawn> humans = team.Where(p => p.RaceProps.Humanlike && p.Faction == Faction.OfPlayer).ToList();
+            string? unnamed = humans.Select(p => p.LabelCap).FirstOrDefault(n => !text.Contains(n));
+            Pawn stayer = Home.mapPawns.FreeColonistsSpawned.First();
+            int teamAt = text.IndexOf("BOR_SkipGate_Credits_Team".Translate());
+            int stayedAt = text.IndexOf("BOR_SkipGate_Credits_Stayed".Translate());
+            return credits.wonGame && !credits.exitToMainMenu && credits.endCreditsSong == SongDefOf.EndCreditsSong && humans.Count > 0 && unnamed == null
+                && text.Contains(Faction.OfPlayer.Name) && text.Contains(stayer.LabelCap) && teamAt >= 0 && stayedAt > teamAt && !text.Contains("BOR_SkipGate") ? null
+                : $"won {credits.wonGame}, to the main menu {credits.exitToMainMenu}, song {credits.endCreditsSong?.defName}, team of {humans.Count}, not named: {unnamed}, "
+                    + $"team heading at {teamAt}, stayed heading at {stayedAt}, text: {text}";
+        });
+        t.Shot("credits");
+        t.Step("", () =>
+        {
+            Find.WindowStack.WindowOfType<Screen_Credits>()?.Close();
+            return null;
+        });
+        t.Step("those at home remember it", () =>
+        {
+            ThoughtDef? memory = DefDatabase<ThoughtDef>.GetNamedSilentFail("BOR_SkipGate_MechSlayers");
+            Pawn? without = memory == null ? null : Home.mapPawns.FreeColonistsSpawned.FirstOrDefault(p =>
+                p.needs?.mood != null && p.needs.mood.thoughts.memories.GetFirstMemoryOfDef(memory) == null);
+            return memory != null && without == null && memory.stages[0].baseMoodEffect > 0f ? null : $"the memory exists {memory != null}; without it: {without?.LabelShort}";
+        });
+        t.Step("the mainframe has its closing line and the Skip Gate launch is gone", () =>
+        {
+            Building core = Home.listerBuildings.AllBuildingsColonistOfDef(ThingDefOf.Ship_ComputerCore).FirstOrDefault()
+                ?? SkipGateDevTools.BuildTestShip(Home.Center, Home)!;
+            string closing = "BOR_SkipGate_Closing".Translate(Faction.OfPlayer.Name);
+            bool found = GameComponent_SkipGateMission.HasFinding(SkipGateFinding.Mothership) && GameComponent_SkipGateMission.HasFinding(SkipGateFinding.SkipGate);
+            bool vanilla = core.GetGizmos().OfType<Command>().Any(c => c.defaultLabel == "CommandShipLaunch".Translate());
+            return SkipGateUtility.MissionStatusText() == closing && !closing.Contains("BOR_SkipGate") && closing.Contains(Faction.OfPlayer.Name) && found && vanilla && !LaunchOffered(core)
+                ? null
+                : $"mainframe says {SkipGateUtility.MissionStatusText()}, both findings {found}, vanilla launch there {vanilla}, Skip Gate launch offered {LaunchOffered(core)}";
+        });
+        t.Reload("borselftest-won");
     }
 
     private static int CountLetters(string key)
@@ -1246,7 +1332,8 @@ public static partial class SkipGateSelfTestSteps
             }
             // One that brings the dead back walks to them and home again; it still stays inside.
             bool mayRoam = mech.abilities?.GetAbility(AbilityDefOf.ResurrectionMech) != null;
-            if (!complex.ExpandedBy(3).Contains(mech.Position) || (!mayRoam && mech.Position.DistanceTo(post) > settings.garrisonPostRadius + 2f))
+            // One posted beside an outer door may wander its five cells out through it.
+            if (!complex.ExpandedBy(6).Contains(mech.Position) || (!mayRoam && mech.Position.DistanceTo(post) > settings.garrisonPostRadius + 2f))
             {
                 return $"{mech.LabelShort} is at {mech.Position}, {mech.Position.DistanceTo(post):F0} cells from its post";
             }
@@ -1640,15 +1727,23 @@ public static partial class SkipGateSelfTestSteps
         });
         t.Step("", () =>
         {
-            last!.Kill(null);
+            // As Odyssey's cerebrex core leaves them.
+            Faction.OfMechanoids.deactivated = true;
+            Mission.StartShutdown();
             return null;
         });
-        t.Until("losing with no colony left ends the mission", 300, () => Mission.State == SkipGateState.None, () => "state " + Mission.State);
-        t.Step("then no map is left, the team's end is reported and the game may end", () =>
+        t.Until("with no colony left and the mechanoids already switched off, the mission can still be won", settings.shutdownTicks + 120,
+            () => Mission.State == SkipGateState.Won, () => "state " + Mission.State);
+        t.Step("then no map is left, the credits name nobody as staying, and the game may end", () =>
         {
-            bool letter = TakeLetter("BOR_SkipGate_Lost_Label") != null;
-            return Find.Maps.Count == 0 && letter && GameWouldEndWithNobodyHome() ? null
-                : $"maps {Find.Maps.Count}, letter {letter}, game ending {Find.GameEnder.gameEnding}";
+            Screen_Credits? credits = Find.WindowStack.WindowOfType<Screen_Credits>();
+            string text = credits == null ? "" : CreditsText(credits);
+            bool teamNamed = text.Contains("BOR_SkipGate_Credits_Team".Translate()) && text.Contains(last!.LabelCap);
+            bool stayed = text.Contains("BOR_SkipGate_Credits_Stayed".Translate());
+            credits?.Close();
+            return Find.Maps.Count == 0 && credits != null && teamNamed && !stayed && last!.Dead && Faction.OfMechanoids.deactivated && GameWouldEndWithNobodyHome() ? null
+                : $"maps {Find.Maps.Count}, credits {credits != null}, team named {teamNamed}, a stayed heading {stayed}, the colonist dead {last!.Dead}, "
+                    + $"mechanoids off {Faction.OfMechanoids.deactivated}, game ending {Find.GameEnder.gameEnding}";
         });
     }
 

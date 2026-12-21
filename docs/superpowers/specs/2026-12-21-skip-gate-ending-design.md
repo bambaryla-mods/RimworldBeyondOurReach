@@ -1,6 +1,6 @@
 # The Skip Gate mission: the Solar ending
 
-Status: approved. Nothing is built yet. Each stage gets its own plan in `docs/superpowers/plans/`.
+Status: approved, and all three stages are built. Each stage has its own plan in `docs/superpowers/plans/`.
 
 A second ending for BOR, for colonies on the Solar tier. The colony studies the three great mechanoids, builds the vanilla ship with a new kind of beam and drop pod, and sends a team through the cosmic Skip Gate to the mechanoid mothership. The team fights off the garrison, hacks three consoles, and dies when the complex blows up. Mechanoids shut down across the galaxy, and the colony plays on.
 
@@ -173,7 +173,7 @@ Decided: triggering the shutdown causes a catastrophic failure. The complex expl
 In order:
 
 1. The third hack completes. The game drops to normal speed and the music stops.
-2. Large explosions go off across the complex over a few seconds.
+2. Large explosions go off across the complex over a few seconds. As built (call): the sequence lasts 480 ticks, with a blast of radius 7.9 every 30 ticks, alternately beside a living team member and in a room somewhere in the complex, and the last 180 ticks are the fade. During it the team can neither give up nor lose.
 3. The screen fades to white. Everyone the colony has on the map dies.
 4. The mechanoid faction is switched off, the same way Odyssey does it. No more mechanoid raids, clusters or boss calls. The colony's own mechanoids keep working.
 5. The credits roll (`GameVictoryUtility.ShowCredits`, without leaving to the main menu). The text says the mechanoids are shutting down across the galaxy and that the player's faction, by name, will forever be known as the mech slayers. It names everyone who flew on this mission, including those who fell before the last console, then the colonists who stayed, then the vanilla "in memory of" list.
@@ -182,7 +182,7 @@ In order:
 Afterwards:
 
 - The save plays on with whoever stayed home. If nobody did, the game is in its normal "no colonists" state.
-- Colonists at home get the usual grief for the dead and a strong lasting memory of the victory (call).
+- Colonists at home get the usual grief for the dead and a strong lasting memory of the victory (call): +12 mood for 60 days.
 - The mainframe has a closing line, and the Skip Gate launch is gone for good. The vanilla escape is still available.
 - "Mech slayers" lives in the credits and the mainframe's text only. It is not a title or a faction rename (call).
 - The war ending is separate. One save can earn both (call).
@@ -199,7 +199,7 @@ Dev actions from the start: grant a finding, launch with the selected pawns, arr
 
 Each stage can be played and tested on its own, and each gets its own plan.
 
-1. **Findings and ship.** The mainframe button and conversation, boss analysis, the research, the docking beam, the solar drop pod, loading, the Skip Gate launch with the ship rising through the gate, and the flight. Until stage 2 exists, the pods come back down at the colony when the flight ends, so the round trip can be tested. Until stage 3 is in, the Skip Gate launch button is shown only in dev mode (call), because BOR is pushed straight to main and a player must not launch into an unfinished ending.
+1. **Findings and ship.** The mainframe button and conversation, boss analysis, the research, the docking beam, the solar drop pod, loading, the Skip Gate launch with the ship rising through the gate, and the flight. Until stage 2 exists, the pods come back down at the colony when the flight ends, so the round trip can be tested. While stage 3 was not in, the Skip Gate launch button was shown only in dev mode; it is an ordinary button now.
 2. **Map and assault.** The size test first, then the pocket map, the complex, the consoles, the flyover and landing, the garrison, the countdown, the frenzy, the drops and losing.
 3. **The win.** Explosions, the shutdown, credits, the mainframe's closing line, final text in both languages, and a website page behind a spoiler box.
 
@@ -257,4 +257,4 @@ Checked in the decompiled game, so the builder doesn't have to rediscover it. Ch
 14. Consoles take about twice an ancient terminal to hack and cannot be destroyed. Drops of a quarter and 40%.
 15. The attempt is lost when the last colonist there dies, or when the player gives it up from the mainframe.
 16. Grief plus a strong victory memory at home. "Mech slayers" is text only. Both endings can be earned in one save.
-17. Built directly in BOR, in `Mods/SkipGate` and `Source/Ending/`, with the launch dev-only until stage 3.
+17. Built directly in BOR, in `Mods/SkipGate` and `Source/Ending/`. The launch was dev-only until stage 3 was in.

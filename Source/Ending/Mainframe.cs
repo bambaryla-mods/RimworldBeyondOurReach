@@ -175,14 +175,15 @@ public class Window_Mainframe : BorWindow
             List<string> missing = SkipGateUtility.LaunchMissing().ToList();
             if (missing.Count == 0)
             {
-                y = Paragraph(inRect, y, SkipGateUtility.LaunchReadyText(), skin.ToneColor(SkipGateUtility.LaunchOffered ? BorTone.Good : BorTone.Info)) + Gap;
+                y = Paragraph(inRect, y, "BOR_SkipGate_LaunchReady".Translate(), skin.ToneColor(BorTone.Good)) + Gap;
             }
             else
             {
                 y = Paragraph(inRect, y, "BOR_SkipGate_LaunchNeeds".Translate() + "\n" + missing.ToLineList("  - "), Color.white) + Gap;
             }
         }
-        if (anyMissing && GameComponent_SkipGateMission.TrailCold)
+        // After a win the mechanoids are off because of it, and the closing line has said so.
+        if (anyMissing && GameComponent_SkipGateMission.TrailCold && mission.State != SkipGateState.Won)
         {
             Paragraph(inRect, y, "BOR_SkipGate_TrailCold".Translate(), skin.TextWarn);
         }
@@ -215,15 +216,29 @@ public class Window_Mainframe : BorWindow
 
 public static class SkipGateUtility
 {
-    // Whether the launch button can be on a ship's computer core at all: for everyone once the ending is built, and until
-    // then only in dev mode.
-    public static bool LaunchOffered => EndingBuilt || Prefs.DevMode;
-
-    // What the mainframe says once nothing is missing. It must not send the player to a button that is not there.
-    public static string LaunchReadyText() => (LaunchOffered ? "BOR_SkipGate_LaunchReady" : "BOR_SkipGate_LaunchNotYet").Translate();
-
-    // Stage 3 sets this once the mission can be won. Until then the launch is for testing and needs dev mode.
-    public const bool EndingBuilt = false;
+    // What the credits say after a win: the faction by name, everyone who flew (those who fell on the way among them),
+    // then those who stayed, then the game's own list of the colony's dead.
+    public static string VictoryCredits(GameComponent_SkipGateMission mission)
+    {
+        System.Text.StringBuilder text = new();
+        text.AppendLine("BOR_SkipGate_Credits_Intro".Translate(Faction.OfPlayer.Name));
+        text.AppendLine();
+        text.AppendLine("BOR_SkipGate_Credits_Team".Translate());
+        foreach (Pawn pawn in mission.Crew.Where(p => p != null && p.RaceProps.Humanlike && p.Faction == Faction.OfPlayer))
+        {
+            text.AppendLine("   " + pawn.LabelCap);
+        }
+        string stayed = GameVictoryUtility.PawnsLeftBehind(mission.Crew);
+        if (!stayed.NullOrEmpty())
+        {
+            text.AppendLine();
+            text.AppendLine("BOR_SkipGate_Credits_Stayed".Translate());
+            text.Append(stayed);
+        }
+        text.AppendLine();
+        text.Append(GameVictoryUtility.InMemoryOfSection());
+        return text.ToString();
+    }
 
     // What the mainframe says about a mission under way; null when there is none.
     public static string? MissionStatusText()
@@ -235,6 +250,7 @@ public static class SkipGateUtility
             SkipGateState.Countdown => "BOR_SkipGate_AtMothership".Translate(mission.CountdownTicksLeft.ToStringTicksToPeriod()),
             SkipGateState.Frenzy => "BOR_SkipGate_AtMothership_Frenzy".Translate(),
             SkipGateState.Shutdown => "BOR_SkipGate_AtMothership_Shutdown".Translate(),
+            SkipGateState.Won => "BOR_SkipGate_Closing".Translate(Faction.OfPlayer.Name),
             _ => null,
         };
     }

@@ -29,7 +29,6 @@
 	<BOR_SkipGate_Finding_Needs>Needs a {0} wreck, analyzed at a solar array</BOR_SkipGate_Finding_Needs>
 	<BOR_SkipGate_Finding_Done>Recovered</BOR_SkipGate_Finding_Done>
 	<BOR_SkipGate_LaunchReady>The mainframe can plot a course through the Skip Gate to the mothership. A ship carrying solar drop pods on a sunsteel docking beam can make the jump from its computer core. The ship does not come back.</BOR_SkipGate_LaunchReady>
-	<BOR_SkipGate_LaunchNotYet>The mainframe has found the mothership and the Skip Gate, but it cannot plot a course through the gate yet.\n\n(This part of the ending is not finished. The launch comes in a later update.)</BOR_SkipGate_LaunchNotYet>
 	<BOR_SkipGate_LaunchNeeds>A strike on the mothership still needs:</BOR_SkipGate_LaunchNeeds>
 	<BOR_SkipGate_Missing_Mothership>the mothership's location</BOR_SkipGate_Missing_Mothership>
 	<BOR_SkipGate_Missing_SkipGate>a way through the Skip Gate</BOR_SkipGate_Missing_SkipGate>
@@ -96,8 +95,10 @@
 	<BOR_SkipGate_GivenUp_Label>Mission given up</BOR_SkipGate_GivenUp_Label>
 	<BOR_SkipGate_GivenUp_Text>The mission at the mothership has been given up. Nobody the colony sent there is coming back.\n\nWhat the mainframe learned is not lost. Another ship can be built and sent.</BOR_SkipGate_GivenUp_Text>
 
-	<!-- All consoles hacked. Stands in until the last part of the ending is built -->
-	<BOR_SkipGate_Stage2End_Label>The last console</BOR_SkipGate_Stage2End_Label>
-	<BOR_SkipGate_Stage2End_Text>All three consoles are hacked. The rest of this ending is not in the mod yet. Until it is, the mission ends here. The mothership is lost to sight, and the team with it.</BOR_SkipGate_Stage2End_Text>
+	<!-- The mission is won. In Credits_Intro and Closing {0} is the name of the player's faction. Credits_Team and Credits_Stayed are headings over lists of names in the credits. Closing is what the mainframe says from then on -->
+	<BOR_SkipGate_Credits_Intro>The last console went dark, and the mothership tore itself apart around the ones who had silenced it.\n\nAcross the galaxy the mechanoids are shutting down. Hives stop building. War machines stand where they stood and do not move again.\n\n{0} will forever be known as the mech slayers.</BOR_SkipGate_Credits_Intro>
+	<BOR_SkipGate_Credits_Team>They went through the Skip Gate and did not come back</BOR_SkipGate_Credits_Team>
+	<BOR_SkipGate_Credits_Stayed>They stayed, and live on in the world this made</BOR_SkipGate_Credits_Stayed>
+	<BOR_SkipGate_Closing>The mainframe hears nothing. Every mechanoid signal it ever tracked has stopped, at the mothership and everywhere else.\n\nThe Skip Gate closed behind the team and will not open again. {0} will be remembered as the mech slayers.</BOR_SkipGate_Closing>
 
 </LanguageData>

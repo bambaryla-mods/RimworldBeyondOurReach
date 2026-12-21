@@ -124,7 +124,9 @@ public class GameComponent_SkipGateSelfTest : GameComponent
         nextClearTick = Find.TickManager.TicksGame + 60;
         foreach (Map map in Find.Maps.Where(m => m.IsPlayerHome && !SkipGateMothership.IsMothership(m)))
         {
-            foreach (Pawn pawn in map.mapPawns.AllPawnsSpawned.Where(SkipGateSelfTestSteps.ColonyThreat).ToList())
+            // Not the map's own list of pawns: the game keeps the inactive ones of an ancient danger off it, and so
+            // forgets them when the map is removed, which it then logs as an error.
+            foreach (Pawn pawn in map.listerThings.ThingsInGroup(ThingRequestGroup.Pawn).OfType<Pawn>().Where(SkipGateSelfTestSteps.ColonyThreat).ToList())
             {
                 pawn.Destroy();
             }
@@ -331,7 +333,7 @@ public static partial class SkipGateSelfTestSteps
     public static void Add(GameComponent_SkipGateSelfTest t, bool expectActive, int stage)
     {
         // Each save and load in the middle of the test moves on to the next of these.
-        Action<GameComponent_SkipGateSelfTest>[] afterReload = { AfterLaunchReload, AfterReload, AfterFlyoverReload, AfterCountdownReload, AfterFrenzyReload, AfterShutdownReload };
+        Action<GameComponent_SkipGateSelfTest>[] afterReload = { AfterLaunchReload, AfterReload, AfterFlyoverReload, AfterCountdownReload, AfterFrenzyReload, AfterShutdownReload, AfterWonReload };
         if (stage >= 1)
         {
             afterReload[stage - 1](t);
@@ -349,15 +351,28 @@ public static partial class SkipGateSelfTestSteps
             dormant?.ToSleep();
             return dormant?.Awake == false && ColonyThreat(sleeper) ? null : $"asleep {dormant?.Awake == false}, a threat {ColonyThreat(sleeper)}";
         });
-        t.Wait(150);
-        t.Step("hostile creatures that turn up on the colony's map are taken off it, sleeping ones too", () =>
+        Pawn? unlisted = null;
+        t.Step("so does one the game keeps off the map's list of pawns, as it does those of an ancient danger", () =>
         {
-            if (sleeper!.Destroyed)
+            unlisted = PawnGenerator.GeneratePawn(PawnKindDef.Named("Mech_Militor"), Faction.OfMechanoids);
+            unlisted.mindState.Active = false;
+            GenSpawn.Spawn(unlisted, FreeSpot(new IntVec2(3, 3)), Map);
+            bool listed = Map.mapPawns.AllPawnsSpawned.Contains(unlisted);
+            return unlisted.Spawned && !listed && ColonyThreat(unlisted) ? null : $"spawned {unlisted.Spawned}, on the map's list {listed}, a threat {ColonyThreat(unlisted)}";
+        });
+        t.Wait(150);
+        t.Step("hostile creatures that turn up on the colony's map are taken off it, sleeping and unlisted ones too", () =>
+        {
+            if (sleeper!.Destroyed && unlisted!.Destroyed)
             {
                 return null;
             }
-            sleeper.Destroy();
-            return "the sleeping scyther was left there";
+            string left = $"left there: the sleeping scyther {!sleeper.Destroyed}, the unlisted militor {!unlisted!.Destroyed}";
+            foreach (Pawn pawn in new[] { sleeper, unlisted }.Where(p => !p.Destroyed))
+            {
+                pawn.Destroy();
+            }
+            return left;
         });
         Tracker(t, expectActive);
         Findings(t, expectActive);
@@ -917,33 +932,16 @@ public static partial class SkipGateSelfTestSteps
             }
             return core!.GetGizmos().OfType<Command>().Any(c => c.defaultLabel == "CommandShipLaunch".Translate()) ? null : "the vanilla launch button is gone";
         });
-        t.Step("while the ending is unfinished and dev mode is off, there is no launch button and the mainframe does not promise one", () =>
+        t.Step("with dev mode off the launch button is still there", () =>
         {
-            if (SkipGateUtility.EndingBuilt)
-            {
-                return null;
-            }
-            string ready = "BOR_SkipGate_LaunchReady".Translate();
-            if (SkipGateUtility.LaunchReadyText() != ready)
-            {
-                return "with dev mode on the mainframe should describe the launch";
-            }
-            bool god = DebugSettings.godMode;
             Prefs.DevMode = false;
             try
             {
-                if (LaunchButton() != null)
-                {
-                    return "launch button shown without dev mode";
-                }
-                string text = SkipGateUtility.LaunchReadyText();
-                return text == ready ? "the mainframe still points at a button that is not there"
-                    : text == "BOR_SkipGate_LaunchNotYet".Translate() && !text.Contains("BOR_SkipGate") ? null : "text: " + text;
+                return LaunchButton() != null ? null : "no launch button without dev mode";
             }
             finally
             {
                 Prefs.DevMode = true;
-                DebugSettings.godMode = god;
             }
         });
         t.Step("a cold reactor is reported, then a reactor still warming up", () =>

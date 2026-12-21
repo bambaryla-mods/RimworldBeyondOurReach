@@ -29,7 +29,6 @@
 	<BOR_SkipGate_Finding_Needs>Potrzebny wrak ({0}), przeanalizowany przy solarowej matrycy</BOR_SkipGate_Finding_Needs>
 	<BOR_SkipGate_Finding_Done>Odzyskano</BOR_SkipGate_Finding_Done>
 	<BOR_SkipGate_LaunchReady>Komputer główny potrafi wyznaczyć kurs przez Wrota Skoku do statku-matki. Statek z solarnymi kapsułami desantowymi na belce dokującej z solarstali może wykonać skok ze swojego rdzenia komputerowego. Statek nie wraca.</BOR_SkipGate_LaunchReady>
-	<BOR_SkipGate_LaunchNotYet>Komputer główny odnalazł statek-matkę i Wrota Skoku, ale nie potrafi jeszcze wyznaczyć kursu przez wrota.\n\n(Ta część zakończenia nie jest jeszcze gotowa. Start pojawi się w późniejszej aktualizacji.)</BOR_SkipGate_LaunchNotYet>
 	<BOR_SkipGate_LaunchNeeds>Do uderzenia w statek-matkę wciąż brakuje:</BOR_SkipGate_LaunchNeeds>
 	<BOR_SkipGate_Missing_Mothership>położenia statku-matki</BOR_SkipGate_Missing_Mothership>
 	<BOR_SkipGate_Missing_SkipGate>drogi przez Wrota Skoku</BOR_SkipGate_Missing_SkipGate>
@@ -96,8 +95,10 @@
 	<BOR_SkipGate_GivenUp_Label>Misja porzucona</BOR_SkipGate_GivenUp_Label>
 	<BOR_SkipGate_GivenUp_Text>Misja na statku-matce została porzucona. Nikt z wysłanych tam nie wróci.\n\nTo, czego dowiedział się komputer główny, nie przepadło. Można zbudować i wysłać kolejny statek.</BOR_SkipGate_GivenUp_Text>
 
-	<!-- All consoles hacked. Stands in until the last part of the ending is built -->
-	<BOR_SkipGate_Stage2End_Label>Ostatnia konsola</BOR_SkipGate_Stage2End_Label>
-	<BOR_SkipGate_Stage2End_Text>Wszystkie trzy konsole są zhakowane. Dalszej części tego zakończenia nie ma jeszcze w modzie. Dopóki jej nie ma, misja kończy się tutaj. Statek-matka znika z oczu, a drużyna razem z nim.</BOR_SkipGate_Stage2End_Text>
+	<!-- The mission is won. In Credits_Intro and Closing {0} is the name of the player's faction. Credits_Team and Credits_Stayed are headings over lists of names in the credits. Closing is what the mainframe says from then on -->
+	<BOR_SkipGate_Credits_Intro>Ostatnia konsola zgasła, a statek-matka rozpadł się wokół tych, którzy go uciszyli.\n\nW całej galaktyce mechanoidy się wyłączają. Ule przestają budować. Machiny wojenne stoją tam, gdzie stały, i już się nie poruszą.\n\nFrakcję {0} już zawsze będzie się nazywać pogromcami mechanoidów.</BOR_SkipGate_Credits_Intro>
+	<BOR_SkipGate_Credits_Team>Przeszli przez Wrota Skoku i nie wrócili</BOR_SkipGate_Credits_Team>
+	<BOR_SkipGate_Credits_Stayed>Zostali i żyją dalej w świecie, który z tego powstał</BOR_SkipGate_Credits_Stayed>
+	<BOR_SkipGate_Closing>Komputer główny niczego nie słyszy. Każdy sygnał mechanoidów, jaki kiedykolwiek śledził, ucichł, na statku-matce i wszędzie indziej.\n\nWrota Skoku zamknęły się za drużyną i już się nie otworzą. Frakcja {0} zostanie zapamiętana jako pogromcy mechanoidów.</BOR_SkipGate_Closing>
 
 </LanguageData>

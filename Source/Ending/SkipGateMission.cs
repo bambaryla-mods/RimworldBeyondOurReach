@@ -15,6 +15,8 @@ public enum SkipGateState
     Frenzy,
     // Stage 3. The last console is hacked and the mothership is coming apart.
     Shutdown,
+    // The mission was won. It stays so: the Skip Gate does not open twice.
+    Won,
 }
 
 // How a mission at the mothership ends.
@@ -427,6 +429,8 @@ public class GameComponent_SkipGateMission : GameComponent
             return;
         }
         Map? map = MothershipMap;
+        // Written while the team's list and the maps are still there to be read.
+        string? credits = how == SkipGateEnd.Won ? SkipGateUtility.VictoryCredits(this) : null;
         List<Pawn> doomed = new();
         if (map != null)
         {
@@ -464,10 +468,29 @@ public class GameComponent_SkipGateMission : GameComponent
                 Find.LetterStack.ReceiveLetter("BOR_SkipGate_GivenUp_Label".Translate(), "BOR_SkipGate_GivenUp_Text".Translate(), LetterDefOf.NegativeEvent);
                 break;
             default:
-                Find.LetterStack.ReceiveLetter("BOR_SkipGate_Stage2End_Label".Translate(), "BOR_SkipGate_Stage2End_Text".Translate(), LetterDefOf.NeutralEvent);
-                ScreenFader.StartFade(Color.clear, 3f);
+                Win(credits ?? "");
                 break;
         }
+    }
+
+    // The mothership is gone and the team with it. The mechanoids shut down everywhere, as Odyssey's cerebrex core does
+    // it; the colony's own are not of that faction and keep working. The credits clear the white screen themselves.
+    private void Win(string credits)
+    {
+        state = SkipGateState.Won;
+        if (Faction.OfMechanoids != null)
+        {
+            Faction.OfMechanoids.deactivated = true;
+        }
+        ThoughtDef? memory = DefDatabase<ThoughtDef>.GetNamedSilentFail("BOR_SkipGate_MechSlayers");
+        if (memory != null)
+        {
+            foreach (Pawn pawn in PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_OfPlayerFaction)
+            {
+                pawn.needs?.mood?.thoughts?.memories?.TryGainMemory(memory);
+            }
+        }
+        GameVictoryUtility.ShowCredits(credits, SongDefOf.EndCreditsSong, exitToMainMenu: false);
     }
 
     // One of the mothership's mechanoids is dead. While they still hold their posts, each death brings the attack closer.
@@ -540,7 +563,8 @@ public class GameComponent_SkipGateMission : GameComponent
             // A save from before the map was kept by reference.
             mothership = Find.Maps.FirstOrDefault(SkipGateMothership.IsMothership);
         }
-        if (state != SkipGateState.None && (atMothership ? MothershipMap == null : flight == null))
+        // A mission that was won has no ship and no map left to look for.
+        if (state != SkipGateState.None && state != SkipGateState.Won && (atMothership ? MothershipMap == null : flight == null))
         {
             Log.Warning("[BOR] The Skip Gate mission was under way, but its ship is not in this save. The mission has been reset.");
             Reset();
@@ -566,7 +590,14 @@ public class GameComponent_SkipGateMission : GameComponent
     {
         Scribe_Values.Look(ref state, "borSkipGateState");
         Scribe_Values.Look(ref firstTalkDone, "borSkipGateFirstTalk");
-        Scribe_Collections.Look(ref crew, "borSkipGateCrew", LookMode.Reference);
+        // The dead count as destroyed, and the team's fallen must still be named after a load: saved as a pawn's
+        // relations save theirs. One the game has thrown away altogether cannot be found again, and is left out.
+        List<Pawn> savedCrew = Scribe.mode == LoadSaveMode.Saving ? crew.Where(p => p != null && !p.Discarded).ToList() : crew;
+        Scribe_Collections.Look(ref savedCrew, "borSkipGateCrew", saveDestroyedThings: true, LookMode.Reference);
+        if (Scribe.mode != LoadSaveMode.Saving)
+        {
+            crew = savedCrew;
+        }
         Scribe_Collections.Look(ref shipParts, "borSkipGateShipParts", LookMode.Deep);
         Scribe_References.Look(ref flight, "borSkipGateFlight");
         Scribe_References.Look(ref mothership, "borSkipGateMap");

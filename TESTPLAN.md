@@ -264,7 +264,7 @@ Nothing in this list has been played by hand. Items marked *(auto)* were checked
 - Turn on dev mode and god mode.
 - Build and power a solar fluid simulation array.
 - Spawn the three bosses' corpses: debug actions, **Spawn pawn**, a diabolus, a war queen and an apocriton, then kill each. Their corpses start forbidden; allow them.
-- The **Launch through the Skip Gate** button only shows in dev mode at this stage. It becomes a normal button when the ending is finished.
+- The **Launch through the Skip Gate** button is an ordinary button. It does not need dev mode.
 
 Dev buttons added for these tests:
 
@@ -300,7 +300,7 @@ The automated run: build the Debug configuration (`dotnet build Source/BeyondOur
 - [ ] With nothing found, all three rows say what is still needed. *(auto, with a screenshot)*
 - [ ] Each finding turns its row into what was learned. *(auto, with a screenshot)*
 - [ ] With the mothership and the Skip Gate found, the window says the launch is possible. With one missing, it names which.
-- [ ] The same with dev mode off: the window says the course cannot be plotted yet and that the launch comes later, and the ship's computer core has no Skip Gate button. *(auto)*
+- [ ] With dev mode off the ship's computer core still has the Skip Gate button. *(auto)*
 - [ ] Deactivate the mechanoids (Odyssey: finish the mechhive, or remove the mechanoid faction in a test world) with a finding still missing. The window says the trail has gone cold, and the button is still there. *(auto)*
 - [ ] While a ship is in flight, the window says so and how long is left.
 - [ ] The window uses the Solar look and fits the screen at 1280×720.
@@ -371,7 +371,7 @@ The automated run: build the Debug configuration (`dotnet build Source/BeyondOur
 
 # Test plan: Skip Gate mission, stage 2 (the mothership)
 
-This is the second of three stages: the arrival at the mothership, its garrison, the countdown, the three consoles, and how a mission is lost. There is no win yet. Hacking the third console shows a letter that says so and ends the mission the way giving up does: the team dies and the map closes. Stage 3 replaces that.
+This is the second of three stages: the arrival at the mothership, its garrison, the countdown, the three consoles, and how a mission is lost. Hacking the third console wins it; that is the third stage, whose test plan follows this one.
 
 Nothing in this list has been played by hand. Items marked *(auto)* were checked by the automated run described in stage 1's Setup, on a fresh quick-test colony at threat scale 1. Tick each box as you confirm it in the game.
 
@@ -485,7 +485,7 @@ Screenshots from the automated run: `mothership-map`, `flyover`, `garrison`, `ma
 - [ ] That drop is worth a quarter of the garrison's points and has no boss in it. *(auto)*
 - [ ] The dropped mechanoids attack at once while the garrison still holds its posts, and their deaths shorten the countdown too. *(auto)*
 - [ ] The second console brings a drop worth 40% of the garrison's points. *(auto)*
-- [ ] The third console brings nothing down. A letter, "The last console", says the rest is not built yet, the team dies and the map closes. *(auto)*
+- [ ] The third console brings nothing down. It starts the mothership's end instead (stage 3). *(auto)*
 - [ ] Save during the frenzy and load. Everything is still attacking and the hacked consoles are still counted. *(auto)*
 - [ ] Hack a console with a colonist and not with the dev button. The drop comes when the hack finishes.
 - [ ] Read the frenzy and reinforcement letters in Polish.
@@ -501,7 +501,7 @@ Screenshots from the automated run: `mothership-map`, `flyover`, `garrison`, `ma
 - [ ] With no mission at the mothership the command is not there. *(auto)*
 - [ ] After a loss the three findings are still known and a new ship can be built and sent. *(auto)*
 - [ ] The second mission's mothership is a new one: no console hacked, the full countdown, the full garrison. *(auto)*
-- [ ] Abandon the colony during the flight and then lose the team. The mission ends, no map is left, and the game shows its usual ending for a colony with nobody left. *(auto, up to the game deciding it may end)*
+- [ ] Abandon the colony during the flight and then lose the team. The mission ends, no map is left, and the game shows its usual ending for a colony with nobody left. *(the automated run now wins the mission at this point instead; see stage 3, section 4)*
 - [ ] The colonists who died there get the usual death letters, and colonists at home the usual thoughts.
 - [ ] Read the loss letters and the confirmation in Polish.
 
@@ -516,3 +516,70 @@ Screenshots from the automated run: `mothership-map`, `flyover`, `garrison`, `ma
 - [ ] With Ideology off, the game loads with no red errors and has no countdown alert, no mothership and none of the debug actions doing anything. *(auto: no red errors and nothing from the feature loaded)*
 - [ ] With Biotech off, the same. *(auto, with the six known red errors about the subcore encoding coprocessor recipes)*
 - [ ] Load a stage 1 save with a ship in flight. It arrives at the mothership.
+
+# Test plan: Skip Gate mission, stage 3 (the win)
+
+This is the last of three stages: what happens when the third console is hacked. The mothership comes apart, the team dies with it, the mechanoids shut down for good, the credits roll, and the colony plays on.
+
+Nothing in this list has been played by hand. Items marked *(auto)* were checked by the automated run described in stage 1's Setup, on a fresh quick-test colony. Tick each box as you confirm it in the game.
+
+- Design: `docs/superpowers/specs/2026-12-21-skip-gate-ending-design.md`
+- Plan: `docs/superpowers/plans/2026-12-21-skip-gate-stage-3.md`
+
+## Setup
+
+- Mods: Ideology and Biotech on. Odyssey is optional; run section 4's Odyssey item with it.
+- Use a save you do not mind losing, and keep a copy from before the last console: a win cannot be undone, and it switches the mechanoids off for the rest of the save.
+- The quick way there is stage 2's: build a test ship, load a team, launch, **Skip Gate: arrive now**, then **Skip Gate: hack next console** three times, or the button below.
+- Leave at least two colonists at home, and have one of the team die before the last console, so the credits and the thoughts can be checked.
+
+Dev button added for these tests (debug actions, category BOR):
+
+| Button | What it does |
+|---|---|
+| Skip Gate: win mission | Starts the mothership's end at once, as the third console does, with a team at the mothership |
+| Solar array: DEV: Reset mission | Now also clears a win, so another ship can be sent. It does not switch the mechanoids back on |
+
+Screenshots from the automated run: `shutdown`, `credits`.
+
+## 1. The shutdown
+
+- [ ] Hack the third console at triple speed. The game drops to normal speed, the music fades out within two seconds, and no reinforcements come down. *(auto: the speed, the silence being asked for and no drop)*
+- [ ] Explosions go off about twice a second for eight seconds: first beside the team, then alternately beside the team and in rooms across the complex. The camera shakes with each. *(auto: the first one beside the team, the places chosen, a screenshot)*
+- [ ] Triple speed cannot be switched back on while it lasts. Pausing works.
+- [ ] The **Give up the mission** command is gone from the team, the array and the mainframe's window, and the countdown alert is gone. *(auto)*
+- [ ] The mainframe says the last console is hacked and the mothership is tearing itself apart. *(auto)*
+- [ ] If the whole team dies in these seconds, from a blast or a mechanoid, no "The team is lost" letter comes and the win still follows. *(auto)*
+- [ ] In the last three seconds the screen goes white. Pause in the middle of it: the white stays where it is. *(auto)*
+- [ ] Save during the explosions and load. They carry on from the same moment and the win follows. *(auto)*
+- [ ] Watching the colony's map when the third console is hacked (use the dev button), the view jumps to the mothership.
+- [ ] How it looks and sounds: are the blasts big enough, is eight seconds the right length?
+
+## 2. The win
+
+- [ ] At the end everyone the colony has at the mothership is dead, animals and prisoners included, the map is closed and the view is back at the colony. No "The team is lost" or "Mission given up" letter comes, and the game's own "pawns lost" letter does not appear. *(auto, but for the game's own letter)*
+- [ ] The credits roll over the colony, the white clears behind them, and the credits song starts after about five seconds. Esc closes them and the game goes on; it does not go to the main menu. *(auto: the credits, the song chosen and no main menu, with a screenshot)*
+- [ ] The credits text names the player's faction as the mech slayers, lists everyone of the colony who flew, among them whoever died before the last console, then those who stayed, then the game's own "in memory of" list. *(auto, but for the last list)*
+- [ ] Have one of the team die, save, load, and then win. The credits still name them. The same goes for a loss: "The team is lost" names the dead after a load. *(auto: the credits)*
+- [ ] Read the credits text in Polish, with a faction name that has several words.
+- [ ] Colonists at home have the memory "mech slayers" (+12 mood, 60 days), next to the usual grief for the dead. *(auto: the memory)*
+- [ ] The dead count as dead colonists in the history and the colonist bar, and get the usual death letters.
+
+## 3. Afterwards
+
+- [ ] The mechanoid faction is switched off: no mechanoid raids, no mech clusters, and a mechanitor's boss calls are refused. Play at least a quadrum on. *(auto: the faction is off)*
+- [ ] The colony's own mechanoids keep working. *(auto: a new one of the colony's is not switched off)*
+- [ ] Mechanoids already on the colony's map from an earlier raid or cluster stop.
+- [ ] The mainframe's window ends with the closing line and names the faction. It offers no launch and does not say the trail has gone cold. *(auto: the line)*
+- [ ] A ship's computer core has no **Launch through the Skip Gate** button any more, with the vanilla launch still on it. *(auto)*
+- [ ] Save after the win and load: all of the above still holds. *(auto: the state, the faction, the line and the button)*
+- [ ] The vanilla ship ending can still be played to its end in the same save.
+
+## 4. Unusual games
+
+- [ ] Send the whole colony, or abandon the colony during the flight, then win. The credits name the team and have no "stayed" heading, no map is left, and the game shows its usual ending for a colony with nobody left. *(auto, up to the game deciding it may end)*
+- [ ] With Odyssey, destroy the cerebrex core first, then win. The garrison still fights, the credits and the memory still come, and the mechanoids stay off. *(auto, with the faction switched off by hand in place of the core)*
+- [ ] Win with pods still aboard the ship overhead (the dev button, right after arriving). Those aboard die with the rest and nothing is left in flight.
+- [ ] Win the war ending in the same save, before or after. Neither gets in the other's way.
+- [ ] Load a stage 2 save with a team at the mothership and win it.
+- [ ] Remove Ideology or Biotech from a save that was won. It loads without red errors from this mod.

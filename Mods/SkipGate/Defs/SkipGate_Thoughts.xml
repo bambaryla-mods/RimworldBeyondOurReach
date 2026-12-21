@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- Given to everyone the colony still has when a Skip Gate mission is won. Stronger and longer than Odyssey's memory
+       of destroying the mechhive (+8 for 30 days): this one cost a team. -->
+  <ThoughtDef>
+    <defName>BOR_SkipGate_MechSlayers</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>60</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>mech slayers</label>
+        <description>Our people went through the Skip Gate and shut the mechanoids down, everywhere and for good. They did not come back. Nobody here will forget what they did.</description>
+        <baseMoodEffect>12</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>
