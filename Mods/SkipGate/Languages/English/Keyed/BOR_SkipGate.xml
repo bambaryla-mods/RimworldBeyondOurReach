@@ -39,4 +39,18 @@
 	<!-- The ship: sunsteel docking beam and solar drop pods. -->
 	<BOR_SkipGate_NeedsDockingBeam>Must be placed against a sunsteel docking beam.</BOR_SkipGate_NeedsDockingBeam>
 
+	<!-- The Skip Gate launch on the ship computer core. -->
+	<BOR_SkipGate_Launch_Label>Launch through the Skip Gate</BOR_SkipGate_Launch_Label>
+	<BOR_SkipGate_Launch_Desc>Take the ship through the Skip Gate to the mechanoid mothership. Everyone and everything in its solar drop pods goes with it. The ship does not come back, and the colony carries on without them.</BOR_SkipGate_Launch_Desc>
+	<BOR_SkipGate_NoPods>No solar drop pod is docked to a sunsteel beam of this ship</BOR_SkipGate_NoPods>
+	<BOR_SkipGate_StillLoading>The solar drop pods are still being loaded</BOR_SkipGate_StillLoading>
+	<BOR_SkipGate_NoCrew>No colonist is aboard the solar drop pods</BOR_SkipGate_NoCrew>
+	<BOR_SkipGate_CasketsOccupied>Someone is in one of the ship's cryptosleep caskets, and the caskets do not survive this trip</BOR_SkipGate_CasketsOccupied>
+	<BOR_SkipGate_MissionRunning>A ship is already on its way through the Skip Gate</BOR_SkipGate_MissionRunning>
+	<!-- {0} the crew, one name per line; {1} the mass aboard -->
+	<BOR_SkipGate_Confirm_Text>The ship will rise, pass through the Skip Gate and be spent in the crossing. It does not come back, and neither do the people aboard.\n\nGoing:\n{0}\n\nThe pods carry {1} in all, crew included.\n\nThe rest of the colony stays behind and carries on.</BOR_SkipGate_Confirm_Text>
+	<!-- {0} names -->
+	<BOR_SkipGate_Confirm_NoVacuum>There is no air where they are going. Not protected against vacuum: {0}.</BOR_SkipGate_Confirm_NoVacuum>
+	<BOR_SkipGate_Confirm_Go>Launch</BOR_SkipGate_Confirm_Go>
+
 </LanguageData>

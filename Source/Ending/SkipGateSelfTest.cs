@@ -164,6 +164,18 @@ public static class SkipGateSelfTestSteps
 {
     private static Map Map => Find.CurrentMap;
 
+    // Colonists who get tired or hungry drop the job a check is waiting on.
+    private static void KeepFresh()
+    {
+        foreach (Pawn pawn in Map.mapPawns.FreeColonistsSpawned)
+        {
+            foreach (Need need in pawn.needs.AllNeeds)
+            {
+                need.CurLevel = need.MaxLevel;
+            }
+        }
+    }
+
     // Research speed sets how long an analysis takes, so the test colonist gets a fixed skill.
     private static Pawn Researcher
     {
@@ -345,6 +357,11 @@ public static class SkipGateSelfTestSteps
         t.Until("the colonist finishes and the drop pod finding is recorded", 40000, () =>
         {
             KeepPowered();
+            KeepFresh();
+            if (researcher!.CurJobDef != JobDefOf.AnalyzeItem && !GameComponent_SkipGateMission.HasFinding(SkipGateFinding.DropPods))
+            {
+                Comp().OrderForceTarget(researcher);
+            }
             return GameComponent_SkipGateMission.HasFinding(SkipGateFinding.DropPods);
         }, () => $"researcher job {researcher?.CurJobDef}, downed {researcher?.Downed}, mental {researcher?.MentalStateDef}, array power {array?.TryGetComp<CompPowerTrader>()?.PowerOn}, corpse at {corpse?.PositionHeld} held by {corpse?.ParentHolder}");
         t.Step("the corpse is kept, the research opens and the letter arrives", () =>
@@ -702,7 +719,11 @@ public static class SkipGateSelfTestSteps
             return group >= 0 && comps.All(c => c.groupID == group) && comps[0].TransportersInGroup(Map).Count == 4 ? null : "pods are not one group";
         });
         t.Until("colonists haul the cargo in and the passenger boards", 20000,
-            () => Comps().Sum(c => c.innerContainer.TotalStackCountOfDef(ThingDefOf.Steel)) == 60 && Comps().Any(c => c.innerContainer.Contains(passenger!)),
+            () =>
+            {
+                KeepFresh();
+                return Comps().Sum(c => c.innerContainer.TotalStackCountOfDef(ThingDefOf.Steel)) == 60 && Comps().Any(c => c.innerContainer.Contains(passenger!));
+            },
             () => "steel aboard " + Comps().Sum(c => c.innerContainer.TotalStackCountOfDef(ThingDefOf.Steel)) + ", passenger job " + passenger?.CurJobDef
                 + ", passenger spawned " + passenger?.Spawned);
         t.Step("cancelling the load puts everything back out", () =>
@@ -710,6 +731,153 @@ public static class SkipGateSelfTestSteps
             Comps()[0].CancelLoad(Map);
             return Comps().Any(c => c.innerContainer.Any) ? "something is still inside" : passenger!.Spawned ? null : "the passenger is not back on the map";
         });
+
+        // ---- Task 5: the Skip Gate launch button and its checks. The ship from the steps above is completed here.
+        Building? reactor = null;
+        Building? casket = null;
+        Pawn? sleeper = null;
+        List<string> Reasons() => SkipGateShipUtility.LaunchFailReasons(core!).ToList();
+        string Line(string key) => key.Translate();
+        Command? LaunchButton() => core!.GetGizmos().OfType<Command>().FirstOrDefault(c => c.defaultLabel == "BOR_SkipGate_Launch_Label".Translate());
+
+        t.Step("launch reasons start with what the mainframe lacks, then the missing parts, and never ask for a casket", () =>
+        {
+            CompMainframe.ForgetFindings();
+            List<string> reasons = Reasons();
+            List<string> missing = SkipGateUtility.LaunchMissing().ToList();
+            if (reasons.Count < 5 || reasons[0] != missing[0] || reasons[1] != missing[1])
+            {
+                return "first lines: " + reasons.Take(2).ToCommaList();
+            }
+            if (!reasons[2].Contains("1x " + ThingDefOf.Ship_Reactor.label) || !reasons[3].Contains("3x " + ThingDefOf.Ship_Engine.label)
+                || !reasons[4].Contains("1x " + ThingDefOf.Ship_SensorCluster.label))
+            {
+                return "part lines: " + reasons.Skip(2).Take(3).ToCommaList();
+            }
+            return reasons.Any(r => r.Contains(ThingDefOf.Ship_CryptosleepCasket.label) || r.Contains(ThingDefOf.Ship_Beam.label))
+                ? "asks for a casket or a beam" : null;
+        });
+        t.Step("the launch button stays hidden until the mothership and the Skip Gate are both found", () =>
+        {
+            if (LaunchButton() != null)
+            {
+                return "shown with nothing found";
+            }
+            CompMainframe.GrantFinding(SkipGateFinding.Mothership);
+            if (LaunchButton() != null)
+            {
+                return "shown with only the mothership found";
+            }
+            CompMainframe.GrantFinding(SkipGateFinding.SkipGate);
+            Command? button = LaunchButton();
+            if (button == null)
+            {
+                return "not shown with both found (dev mode " + Prefs.DevMode + ")";
+            }
+            if (!button.Disabled || button.disabledReason != Reasons().First())
+            {
+                return "not disabled with the first reason: " + button.disabledReason;
+            }
+            return core!.GetGizmos().OfType<Command>().Any(c => c.defaultLabel == "CommandShipLaunch".Translate()) ? null : "the vanilla launch button is gone";
+        });
+        t.Step("a cold reactor is reported, then a reactor still warming up", () =>
+        {
+            reactor = BuildBeside("Ship_Reactor", steelBeam!, Rot4.North);
+            BuildBeside("Ship_Engine", reactor, Rot4.West);
+            BuildBeside("Ship_Engine", reactor, Rot4.North);
+            BuildBeside("Ship_Engine", reactor, Rot4.East);
+            BuildBeside("Ship_SensorCluster", steelBeam!, Rot4.South);
+            CompHibernatable warmup = reactor.GetComp<CompHibernatable>();
+            List<string> cold = Reasons();
+            if (cold.Count == 0 || !cold[0].StartsWith("ShipReportHibernating".Translate()))
+            {
+                return "cold: " + cold.ToCommaList();
+            }
+            warmup.Startup();
+            List<string> warming = Reasons();
+            if (warming.Count == 0 || !warming[0].StartsWith("ShipReportNotReady".Translate()))
+            {
+                return "warming: " + warming.ToCommaList();
+            }
+            warmup.State = HibernatableStateDefOf.Running;
+            return null;
+        });
+        t.Step("a complete ship with empty pods lacks only a crew", () =>
+            Reasons().SequenceEqual(new[] { Line("BOR_SkipGate_NoCrew") }) ? null : Reasons().ToCommaList());
+        t.Step("while colonists are still loading, the launch is refused", () =>
+        {
+            if (steel == null || steel.Destroyed || !steel.Spawned)
+            {
+                steel = GenSpawn.Spawn(ThingMaker.MakeThing(ThingDefOf.Steel), Yard().Min + new IntVec3(2, 0, 2), Map);
+                steel.stackCount = 60;
+            }
+            steel.SetForbidden(false);
+            List<CompTransporter> comps = Comps();
+            TransporterUtility.InitiateLoading(comps);
+            TransferableOneWay cargo = new();
+            cargo.things.Add(steel);
+            comps[0].AddToTheToLoadList(cargo, steel.stackCount);
+            return Reasons().Contains(Line("BOR_SkipGate_StillLoading")) ? null : Reasons().ToCommaList();
+        });
+        t.Until("cargo alone is not a crew", 20000,
+            () => Reasons().SequenceEqual(new[] { Line("BOR_SkipGate_NoCrew") }) && Comps().Any(c => c.innerContainer.Any),
+            () => Reasons().ToCommaList());
+        t.Step("", () =>
+        {
+            List<CompTransporter> comps = Comps();
+            TransferableOneWay rider = new();
+            rider.things.Add(passenger!);
+            comps[1].AddToTheToLoadList(rider, 1);
+            TransporterUtility.MakeLordsAsAppropriate(new List<Pawn> { passenger! }, comps, Map);
+            return null;
+        });
+        t.Until("with a colonist aboard and nothing left to load, the ship may launch", 20000,
+            () => Reasons().Count == 0, () => Reasons().ToCommaList() + "; passenger job " + passenger?.CurJobDef);
+        t.Step("the crew is whoever is in the docked pods, and the button is live", () =>
+        {
+            List<Pawn> crew = SkipGateShipUtility.Crew(core!);
+            if (crew.Count != 1 || crew[0] != passenger)
+            {
+                return "crew: " + crew.Select(p => p.LabelShort).ToCommaList();
+            }
+            return LaunchButton()?.Disabled == false ? null : "button disabled: " + LaunchButton()?.disabledReason;
+        });
+        t.Step("a colonist asleep in one of the ship's caskets blocks the launch", () =>
+        {
+            casket = BuildBeside("Ship_CryptosleepCasket", reactor!, Rot4.South);
+            sleeper = Map.mapPawns.FreeColonistsSpawned.First(p => p != passenger);
+            sleeper.DeSpawn();
+            if (!((Building_CryptosleepCasket)casket).TryAcceptThing(sleeper))
+            {
+                return "the casket refused the colonist";
+            }
+            if (!Reasons().SequenceEqual(new[] { Line("BOR_SkipGate_CasketsOccupied") }))
+            {
+                return Reasons().ToCommaList();
+            }
+            ((Building_CryptosleepCasket)casket).EjectContents();
+            return Reasons().Count == 0 ? null : "after emptying the casket: " + Reasons().ToCommaList();
+        });
+        t.Step("the confirmation names the crew and the cargo mass, and going back changes nothing", () =>
+        {
+            string text = SkipGateShipUtility.ConfirmText(core!);
+            if (!text.Contains(passenger!.LabelShort) || !text.Contains("kg"))
+            {
+                return "text: " + text;
+            }
+            SkipGateShipUtility.ConfirmLaunch((Building_ShipComputerCore)core!);
+            return Find.WindowStack.IsOpen<Dialog_NodeTree>() ? null : "no dialog";
+        });
+        t.Frames(30);
+        t.Shot("launch-confirmation");
+        t.Step("", () =>
+        {
+            Find.WindowStack.TryRemove(typeof(Dialog_NodeTree));
+            return null;
+        });
+        t.Step("after going back the crew is still aboard and the mission has not started", () =>
+            SkipGateShipUtility.Crew(core!).Contains(passenger!) && GameComponent_SkipGateMission.Instance.State == SkipGateState.None
+                ? null : "state " + GameComponent_SkipGateMission.Instance.State);
     }
 }
 #endif

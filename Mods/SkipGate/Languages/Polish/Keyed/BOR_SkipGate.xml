@@ -39,4 +39,18 @@
 	<!-- The ship: sunsteel docking beam and solar drop pods. -->
 	<BOR_SkipGate_NeedsDockingBeam>Musi stać przy belce dokującej z solarstali.</BOR_SkipGate_NeedsDockingBeam>
 
+	<!-- The Skip Gate launch on the ship computer core. -->
+	<BOR_SkipGate_Launch_Label>Start przez Wrota Skoku</BOR_SkipGate_Launch_Label>
+	<BOR_SkipGate_Launch_Desc>Wyślij statek przez Wrota Skoku do statku-matki mechanoidów. Leci z nim wszystko i każdy, kto jest w jego solarnych kapsułach desantowych. Statek nie wraca, a kolonia radzi sobie dalej bez nich.</BOR_SkipGate_Launch_Desc>
+	<BOR_SkipGate_NoPods>Do belek z solarstali tego statku nie jest zadokowana żadna solarna kapsuła desantowa</BOR_SkipGate_NoPods>
+	<BOR_SkipGate_StillLoading>Solarne kapsuły desantowe są jeszcze ładowane</BOR_SkipGate_StillLoading>
+	<BOR_SkipGate_NoCrew>W solarnych kapsułach desantowych nie ma żadnego kolonisty</BOR_SkipGate_NoCrew>
+	<BOR_SkipGate_CasketsOccupied>Ktoś leży w jednej z kapsuł kriogenicznych statku, a te nie przetrwają tej podróży</BOR_SkipGate_CasketsOccupied>
+	<BOR_SkipGate_MissionRunning>Jeden statek jest już w drodze przez Wrota Skoku</BOR_SkipGate_MissionRunning>
+	<!-- {0} the crew, one name per line; {1} the mass aboard -->
+	<BOR_SkipGate_Confirm_Text>Statek wzniesie się, przejdzie przez Wrota Skoku i zużyje się w przejściu. Nie wróci, tak jak ludzie na pokładzie.\n\nLecą:\n{0}\n\nKapsuły niosą łącznie {1}, razem z załogą.\n\nReszta kolonii zostaje i radzi sobie dalej.</BOR_SkipGate_Confirm_Text>
+	<!-- {0} names -->
+	<BOR_SkipGate_Confirm_NoVacuum>Tam, dokąd lecą, nie ma powietrza. Bez ochrony przed próżnią: {0}.</BOR_SkipGate_Confirm_NoVacuum>
+	<BOR_SkipGate_Confirm_Go>Start</BOR_SkipGate_Confirm_Go>
+
 </LanguageData>
