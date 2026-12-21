@@ -242,9 +242,18 @@ public static class MothershipAssault
         {
             return pawns;
         }
-        DropPodUtility.DropThingsNear(console.Position, map, pawns, 110, false, false, true, false, true, faction);
         foreach (Pawn pawn in pawns)
         {
+            if (!DropCellFinder.TryFindDropSpotNear(console.Position, map, out IntVec3 cell, true, true))
+            {
+                cell = CellFinderLoose.RandomCellWith(c => c.Standable(map) && !(c.GetRoof(map)?.isThickRoof ?? false), map);
+            }
+            // The mothership opens its roof for the pod. Punched through, the roof would come down on the garrison, the
+            // turrets and the hacker beside the console, and a mechanoid killed that way would shorten the countdown.
+            map.roofGrid.SetRoof(cell, null);
+            ActiveTransporterInfo info = new() { openDelay = 110, leaveSlag = false };
+            info.innerContainer.TryAdd(pawn);
+            DropPodUtility.MakeDropPodAt(cell, map, info, faction);
             // In its pod the mechanoid is already at the mothership, where nothing is switched off.
             Activate(pawn);
         }

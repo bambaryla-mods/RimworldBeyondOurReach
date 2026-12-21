@@ -39,6 +39,10 @@ public class GameComponent_SkipGateMission : GameComponent
     private bool arriving;
     private WorldObject_SkipGateFlight? pendingArrival;
 
+    // An ending found during a tick is carried out after it, once nothing is in the middle of using the map. Not saved:
+    // what it rests on (the team dead, the consoles hacked) is found again after a load.
+    private SkipGateEnd? pendingEnd;
+
     public GameComponent_SkipGateMission(Game game)
     {
     }
@@ -58,6 +62,9 @@ public class GameComponent_SkipGateMission : GameComponent
 
     // Everyone who left with the ship.
     public List<Pawn> Crew => crew;
+
+    // Whether any colonist of the team still lives. One who is down still counts.
+    public bool TeamAlive => crew.Any(p => p != null && !p.Dead && !p.Destroyed && p.IsColonist);
 
     // The ship as it stood at launch, for drawing it again on arrival.
     public List<SkipGateShipPart> ShipParts => shipParts;
@@ -94,6 +101,18 @@ public class GameComponent_SkipGateMission : GameComponent
         if (state == SkipGateState.Countdown && Find.TickManager.TicksGame >= countdownEndTick)
         {
             StartFrenzy();
+        }
+        if ((state == SkipGateState.Countdown || state == SkipGateState.Frenzy) && pendingEnd == null && Find.TickManager.TicksGame % 60 == 0)
+        {
+            SkipGateSettingsDef? settings = SkipGateSettings.Def;
+            if (settings != null && ConsolesHacked >= settings.consoleCount)
+            {
+                pendingEnd = SkipGateEnd.ShutdownPlaceholder;
+            }
+            else if (!TeamAlive)
+            {
+                pendingEnd = SkipGateEnd.TeamLost;
+            }
         }
         if ((state == SkipGateState.Countdown || state == SkipGateState.Frenzy) && Find.TickManager.TicksGame % 250 == 0)
         {
@@ -138,6 +157,11 @@ public class GameComponent_SkipGateMission : GameComponent
 
     public override void GameComponentUpdate()
     {
+        if (pendingEnd is { } how)
+        {
+            pendingEnd = null;
+            EndMission(how);
+        }
         // The loading screen is asked for here, after the frame's drawing, and only when no other is waiting. With the
         // world map on screen the game may owe the world a redraw of its own; queued around the arrival, it would try to
         // draw a half-made world.
@@ -283,16 +307,78 @@ public class GameComponent_SkipGateMission : GameComponent
             new TargetInfo(map.Center, map));
     }
 
+    // The hack ends inside the hacker's own job; the mission ends once that tick is over.
     public void Notify_AllConsolesHacked()
     {
-        EndMission(SkipGateEnd.ShutdownPlaceholder);
+        pendingEnd = SkipGateEnd.ShutdownPlaceholder;
     }
 
+    // The team's humans, for the letters: those still alive, or those who are not.
+    public string TeamNames(bool alive) => crew.Where(p => p != null && p.RaceProps.Humanlike && p.Faction == Faction.OfPlayer && p.Dead != alive)
+        .Select(p => p.LabelShortCap).ToCommaList(useAnd: true);
+
+    // The mission at the mothership is over. Whoever the colony still has there dies, the map closes, and what the
+    // mainframe learned stays, so another ship can be sent. Must not be called from inside a map's tick.
     public void EndMission(SkipGateEnd how)
     {
-        if (how == SkipGateEnd.ShutdownPlaceholder)
+        if (state != SkipGateState.Countdown && state != SkipGateState.Frenzy)
         {
-            Find.LetterStack.ReceiveLetter("BOR_SkipGate_Stage2End_Label".Translate(), "BOR_SkipGate_Stage2End_Text".Translate(), LetterDefOf.NeutralEvent);
+            return;
+        }
+        Map? map = MothershipMap;
+        List<Pawn> doomed = new();
+        if (map != null)
+        {
+            // Spawned, carried, or still in a pod on its way down.
+            doomed.AddRange(map.mapPawns.AllPawns.Where(p => p.Faction == Faction.OfPlayer || p.HostFaction == Faction.OfPlayer));
+        }
+        if (flight != null)
+        {
+            // Not dropped yet.
+            doomed.AddRange(flight.Pods.SelectMany(pod => pod.innerContainer.OfType<Pawn>()));
+        }
+        foreach (Pawn pawn in doomed.Distinct().ToList())
+        {
+            if (!pawn.Dead && !pawn.Destroyed)
+            {
+                pawn.Kill(null);
+            }
+        }
+        string names = TeamNames(alive: false);
+        if (flight != null && !flight.Destroyed)
+        {
+            flight.Destroy();
+        }
+        if (map != null)
+        {
+            bool onScreen = Find.CurrentMap == map;
+            PocketMapUtility.DestroyPocketMap(map);
+            if (onScreen)
+            {
+                // Back to the colony; with none left, to the world.
+                Map? home = Find.AnyPlayerHomeMap ?? Find.Maps.FirstOrDefault();
+                if (home != null)
+                {
+                    Current.Game.CurrentMap = home;
+                }
+                else
+                {
+                    Find.World.renderer.wantedMode = WorldRenderMode.Planet;
+                }
+            }
+        }
+        Reset();
+        switch (how)
+        {
+            case SkipGateEnd.TeamLost:
+                Find.LetterStack.ReceiveLetter("BOR_SkipGate_Lost_Label".Translate(), "BOR_SkipGate_Lost_Text".Translate(names), LetterDefOf.NegativeEvent);
+                break;
+            case SkipGateEnd.GivenUp:
+                Find.LetterStack.ReceiveLetter("BOR_SkipGate_GivenUp_Label".Translate(), "BOR_SkipGate_GivenUp_Text".Translate(), LetterDefOf.NegativeEvent);
+                break;
+            default:
+                Find.LetterStack.ReceiveLetter("BOR_SkipGate_Stage2End_Label".Translate(), "BOR_SkipGate_Stage2End_Text".Translate(), LetterDefOf.NeutralEvent);
+                break;
         }
     }
 
@@ -314,6 +400,7 @@ public class GameComponent_SkipGateMission : GameComponent
         shipParts = new List<SkipGateShipPart>();
         flight = null;
         countdownEndTick = 0;
+        pendingEnd = null;
     }
 
     // Dev: the ship arrives at the next tick of the flight.

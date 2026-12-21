@@ -60,6 +60,18 @@ public static class SkipGateDevTools
         mission.DebugEndCountdown();
     }
 
+    [DebugAction("BOR", "Skip Gate: lose mission", allowedGameStates = AllowedGameStates.Playing)]
+    private static void LoseMission()
+    {
+        GameComponent_SkipGateMission mission = GameComponent_SkipGateMission.Instance;
+        if (mission.State != SkipGateState.Countdown && mission.State != SkipGateState.Frenzy)
+        {
+            Messages.Message("No Skip Gate team is at the mothership.", MessageTypeDefOf.RejectInput, false);
+            return;
+        }
+        mission.EndMission(SkipGateEnd.TeamLost);
+    }
+
     [DebugAction("BOR", "Skip Gate: arrive now", allowedGameStates = AllowedGameStates.Playing)]
     private static void ArriveNow()
     {

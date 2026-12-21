@@ -410,31 +410,224 @@ public static partial class SkipGateSelfTestSteps
             Pawn? idle = Mechs().FirstOrDefault(m => !Assaulting(m));
             return idle == null ? null : idle.LabelShort + " at " + idle.Position + " is doing " + (idle.GetLord()?.CurLordToil?.GetType().Name ?? "nothing, with no lord");
         });
-        HashSet<int> before = new();
+        List<Pawn> team = new();
+        int drops = 0;
         t.Step("", () =>
         {
-            before = Mechs().Select(m => m.thingIDNumber).ToHashSet();
+            drops = CountLetters("BOR_SkipGate_Drop_Label");
+            team = Mission.Crew.ToList();
+            Current.Game.CurrentMap = MotherMap;
             NextConsole().TryGetComp<CompHackable>().HackNow();
             return null;
         });
-        WaitSafely(t, 600);
-        t.Step("the third console brings nothing down and ends the stage", () =>
+        t.Until("the third console ends the stage", 300, () => Mission.State == SkipGateState.None, () => "state " + Mission.State);
+        t.Step("the placeholder ending brings nothing down and closes the mission the way a loss does", () =>
         {
-            int fresh = Mechs().Count(m => !before.Contains(m.thingIDNumber));
-            int pods = MotherMap!.listerThings.AllThings.Count(x => x is DropPodIncoming);
-            return fresh == 0 && pods == 0 && HasLetter("BOR_SkipGate_Stage2End_Label") ? null
-                : $"new mechanoids {fresh}, pods in the air {pods}, letter {HasLetter("BOR_SkipGate_Stage2End_Label")}";
+            bool letter = TakeLetter("BOR_SkipGate_Stage2End_Label") != null;
+            Pawn? alive = team.FirstOrDefault(p => !p.Dead);
+            return letter && MotherMap == null && alive == null && CountLetters("BOR_SkipGate_Drop_Label") == drops && Find.CurrentMap?.IsPlayerHome == true ? null
+                : $"letter {letter}, map closed {MotherMap == null}, still alive: {alive?.LabelShort}, drop letters {drops} -> {CountLetters("BOR_SkipGate_Drop_Label")}, at the colony {Find.CurrentMap?.IsPlayerHome}";
         });
+        AfterMission(t);
+    }
+
+    private static int CountLetters(string key)
+    {
+        string label = key.Translate();
+        return Find.LetterStack.LettersListForReading.Count(l => l.Label.ToString() == label);
+    }
+
+    // The newest letter with this label, taken off the stack so a later check cannot mistake it for a new one.
+    private static ChoiceLetter? TakeLetter(string key)
+    {
+        string label = key.Translate();
+        Letter? letter = Find.LetterStack.LettersListForReading.LastOrDefault(l => l.Label.ToString() == label);
+        if (letter != null)
+        {
+            Find.LetterStack.RemoveLetter(letter);
+        }
+        return letter as ChoiceLetter;
+    }
+
+    private static Map Home => Find.Maps.First(m => m.IsPlayerHome);
+
+    private static int countdownAtArrival;
+
+    // A ship built with the dev tool leaves the colony with a crew made for the occasion and arrives. Ends with that crew
+    // on the ground at the mothership.
+    private static void FlyOut(GameComponent_SkipGateSelfTest t, string what, Func<List<Pawn>> makeCrew)
+    {
+        SkipGateSettingsDef settings = SkipGateSettings.Def!;
+        List<Pawn> crew = new();
         t.Step("", () =>
         {
-            Current.Game.CurrentMap = Find.Maps.First(m => m.IsPlayerHome);
+            Map home = Home;
+            Current.Game.CurrentMap = home;
+            Building? core = home.listerBuildings.AllBuildingsColonistOfDef(ThingDefOf.Ship_ComputerCore).FirstOrDefault()
+                ?? SkipGateDevTools.BuildTestShip(home.Center, home);
+            crew = makeCrew();
+            ThingOwner hold = SkipGateShipUtility.DockedPods(core!)[0].GetComp<CompTransporter>().GetDirectlyHeldThings();
+            foreach (Pawn pawn in crew)
+            {
+                hold.TryAdd(pawn);
+            }
+            SkipGateLaunch.Launch((Building_ShipComputerCore)core!);
+            return null;
+        });
+        t.Until("", SkipGateShipLeaving.TotalTicks + 600, () => Mission.State == SkipGateState.InFlight);
+        t.Step("", () =>
+        {
+            Mission.DebugArriveNow();
+            return null;
+        });
+        t.Until(what, 3000, () => Mission.State == SkipGateState.Countdown && MotherMap != null, () => "state " + Mission.State);
+        t.Step("", () =>
+        {
+            countdownAtArrival = Mission.CountdownTicksLeft;
+            return null;
+        });
+        t.Until("", settings.flyoverTicks + 900, () => crew.All(p => p.Spawned && p.Map == MotherMap));
+        t.Step("", () =>
+        {
+            SuitUp();
+            return null;
+        });
+    }
+
+    // The colony's mainframe. The dev ship's yard may have swallowed the one built earlier; then another is put up beside it.
+    private static CompMainframe? Mainframe()
+    {
+        Map home = Home;
+        CompMainframe? comp = home.listerThings.AllThings.Select(x => x.TryGetComp<CompMainframe>()).FirstOrDefault(c => c != null);
+        if (comp != null)
+        {
+            return comp;
+        }
+        ThingDef def = DefDatabase<ThingDef>.GetNamed("BOR_Research_Unlocker_I");
+        Thing array = ThingMaker.MakeThing(def, GenStuff.DefaultStuffFor(def));
+        array.SetFaction(Faction.OfPlayer);
+        GenSpawn.Spawn(array, home.Center + new IntVec3(24, 0, 0), home, WipeMode.Vanish);
+        return array.TryGetComp<CompMainframe>();
+    }
+
+    private static Pawn Recruit() => PawnGenerator.GeneratePawn(PawnKindDefOf.Colonist, Faction.OfPlayer);
+
+    // The ways a mission ends short of the last console, each on a mission of its own.
+    private static void Endings(GameComponent_SkipGateSelfTest t)
+    {
+        SkipGateSettingsDef settings = SkipGateSettings.Def!;
+        FlyOut(t, "a ship sent after the first mission ended arrives", () => new List<Pawn> { Recruit() });
+        t.Step("", () =>
+        {
+            Current.Game.CurrentMap = Home;
             Mission.DebugReset();
             return null;
         });
         t.Frames(5);
         t.Step("the dev reset closes the mothership too", () =>
-            Mission.State == SkipGateState.None && MotherMap == null ? null : "state " + Mission.State + ", mothership map " + (MotherMap != null));
-        AfterMission(t);
+        {
+            // The dev reset leaves the crew to the game, which reports them lost with the map. A real ending must not.
+            TakeLetter("LetterLabelPawnsLostBecauseMapClosed_Home");
+            TakeLetter("LetterLabelPawnsLostBecauseMapClosed_Caravan");
+            return Mission.State == SkipGateState.None && MotherMap == null ? null : "state " + Mission.State + ", mothership map " + (MotherMap != null);
+        });
+
+        Pawn? first = null;
+        int firstMap = -1;
+        FlyOut(t, "the next ship arrives", () => new List<Pawn> { (first = Recruit()) });
+        t.Step("", () =>
+        {
+            firstMap = MotherMap!.uniqueID;
+            HealthUtility.DamageUntilDowned(first!, false);
+            return null;
+        });
+        t.Wait(600);
+        t.Step("a downed team is not a lost team", () =>
+            first!.Downed && !first.Dead && Mission.State == SkipGateState.Countdown && MotherMap != null ? null
+                : $"downed {first.Downed}, dead {first.Dead}, state {Mission.State}, map there {MotherMap != null}");
+        t.Step("", () =>
+        {
+            Current.Game.CurrentMap = MotherMap;
+            first!.Kill(null);
+            return null;
+        });
+        t.Until("when the last colonist there dies the mission is lost", 300, () => Mission.State == SkipGateState.None, () => "state " + Mission.State);
+        t.Step("the mothership is closed while on screen, and one letter names the dead", () =>
+        {
+            if (MotherMap != null || Find.World.pocketMaps.Any(parent => SkipGateMothership.IsMothership(parent.Map)))
+            {
+                return "the mothership map is still there";
+            }
+            string text = TakeLetter("BOR_SkipGate_Lost_Label")?.Text.ToString() ?? "";
+            if (!text.Contains(first!.LabelShort) || !first.Dead)
+            {
+                return "dead " + first.Dead + ", letter: " + text;
+            }
+            if (HasLetter("LetterLabelPawnsLostBecauseMapClosed_Home") || HasLetter("LetterLabelPawnsLostBecauseMapClosed_Caravan"))
+            {
+                return "the game reported pawns lost with the map";
+            }
+            return Find.CurrentMap?.IsPlayerHome == true ? null : "the screen is not back at the colony";
+        });
+
+        Pawn? second = null;
+        Pawn? pet = null;
+        Pawn? captive = null;
+        FlyOut(t, "after a loss another ship can be sent, and arrives", () =>
+        {
+            second = Recruit();
+            pet = PawnGenerator.GeneratePawn(PawnKindDef.Named("Husky"), Faction.OfPlayer);
+            Faction other = Find.FactionManager.AllFactions.First(f => !f.IsPlayer && !f.Hidden && f.def.humanlikeFaction && !f.temporary);
+            captive = PawnGenerator.GeneratePawn(other.RandomPawnKind(), other);
+            captive.guest.SetGuestStatus(Faction.OfPlayer, GuestStatus.Prisoner);
+            return new List<Pawn> { second, pet, captive };
+        });
+        t.Step("a second attempt starts clean", () =>
+        {
+            Map map = MotherMap!;
+            float worth = Mechs().Sum(m => m.kindDef.combatPower);
+            int lords = map.lordManager.lords.Count(l => l.LordJob is LordJob_MothershipGarrison);
+            int full = Mathf.RoundToInt(settings.countdownHours * 2500f);
+            return map.uniqueID != firstMap && Mission.ConsolesHacked == 0 && Mathf.Abs(countdownAtArrival - full) <= 600 && lords == 1
+                && worth <= MothershipAssault.GarrisonPoints && worth >= MothershipAssault.GarrisonPoints * 0.9f ? null
+                : $"map {map.uniqueID} after {firstMap}, consoles hacked {Mission.ConsolesHacked}, countdown at arrival {countdownAtArrival} of {full}, garrison lords {lords}, garrison worth {worth}";
+        });
+        t.Step("a team can give the mission up from the mainframe, after a warning that names who is there", () =>
+        {
+            SuitUp();
+            Current.Game.CurrentMap = MotherMap;
+            string label = "BOR_SkipGate_GiveUp_Label".Translate();
+            CompMainframe? mainframe = Mainframe();
+            Command_Action? give = mainframe?.CompGetGizmosExtra().OfType<Command_Action>().FirstOrDefault(c => c.defaultLabel == label);
+            if (give == null)
+            {
+                return "no give-up command on the mainframe (mainframe there: " + (mainframe != null) + ")";
+            }
+            if (second!.Dead || pet!.Dead || captive!.Dead)
+            {
+                return $"dead before the mission was given up: colonist {second.Dead}, animal {pet!.Dead}, prisoner {captive!.Dead}";
+            }
+            give.action();
+            Dialog_MessageBox? box = Find.WindowStack.WindowOfType<Dialog_MessageBox>();
+            if (box == null || !box.text.ToString().Contains(second.LabelShort) || Mission.State != SkipGateState.Countdown)
+            {
+                box?.Close();
+                return "state " + Mission.State + ", confirmation: " + box?.text.ToString();
+            }
+            box.buttonAAction();
+            box.Close();
+            bool letter = TakeLetter("BOR_SkipGate_GivenUp_Label") != null;
+            return Mission.State == SkipGateState.None && MotherMap == null && second.Dead && pet.Dead && captive.Dead && letter && Find.CurrentMap?.IsPlayerHome == true ? null
+                : $"state {Mission.State}, map closed {MotherMap == null}, dead: colonist {second.Dead}, animal {pet.Dead}, prisoner {captive.Dead}; letter {letter}; at the colony {Find.CurrentMap?.IsPlayerHome}";
+        });
+        t.Step("no give-up command is offered once the mission is over", () =>
+        {
+            string label = "BOR_SkipGate_GiveUp_Label".Translate();
+            CompMainframe? mainframe = Mainframe();
+            // The last ship is for the colony's own end.
+            SkipGateDevTools.BuildTestShip(Home.Center, Home);
+            return mainframe != null && !mainframe.CompGetGizmosExtra().OfType<Command_Action>().Any(c => c.defaultLabel == label) ? null : "the command is still there";
+        });
     }
 
     private static Thing NextConsole() => SkipGateMothership.Consoles(MotherMap!).First(c => c.TryGetComp<CompHackable>().IsHacked == false);
@@ -491,12 +684,14 @@ public static partial class SkipGateSelfTestSteps
             console = NextConsole();
             console.TryGetComp<CompHackable>().HackNow();
         }
-        t.Step("pods come down beside a hacked console", () =>
+        t.Step("pods come down beside a hacked console, through a roof opened for them", () =>
         {
             Hack();
             List<Thing> pods = MotherMap!.listerThings.AllThings.Where(x => x is DropPodIncoming).ToList();
             Thing? stray = pods.FirstOrDefault(x => !x.Position.InHorDistOf(console!.Position, 20f));
-            return pods.Count > 0 && stray == null ? null : $"pods {pods.Count}; one at {stray?.Position}, the console at {console!.Position}";
+            Thing? roofed = pods.FirstOrDefault(x => x.Position.Roofed(MotherMap!));
+            return pods.Count > 0 && stray == null && roofed == null ? null
+                : $"pods {pods.Count}; one at {stray?.Position}, the console at {console!.Position}; under a roof that would be punched through: {roofed?.Position}";
         });
         t.Until("the first console brings a quarter of the garrison down", 600, () =>
         {
@@ -512,7 +707,8 @@ public static partial class SkipGateSelfTestSteps
             Pawn? left = Mechs().FirstOrDefault(m => posts.ContainsKey(m.thingIDNumber) && m.GetLord()?.CurLordToil is not LordToil_HoldPosts);
             if (idle != null || left != null)
             {
-                return $"a dropped mechanoid not attacking: {idle?.LabelShort}; a garrison mechanoid off its post: {left?.LabelShort}";
+                return $"a dropped mechanoid not attacking: {idle?.LabelShort}; a garrison mechanoid off its post: {left?.LabelShort}"
+                    + (left == null ? "" : $" (downed {left.Downed}, lord {left.GetLord()?.CurLordToil?.GetType().Name ?? "none"})");
             }
             int was = Mission.CountdownTicksLeft;
             Dropped().First().Kill(null);
@@ -755,11 +951,15 @@ public static partial class SkipGateSelfTestSteps
     // With Odyssey the mothership is in vacuum. The test's crew did not pack for it; a player's would.
     private static void SuitUp()
     {
-        foreach (Pawn pawn in Mission.Crew.Where(p => p.RaceProps.Humanlike && !p.Dead))
+        foreach (Pawn pawn in Mission.Crew.Where(p => !p.Dead))
         {
             foreach (Hediff hediff in pawn.health.hediffSet.hediffs.Where(h => h.def.defName.StartsWith("Vacuum")).ToList())
             {
                 pawn.health.RemoveHediff(hediff);
+            }
+            if (!pawn.RaceProps.Humanlike)
+            {
+                continue;
             }
             foreach (string name in new[] { "Apparel_Vacsuit", "Apparel_VacsuitHelmet" })
             {
@@ -916,6 +1116,18 @@ public static partial class SkipGateSelfTestSteps
         t.Until("arrival works with no colony left", 3000, () => Mission.State == SkipGateState.Countdown && MotherMap != null && Find.CurrentMap == MotherMap,
             () => "state " + Mission.State + ", mothership map " + (MotherMap != null));
         t.Until("and the team lands there", settings.flyoverTicks + 900, () => last!.Spawned && last.Map == MotherMap, () => "spawned " + last?.Spawned);
+        t.Step("", () =>
+        {
+            last!.Kill(null);
+            return null;
+        });
+        t.Until("losing with no colony left ends the mission", 300, () => Mission.State == SkipGateState.None, () => "state " + Mission.State);
+        t.Step("then no map is left, the team's end is reported and the game may end", () =>
+        {
+            bool letter = TakeLetter("BOR_SkipGate_Lost_Label") != null;
+            return Find.Maps.Count == 0 && letter && GameWouldEndWithNobodyHome() ? null
+                : $"maps {Find.Maps.Count}, letter {letter}, game ending {Find.GameEnder.gameEnding}";
+        });
     }
 
     private static LayoutRoom? RoomOf(Map map, IntVec3 c) => SkipGateMothership.Rooms(map).FirstOrDefault(r => r.Contains(c));

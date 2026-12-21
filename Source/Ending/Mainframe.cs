@@ -39,6 +39,18 @@ public class CompMainframe : ThingComp
         }
         yield return cmd;
 
+        // Needs nobody at the array: the whole colony may be aboard the mothership.
+        if (SkipGateUtility.CanGiveUp)
+        {
+            yield return new Command_Action
+            {
+                defaultLabel = "BOR_SkipGate_GiveUp_Label".Translate(),
+                defaultDesc = "BOR_SkipGate_GiveUp_Desc".Translate(),
+                icon = TexCommand.ClearPrioritizedWork,
+                action = SkipGateUtility.ConfirmGiveUp,
+            };
+        }
+
         if (!DebugSettings.ShowDevGizmos)
         {
             yield break;
@@ -180,6 +192,10 @@ public class Window_Mainframe : BorWindow
             Paragraph(inRect, y, "BOR_SkipGate_TrailCold".Translate(), skin.TextWarn);
         }
 
+        if (SkipGateUtility.CanGiveUp && skin.Button(new Rect(inRect.x, inRect.yMax - 36f, 200f, 36f), "BOR_SkipGate_GiveUp_Label".Translate()))
+        {
+            SkipGateUtility.ConfirmGiveUp();
+        }
         if (skin.Button(new Rect(inRect.xMax - 160f, inRect.yMax - 36f, 160f, 36f), "CloseButton".Translate()))
         {
             Close();
@@ -225,6 +241,21 @@ public static class SkipGateUtility
             SkipGateState.Frenzy => "BOR_SkipGate_AtMothership_Frenzy".Translate(),
             _ => null,
         };
+    }
+
+    // A mission at the mothership can be called off for as long as it lasts.
+    public static bool CanGiveUp => GameComponent_SkipGateMission.Instance.State is SkipGateState.Countdown or SkipGateState.Frenzy;
+
+    // Asks first: giving up kills everyone the colony has at the mothership.
+    public static void ConfirmGiveUp()
+    {
+        GameComponent_SkipGateMission mission = GameComponent_SkipGateMission.Instance;
+        if (!CanGiveUp)
+        {
+            return;
+        }
+        Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation("BOR_SkipGate_GiveUp_Confirm".Translate(mission.TeamNames(alive: true)),
+            () => mission.EndMission(SkipGateEnd.GivenUp), destructive: true));
     }
 
     private static JobDef? talkJob;

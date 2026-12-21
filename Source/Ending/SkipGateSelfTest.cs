@@ -1385,6 +1385,7 @@ public static partial class SkipGateSelfTestSteps
         });
         t.Frames(30);
         t.Shot("dev-ship");
+        Endings(t);
         NoColony(t);
     }
 }

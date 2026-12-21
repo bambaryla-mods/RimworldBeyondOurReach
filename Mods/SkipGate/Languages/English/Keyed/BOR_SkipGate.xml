@@ -86,6 +86,15 @@
 	<BOR_SkipGate_Drop_Text>A console has been hacked ({0} of {1}). The mothership answers with mechanoids, coming down in pods right beside it and attacking at once.</BOR_SkipGate_Drop_Text>
 	<BOR_SkipGate_ConsoleHacked>Mothership console hacked ({0} of {1}).</BOR_SkipGate_ConsoleHacked>
 
+	<!-- The mission ends without the last console. In Lost_Text {0} is the names of the dead team; in GiveUp_Confirm {0} is the names of those still alive -->
+	<BOR_SkipGate_Lost_Label>The team is lost</BOR_SkipGate_Lost_Label>
+	<BOR_SkipGate_Lost_Text>{0} died aboard the mechanoid mothership. Nobody is left there to carry on, and the mothership is out of reach again.\n\nWhat the mainframe learned is not lost. Another ship can be built and sent.</BOR_SkipGate_Lost_Text>
+	<BOR_SkipGate_GiveUp_Label>Give up the mission</BOR_SkipGate_GiveUp_Label>
+	<BOR_SkipGate_GiveUp_Desc>Call off the mission at the mothership. Everyone the colony has there dies.</BOR_SkipGate_GiveUp_Desc>
+	<BOR_SkipGate_GiveUp_Confirm>Give up the mission at the mothership?\n\nThere is no way to bring anyone back. Everyone the colony has there dies, and the mothership is lost to sight.\n\nStill alive there: {0}</BOR_SkipGate_GiveUp_Confirm>
+	<BOR_SkipGate_GivenUp_Label>Mission given up</BOR_SkipGate_GivenUp_Label>
+	<BOR_SkipGate_GivenUp_Text>The mission at the mothership has been given up. Nobody the colony sent there is coming back.\n\nWhat the mainframe learned is not lost. Another ship can be built and sent.</BOR_SkipGate_GivenUp_Text>
+
 	<!-- All consoles hacked. Stands in until the last part of the ending is built -->
 	<BOR_SkipGate_Stage2End_Label>The last console</BOR_SkipGate_Stage2End_Label>
 	<BOR_SkipGate_Stage2End_Text>All three consoles are hacked. The rest of this ending is not in the mod yet. Until it is, the mission ends here. The mothership is lost to sight, and the team with it.</BOR_SkipGate_Stage2End_Text>

@@ -86,6 +86,15 @@
 	<BOR_SkipGate_Drop_Text>Konsola zhakowana ({0} z {1}). Statek-matka odpowiada mechanoidami, które lądują w kapsułach tuż obok niej i od razu atakują.</BOR_SkipGate_Drop_Text>
 	<BOR_SkipGate_ConsoleHacked>Konsola statku-matki zhakowana ({0} z {1}).</BOR_SkipGate_ConsoleHacked>
 
+	<!-- The mission ends without the last console. In Lost_Text {0} is the names of the dead team; in GiveUp_Confirm {0} is the names of those still alive -->
+	<BOR_SkipGate_Lost_Label>Drużyna przepadła</BOR_SkipGate_Lost_Label>
+	<BOR_SkipGate_Lost_Text>Drużyna zginęła na statku-matce mechanoidów ({0}). Nie został tam nikt, kto mógłby iść dalej, a statek-matka znów jest poza zasięgiem.\n\nTo, czego dowiedział się komputer główny, nie przepadło. Można zbudować i wysłać kolejny statek.</BOR_SkipGate_Lost_Text>
+	<BOR_SkipGate_GiveUp_Label>Porzuć misję</BOR_SkipGate_GiveUp_Label>
+	<BOR_SkipGate_GiveUp_Desc>Odwołaj misję na statku-matce. Wszyscy, których kolonia tam ma, zginą.</BOR_SkipGate_GiveUp_Desc>
+	<BOR_SkipGate_GiveUp_Confirm>Porzucić misję na statku-matce?\n\nNikogo nie da się stamtąd zabrać. Wszyscy, których kolonia tam ma, zginą, a statek-matka zniknie z oczu.\n\nWciąż tam żyją: {0}</BOR_SkipGate_GiveUp_Confirm>
+	<BOR_SkipGate_GivenUp_Label>Misja porzucona</BOR_SkipGate_GivenUp_Label>
+	<BOR_SkipGate_GivenUp_Text>Misja na statku-matce została porzucona. Nikt z wysłanych tam nie wróci.\n\nTo, czego dowiedział się komputer główny, nie przepadło. Można zbudować i wysłać kolejny statek.</BOR_SkipGate_GivenUp_Text>
+
 	<!-- All consoles hacked. Stands in until the last part of the ending is built -->
 	<BOR_SkipGate_Stage2End_Label>Ostatnia konsola</BOR_SkipGate_Stage2End_Label>
 	<BOR_SkipGate_Stage2End_Text>Wszystkie trzy konsole są zhakowane. Dalszej części tego zakończenia nie ma jeszcze w modzie. Dopóki jej nie ma, misja kończy się tutaj. Statek-matka znika z oczu, a drużyna razem z nim.</BOR_SkipGate_Stage2End_Text>
