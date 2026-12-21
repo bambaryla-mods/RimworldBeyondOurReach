@@ -28,6 +28,48 @@
 		<launchRiseTicks>420</launchRiseTicks>
 		<launchJumpTicks>60</launchJumpTicks>
 		<launchRiseHeight>14</launchRiseHeight>
+
+		<!-- The mothership map. The complex is complexBlocksPerSide x complexBlocksPerSide generated blocks. -->
+		<mapSize>250</mapSize>
+		<complexBlocksPerSide>1</complexBlocksPerSide>
+		<complexBlockSize>130</complexBlockSize>
+		<complexBlockGap>0</complexBlockGap>
+		<consoleCount>3</consoleCount>
+		<!-- Twice the ancient terminal's 5000. -->
+		<consoleHackDefence>10000</consoleHackDefence>
+		<consoleMinSpacing>45</consoleMinSpacing>
+		<consoleWallMargin>12</consoleWallMargin>
+
+		<!-- Raid points, multiplied by the difficulty's threat scale and nothing else. 10000 is the most a vanilla raid
+		     can have. The three bosses are always there and are paid for out of these points. -->
+		<garrisonPoints>10000</garrisonPoints>
+		<garrisonBosses>
+			<li>Mech_Diabolus</li>
+			<li>Mech_Warqueen</li>
+			<li>Mech_Apocriton</li>
+		</garrisonBosses>
+		<garrisonPostRadius>9</garrisonPostRadius>
+		<!-- On top of the garrison: a quarter of its points in close-range turrets, and a fixed number of mortars. -->
+		<turretPoints>2500</turretPoints>
+		<turretDefs>
+			<li>Turret_AutoChargeBlaster</li>
+			<li>Turret_AutoInferno</li>
+		</turretDefs>
+		<mortarDef>Turret_AutoMortar</mortarDef>
+		<mortarCount>4</mortarCount>
+		<mortarDelayHours>1</mortarDelayHours>
+
+		<countdownHours>24</countdownHours>
+		<hoursPerKill>1</hoursPerKill>
+		<!-- Share of the garrison's points dropped beside the first and the second hacked console. -->
+		<dropShares>
+			<li>0.25</li>
+			<li>0.4</li>
+		</dropShares>
+
+		<flyoverTicks>600</flyoverTicks>
+		<flyoverInset>14</flyoverInset>
+		<flyoverScale>0.5</flyoverScale>
 	</BeyondOurReach.SkipGateSettingsDef>
 
 </Defs>

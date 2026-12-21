@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+	<!-- With Odyssey the mothership has no air: suits matter there. Without Odyssey the game has no vacuum, so the
+	     flag is not set at all. -->
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+			<li>Odyssey</li>
+		</mods>
+		<match Class="PatchOperationAdd">
+			<xpath>Defs/BiomeDef[defName="BOR_Mothership"]</xpath>
+			<value>
+				<inVacuum>true</inVacuum>
+			</value>
+		</match>
+	</Operation>
+
+</Patch>

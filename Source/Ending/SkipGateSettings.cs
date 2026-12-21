@@ -30,6 +30,38 @@ public class SkipGateSettingsDef : Def
     public int launchJumpTicks = 60;
     public float launchRiseHeight = 14f;
 
+    // The mothership map. The complex is a square grid of generated blocks: one of 130, or four of 60 with a cross of
+    // open ground between them.
+    public int mapSize = 250;
+    public int complexBlocksPerSide = 1;
+    public int complexBlockSize = 130;
+    public int complexBlockGap;
+    public int consoleCount = 3;
+    public float consoleHackDefence = 10000f;
+    public int consoleMinSpacing = 45;
+    public int consoleWallMargin = 12;
+
+    // The garrison's points are multiplied by the difficulty's threat scale and by nothing else. The bosses are always
+    // there and are paid for out of those points; the turrets are on top.
+    public float garrisonPoints = 10000f;
+    public List<PawnKindDef> garrisonBosses = new();
+    public float garrisonPostRadius = 9f;
+    public float turretPoints = 2500f;
+    public List<ThingDef> turretDefs = new();
+    public ThingDef? mortarDef;
+    public int mortarCount = 4;
+    public float mortarDelayHours = 1f;
+
+    public float countdownHours = 24f;
+    public float hoursPerKill = 1f;
+    // Share of the garrison's points dropped beside each console when it is hacked; the last console drops nothing.
+    public List<float> dropShares = new();
+
+    // The ship's pass along the south edge, dropping the pods.
+    public int flyoverTicks = 600;
+    public int flyoverInset = 14;
+    public float flyoverScale = 0.5f;
+
     public SkipGateFindingEntry? Entry(SkipGateFinding finding) => findings.FirstOrDefault(e => e.finding == finding);
 }
 

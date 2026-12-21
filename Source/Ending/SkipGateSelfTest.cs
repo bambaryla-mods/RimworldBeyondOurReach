@@ -179,7 +179,7 @@ public class GameComponent_SkipGateSelfTest : GameComponent
     }
 }
 
-public static class SkipGateSelfTestSteps
+public static partial class SkipGateSelfTestSteps
 {
     private static Map Map => Find.CurrentMap;
 
@@ -271,6 +271,7 @@ public static class SkipGateSelfTestSteps
         Tracker(t, expectActive);
         Findings(t, expectActive);
         Mainframe(t, expectActive);
+        Mothership(t, expectActive);
         Ship(t, expectActive);
     }
 

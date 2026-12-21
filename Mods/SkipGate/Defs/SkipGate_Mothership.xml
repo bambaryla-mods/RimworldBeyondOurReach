@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+	<!-- The mechanoid mothership, where the Skip Gate flight ends. A pocket map: it is not on the world map, nothing
+	     travels to it or leaves it, and it belongs to no colony. Its numbers are in BOR_SkipGateSettings. -->
+
+	<!-- Nothing grows or lives here and there is no weather. With Odyssey the biome is also a vacuum
+	     (Patches/SkipGate_MothershipVacuum.xml). -->
+	<BiomeDef>
+		<defName>BOR_Mothership</defName>
+		<label>mechanoid mothership</label>
+		<description>The hull of a mechanoid mothership, far from any world. Bare plating and rock, with nothing alive on it.</description>
+		<generatesNaturally>false</generatesNaturally>
+		<canAutoChoose>false</canAutoChoose>
+		<animalDensity>0</animalDensity>
+		<plantDensity>0</plantDensity>
+		<wildAnimalsCanWanderInto>false</wildAnimalsCanWanderInto>
+		<baseWeatherCommonalities>
+			<Clear>1</Clear>
+		</baseWeatherCommonalities>
+	</BiomeDef>
+
+	<MapGeneratorDef>
+		<defName>BOR_Mothership</defName>
+		<label>mechanoid mothership</label>
+		<ignoreAreaRevealedLetter>true</ignoreAreaRevealedLetter>
+		<disableCallAid>true</disableCallAid>
+		<pocketMapProperties>
+			<biome>BOR_Mothership</biome>
+			<!-- Mild, so that cold is not a second enemy. -->
+			<temperature>10</temperature>
+			<destroyOnParentMapAbandoned>false</destroyOnParentMapAbandoned>
+		</pocketMapProperties>
+		<genSteps>
+			<li>BOR_MothershipGround</li>
+			<li>BOR_MothershipComplex</li>
+			<li>Fog</li>
+		</genSteps>
+	</MapGeneratorDef>
+
+	<GenStepDef>
+		<defName>BOR_MothershipGround</defName>
+		<order>10</order>
+		<genStep Class="BeyondOurReach.GenStep_MothershipGround" />
+	</GenStepDef>
+
+	<GenStepDef>
+		<defName>BOR_MothershipComplex</defName>
+		<order>200</order>
+		<genStep Class="BeyondOurReach.GenStep_MothershipComplex" />
+	</GenStepDef>
+
+	<!-- Built by Ideology's complex generator: rooms and corridors generated fresh every time. No threats and no loot
+	     here; BOR places the consoles, the garrison and the turrets itself. -->
+	<ComplexLayoutDef>
+		<defName>BOR_MothershipComplex</defName>
+		<workerClass>BeyondOurReach.LayoutWorker_MothershipComplex</workerClass>
+		<wallStuffDef>Plasteel</wallStuffDef>
+		<doorStuffDef>Plasteel</doorStuffDef>
+		<terrainDef>MetalTile</terrainDef>
+		<!-- The doors keep the mechanoids' faction, so the garrison walks out through them. -->
+		<clearDoorFaction>false</clearDoorFaction>
+		<minRoomWidth>9</minRoomWidth>
+		<minRoomHeight>9</minRoomHeight>
+		<corridorDef>BOR_MothershipCorridor</corridorDef>
+		<canDisconnectRooms>false</canDisconnectRooms>
+		<areaPrunePercent>0.1</areaPrunePercent>
+		<roomDefs>
+			<BOR_MothershipHall>1</BOR_MothershipHall>
+		</roomDefs>
+	</ComplexLayoutDef>
+
+	<!-- The vanilla complex corridor lines itself with steel shelves and leaves its outer doors ownerless. -->
+	<LayoutRoomDef>
+		<defName>BOR_MothershipCorridor</defName>
+		<roomContentsWorkerType>BeyondOurReach.RoomContents_MothershipCorridor</roomContentsWorkerType>
+		<spawnJunk>false</spawnJunk>
+	</LayoutRoomDef>
+
+	<LayoutRoomDef>
+		<defName>BOR_MothershipHall</defName>
+		<spawnJunk>false</spawnJunk>
+		<floorTypes Inherit="false">
+			<li>MetalTile</li>
+		</floorTypes>
+	</LayoutRoomDef>
+
+</Defs>

@@ -22,6 +22,19 @@ public static class SkipGateDevTools
             core, core != null ? MessageTypeDefOf.PositiveEvent : MessageTypeDefOf.RejectInput, false);
     }
 
+    [DebugAction("BOR", "Skip Gate: generate mothership map (no crew)", allowedGameStates = AllowedGameStates.PlayingOnMap)]
+    private static void GenerateMothershipMap()
+    {
+        Map? map = SkipGateMothership.GenerateMap();
+        if (map == null)
+        {
+            Messages.Message("Mothership map not made: Ideology and Biotech must be on.", MessageTypeDefOf.RejectInput, false);
+            return;
+        }
+        Current.Game.CurrentMap = map;
+        Find.CameraDriver.SetRootPosAndSize(map.Center.ToVector3Shifted(), 60f);
+    }
+
     // Clears a square around the cell and builds a complete ship there with a sunsteel docking beam and six solar drop
     // pods, its reactor already running. Grants the three findings and the pod research and leaves supplies by the pods,
     // so that the only thing the launch still lacks is a crew. Returns the ship's computer core.
