@@ -38,7 +38,9 @@ public static class SkipGateDevTools
     [DebugAction("BOR", "Skip Gate: hack next console", allowedGameStates = AllowedGameStates.PlayingOnMap)]
     private static void HackNextConsole()
     {
-        Map? map = GameComponent_SkipGateMission.Instance.MothershipMap;
+        // The mission's map, or failing that one made with the button above: the one on screen first.
+        Map? map = GameComponent_SkipGateMission.Instance.MothershipMap
+            ?? (SkipGateMothership.IsMothership(Find.CurrentMap) ? Find.CurrentMap : Find.Maps.FirstOrDefault(SkipGateMothership.IsMothership));
         Thing? console = map == null ? null : SkipGateMothership.Consoles(map).FirstOrDefault(c => c.TryGetComp<CompHackable>()?.IsHacked == false);
         if (console == null)
         {

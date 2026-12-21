@@ -39,6 +39,13 @@ public class GameComponent_SkipGateMission : GameComponent
     private bool arriving;
     private WorldObject_SkipGateFlight? pendingArrival;
 
+    // The map the ship arrived at. Kept by reference: a mothership map made with the dev tool may be in the game as well.
+    private Map? mothership;
+
+    // A map whose arrival failed half-way. It is removed once the loading screen that made it is over: a map cannot be
+    // taken apart inside the event that is still putting it together. Not saved; it lasts a frame.
+    private Map? failedArrivalMap;
+
     // An ending found during a tick is carried out after it, once nothing is in the middle of using the map. Not saved:
     // what it rests on (the team dead, the consoles hacked) is found again after a load.
     private SkipGateEnd? pendingEnd;
@@ -126,7 +133,8 @@ public class GameComponent_SkipGateMission : GameComponent
             Map? map = MothershipMap;
             if (map != null && flight != null && !map.listerThings.AllThings.Any(t => t is SkipGateShipFlyover))
             {
-                SpawnFlyover(map, SkipGateSettings.Def?.flyoverTicks ?? 0);
+                // One tick short of the end of its pass: on that last tick everything still aboard is let go.
+                SpawnFlyover(map, Mathf.Max(0, (SkipGateSettings.Def?.flyoverTicks ?? 1) - 1));
             }
         }
     }
@@ -161,6 +169,15 @@ public class GameComponent_SkipGateMission : GameComponent
         {
             pendingEnd = null;
             EndMission(how);
+        }
+        if (failedArrivalMap != null && !LongEventHandler.AnyEventNowOrWaiting)
+        {
+            Map failed = failedArrivalMap;
+            failedArrivalMap = null;
+            if (Find.Maps.Contains(failed))
+            {
+                CloseMap(failed);
+            }
         }
         // The loading screen is asked for here, after the frame's drawing, and only when no other is waiting. With the
         // world map on screen the game may owe the world a redraw of its own; queued around the arrival, it would try to
@@ -199,9 +216,19 @@ public class GameComponent_SkipGateMission : GameComponent
             ReturnHome(arrived);
             return;
         }
-        // The turrets first: the garrison then takes the room that is left.
-        MothershipAssault.SpawnTurrets(map);
-        MothershipAssault.SpawnGarrison(map);
+        try
+        {
+            // The turrets first: the garrison then takes the room that is left.
+            MothershipAssault.SpawnTurrets(map);
+            MothershipAssault.SpawnGarrison(map);
+        }
+        catch
+        {
+            // The ship tries again later, with a map of its own; this one must not be left behind.
+            failedArrivalMap = map;
+            throw;
+        }
+        mothership = map;
         countdownEndTick = Find.TickManager.TicksGame + Mathf.RoundToInt(settings.countdownHours * GenDate.TicksPerHour);
         state = SkipGateState.Countdown;
         SpawnFlyover(map, 0);
@@ -251,15 +278,30 @@ public class GameComponent_SkipGateMission : GameComponent
     }
 
     // The mothership map of the mission under way, if the ship has arrived.
-    public Map? MothershipMap => Find.Maps.FirstOrDefault(SkipGateMothership.IsMothership);
+    public Map? MothershipMap => mothership != null && Find.Maps.Contains(mothership) ? mothership : null;
 
     // Counted on the map itself, so there is nothing to keep in step with it.
-    public int ConsolesHacked
+    public int ConsolesHacked => MothershipMap is { } map ? ConsolesHackedOn(map) : 0;
+
+    public static int ConsolesHackedOn(Map map) => SkipGateMothership.Consoles(map).Count(c => c.TryGetComp<CompHackable>()?.IsHacked == true);
+
+    // Removes a mothership map. If it was on screen, the view goes back to the colony; with none left, to the world.
+    private static void CloseMap(Map map)
     {
-        get
+        bool onScreen = Find.CurrentMap == map;
+        PocketMapUtility.DestroyPocketMap(map);
+        if (!onScreen)
         {
-            Map? map = MothershipMap;
-            return map == null ? 0 : SkipGateMothership.Consoles(map).Count(c => c.TryGetComp<CompHackable>()?.IsHacked == true);
+            return;
+        }
+        Map? home = Find.AnyPlayerHomeMap ?? Find.Maps.FirstOrDefault();
+        if (home != null)
+        {
+            Current.Game.CurrentMap = home;
+        }
+        else
+        {
+            Find.World.renderer.wantedMode = WorldRenderMode.Planet;
         }
     }
 
@@ -270,14 +312,15 @@ public class GameComponent_SkipGateMission : GameComponent
         {
             return;
         }
-        int hacked = ConsolesHacked;
         Map? map = console.MapHeld;
-        if (map == null || (state != SkipGateState.Countdown && state != SkipGateState.Frenzy))
+        if (map == null || map != MothershipMap || (state != SkipGateState.Countdown && state != SkipGateState.Frenzy))
         {
             // A console on a map with no mission (made with the dev tool): nothing answers.
-            Messages.Message("BOR_SkipGate_ConsoleHacked".Translate(hacked, settings.consoleCount), console, MessageTypeDefOf.PositiveEvent);
+            Messages.Message("BOR_SkipGate_ConsoleHacked".Translate(map == null ? 0 : ConsolesHackedOn(map), settings.consoleCount), console,
+                MessageTypeDefOf.PositiveEvent);
             return;
         }
+        int hacked = ConsolesHacked;
         if (hacked >= settings.consoleCount)
         {
             Notify_AllConsolesHacked();
@@ -351,21 +394,7 @@ public class GameComponent_SkipGateMission : GameComponent
         }
         if (map != null)
         {
-            bool onScreen = Find.CurrentMap == map;
-            PocketMapUtility.DestroyPocketMap(map);
-            if (onScreen)
-            {
-                // Back to the colony; with none left, to the world.
-                Map? home = Find.AnyPlayerHomeMap ?? Find.Maps.FirstOrDefault();
-                if (home != null)
-                {
-                    Current.Game.CurrentMap = home;
-                }
-                else
-                {
-                    Find.World.renderer.wantedMode = WorldRenderMode.Planet;
-                }
-            }
+            CloseMap(map);
         }
         Reset();
         switch (how)
@@ -399,6 +428,7 @@ public class GameComponent_SkipGateMission : GameComponent
         crew = new List<Pawn>();
         shipParts = new List<SkipGateShipPart>();
         flight = null;
+        mothership = null;
         countdownEndTick = 0;
         pendingEnd = null;
     }
@@ -441,6 +471,11 @@ public class GameComponent_SkipGateMission : GameComponent
         // A flight or a mothership that did not load (their defs are gone when Ideology or Biotech is switched off)
         // leaves nothing to wait for.
         bool atMothership = state == SkipGateState.Countdown || state == SkipGateState.Frenzy;
+        if (atMothership && mothership == null)
+        {
+            // A save from before the map was kept by reference.
+            mothership = Find.Maps.FirstOrDefault(SkipGateMothership.IsMothership);
+        }
         if (state != SkipGateState.None && (atMothership ? MothershipMap == null : flight == null))
         {
             Log.Warning("[BOR] The Skip Gate mission was under way, but its ship is not in this save. The mission has been reset.");
@@ -470,6 +505,7 @@ public class GameComponent_SkipGateMission : GameComponent
         Scribe_Collections.Look(ref crew, "borSkipGateCrew", LookMode.Reference);
         Scribe_Collections.Look(ref shipParts, "borSkipGateShipParts", LookMode.Deep);
         Scribe_References.Look(ref flight, "borSkipGateFlight");
+        Scribe_References.Look(ref mothership, "borSkipGateMap");
         Scribe_Values.Look(ref launchingUntilTick, "borSkipGateLaunchUntil");
         Scribe_Values.Look(ref countdownEndTick, "borSkipGateCountdownEnd");
         if (Scribe.mode == LoadSaveMode.PostLoadInit)

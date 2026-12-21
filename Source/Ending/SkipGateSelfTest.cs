@@ -154,12 +154,19 @@ public class GameComponent_SkipGateSelfTest : GameComponent
         }
     }
 
+    // Errors a step sets off on purpose. Any other logged error fails the run.
+    public static readonly List<string> ExpectedErrors = new();
+
     private void Finish()
     {
         done = true;
         foreach (LogMessage m in Log.Messages)
         {
-            if (m.type == LogMessageType.Error)
+            if (m.type == LogMessageType.Error && ExpectedErrors.Any(m.text.Contains))
+            {
+                report.AppendLine("expected error: " + m.text.Split('\n')[0]);
+            }
+            else if (m.type == LogMessageType.Error)
             {
                 report.AppendLine("LOGGED ERROR: " + m.text);
             }
@@ -265,6 +272,16 @@ public static partial class SkipGateSelfTestSteps
             afterReload[stage - 1](t);
             return;
         }
+        // The random map may hold an ancient danger or an insect hive right where the test builds. Its sleepers wake when
+        // a wall goes and kill the test's colony, so they are taken off the map first.
+        t.Step("", () =>
+        {
+            foreach (Pawn pawn in Find.CurrentMap.mapPawns.AllPawnsSpawned.Where(p => p.Faction != null && p.HostileTo(Faction.OfPlayer)).ToList())
+            {
+                pawn.Destroy();
+            }
+            return null;
+        });
         Tracker(t, expectActive);
         Findings(t, expectActive);
         Mainframe(t, expectActive);
@@ -1178,23 +1195,34 @@ public static partial class SkipGateSelfTestSteps
             CameraJumper.TryJump(new GlobalTargetInfo(Map.Tile));
             return null;
         });
-        t.Frames(20);
+        // The world camera takes a moment to swing round to the colony, longer on a busy machine: look a few times.
+        string? inFront = "not looked at";
+        for (int attempt = 0; attempt < 6; attempt++)
+        {
+            t.Frames(20);
+            t.Step("", () =>
+            {
+                if (inFront == null)
+                {
+                    return null;
+                }
+                WorldObject_SkipGateFlight? flight = Flight();
+                if (flight == null || !WorldRendererUtility.WorldRendered)
+                {
+                    inFront = "flight " + (flight != null) + ", world shown " + WorldRendererUtility.WorldRendered;
+                    return null;
+                }
+                Vector2 cursor = (Vector2)Find.WorldCamera.WorldToScreenPoint(flight.DrawPos) / Prefs.UIScale;
+                List<WorldObject> under = GenWorldUI.WorldObjectsUnderMouse(cursor);
+                inFront = under.Count == 0 ? "nothing under the cursor" : under[0] == Map.Parent ? null : "first under the cursor: " + under[0].GetType().Name;
+                return null;
+            });
+        }
         t.Step("on the world map the flight does not sit in front of the colony, so pods and shuttles can still be sent home", () =>
         {
-            WorldObject_SkipGateFlight? flight = Flight();
-            if (flight == null || !WorldRendererUtility.WorldRendered)
-            {
-                return "flight " + (flight != null) + ", world shown " + WorldRendererUtility.WorldRendered;
-            }
-            Vector2 cursor = (Vector2)Find.WorldCamera.WorldToScreenPoint(flight.DrawPos) / Prefs.UIScale;
-            List<WorldObject> under = GenWorldUI.WorldObjectsUnderMouse(cursor);
             Find.PlaySettings.showImportantExpandingIcons = icons;
             CameraJumper.TryHideWorld();
-            if (under.Count == 0)
-            {
-                return "nothing under the cursor";
-            }
-            return under[0] == Map.Parent ? null : "first under the cursor: " + under[0].GetType().Name;
+            return inFront;
         });
         t.Frames(5);
         t.Wait(5000);

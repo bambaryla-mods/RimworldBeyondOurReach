@@ -24,6 +24,95 @@ public static partial class SkipGateSelfTestSteps
         Find.CameraDriver.SetRootPosAndSize(cell.ToVector3Shifted(), size);
     }
 
+    private static SkipGateShipPart Part(ThingDef def, int x, int z, Rot4 rot) => new() { def = def, offset = new IntVec3(x, 0, z), rot = rot };
+
+    private static bool Near(Vector3 a, Vector3 b) => Mathf.Abs(a.x - b.x) < 0.01f && Mathf.Abs(a.z - b.z) < 0.01f;
+
+    // A core with one engine behind it, for a ship that flies the given way.
+    private static List<SkipGateShipPart> ShipFlying(Rot4 heading) => new()
+    {
+        Part(ThingDefOf.Ship_ComputerCore, 0, 0, Rot4.North),
+        Part(ThingDefOf.Ship_Engine, -heading.FacingCell.x * 8, -heading.FacingCell.z * 8, heading),
+    };
+
+    // The ship moves the way its engines push it, at the launch and over the mothership, with a flame over each nozzle.
+    private static void ShipHeading(GameComponent_SkipGateSelfTest t)
+    {
+        SkipGateSettingsDef settings = SkipGateSettings.Def!;
+        t.Step("a ship flies the way most of its engines face, north when it has none", () =>
+        {
+            ThingDef engine = ThingDefOf.Ship_Engine;
+            List<SkipGateShipPart> mostlyEast = new() { Part(engine, 0, 0, Rot4.North), Part(engine, 6, 0, Rot4.East), Part(engine, 12, 0, Rot4.East) };
+            List<SkipGateShipPart> none = new() { Part(ThingDefOf.Ship_ComputerCore, 0, 0, Rot4.South) };
+            string got = string.Join(", ", new[] { mostlyEast, ShipFlying(Rot4.South), ShipFlying(Rot4.West), ShipFlying(Rot4.North), none }
+                .Select(p => SkipGateShipDrawer.Heading(p).ToStringHuman()));
+            string want = string.Join(", ", new[] { Rot4.East, Rot4.South, Rot4.West, Rot4.North, Rot4.North }.Select(r => r.ToStringHuman()));
+            return got == want ? null : "headings: " + got + "; expected " + want;
+        });
+        t.Step("the leaving ship climbs the way its engines push", () =>
+        {
+            foreach (Rot4 heading in new[] { Rot4.North, Rot4.East, Rot4.South, Rot4.West })
+            {
+                SkipGateShipLeaving leaving = (SkipGateShipLeaving)ThingMaker.MakeThing(ThingDef.Named("BOR_SkipGateShipLeaving"));
+                leaving.parts = ShipFlying(heading);
+                leaving.ticksDone = settings.launchRiseTicks;
+                Vector3 want = heading.FacingCell.ToVector3() * settings.launchRiseHeight;
+                if (!Near(leaving.Lift, want))
+                {
+                    return $"engines facing {heading.ToStringHuman()}: the ship has moved {leaving.Lift}, expected {want}";
+                }
+            }
+            return null;
+        });
+        t.Step("over the mothership the ship is drawn turned to fly east, its engines behind it", () =>
+        {
+            foreach (Rot4 heading in new[] { Rot4.North, Rot4.East, Rot4.South, Rot4.West })
+            {
+                List<SkipGateShipPart> parts = ShipFlying(heading);
+                int turn = SkipGateShipFlyover.TurnFor(parts);
+                Vector3 center = new(100f, 0f, 50f);
+                Vector3 core = SkipGateShipDrawer.PartPos(parts, parts[0], center, 1f, turn);
+                Vector3 engine = SkipGateShipDrawer.PartPos(parts, parts[1], center, 1f, turn);
+                Vector2 built = SkipGateShipDrawer.Footprint(parts, 0);
+                Vector2 drawn = SkipGateShipDrawer.Footprint(parts, turn);
+                bool lengthwise = drawn.x == Mathf.Max(built.x, built.y) && drawn.y == Mathf.Min(built.x, built.y);
+                if (engine.x > core.x - 4f || Mathf.Abs(engine.z - core.z) > 1.01f || !lengthwise)
+                {
+                    return $"built to fly {heading.ToStringHuman()}, turn {turn}: core at {core}, engine at {engine}, footprint {built} drawn as {drawn}";
+                }
+            }
+            return null;
+        });
+        t.Step("each engine's flame is drawn over it, a quarter of its length towards its nozzle end", () =>
+        {
+            // An engine is 3 by 4 cells and pushes the way it faces: a quarter of its length is one cell towards its back.
+            foreach (float scale in new[] { 1f, 0.5f })
+            {
+                foreach (Rot4 heading in new[] { Rot4.North, Rot4.East, Rot4.South, Rot4.West })
+                {
+                    List<SkipGateShipPart> parts = ShipFlying(heading);
+                    Vector3 center = new(100f, 0f, 50f);
+                    Vector3 engine = SkipGateShipDrawer.PartPos(parts, parts[1], center, scale, 0);
+                    Vector3 flame = SkipGateShipDrawer.FlamePos(parts, parts[1], center, scale, 0);
+                    Vector3 want = engine - heading.FacingCell.ToVector3() * scale;
+                    if (!Near(flame, want) || flame.y <= engine.y)
+                    {
+                        return $"engine facing {heading.ToStringHuman()} at scale {scale}: engine at {engine}, flame at {flame}, expected {want} and above the engine";
+                    }
+                }
+                // Turned to fly east, a north-built engine's nozzle end is to the west.
+                List<SkipGateShipPart> north = ShipFlying(Rot4.North);
+                Vector3 turnedEngine = SkipGateShipDrawer.PartPos(north, north[1], Vector3.zero, scale, 1);
+                Vector3 turnedFlame = SkipGateShipDrawer.FlamePos(north, north[1], Vector3.zero, scale, 1);
+                if (!Near(turnedFlame, turnedEngine - new Vector3(scale, 0f, 0f)))
+                {
+                    return $"turned east at scale {scale}: engine at {turnedEngine}, flame at {turnedFlame}";
+                }
+            }
+            return null;
+        });
+    }
+
     // The map alone, with nobody on it: made, checked and removed again before the ship is built.
     private static void Mothership(GameComponent_SkipGateSelfTest t, bool expectActive)
     {
@@ -35,6 +124,7 @@ public static partial class SkipGateSelfTestSteps
             return;
         }
         SkipGateSettingsDef settings = SkipGateSettings.Def!;
+        ShipHeading(t);
         double seconds = 0;
         t.Step("the mothership map is made", () =>
         {
@@ -477,7 +567,7 @@ public static partial class SkipGateSelfTestSteps
 
     // A ship built with the dev tool leaves the colony with a crew made for the occasion and arrives. Ends with that crew
     // on the ground at the mothership.
-    private static void FlyOut(GameComponent_SkipGateSelfTest t, string what, Func<List<Pawn>> makeCrew)
+    private static void FlyOut(GameComponent_SkipGateSelfTest t, string what, Func<List<Pawn>> makeCrew, Action? onArrival = null, bool failFirstArrival = false)
     {
         SkipGateSettingsDef settings = SkipGateSettings.Def!;
         List<Pawn> crew = new();
@@ -497,6 +587,28 @@ public static partial class SkipGateSelfTestSteps
             return null;
         });
         t.Until("", SkipGateShipLeaving.TotalTicks + 600, () => Mission.State == SkipGateState.InFlight);
+        if (failFirstArrival)
+        {
+            // The garrison cannot be made: a boss kind is missing.
+            t.Step("", () =>
+            {
+                GameComponent_SkipGateSelfTest.ExpectedErrors.Add("could not arrive");
+                GameComponent_SkipGateSelfTest.ExpectedErrors.Add("Error while generating pawn");
+                settings.garrisonBosses.Add(null!);
+                Mission.DebugArriveNow();
+                return null;
+            });
+            t.Until("", 3000, () => Flight() != null && Flight()!.TicksLeft > 2500);
+            t.Frames(5);
+            t.Step("an arrival that fails leaves no map behind, and the ship tries again later", () =>
+            {
+                settings.garrisonBosses.RemoveAll(k => k == null);
+                Find.WindowStack.TryRemove(typeof(LudeonTK.EditWindow_Log));
+                int maps = Find.Maps.Count(SkipGateMothership.IsMothership) + Find.World.pocketMaps.Count(p => SkipGateMothership.IsMothership(p.Map));
+                return maps == 0 && Mission.State == SkipGateState.InFlight && Mission.Crew.All(p => !p.Dead) ? null
+                    : $"mothership maps left {maps}, state {Mission.State}";
+            });
+        }
         t.Step("", () =>
         {
             Mission.DebugArriveNow();
@@ -506,6 +618,7 @@ public static partial class SkipGateSelfTestSteps
         t.Step("", () =>
         {
             countdownAtArrival = Mission.CountdownTicksLeft;
+            onArrival?.Invoke();
             return null;
         });
         t.Until("", settings.flyoverTicks + 900, () => crew.All(p => p.Spawned && p.Map == MotherMap));
@@ -538,7 +651,7 @@ public static partial class SkipGateSelfTestSteps
     private static void Endings(GameComponent_SkipGateSelfTest t)
     {
         SkipGateSettingsDef settings = SkipGateSettings.Def!;
-        FlyOut(t, "a ship sent after the first mission ended arrives", () => new List<Pawn> { Recruit() });
+        FlyOut(t, "a ship sent after the first mission ended arrives", () => new List<Pawn> { Recruit() }, failFirstArrival: true);
         t.Step("", () =>
         {
             Current.Game.CurrentMap = Home;
@@ -556,7 +669,20 @@ public static partial class SkipGateSelfTestSteps
 
         Pawn? first = null;
         int firstMap = -1;
-        FlyOut(t, "the next ship arrives", () => new List<Pawn> { (first = Recruit()) });
+        int shipLostLetters = 0;
+        // The ship overhead is lost before it has let anyone go.
+        FlyOut(t, "the next ship arrives", () => new List<Pawn> { (first = Recruit()) }, () =>
+        {
+            shipLostLetters = CountLetters("BOR_SkipGate_ShipLost_Label");
+            Flyover()!.Destroy();
+        });
+        t.Wait(900);
+        t.Step("a ship lost in mid-pass is replaced once: the team still comes down and the ship's end is told once", () =>
+        {
+            int letters = CountLetters("BOR_SkipGate_ShipLost_Label") - shipLostLetters;
+            return first!.Spawned && first.Map == MotherMap && Flight() == null && Flyover() == null && letters == 1 ? null
+                : $"team landed {first.Spawned}, flight left {Flight() != null}, ship overhead {Flyover() != null}, letters {letters}";
+        });
         t.Step("", () =>
         {
             firstMap = MotherMap!.uniqueID;
@@ -567,6 +693,21 @@ public static partial class SkipGateSelfTestSteps
         t.Step("a downed team is not a lost team", () =>
             first!.Downed && !first.Dead && Mission.State == SkipGateState.Countdown && MotherMap != null ? null
                 : $"downed {first.Downed}, dead {first.Dead}, state {Mission.State}, map there {MotherMap != null}");
+        t.Step("a colonist at the mothership can give the mission up from there, even when down; one at the colony cannot", () =>
+        {
+            string label = "BOR_SkipGate_GiveUp_Label".Translate();
+            Command_Action? give = first!.GetGizmos().OfType<Command_Action>().FirstOrDefault(c => c.defaultLabel == label);
+            bool atHome = Home.mapPawns.FreeColonistsSpawned.Any(p => p.GetGizmos().OfType<Command_Action>().Any(c => c.defaultLabel == label));
+            if (give == null || atHome)
+            {
+                return "command on the downed colonist " + (give != null) + ", on a colonist at home " + atHome;
+            }
+            give.action();
+            Dialog_MessageBox? box = Find.WindowStack.WindowOfType<Dialog_MessageBox>();
+            bool asked = box != null && box.text.ToString().Contains(first.LabelShort);
+            box?.Close();
+            return asked && Mission.State == SkipGateState.Countdown ? null : "asked first " + asked + ", state " + Mission.State;
+        });
         t.Step("", () =>
         {
             Current.Game.CurrentMap = MotherMap;
@@ -595,6 +736,13 @@ public static partial class SkipGateSelfTestSteps
         Pawn? second = null;
         Pawn? pet = null;
         Pawn? captive = null;
+        Map? stray = null;
+        t.Step("", () =>
+        {
+            // As the dev tool leaves one: a mothership map with no mission.
+            stray = SkipGateMothership.GenerateMap();
+            return stray == null ? "no stray map" : null;
+        });
         FlyOut(t, "after a loss another ship can be sent, and arrives", () =>
         {
             second = Recruit();
@@ -603,6 +751,23 @@ public static partial class SkipGateSelfTestSteps
             captive = PawnGenerator.GeneratePawn(other.RandomPawnKind(), other);
             captive.guest.SetGuestStatus(Faction.OfPlayer, GuestStatus.Prisoner);
             return new List<Pawn> { second, pet, captive };
+        });
+        t.Step("a mothership map with no mission does not take the mission's place", () =>
+        {
+            Map? map = Mission.MothershipMap;
+            if (map == null || map == stray || second!.Map != map)
+            {
+                return $"the mission's map is the stray one {map == stray}, the team is on it {second!.Map == map}";
+            }
+            int drops = CountLetters("BOR_SkipGate_Drop_Label");
+            int mechs = stray!.mapPawns.AllPawnsSpawned.Count;
+            Thing console = SkipGateMothership.Consoles(stray).First();
+            console.TryGetComp<CompHackable>().Hack(console.TryGetComp<CompHackable>().defence, null);
+            bool quiet = Mission.ConsolesHacked == 0 && CountLetters("BOR_SkipGate_Drop_Label") == drops && stray.mapPawns.AllPawnsSpawned.Count == mechs
+                && !stray.listerThings.AllThings.Any(x => x is Skyfaller);
+            PocketMapUtility.DestroyPocketMap(stray);
+            return quiet && Mission.MothershipMap == map && Mission.State == SkipGateState.Countdown ? null
+                : $"hacking a console on the stray map: consoles hacked {Mission.ConsolesHacked}, drop letters {CountLetters("BOR_SkipGate_Drop_Label") - drops}, state {Mission.State}";
         });
         t.Step("a second attempt starts clean", () =>
         {
@@ -712,7 +877,10 @@ public static partial class SkipGateSelfTestSteps
         SkipGateSettingsDef settings = SkipGateSettings.Def!;
         HashSet<int> before = new();
         Thing? console = null;
-        List<Pawn> Dropped() => Mechs().Where(m => !before.Contains(m.thingIDNumber)).ToList();
+        // New since the hack, but for what a war queen lets out herself once she has someone to fight.
+        HashSet<PawnKindDef> released = DefDatabase<ThingDef>.AllDefs.Select(d => d.GetCompProperties<CompProperties_MechCarrier>()?.spawnPawnKind)
+            .OfType<PawnKindDef>().ToHashSet();
+        List<Pawn> Dropped() => Mechs().Where(m => !before.Contains(m.thingIDNumber) && !released.Contains(m.kindDef)).ToList();
         float Worth() => Dropped().Sum(m => m.kindDef.combatPower);
         void Hack()
         {
@@ -773,6 +941,15 @@ public static partial class SkipGateSelfTestSteps
             string line = "BOR_SkipGate_AtMothership_Frenzy".Translate();
             return HasLetter("BOR_SkipGate_Frenzy_Label") && alert.GetReport().active && alert.GetLabel() == label && SkipGateUtility.MissionStatusText() == line ? null
                 : $"letter {HasLetter("BOR_SkipGate_Frenzy_Label")}, alert active {alert.GetReport().active} with label {alert.GetLabel()}, mainframe says {SkipGateUtility.MissionStatusText()}";
+        });
+        t.Step("during the frenzy a mechanoid brought back to life attacks with the rest", () =>
+        {
+            Pawn mech = Mechs().First(m => !settings.garrisonBosses.Contains(m.kindDef));
+            mech.Kill(null);
+            ResurrectionUtility.TryResurrect(mech);
+            Lord? lord = mech.GetLord();
+            return lord?.LordJob is LordJob_MothershipGarrison && Assaulting(mech) ? null
+                : $"back to life, {mech.LabelShort} is with {lord?.LordJob?.GetType().Name ?? "no lord"}, doing {lord?.CurLordToil?.GetType().Name}";
         });
         t.Until("the garrison comes out of the complex after the team", 3000, () =>
         {
@@ -838,7 +1015,9 @@ public static partial class SkipGateSelfTestSteps
             {
                 continue;
             }
-            if (!complex.ExpandedBy(3).Contains(mech.Position) || mech.Position.DistanceTo(post) > settings.garrisonPostRadius + 2f)
+            // One that brings the dead back walks to them and home again; it still stays inside.
+            bool mayRoam = mech.abilities?.GetAbility(AbilityDefOf.ResurrectionMech) != null;
+            if (!complex.ExpandedBy(3).Contains(mech.Position) || (!mayRoam && mech.Position.DistanceTo(post) > settings.garrisonPostRadius + 2f))
             {
                 return $"{mech.LabelShort} is at {mech.Position}, {mech.Position.DistanceTo(post):F0} cells from its post";
             }
@@ -1065,7 +1244,8 @@ public static partial class SkipGateSelfTestSteps
             {
                 return $"countdown {before} -> {afterKill} -> {afterDamage}, second dead {second.Dead}";
             }
-            Mechs().First(m => settings.garrisonBosses.Contains(m.kindDef)).Kill(null);
+            // Not the war queen: she is needed below.
+            Mechs().First(m => settings.garrisonBosses.Contains(m.kindDef) && m.TryGetComp<CompMechCarrier>() == null).Kill(null);
             int afterBoss = Left();
             MothershipAssault.Turrets(MotherMap!).First().Destroy();
             int afterTurret = Left();
@@ -1076,6 +1256,26 @@ public static partial class SkipGateSelfTestSteps
             return Mathf.Abs(afterDamage - afterBoss - hour) <= 5 && afterTurret == afterBoss && afterOwn == afterBoss ? null
                 : $"boss {afterDamage} -> {afterBoss}, turret -> {afterTurret}, the team's own mechanoid -> {afterOwn}";
         });
+        t.Step("a mechanoid brought back to life holds a post again, and its next death counts", () =>
+        {
+            // As an apocriton brings one back.
+            Pawn mech = Mechs().First(m => !settings.garrisonBosses.Contains(m.kindDef));
+            mech.Kill(null);
+            int before = Mission.CountdownTicksLeft;
+            if (!ResurrectionUtility.TryResurrect(mech))
+            {
+                return mech.LabelShort + " could not be brought back";
+            }
+            Lord? lord = mech.GetLord();
+            if (lord?.LordJob is not LordJob_MothershipGarrison || lord.CurLordToil is not LordToil_HoldPosts)
+            {
+                return $"back to life, {mech.LabelShort} is with {lord?.LordJob?.GetType().Name ?? "no lord"}, doing {lord?.CurLordToil?.GetType().Name}";
+            }
+            posts[mech.thingIDNumber] = mech.Position;
+            mech.Kill(null);
+            int hour = Mathf.RoundToInt(settings.hoursPerKill * 2500f);
+            return Mathf.Abs(before - Mission.CountdownTicksLeft - hour) <= 5 ? null : $"its second death: countdown {before} -> {Mission.CountdownTicksLeft}";
+        });
         bool wasOff = false;
         t.Step("", () =>
         {
@@ -1084,6 +1284,32 @@ public static partial class SkipGateSelfTestSteps
             return null;
         });
         t.Wait(300);
+        t.Step("with the mechanoid faction switched off a war queen still releases her urchins", () =>
+        {
+            Pawn? queen = Mechs().FirstOrDefault(m => m.TryGetComp<CompMechCarrier>() != null);
+            CompMechCarrier? carrier = queen?.TryGetComp<CompMechCarrier>();
+            if (queen == null || carrier == null || carrier.MaxCanSpawn <= 0)
+            {
+                return "no carrier ready in the garrison: " + (queen?.LabelShort ?? "none") + ", can release " + carrier?.MaxCanSpawn;
+            }
+            HashSet<int> known = Mechs().Select(m => m.thingIDNumber).ToHashSet();
+            try
+            {
+                carrier.TrySpawnPawns();
+            }
+            catch (Exception e)
+            {
+                return "releasing them failed: " + e.Message.Split('\n')[0];
+            }
+            List<Pawn> urchins = Mechs().Where(m => !known.Contains(m.thingIDNumber)).ToList();
+            bool fine = urchins.Count > 0 && urchins.All(u => AwakeAndUp(u) && u.GetLord() == queen.GetLord());
+            string result = fine ? "" : $"{urchins.Count} released, awake and up {urchins.Count(AwakeAndUp)}, with the queen's lord {urchins.Count(u => u.GetLord() == queen.GetLord())}";
+            foreach (Pawn urchin in urchins)
+            {
+                urchin.Destroy();
+            }
+            return fine ? null : result;
+        });
         t.Step("the garrison and the turrets are awake even after the mechanoid faction was switched off", () =>
         {
             try
@@ -1157,6 +1383,11 @@ public static partial class SkipGateSelfTestSteps
         t.Until("arrival works with no colony left", 3000, () => Mission.State == SkipGateState.Countdown && MotherMap != null && Find.CurrentMap == MotherMap,
             () => "state " + Mission.State + ", mothership map " + (MotherMap != null));
         t.Until("and the team lands there", settings.flyoverTicks + 900, () => last!.Spawned && last.Map == MotherMap, () => "spawned " + last?.Spawned);
+        t.Step("with no colony and no mainframe left, the team can still give the mission up", () =>
+        {
+            string label = "BOR_SkipGate_GiveUp_Label".Translate();
+            return last!.GetGizmos().OfType<Command_Action>().Any(c => c.defaultLabel == label) ? null : "no give-up command on the colonist at the mothership";
+        });
         t.Step("", () =>
         {
             last!.Kill(null);
@@ -1235,13 +1466,14 @@ public static partial class SkipGateSelfTestSteps
         });
         t.Step("a hacked console is counted once", () =>
         {
-            GameComponent_SkipGateMission mission = GameComponent_SkipGateMission.Instance;
-            int before = mission.ConsolesHacked;
+            // This map has no mission: the count is the map's own.
+            int Hacked() => GameComponent_SkipGateMission.ConsolesHackedOn(mother!);
+            int before = Hacked();
             CompHackable hackable = Consoles()[0].TryGetComp<CompHackable>();
             hackable.HackNow();
-            int once = mission.ConsolesHacked;
+            int once = Hacked();
             hackable.HackNow();
-            int twice = mission.ConsolesHacked;
+            int twice = Hacked();
             string message = "BOR_SkipGate_ConsoleHacked".Translate(1, settings.consoleCount);
             int told = Find.Archive.ArchivablesListForReading.Count(a => a.ArchivedLabel == message);
             return before == 0 && once == 1 && twice == 1 && told == 1 ? null : $"hacked count {before}, {once}, {twice}; told {told} times";

@@ -1,3 +1,4 @@
+using HarmonyLib;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -42,13 +43,7 @@ public class CompMainframe : ThingComp
         // Needs nobody at the array: the whole colony may be aboard the mothership.
         if (SkipGateUtility.CanGiveUp)
         {
-            yield return new Command_Action
-            {
-                defaultLabel = "BOR_SkipGate_GiveUp_Label".Translate(),
-                defaultDesc = "BOR_SkipGate_GiveUp_Desc".Translate(),
-                icon = TexCommand.ClearPrioritizedWork,
-                action = SkipGateUtility.ConfirmGiveUp,
-            };
+            yield return SkipGateUtility.GiveUpCommand();
         }
 
         if (!DebugSettings.ShowDevGizmos)
@@ -246,6 +241,14 @@ public static class SkipGateUtility
     // A mission at the mothership can be called off for as long as it lasts.
     public static bool CanGiveUp => GameComponent_SkipGateMission.Instance.State is SkipGateState.Countdown or SkipGateState.Frenzy;
 
+    public static Command_Action GiveUpCommand() => new()
+    {
+        defaultLabel = "BOR_SkipGate_GiveUp_Label".Translate(),
+        defaultDesc = "BOR_SkipGate_GiveUp_Desc".Translate(),
+        icon = TexCommand.ClearPrioritizedWork,
+        action = ConfirmGiveUp,
+    };
+
     // Asks first: giving up kills everyone the colony has at the mothership.
     public static void ConfirmGiveUp()
     {
@@ -272,6 +275,27 @@ public static class SkipGateUtility
         if (!GameComponent_SkipGateMission.HasFinding(SkipGateFinding.SkipGate))
         {
             yield return "BOR_SkipGate_Missing_SkipGate".Translate();
+        }
+    }
+}
+
+// The mainframe may be gone, with the colony or without it, while a team that cannot win is still at the mothership. Every
+// colonist there, standing or down, carries the same way out. Patched via the assembly-wide PatchAll in SettingsWindowPatch.
+[HarmonyPatch(typeof(Pawn), nameof(Pawn.GetGizmos))]
+public static class Patch_GiveUpAtMothership
+{
+    public static IEnumerable<Gizmo> Postfix(IEnumerable<Gizmo> __result, Pawn __instance) =>
+        SkipGateSettings.Def == null ? __result : WithGiveUp(__result, __instance);
+
+    private static IEnumerable<Gizmo> WithGiveUp(IEnumerable<Gizmo> gizmos, Pawn pawn)
+    {
+        foreach (Gizmo g in gizmos)
+        {
+            yield return g;
+        }
+        if (pawn.IsColonist && SkipGateUtility.CanGiveUp && pawn.MapHeld is { } map && map == GameComponent_SkipGateMission.Instance.MothershipMap)
+        {
+            yield return SkipGateUtility.GiveUpCommand();
         }
     }
 }

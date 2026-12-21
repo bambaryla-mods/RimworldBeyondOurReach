@@ -346,7 +346,10 @@ The automated run: build the Debug configuration (`dotnet build Source/BeyondOur
 ## 6. The launch sequence
 
 - [ ] The take-off sound plays and the camera moves to the ship's climb.
-- [ ] The whole ship lifts off in the shape it was built, engines glowing, its shadow shrinking. *(auto, with a screenshot)*
+- [ ] The whole ship lifts off in the shape it was built, its shadow shrinking. *(auto, with a screenshot)*
+- [ ] It leaves the way its engines push it: an engine pushes the way it faces, so a ship with its engines facing north climbs north, and the ring opens ahead of it. *(auto: all four ways)*
+- [ ] A flame burns over each engine, towards its nozzle end, on top of the engine and not under it. *(auto: the place; the look by screenshot)*
+- [ ] Build a ship with its engines facing east and launch it. It leaves to the east, flames at the west end of the engines. With engines facing different ways it goes the way most of them face.
 - [ ] The solar pods keep their pale tint as the ship rises. *(auto, with a screenshot)*
 - [ ] Build a ship in an odd shape: an L, pods on both sides of a beam, beams turned both ways. It rises in exactly that shape.
 - [ ] The air ripples around the ship, more often as it climbs. Then a golden ring opens, the ship shrinks into it and is gone. Then the letter. *(auto, with a screenshot)*
@@ -396,8 +399,8 @@ Dev buttons added for these tests (debug actions, category BOR, unless another p
 | Button | What it does |
 |---|---|
 | Skip Gate: arrive now | Ends the three-day flight at once |
-| Skip Gate: generate mothership map (no crew) | Makes a mothership map with its consoles and shows it. It has no garrison, no turrets and no mission, and a console hacked there only shows a short message. The map stays in the save |
-| Skip Gate: hack next console | Hacks the next unhacked console at once |
+| Skip Gate: generate mothership map (no crew) | Makes a mothership map with its consoles and shows it. It has no garrison, no turrets and no mission, and a console hacked there only shows a short message. The map stays in the save; a mission flown later gets a map of its own and is not disturbed by it *(auto)* |
+| Skip Gate: hack next console | Hacks the next unhacked console at once: on the mission's map, or with no mission on a map made with the button above |
 | Skip Gate: end countdown | The countdown runs out at the next tick |
 | Skip Gate: lose mission | Ends the mission as lost: everyone the colony has at the mothership dies and the map closes |
 | Solar array: DEV: Reset mission | Now also closes the mothership map. Whoever is there is left to the game, which reports them lost |
@@ -430,6 +433,8 @@ Screenshots from the automated run: `mothership-map`, `flyover`, `garrison`, `ma
 
 - [ ] When the flight ends, the loading screen shows, then the mothership is on screen with the game paused and a letter, "The mothership", that gives the time left. *(auto)*
 - [ ] The ship crosses the map along the south edge from west to east, small, in the shape it was built, trailing smoke, and lets its pods go one after another. *(auto, with a screenshot)*
+- [ ] It is turned so that it flies the way its engines push it, engines at the back with their flames, whichever way it was built. *(auto: the turn; the look by screenshot)*
+- [ ] If the ship overhead is lost before the pods are out (dev: destroy it), another takes its place within a few seconds, lets everyone go, and one letter says the ship is gone. *(auto)*
 - [ ] The pods come down in a line along the south edge, and everyone and everything aboard is out. *(auto)*
 - [ ] Hunger, rest and food freshness are what they were at launch. *(auto)*
 - [ ] The ship flies on past the east edge and is gone with a flash and an explosion, and a letter says there is no way back. *(auto: the letter and that the ship is gone)*
@@ -450,6 +455,7 @@ Screenshots from the automated run: `mothership-map`, `flyover`, `garrison`, `ma
 - [ ] Four auto mortars stand inside the complex, one in each quarter, each under a hole in the roof and none in a console's room. *(auto)*
 - [ ] The mortars are silent for the first hour after the landing. Then they shell the team, wherever it is. *(auto)*
 - [ ] With Odyssey, destroy the cerebrex core so the mechanoids shut down, then fly a mission. At the mothership the garrison, the turrets and every later drop are awake, while mechanoids at the colony stay shut down. *(auto, by switching the faction off during the mission)*
+- [ ] In that same game, let the war queen see a colonist. She releases war urchins, and no red error appears. *(auto: the release itself)*
 - [ ] On Losing is fun the map still runs at a playable speed.
 
 ## 5. The countdown
@@ -457,6 +463,7 @@ Screenshots from the automated run: `mothership-map`, `flyover`, `garrison`, `ma
 - [ ] From the landing an alert shows "Mechanoid assault in" and the time left, starting at 24 hours. *(auto)*
 - [ ] Hovering over it shows how many consoles are hacked and what each kill costs. *(auto)*
 - [ ] Each mechanoid that dies takes one hour off, whether an ordinary one or a boss. *(auto)*
+- [ ] Kill mechanoids near the apocriton. It walks over and brings some back; each one holds a post again where it rose and does not come after the team, and killing it again takes another hour off. *(auto: by bringing one back directly)*
 - [ ] A destroyed turret takes nothing off, and neither does one of the colony's own mechanoids dying there. *(auto)*
 - [ ] Save during the countdown and load. The time left, the posts and the turrets are unchanged. *(auto)*
 - [ ] Read the alert in Polish.
@@ -466,6 +473,7 @@ Screenshots from the automated run: `mothership-map`, `flyover`, `garrison`, `ma
 - [ ] When the countdown runs out (or **Skip Gate: end countdown**), a letter, "Mechanoid assault", arrives, every mechanoid leaves its post and attacks, and the alert changes to "All mechanoids attacking". *(auto)*
 - [ ] They come out of the complex after the team wherever it is. *(auto)*
 - [ ] They do not fall back, however many of them die.
+- [ ] A mechanoid the apocriton brings back during the frenzy attacks with the rest. *(auto)*
 - [ ] The mainframe's window says every mechanoid is attacking. *(auto)*
 - [ ] Hack the first console during the countdown. A letter, "Reinforcements", arrives and pods come down within 20 cells of that console through holes that open in the roof. No roof falls on anyone. *(auto)*
 - [ ] That drop is worth a quarter of the garrison's points and has no boss in it. *(auto)*
@@ -481,6 +489,7 @@ Screenshots from the automated run: `mothership-map`, `flyover`, `garrison`, `ma
 - [ ] With the whole team downed and nobody dead, the mission goes on. *(auto)*
 - [ ] When the last colonist there dies, within a second a letter, "The team is lost", names the dead, the map closes and the view goes back to the colony. The game's own "pawns lost" letter does not appear. *(auto)*
 - [ ] Select the solar array at the colony during a mission. It has a **Give up the mission** command that needs no colonist. *(auto)* The mainframe's window has the same button. *(auto, with a screenshot)*
+- [ ] Every colonist at the mothership, standing or downed, has the same **Give up the mission** command. Colonists at the colony do not. It is there with the colony abandoned and no array left. *(auto)*
 - [ ] The confirmation names who is still alive there. **Go back** changes nothing. *(auto: the names)*
 - [ ] Confirm. Everyone the colony has at the mothership dies, animals and prisoners included, the map closes and a letter, "Mission given up", arrives. *(auto)*
 - [ ] With no mission at the mothership the command is not there. *(auto)*

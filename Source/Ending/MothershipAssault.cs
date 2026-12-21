@@ -292,6 +292,28 @@ public static class MothershipAssault
         }
     }
 
+    // A mechanoid that is back with no orders (an apocriton brought it back to life) goes back to what the others are
+    // doing: holding a post where it stands, or attacking once the frenzy has begun.
+    public static void Rejoin(Pawn mech)
+    {
+        Map? map = mech.Map;
+        if (map == null || mech.Faction == null || mech.GetLord() != null)
+        {
+            return;
+        }
+        bool attack = GameComponent_SkipGateMission.Instance.State == SkipGateState.Frenzy;
+        Lord? lord = map.lordManager.lords.FirstOrDefault(l => l.LordJob is LordJob_MothershipGarrison && l.faction == mech.Faction
+            && l.CurLordToil is LordToil_HoldPosts != attack);
+        if (lord != null)
+        {
+            lord.AddPawn(mech);
+        }
+        else
+        {
+            LordMaker.MakeNewLord(mech.Faction, new LordJob_MothershipGarrison(attack), map, Gen.YieldSingle(mech));
+        }
+    }
+
     private static List<Thing> Standing(Map map, IEnumerable<ThingDef?> defs) => defs.OfType<ThingDef>().Distinct()
         .SelectMany(d => map.listerThings.ThingsOfDef(d)).Where(t => t.Faction != null && t.Faction == Faction.OfMechanoids).ToList();
 
@@ -421,6 +443,32 @@ public static class Patch_MothershipNeverDeactivated
         if (__result && SkipGateSettings.Def != null && SkipGateMothership.IsMothership(__instance.parent.MapHeld))
         {
             __result = false;
+        }
+    }
+}
+
+// The game gives a hostile pawn brought back to life a raid of its own. A mechanoid brought back at the mothership goes
+// back to the garrison instead: it holds a post or attacks as the others do, and its death counts like theirs.
+[HarmonyPatch(typeof(ResurrectionUtility), nameof(ResurrectionUtility.TryResurrect))]
+public static class Patch_MothershipResurrection
+{
+    public static void Prefix(Pawn pawn, ref ResurrectionParams parms, out bool __state)
+    {
+        __state = SkipGateSettings.Def != null && pawn != null && pawn.RaceProps.IsMechanoid && pawn.Faction != null
+            && pawn.Faction == Faction.OfMechanoids && SkipGateMothership.IsMothership(pawn.MapHeld);
+        if (__state)
+        {
+            // As the game treats no options at all, but for the raid.
+            parms ??= new ResurrectionParams { removeDiedThoughts = false };
+            parms.noLord = true;
+        }
+    }
+
+    public static void Postfix(Pawn pawn, bool __result, bool __state)
+    {
+        if (__state && __result)
+        {
+            MothershipAssault.Rejoin(pawn);
         }
     }
 }
