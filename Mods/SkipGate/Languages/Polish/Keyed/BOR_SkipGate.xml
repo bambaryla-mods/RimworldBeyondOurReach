@@ -6,13 +6,34 @@
 	<BOR_SkipGate_AnalyzeDesc>Zbadaj wrak ({0}) przy solarowej matrycy symulacji płynów. Wrak zostaje.</BOR_SkipGate_AnalyzeDesc>
 	<BOR_SkipGate_AnalyzeJob>Analiza wraku ({0})</BOR_SkipGate_AnalyzeJob>
 	<BOR_SkipGate_AnalyzeChoose>Wybierz, kto ma to przeanalizować</BOR_SkipGate_AnalyzeChoose>
-	<BOR_SkipGate_AnalyzeInspect>Kolonista może to przeanalizować przy: {0}.</BOR_SkipGate_AnalyzeInspect>
+	<BOR_SkipGate_AnalyzeInspect>Kolonista może to przeanalizować przy solarowej matrycy symulacji płynów.</BOR_SkipGate_AnalyzeInspect>
 
 	<BOR_SkipGate_Found_DropPods_Label>Diabolus zbadany</BOR_SkipGate_Found_DropPods_Label>
-	<BOR_SkipGate_Found_DropPods_Text>{PAWN_labelShort} rozbiera diabolusa aż do kołyski, która zniosła go na ziemię. Tak ciężka maszyna nie spada z orbity, tylko jest opuszczana: kołyska hamuje, puszcza ładunek i sama się spala.\n\nTaka sama kołyska uniosłaby ludzi. Badacze mogą zacząć pracę nad solarnymi kapsułami desantowymi.</BOR_SkipGate_Found_DropPods_Text>
+	<BOR_SkipGate_Found_DropPods_Text>{PAWN_labelShort} rozbiera diabolusa aż do kołyski, która zniosła go na ziemię. Tak ciężka maszyna nie spada z orbity, tylko jest opuszczana. Kołyska hamuje, puszcza ładunek i sama się spala.\n\nTaka sama kołyska uniosłaby ludzi. Badacze mogą zacząć pracę nad solarnymi kapsułami desantowymi.</BOR_SkipGate_Found_DropPods_Text>
 	<BOR_SkipGate_Found_Mothership_Label>Matka wojny zbadana</BOR_SkipGate_Found_Mothership_Label>
 	<BOR_SkipGate_Found_Mothership_Text>{PAWN_labelShort} odczytuje dzienniki produkcyjne matki wojny. Każdą zbudowaną maszynę zgłaszała pod jeden adres, a żadna odpowiedź nie przyszła z tego świata ani z jego okolic.\n\nIstnieje statek-matka i już wiadomo, gdzie jest. Szczegóły zna komputer główny solarowej matrycy.</BOR_SkipGate_Found_Mothership_Text>
 	<BOR_SkipGate_Found_SkipGate_Label>Apokryt zbadany</BOR_SkipGate_Found_SkipGate_Label>
-	<BOR_SkipGate_Found_SkipGate_Text>{PAWN_labelShort} wyjmuje rdzeń dowodzenia apokryta. Nigdy nie tracił łączności: rozkazy docierały przez boję na orbicie, wrota, które zwijają odległość do miejsca, skąd te rozkazy płyną.\n\nMechanoidy nie mają na nie nazwy. Twoi ludzie mówią Wrota Skoku, a statek mógłby przez nie przelecieć. Szczegóły zna komputer główny solarowej matrycy.</BOR_SkipGate_Found_SkipGate_Text>
+	<BOR_SkipGate_Found_SkipGate_Text>{PAWN_labelShort} wyjmuje rdzeń dowodzenia apokryta. Nigdy nie tracił łączności. Rozkazy docierały przez boję na orbicie, wrota, które zwijają odległość do miejsca, skąd te rozkazy płyną.\n\nMechanoidy nie mają na nie nazwy. Twoi ludzie mówią Wrota Skoku, a statek mógłby przez nie przelecieć. Szczegóły zna komputer główny solarowej matrycy.</BOR_SkipGate_Found_SkipGate_Text>
+
+	<!-- The mainframe on the solar array. -->
+	<BOR_SkipGate_Talk_Label>Porozmawiaj z komputerem głównym</BOR_SkipGate_Talk_Label>
+	<BOR_SkipGate_Talk_Desc>Wyślij kolonistę, aby zapytał komputer główny matrycy, czego dowiedział się o mechanoidach i czego jeszcze brakuje do uderzenia w nie.</BOR_SkipGate_Talk_Desc>
+	<BOR_SkipGate_Title>Komputer główny solarowej matrycy</BOR_SkipGate_Title>
+	<!-- {0} the colonist; {1} {2} {3} the three mechanoids -->
+	<BOR_SkipGate_Intro_First>{0} siada przy konsoli i zadaje pytanie, które zadaje każdy. Skąd one ciągle przychodzą?\n\nKomputer główny modeluje to od dnia, w którym go włączono. Z daleka nie odpowie. Potrzebuje samych maszyn, a tylko trzy największe niosą to, czego szuka. To {1}, {2} i {3}. Wrak każdej z nich trzeba tu przynieść i przeanalizować. Mechanitor potrafi je wywołać.</BOR_SkipGate_Intro_First>
+	<BOR_SkipGate_Intro>Komputer główny stale prowadzi swój model mechanoidów. Oto, co ustalił do tej pory.</BOR_SkipGate_Intro>
+	<BOR_SkipGate_Finding_DropPods>Jak lądują. Ich układ zrzutowy otwiera badanie solarnych kapsuł desantowych.</BOR_SkipGate_Finding_DropPods>
+	<BOR_SkipGate_Finding_Mothership>Skąd przychodzą. Położenie statku-matki jest znane.</BOR_SkipGate_Finding_Mothership>
+	<BOR_SkipGate_Finding_SkipGate>Jak się tam dostać. Wrota Skoku na orbicie da się otworzyć.</BOR_SkipGate_Finding_SkipGate>
+	<BOR_SkipGate_Finding_Unknown>?</BOR_SkipGate_Finding_Unknown>
+	<BOR_SkipGate_Finding_Needs>Potrzebny wrak ({0}), przeanalizowany przy solarowej matrycy</BOR_SkipGate_Finding_Needs>
+	<BOR_SkipGate_Finding_Done>Odzyskano</BOR_SkipGate_Finding_Done>
+	<BOR_SkipGate_LaunchReady>Komputer główny potrafi wyznaczyć kurs przez Wrota Skoku do statku-matki. Statek z solarnymi kapsułami desantowymi na belce dokującej z solarstali może wykonać skok ze swojego rdzenia komputerowego. Statek nie wraca.</BOR_SkipGate_LaunchReady>
+	<BOR_SkipGate_LaunchNeeds>Do uderzenia w statek-matkę wciąż brakuje:</BOR_SkipGate_LaunchNeeds>
+	<BOR_SkipGate_Missing_Mothership>położenia statku-matki</BOR_SkipGate_Missing_Mothership>
+	<BOR_SkipGate_Missing_SkipGate>drogi przez Wrota Skoku</BOR_SkipGate_Missing_SkipGate>
+	<BOR_SkipGate_TrailCold>Mechanoidy tego świata zamilkły i największych z nich nie da się już wywołać. Tego, czego brakuje, nie uda się teraz znaleźć.</BOR_SkipGate_TrailCold>
+	<!-- {0} time left -->
+	<BOR_SkipGate_InFlight>Statek jest już za Wrotami Skoku. Dla załogi czas nie płynie. Dotrze za {0}.</BOR_SkipGate_InFlight>
 
 </LanguageData>

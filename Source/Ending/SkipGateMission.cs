@@ -25,6 +25,9 @@ public class GameComponent_SkipGateMission : GameComponent
 
     public SkipGateState State => state;
 
+    // Ticks until the ship arrives. Only meaningful while it is in flight.
+    public int FlightTicksLeft => 0;
+
     public static ThingDef? CorpseDef(SkipGateFinding finding)
     {
         string? boss = SkipGateSettings.Def?.Entry(finding)?.boss;

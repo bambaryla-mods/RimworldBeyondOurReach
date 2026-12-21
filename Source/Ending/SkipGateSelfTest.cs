@@ -26,6 +26,7 @@ public class GameComponent_SkipGateSelfTest : GameComponent
     private readonly StringBuilder report = new();
     private int next;
     private int waitUntilTick;
+    private int waitFrames;
     private int frames;
     private bool done;
 
@@ -49,6 +50,27 @@ public class GameComponent_SkipGateSelfTest : GameComponent
     public void Until(string name, int maxTicks, Func<bool> condition, Func<string>? detail = null) =>
         steps.Add(new TestStep { name = name, until = condition, maxTicks = maxTicks, detail = detail });
 
+    // Lets this many frames be drawn before the next step; works while a window has the game paused.
+    public void Frames(int count) => steps.Add(new TestStep { check = () =>
+    {
+        waitFrames = count;
+        return null;
+    } });
+
+    // Saves what is on screen next to the result file, for a person to look at.
+    public void Shot(string name)
+    {
+        steps.Add(new TestStep { check = () =>
+        {
+            if (GenCommandLine.TryGetCommandLineArg("borselftestout", out string path))
+            {
+                ScreenCapture.CaptureScreenshot(Path.Combine(Path.GetDirectoryName(path)!, name + ".png"));
+            }
+            return null;
+        } });
+        Frames(5);
+    }
+
     // Lets the game run for this many ticks before the next step.
     public void Wait(int ticks) => steps.Add(new TestStep { check = () =>
     {
@@ -61,6 +83,11 @@ public class GameComponent_SkipGateSelfTest : GameComponent
         // The first frames belong to map generation and the letters it sends.
         if (!Requested || done || Find.CurrentMap == null || ++frames < 120)
         {
+            return;
+        }
+        if (waitFrames > 0)
+        {
+            waitFrames--;
             return;
         }
         if (Find.TickManager.TicksGame < waitUntilTick)
@@ -137,8 +164,16 @@ public static class SkipGateSelfTestSteps
 {
     private static Map Map => Find.CurrentMap;
 
-    private static Pawn Researcher =>
-        Map.mapPawns.FreeColonistsSpawned.First(p => !StatDefOf.ResearchSpeed.Worker.IsDisabledFor(p) && !p.Downed);
+    // Research speed sets how long an analysis takes, so the test colonist gets a fixed skill.
+    private static Pawn Researcher
+    {
+        get
+        {
+            Pawn pawn = Map.mapPawns.FreeColonistsSpawned.First(p => !StatDefOf.ResearchSpeed.Worker.IsDisabledFor(p) && !p.Downed);
+            pawn.skills.GetSkill(SkillDefOf.Intellectual).Level = 10;
+            return pawn;
+        }
+    }
 
     private static ThingDef Def(string name) => DefDatabase<ThingDef>.GetNamed(name);
 
@@ -179,6 +214,7 @@ public static class SkipGateSelfTestSteps
     {
         Tracker(t, expectActive);
         Findings(t, expectActive);
+        Mainframe(t, expectActive);
     }
 
     private static void Tracker(GameComponent_SkipGateSelfTest t, bool expectActive)
@@ -334,6 +370,116 @@ public static class SkipGateSelfTestSteps
             }
             KillOne("Mech_Apocriton").GetComp<CompAnalyzableUnlockResearch>().OnAnalyzed(researcher);
             return GameComponent_SkipGateMission.HasFinding(SkipGateFinding.SkipGate) ? null : "apocriton did not give the Skip Gate";
+        });
+    }
+    private static void Mainframe(GameComponent_SkipGateSelfTest t, bool expectActive)
+    {
+        Thing? array = null;
+        Pawn? talker = null;
+        Command? Talk() => array!.GetGizmos().OfType<Command>().FirstOrDefault(c => c.defaultLabel == "BOR_SkipGate_Talk_Label".Translate());
+
+        if (!expectActive)
+        {
+            t.Step("without the feature, the array has no mainframe", () =>
+                Build("BOR_Research_Unlocker_I").TryGetComp<CompMainframe>() == null ? null : "it has");
+            return;
+        }
+
+        t.Step("forgetting the findings clears all three and the first talk", () =>
+        {
+            GameComponent_SkipGateMission.Instance.firstTalkDone = true;
+            CompMainframe.ForgetFindings();
+            return Enum.GetValues<SkipGateFinding>().Any(GameComponent_SkipGateMission.HasFinding) ? "a finding is still known"
+                : GameComponent_SkipGateMission.Instance.firstTalkDone ? "first talk still marked done" : null;
+        });
+        t.Step("the launch needs the mothership and the Skip Gate, not the drop pods", () =>
+        {
+            if (SkipGateUtility.LaunchMissing().Count() != 2)
+            {
+                return "with nothing found: " + SkipGateUtility.LaunchMissing().Count() + " lines";
+            }
+            CompMainframe.GrantFinding(SkipGateFinding.DropPods);
+            if (!GameComponent_SkipGateMission.HasFinding(SkipGateFinding.DropPods) || SkipGateUtility.LaunchMissing().Count() != 2)
+            {
+                return "after granting drop pods: " + SkipGateUtility.LaunchMissing().Count() + " lines";
+            }
+            CompMainframe.GrantFinding(SkipGateFinding.Mothership);
+            if (SkipGateUtility.LaunchMissing().Count() != 1)
+            {
+                return "after granting the mothership: " + SkipGateUtility.LaunchMissing().Count() + " lines";
+            }
+            CompMainframe.GrantFinding(SkipGateFinding.SkipGate);
+            return SkipGateUtility.LaunchMissing().Any() ? "still missing: " + SkipGateUtility.LaunchMissing().First() : null;
+        });
+        t.Step("a powered array offers the talk button; unpowered, it is greyed out", () =>
+        {
+            CompMainframe.ForgetFindings();
+            array = Map.listerBuildings.AllBuildingsColonistOfDef(Def("BOR_Research_Unlocker_I")).First();
+            DebugSettings.unlimitedPower = true;
+            CompPowerTrader power = array.TryGetComp<CompPowerTrader>();
+            power.PowerOn = true;
+            Command? talk = Talk();
+            if (talk == null)
+            {
+                return "no button";
+            }
+            if (talk.Disabled)
+            {
+                return "disabled while powered: " + talk.disabledReason;
+            }
+            power.PowerOn = false;
+            bool greyed = Talk()?.Disabled == true;
+            power.PowerOn = true;
+            return greyed ? null : "not disabled without power";
+        });
+        t.Step("a colonist is sent to talk", () =>
+        {
+            JobDef? job = DefDatabase<JobDef>.GetNamedSilentFail("BOR_TalkToMainframe");
+            if (job == null)
+            {
+                return "no job def";
+            }
+            talker = Researcher;
+            // The test array stands alone with no power net, so the game switches it off again between frames.
+            array!.TryGetComp<CompPowerTrader>().PowerOn = true;
+            // The game may put a one-tick wait in front of an ordered job, so the order being accepted is what is checked here;
+            // the next step waits for the job's result.
+            return talker.jobs.TryTakeOrderedJob(JobMaker.MakeJob(job, array), Verse.AI.JobTag.Misc) ? null : "order refused";
+        });
+        t.Until("the mainframe window opens when the colonist arrives", 5000, () =>
+        {
+            array!.TryGetComp<CompPowerTrader>().PowerOn = true;
+            return Find.WindowStack.IsOpen<Window_Mainframe>();
+        }, () => "job " + talker?.CurJobDef);
+        t.Frames(30);
+        t.Shot("mainframe-first-talk");
+        t.Step("the first talk is remembered, and the window draws with nothing found", () =>
+        {
+            bool open = Find.WindowStack.IsOpen<Window_Mainframe>();
+            Find.WindowStack.TryRemove(typeof(Window_Mainframe));
+            return !open ? "window closed itself" : GameComponent_SkipGateMission.Instance.firstTalkDone ? null : "first talk not recorded";
+        });
+        t.Step("the window draws with everything found and the mechanoids gone silent", () =>
+        {
+            CompMainframe.GrantFinding(SkipGateFinding.Mothership);
+            CompMainframe.GrantFinding(SkipGateFinding.DropPods);
+            Faction.OfMechanoids.deactivated = true;
+            if (!GameComponent_SkipGateMission.TrailCold)
+            {
+                return "trail not cold with the mechanoid faction deactivated";
+            }
+            Find.WindowStack.Add(new Window_Mainframe(talker!));
+            return null;
+        });
+        t.Frames(30);
+        t.Shot("mainframe-trail-cold");
+        t.Step("the talk button stays after the mechanoids go silent, so the window can explain", () =>
+        {
+            Find.WindowStack.TryRemove(typeof(Window_Mainframe));
+            bool there = Talk() != null;
+            Faction.OfMechanoids.deactivated = false;
+            CompMainframe.ForgetFindings();
+            return there ? null : "button missing";
         });
     }
 }

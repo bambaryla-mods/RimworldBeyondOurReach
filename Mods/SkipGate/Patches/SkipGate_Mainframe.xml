@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+	<!-- The solar array gets its mainframe: the "talk to the mainframe" button of the Skip Gate mission. -->
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/ThingDef[defName="BOR_Research_Unlocker_I"]/comps</xpath>
+		<value>
+			<li Class="BeyondOurReach.CompProperties_Mainframe" />
+		</value>
+	</Operation>
+
+</Patch>

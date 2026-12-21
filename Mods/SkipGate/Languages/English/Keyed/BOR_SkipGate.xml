@@ -9,10 +9,31 @@
 	<BOR_SkipGate_AnalyzeInspect>Can be analyzed by a colonist at a {0}.</BOR_SkipGate_AnalyzeInspect>
 
 	<BOR_SkipGate_Found_DropPods_Label>Diabolus analyzed</BOR_SkipGate_Found_DropPods_Label>
-	<BOR_SkipGate_Found_DropPods_Text>{PAWN_labelShort} has taken the diabolus apart down to the cradle that carried it to the ground. A machine this heavy does not fall from orbit, it is lowered: the cradle brakes, lets go and burns up on its own.\n\nThe same cradle would carry people. Your researchers can now begin work on solar drop pods.</BOR_SkipGate_Found_DropPods_Text>
+	<BOR_SkipGate_Found_DropPods_Text>{PAWN_labelShort} has taken the diabolus apart down to the cradle that carried it to the ground. A machine this heavy does not fall from orbit, it is lowered. The cradle brakes, lets go and burns up on its own.\n\nThe same cradle would carry people. Your researchers can now begin work on solar drop pods.</BOR_SkipGate_Found_DropPods_Text>
 	<BOR_SkipGate_Found_Mothership_Label>War queen analyzed</BOR_SkipGate_Found_Mothership_Label>
 	<BOR_SkipGate_Found_Mothership_Text>{PAWN_labelShort} has read the war queen's fabrication logs. Every machine it built was reported to a single address, and none of the answers came from this world, or from anywhere near it.\n\nThere is a mothership, and now you know where it is. The solar array's mainframe has the details.</BOR_SkipGate_Found_Mothership_Text>
 	<BOR_SkipGate_Found_SkipGate_Label>Apocriton analyzed</BOR_SkipGate_Found_SkipGate_Label>
-	<BOR_SkipGate_Found_SkipGate_Text>{PAWN_labelShort} has pulled the apocriton's command core. It was never out of contact: its orders arrived through a beacon in orbit, a gate that folds the distance to wherever the orders come from.\n\nThe mechanoids call it nothing. Your people call it the Skip Gate, and a ship could go through it. The solar array's mainframe has the details.</BOR_SkipGate_Found_SkipGate_Text>
+	<BOR_SkipGate_Found_SkipGate_Text>{PAWN_labelShort} has pulled the apocriton's command core. It was never out of contact. Its orders arrived through a beacon in orbit, a gate that folds the distance to wherever the orders come from.\n\nThe mechanoids call it nothing. Your people call it the Skip Gate, and a ship could go through it. The solar array's mainframe has the details.</BOR_SkipGate_Found_SkipGate_Text>
+
+	<!-- The mainframe on the solar array. -->
+	<BOR_SkipGate_Talk_Label>Talk to the mainframe</BOR_SkipGate_Talk_Label>
+	<BOR_SkipGate_Talk_Desc>Send a colonist to ask the array's mainframe what it has learned about the mechanoids, and what a strike against them still needs.</BOR_SkipGate_Talk_Desc>
+	<BOR_SkipGate_Title>Solar array mainframe</BOR_SkipGate_Title>
+	<!-- {0} the colonist; {1} {2} {3} the three mechanoids -->
+	<BOR_SkipGate_Intro_First>{0} sits down at the console and asks the question everyone asks. Where do they keep coming from?\n\nThe mainframe has been modelling that since the day it was switched on. It cannot answer from a distance. It needs the machines themselves, and only the three largest carry what it is looking for. Bring it the wreck of the {1}, the {2} and the {3}, and have each one analyzed here. A mechanitor can call them out.</BOR_SkipGate_Intro_First>
+	<BOR_SkipGate_Intro>The mainframe keeps its model of the mechanoids running. This is what it has so far.</BOR_SkipGate_Intro>
+	<BOR_SkipGate_Finding_DropPods>How they land. Their drop system opens solar drop pod research.</BOR_SkipGate_Finding_DropPods>
+	<BOR_SkipGate_Finding_Mothership>Where they come from. The mothership's location is known.</BOR_SkipGate_Finding_Mothership>
+	<BOR_SkipGate_Finding_SkipGate>How to get there. The Skip Gate in orbit can be opened.</BOR_SkipGate_Finding_SkipGate>
+	<BOR_SkipGate_Finding_Unknown>?</BOR_SkipGate_Finding_Unknown>
+	<BOR_SkipGate_Finding_Needs>Needs a {0} wreck, analyzed at a solar array</BOR_SkipGate_Finding_Needs>
+	<BOR_SkipGate_Finding_Done>Recovered</BOR_SkipGate_Finding_Done>
+	<BOR_SkipGate_LaunchReady>The mainframe can plot a course through the Skip Gate to the mothership. A ship carrying solar drop pods on a sunsteel docking beam can make the jump from its computer core. The ship does not come back.</BOR_SkipGate_LaunchReady>
+	<BOR_SkipGate_LaunchNeeds>A strike on the mothership still needs:</BOR_SkipGate_LaunchNeeds>
+	<BOR_SkipGate_Missing_Mothership>the mothership's location</BOR_SkipGate_Missing_Mothership>
+	<BOR_SkipGate_Missing_SkipGate>a way through the Skip Gate</BOR_SkipGate_Missing_SkipGate>
+	<BOR_SkipGate_TrailCold>The mechanoids of this world have gone silent, and the largest of them can no longer be called out. What is still missing cannot be found now.</BOR_SkipGate_TrailCold>
+	<!-- {0} time left -->
+	<BOR_SkipGate_InFlight>The ship is past the Skip Gate. No time passes for those aboard. It arrives in {0}.</BOR_SkipGate_InFlight>
 
 </LanguageData>

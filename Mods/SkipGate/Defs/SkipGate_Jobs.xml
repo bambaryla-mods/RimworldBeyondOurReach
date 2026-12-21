@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+	<JobDef>
+		<defName>BOR_TalkToMainframe</defName>
+		<driverClass>BeyondOurReach.JobDriver_TalkToMainframe</driverClass>
+		<reportString>going to talk to the mainframe.</reportString>
+	</JobDef>
+
+</Defs>
