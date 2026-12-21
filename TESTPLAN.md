@@ -553,6 +553,7 @@ Screenshots from the automated run: `shutdown`, `credits`.
 - [ ] In the last three seconds the screen goes white. Pause in the middle of it: the white stays where it is. *(auto)*
 - [ ] Save during the explosions and load. They carry on from the same moment and the win follows. *(auto)*
 - [ ] Watching the colony's map when the third console is hacked (use the dev button), the view jumps to the mothership.
+- [ ] Pause in the middle of the white and quit to the main menu. The menu is not white. *(auto: the white is taken off when the menu starts)*
 - [ ] How it looks and sounds: are the blasts big enough, is eight seconds the right length?
 
 ## 2. The win
@@ -567,7 +568,7 @@ Screenshots from the automated run: `shutdown`, `credits`.
 
 ## 3. Afterwards
 
-- [ ] The mechanoid faction is switched off: no mechanoid raids, no mech clusters, and a mechanitor's boss calls are refused. Play at least a quadrum on. *(auto: the faction is off)*
+- [ ] The mechanoid faction is switched off: no mechanoid raids, no mech clusters, no crashed ship parts, and a mechanitor's boss calls are refused. Play at least a quadrum on. *(auto: the faction is off, and the storyteller may no longer send a cluster or a ship part)*
 - [ ] The colony's own mechanoids keep working. *(auto: a new one of the colony's is not switched off)*
 - [ ] Mechanoids already on the colony's map from an earlier raid or cluster stop.
 - [ ] The mainframe's window ends with the closing line and names the faction. It offers no launch and does not say the trail has gone cold. *(auto: the line)*
@@ -580,6 +581,8 @@ Screenshots from the automated run: `shutdown`, `credits`.
 - [ ] Send the whole colony, or abandon the colony during the flight, then win. The credits name the team and have no "stayed" heading, no map is left, and the game shows its usual ending for a colony with nobody left. *(auto, up to the game deciding it may end)*
 - [ ] With Odyssey, destroy the cerebrex core first, then win. The garrison still fights, the credits and the memory still come, and the mechanoids stay off. *(auto, with the faction switched off by hand in place of the core)*
 - [ ] Win with pods still aboard the ship overhead (the dev button, right after arriving). Those aboard die with the rest and nothing is left in flight.
+- [ ] With Odyssey's gravship scenario (the one with pursuing mechanoids), win while the grav engine is still there. The "mechanoid threat" warnings and their raids stop. *(auto: the pursuit is called off)*
+- [ ] During the explosions, destroy the mothership's map with the dev tool (Destroy map). The mission still ends in the win and the screen does not stay white. *(auto)*
 - [ ] Win the war ending in the same save, before or after. Neither gets in the other's way.
 - [ ] Load a stage 2 save with a team at the mothership and win it.
 - [ ] Remove Ideology or Biotech from a save that was won. It loads without red errors from this mod.

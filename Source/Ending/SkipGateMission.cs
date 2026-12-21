@@ -179,7 +179,12 @@ public class GameComponent_SkipGateMission : GameComponent
         // Set from the tick count every frame: a pause holds the white where it is, and a load finds it again.
         if (state == SkipGateState.Shutdown && SkipGateSettings.Def is { } shutdown)
         {
-            ScreenFader.SetColor(new Color(1f, 1f, 1f, MothershipShutdown.FadeAlpha(ShutdownTicksDone, shutdown)));
+            MothershipShutdown.ShowVeil(MothershipShutdown.FadeAlpha(ShutdownTicksDone, shutdown));
+        }
+        else
+        {
+            // However the shutdown ended, the white does not outlast it.
+            MothershipShutdown.DropVeil();
         }
         if (pendingEnd is { } how)
         {
@@ -393,8 +398,15 @@ public class GameComponent_SkipGateMission : GameComponent
     {
         SkipGateSettingsDef? settings = SkipGateSettings.Def;
         Map? map = MothershipMap;
-        if (settings == null || map == null)
+        if (settings == null)
         {
+            return;
+        }
+        if (map == null)
+        {
+            // The map went some other way, by a dev tool or another mod. Nothing is left to blow up, and the mission
+            // must still end: left as it is, the screen would go white and stay white.
+            pendingEnd ??= SkipGateEnd.Won;
             return;
         }
         if (Find.TickManager.CurTimeSpeed > TimeSpeed.Normal)
@@ -446,17 +458,32 @@ public class GameComponent_SkipGateMission : GameComponent
         {
             if (!pawn.Dead && !pawn.Destroyed)
             {
-                pawn.Kill(null);
+                // One pawn the game cannot kill must not leave the mission half ended, to be ended again every frame.
+                try
+                {
+                    pawn.Kill(null);
+                }
+                catch (Exception e)
+                {
+                    Log.Error($"[BOR] {pawn.LabelShort} could not be killed with the mothership. " + e);
+                }
             }
         }
         string names = TeamNames(alive: false);
-        if (flight != null && !flight.Destroyed)
+        try
         {
-            flight.Destroy();
+            if (flight != null && !flight.Destroyed)
+            {
+                flight.Destroy();
+            }
+            if (map != null)
+            {
+                CloseMap(map);
+            }
         }
-        if (map != null)
+        catch (Exception e)
         {
-            CloseMap(map);
+            Log.Error("[BOR] The mothership could not be closed cleanly. " + e);
         }
         Reset();
         switch (how)
@@ -478,17 +505,31 @@ public class GameComponent_SkipGateMission : GameComponent
     private void Win(string credits)
     {
         state = SkipGateState.Won;
-        if (Faction.OfMechanoids != null)
+        try
         {
-            Faction.OfMechanoids.deactivated = true;
-        }
-        ThoughtDef? memory = DefDatabase<ThoughtDef>.GetNamedSilentFail("BOR_SkipGate_MechSlayers");
-        if (memory != null)
-        {
-            foreach (Pawn pawn in PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_OfPlayerFaction)
+            if (Faction.OfMechanoids != null)
             {
-                pawn.needs?.mood?.thoughts?.memories?.TryGainMemory(memory);
+                Faction.OfMechanoids.deactivated = true;
             }
+            // Odyssey's gravship scenario sends its raids whether the faction is switched off or not; the core calls
+            // them off when it is destroyed, and so does this.
+            foreach (ScenPart_PursuingMechanoids pursuit in Find.Scenario.AllParts.OfType<ScenPart_PursuingMechanoids>())
+            {
+                pursuit.Notify_QuestCompleted();
+            }
+            ThoughtDef? memory = DefDatabase<ThoughtDef>.GetNamedSilentFail("BOR_SkipGate_MechSlayers");
+            if (memory != null)
+            {
+                foreach (Pawn pawn in PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_OfPlayerFaction)
+                {
+                    pawn.needs?.mood?.thoughts?.memories?.TryGainMemory(memory);
+                }
+            }
+        }
+        catch (Exception e)
+        {
+            // The credits must still come: they are what takes the white off the screen.
+            Log.Error("[BOR] The Skip Gate win could not be finished cleanly. " + e);
         }
         GameVictoryUtility.ShowCredits(credits, SongDefOf.EndCreditsSong, exitToMainMenu: false);
     }

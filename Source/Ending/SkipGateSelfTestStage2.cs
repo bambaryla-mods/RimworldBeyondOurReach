@@ -743,8 +743,31 @@ public static partial class SkipGateSelfTestSteps
             Mission.DebugReset();
             return null;
         });
-        t.Step("the dev reset clears the win", () => Mission.State == SkipGateState.None ? null : "state " + Mission.State);
+        t.Step("the dev reset clears the win, and the game may send mech clusters and ship parts again", () =>
+        {
+            string? held = MechIncidents.FirstOrDefault(i => WouldFire(i) == false);
+            return Mission.State == SkipGateState.None && held == null ? null : $"state {Mission.State}, still held back: {held}";
+        });
         AfterMission(t);
+    }
+
+    // Set by a step: the game's own kill, asked of this pawn with no cause given, throws. See Patch_SelfTestUnkillable.
+    public static Pawn? KillThrowsFor;
+
+    private static List<ScenPart> ScenarioParts() => HarmonyLib.Traverse.Create(Find.Scenario).Field("parts").GetValue<List<ScenPart>>();
+
+    private static readonly string[] MechIncidents = { "MechCluster", "DefoliatorShipPartCrash", "PsychicEmanatorShipPartCrash" };
+
+    // Whether the storyteller could send this at the colony now; null when the incident is not in this game.
+    private static bool? WouldFire(string incident)
+    {
+        IncidentDef? def = DefDatabase<IncidentDef>.GetNamedSilentFail(incident);
+        if (def == null)
+        {
+            return null;
+        }
+        IncidentParms parms = StorytellerUtility.DefaultParmsNow(def.category, Home);
+        return HarmonyLib.Traverse.Create(def.Worker).Method("CanFireNowSub", new[] { typeof(IncidentParms) }, new object[] { parms }).GetValue<bool>();
     }
 
     private static List<Thing> Blasts() => MotherMap?.listerThings.ThingsOfDef(ThingDefOf.Explosion) ?? new List<Thing>();
@@ -773,11 +796,31 @@ public static partial class SkipGateSelfTestSteps
             Find.TickManager.CurTimeSpeed = TimeSpeed.Paused;
             return c.r == 1f && c.g == 1f && c.b == 1f && c.a > 0f && c.a < 1f ? null : $"the overlay is {c}, {ticks} ticks into the shutdown";
         });
+        t.Step("leaving for the main menu now would take the white off the screen", () =>
+        {
+            System.Reflection.MethodInfo? patch = HarmonyLib.Harmony.GetPatchInfo(HarmonyLib.AccessTools.Method(typeof(Root_Entry), nameof(Root_Entry.Start)))?.Postfixes
+                .Select(x => x.PatchMethod).FirstOrDefault(m => m.DeclaringType?.Assembly == typeof(SkipGateSettings).Assembly);
+            if (patch == null)
+            {
+                return "nothing of this mod runs when the main menu starts";
+            }
+            patch.Invoke(null, null);
+            return FadeColor().a == 0f ? null : "the overlay is still " + FadeColor();
+        });
         t.Frames(30);
+        Pawn? unkillable = null;
+        ScenPart_PursuingMechanoids? pursuit = null;
         t.Step("and the white holds while the game is paused", () =>
         {
             float now = FadeColor().a;
             int ticksNow = Mission.ShutdownTicksDone;
+            // For the win: one of the colony's whom the game will refuse to kill, and Odyssey's pursuit still running.
+            unkillable = Recruit();
+            GenSpawn.Spawn(unkillable, CellFinder.RandomClosewalkCellNear(SkipGateMothership.ComplexRect(MotherMap!).CenterCell, MotherMap!, 10), MotherMap!);
+            KillThrowsFor = unkillable;
+            GameComponent_SkipGateSelfTest.ExpectedErrors.Add("could not be killed with the mothership");
+            pursuit = new ScenPart_PursuingMechanoids { def = DefDatabase<ScenPartDef>.AllDefs.FirstOrDefault(d => d.scenPartClass == typeof(ScenPart_PursuingMechanoids)) };
+            ScenarioParts().Add(pursuit);
             Find.TickManager.CurTimeSpeed = TimeSpeed.Normal;
             return Mathf.Abs(now - alpha) < 0.001f && ticksNow == ticks ? null : $"alpha {alpha} -> {now}, ticks {ticks} -> {ticksNow}";
         });
@@ -800,6 +843,22 @@ public static partial class SkipGateSelfTestSteps
             return whitest >= 0.9f && start == 0f && end == 1f && MotherMap == null && !flight && alive == null && lost == lostLettersBefore && Find.CurrentMap?.IsPlayerHome == true ? null
                 : $"whitest {whitest}, fade from {start} to {end}, map closed {MotherMap == null}, a flight left {flight}, still alive: {alive?.LabelShort}, "
                     + $"letters of a loss {lostLettersBefore} -> {lost}, at the colony {Find.CurrentMap?.IsPlayerHome}";
+        });
+        t.Step("one colonist the game would not kill does not hold the win up, and it is logged", () =>
+        {
+            KillThrowsFor = null;
+            // The game rightly reports the one who lived as lost with the map. Later steps look for that letter after other endings.
+            TakeLetter("LetterLabelPawnsLostBecauseMapClosed_Home");
+            TakeLetter("LetterLabelPawnsLostBecauseMapClosed_Caravan");
+            bool logged = Log.Messages.Any(m => m.type == LogMessageType.Error && m.text.Contains("could not be killed with the mothership"));
+            return logged && unkillable != null && !unkillable.Spawned ? null : $"the refusal was logged {logged}, the colonist is still on a map {unkillable?.Spawned}";
+        });
+        t.Step("Odyssey's pursuing mechanoids are called off, and no mech cluster or ship part will be sent any more", () =>
+        {
+            bool calledOff = HarmonyLib.Traverse.Create(pursuit).Field("questCompleted").GetValue<bool>();
+            ScenarioParts().Remove(pursuit!);
+            string? fires = MechIncidents.FirstOrDefault(i => WouldFire(i) == true);
+            return calledOff && fires == null ? null : $"the pursuit called off {calledOff}, would still fire: {fires}";
         });
         t.Step("the mechanoids are switched off, and the colony's own keep working", () =>
         {
@@ -976,6 +1035,32 @@ public static partial class SkipGateSelfTestSteps
             TakeLetter("LetterLabelPawnsLostBecauseMapClosed_Home");
             TakeLetter("LetterLabelPawnsLostBecauseMapClosed_Caravan");
             return Mission.State == SkipGateState.None && MotherMap == null ? null : "state " + Mission.State + ", mothership map " + (MotherMap != null);
+        });
+
+        // A shutdown that loses its map half way, to another mod or a dev tool, must still end, and not leave the screen white.
+        FlyOut(t, "a ship sent to see a shutdown interrupted arrives", () => new List<Pawn> { Recruit() });
+        t.Step("", () =>
+        {
+            Mission.StartShutdown();
+            return null;
+        });
+        t.Until("", settings.shutdownTicks, () => Mission.ShutdownTicksDone > settings.shutdownTicks - 60);
+        t.Step("", () =>
+        {
+            PocketMapUtility.DestroyPocketMap(MotherMap!);
+            return null;
+        });
+        t.Until("a shutdown whose map is taken away still ends in the win, and the white clears", 300,
+            () => Mission.State == SkipGateState.Won && FadeColor().a == 0f, () => $"state {Mission.State}, the overlay is {FadeColor()}");
+        t.Step("", () =>
+        {
+            Find.WindowStack.WindowOfType<Screen_Credits>()?.Close();
+            Faction.OfMechanoids.deactivated = false;
+            Current.Game.CurrentMap = Home;
+            Mission.DebugReset();
+            TakeLetter("LetterLabelPawnsLostBecauseMapClosed_Home");
+            TakeLetter("LetterLabelPawnsLostBecauseMapClosed_Caravan");
+            return null;
         });
 
         Pawn? first = null;
@@ -1823,6 +1908,25 @@ public static partial class SkipGateSelfTestSteps
             int told = Find.Archive.ArchivablesListForReading.Count(a => a.ArchivedLabel == message);
             return before == 0 && once == 1 && twice == 1 && told == 1 ? null : $"hacked count {before}, {once}, {twice}; told {told} times";
         });
+    }
+}
+
+// For the self-test alone: a pawn the game cannot kill when told to with no cause given, as the mission's end tells it.
+// Anything else that would kill that pawn is ignored, so it is still alive when the end comes.
+[HarmonyLib.HarmonyPatch(typeof(Pawn), nameof(Pawn.Kill))]
+public static class Patch_SelfTestUnkillable
+{
+    public static bool Prefix(Pawn __instance, DamageInfo? dinfo, Hediff exactCulprit)
+    {
+        if (__instance != SkipGateSelfTestSteps.KillThrowsFor)
+        {
+            return true;
+        }
+        if (dinfo == null && exactCulprit == null)
+        {
+            throw new System.InvalidOperationException("BOR self-test: this pawn cannot be killed");
+        }
+        return false;
     }
 }
 #endif

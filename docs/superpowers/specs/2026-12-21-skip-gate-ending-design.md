@@ -175,7 +175,7 @@ In order:
 1. The third hack completes. The game drops to normal speed and the music stops.
 2. Large explosions go off across the complex over a few seconds. As built (call): the sequence lasts 480 ticks, with a blast of radius 7.9 every 30 ticks, alternately beside a living team member and in a room somewhere in the complex, and the last 180 ticks are the fade. During it the team can neither give up nor lose.
 3. The screen fades to white. Everyone the colony has on the map dies.
-4. The mechanoid faction is switched off, the same way Odyssey does it. No more mechanoid raids, clusters or boss calls. The colony's own mechanoids keep working.
+4. The mechanoid faction is switched off, the same way Odyssey does it. No more mechanoid raids, clusters or boss calls. The colony's own mechanoids keep working. As built: the game's own switch stops raids and boss calls but would still send mech clusters and crashed ship parts, so after this win the mod holds those two back as well, and it calls off the pursuing mechanoids of Odyssey's gravship scenario, as the cerebrex core does.
 5. The credits roll (`GameVictoryUtility.ShowCredits`, without leaving to the main menu). The text says the mechanoids are shutting down across the galaxy and that the player's faction, by name, will forever be known as the mech slayers. It names everyone who flew on this mission, including those who fell before the last console, then the colonists who stayed, then the vanilla "in memory of" list.
 6. The map closes and the game returns to the colony.
 

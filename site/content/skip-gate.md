@@ -71,7 +71,7 @@ The mission is lost when the last colonist there dies. A team that can no longer
 
 Hacking the third console shuts the mothership down, and it does not shut down quietly. The complex tears itself apart around the team. Nobody there survives.
 
-Across the galaxy the mechanoids stop. For your colony that means no more mechanoid raids, no mech clusters, and no bosses to call. Your own mechanoids keep working.
+Across the galaxy the mechanoids stop. For your colony that means no more mechanoid raids, no mech clusters, no crashed ship parts, and no bosses to call. Your own mechanoids keep working.
 
 The credits roll, and then the game hands the colony back to you. Whoever stayed home grieves for the team and remembers what it did, and the colony plays on in a world without its oldest enemy. The Skip Gate does not open a second time.
 
