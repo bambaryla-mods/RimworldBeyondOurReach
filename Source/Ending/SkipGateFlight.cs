@@ -24,6 +24,10 @@ public class WorldObject_SkipGateFlight : TravellingTransporters, ISuspendableTh
     // Not a thing on the world map: never drawn, never selected.
     public override bool SelectableNow => false;
 
+    // Drawn with the map's other fixed objects, as nothing. A dynamically drawn object would be picked ahead of the colony
+    // under the cursor, and pods could not be sent home while the ship is away.
+    public override Material Material => BaseContent.ClearMat;
+
     public override void Draw()
     {
     }

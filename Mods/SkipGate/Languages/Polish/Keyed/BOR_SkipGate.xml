@@ -29,6 +29,7 @@
 	<BOR_SkipGate_Finding_Needs>Potrzebny wrak ({0}), przeanalizowany przy solarowej matrycy</BOR_SkipGate_Finding_Needs>
 	<BOR_SkipGate_Finding_Done>Odzyskano</BOR_SkipGate_Finding_Done>
 	<BOR_SkipGate_LaunchReady>Komputer główny potrafi wyznaczyć kurs przez Wrota Skoku do statku-matki. Statek z solarnymi kapsułami desantowymi na belce dokującej z solarstali może wykonać skok ze swojego rdzenia komputerowego. Statek nie wraca.</BOR_SkipGate_LaunchReady>
+	<BOR_SkipGate_LaunchNotYet>Komputer główny odnalazł statek-matkę i Wrota Skoku, ale nie potrafi jeszcze wyznaczyć kursu przez wrota.\n\n(Ta część zakończenia nie jest jeszcze gotowa. Start pojawi się w późniejszej aktualizacji.)</BOR_SkipGate_LaunchNotYet>
 	<BOR_SkipGate_LaunchNeeds>Do uderzenia w statek-matkę wciąż brakuje:</BOR_SkipGate_LaunchNeeds>
 	<BOR_SkipGate_Missing_Mothership>położenia statku-matki</BOR_SkipGate_Missing_Mothership>
 	<BOR_SkipGate_Missing_SkipGate>drogi przez Wrota Skoku</BOR_SkipGate_Missing_SkipGate>

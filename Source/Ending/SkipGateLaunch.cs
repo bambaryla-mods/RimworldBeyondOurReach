@@ -109,11 +109,8 @@ public static class SkipGateLaunch
 [StaticConstructorOnStartup]
 public static class SkipGateLaunchTex
 {
-    // A white copy of BOR's shockwave ring (the original is the Path of Light's gold), tinted the pale blue-white of the gate.
-    // The texture ships in Mods/SkipGate, which is only loaded when the ending is.
-    public static readonly Material Ring = SkipGateSettings.Active
-        ? MaterialPool.MatFrom("BOR/SkipGate/GateRing", ShaderDatabase.MoteGlow, new Color(0.78f, 0.93f, 1f))
-        : BaseContent.ClearMat;
+    // BOR's shockwave ring as it is: gold. The texture is gold all over, so a tint can only darken it, never make it pale.
+    public static readonly Material Ring = MaterialPool.MatFrom("BOR/UI/Orientis/Shockwave", ShaderDatabase.MoteGlow);
 
     // The vanilla shadow of a falling ship chunk.
     public static readonly Material Shadow = MaterialPool.MatFrom("Things/Skyfaller/SkyfallerShadowRectangle", ShaderDatabase.Transparent);

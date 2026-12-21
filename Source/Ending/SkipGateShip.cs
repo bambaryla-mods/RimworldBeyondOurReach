@@ -113,7 +113,9 @@ public static class SkipGateShipUtility
         {
             yield return "BOR_SkipGate_NoPods".Translate();
         }
-        if (pods.Any(p => p.GetComp<CompTransporter>()?.AnythingLeftToLoad == true))
+        // Pods are loaded in groups, and a group can reach past this ship. Launching breaks the group up, so anything still
+        // on its way to any pod of it, a colonist included, would be left behind.
+        if (pods.Any(p => p.GetComp<CompTransporter>()?.AnyInGroupHasAnythingLeftToLoad == true))
         {
             yield return "BOR_SkipGate_StillLoading".Translate();
         }
@@ -175,7 +177,7 @@ public static class Building_ShipComputerCore_GetGizmos_Patch
             yield break;
         }
         // Hidden until both findings are made, so the button does not give the story away.
-        if ((SkipGateUtility.EndingBuilt || Prefs.DevMode) && GameComponent_SkipGateMission.HasFinding(SkipGateFinding.Mothership)
+        if (SkipGateUtility.LaunchOffered && GameComponent_SkipGateMission.HasFinding(SkipGateFinding.Mothership)
             && GameComponent_SkipGateMission.HasFinding(SkipGateFinding.SkipGate))
         {
             Command_Action launch = new()

@@ -299,6 +299,7 @@ The automated run: build the Debug configuration (`dotnet build Source/BeyondOur
 - [ ] With nothing found, all three rows say what is still needed. *(auto, with a screenshot)*
 - [ ] Each finding turns its row into what was learned. *(auto, with a screenshot)*
 - [ ] With the mothership and the Skip Gate found, the window says the launch is possible. With one missing, it names which.
+- [ ] The same with dev mode off: the window says the course cannot be plotted yet and that the launch comes later, and the ship's computer core has no Skip Gate button. *(auto)*
 - [ ] Deactivate the mechanoids (Odyssey: finish the mechhive, or remove the mechanoid faction in a test world) with a finding still missing. The window says the trail has gone cold, and the button is still there. *(auto)*
 - [ ] While a ship is in flight, the window says so and how long is left.
 - [ ] The window uses the Solar look and fits the screen at 1280×720.
@@ -306,7 +307,7 @@ The automated run: build the Debug configuration (`dotnet build Source/BeyondOur
 ## 3. Sunsteel docking beam and solar drop pods
 
 - [ ] After **Solar drop pods** research, the Ship category has the sunsteel docking beam and the solar drop pod.
-- [ ] The beam looks like the vanilla structural beam in sunsteel, and a ship built with it instead of the vanilla beam is not told a beam is missing. *(auto)*
+- [ ] The beam looks exactly like the vanilla structural beam (it has no texture or tint of its own yet). A ship built with it instead of the vanilla beam is not told a beam is missing. *(auto)*
 - [ ] A solar drop pod can only be placed touching a sunsteel docking beam, on any of its sides. Against a vanilla beam or in the open it is refused with the reason. *(auto)*
 - [ ] It cannot be placed under a roof.
 - [ ] A pod has **Load** and no launch button, and needs no pod launcher. *(auto)*
@@ -324,6 +325,7 @@ The automated run: build the Debug configuration (`dotnet build Source/BeyondOur
 - [ ] Press the button. The confirmation lists who is aboard and the cargo mass, and warns that nobody comes back. **Go back** changes nothing. *(auto)*
 - [ ] With Odyssey, the confirmation names anyone aboard who is not protected against vacuum. Without Odyssey that line is absent.
 - [ ] With a ship already in flight, a second ship's button says a mission is running. *(auto)*
+- [ ] Select pods of the ship together with a pod that is not on it and load them as one group. While anything for that group is still on its way, the launch is refused. *(auto)*
 
 ## 5. Launch and flight
 
@@ -331,7 +333,8 @@ The automated run: build the Debug configuration (`dotnet build Source/BeyondOur
 - [ ] The crew is gone from the colonist bar's map group and the colony does not count them as lost or dead. No "died" thoughts or letters.
 - [ ] Put every colonist aboard and launch. The game does not show its "everyone is gone" letter during the three days. *(auto, by taking everyone who stayed off the map for one check; not by waiting three days)*
 - [ ] A letter says the ship has passed the gate and when it arrives (three days). *(auto)*
-- [ ] Nothing shows on the world map for the flight, and no transport pod can target it.
+- [ ] Nothing shows on the world map for the flight.
+- [ ] During the flight, send ordinary transport pods or a shuttle from another map to the home colony, zoomed in close on the world map. The colony can be picked as the destination. *(auto: the colony is what the game finds under the cursor)*
 - [ ] Save during the flight and load. The mission, the crew and the time left are unchanged. *(auto)*
 - [ ] After three days (or **DEV: Arrive now**), the pods land near the colony's drop spot with the crew and cargo, and a letter explains. *(auto)*
 - [ ] No time passed aboard: hunger and rest are what they were at launch, and food has not spoiled further. *(auto)*
@@ -342,9 +345,9 @@ The automated run: build the Debug configuration (`dotnet build Source/BeyondOur
 
 - [ ] The take-off sound plays and the camera moves to the ship's climb.
 - [ ] The whole ship lifts off in the shape it was built, engines glowing, its shadow shrinking. *(auto, with a screenshot)*
-- [ ] Sunsteel beams and solar pods are drawn in their own colors. *(auto, with a screenshot)*
+- [ ] The solar pods keep their pale tint as the ship rises. *(auto, with a screenshot)*
 - [ ] Build a ship in an odd shape: an L, pods on both sides of a beam, beams turned both ways. It rises in exactly that shape.
-- [ ] The air ripples around the ship, more often as it climbs. Then a pale ring opens, the ship shrinks into it and is gone. Then the letter. *(auto, with a screenshot)*
+- [ ] The air ripples around the ship, more often as it climbs. Then a golden ring opens, the ship shrinks into it and is gone. Then the letter. *(auto, with a screenshot)*
 - [ ] At speed 3, the game drops to normal speed when the launch starts. Pausing freezes the ship in the air.
 - [ ] Switch to the world map during the launch. No errors, and the letter still arrives. *(auto)*
 - [ ] Save while the ship is halfway up and load. It carries on from the same height and finishes. *(auto)*

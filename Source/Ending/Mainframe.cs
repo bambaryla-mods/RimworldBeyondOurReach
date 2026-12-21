@@ -167,7 +167,7 @@ public class Window_Mainframe : BorWindow
             List<string> missing = SkipGateUtility.LaunchMissing().ToList();
             if (missing.Count == 0)
             {
-                y = Paragraph(inRect, y, "BOR_SkipGate_LaunchReady".Translate(), skin.ToneColor(BorTone.Good)) + Gap;
+                y = Paragraph(inRect, y, SkipGateUtility.LaunchReadyText(), skin.ToneColor(SkipGateUtility.LaunchOffered ? BorTone.Good : BorTone.Info)) + Gap;
             }
             else
             {
@@ -203,6 +203,13 @@ public class Window_Mainframe : BorWindow
 
 public static class SkipGateUtility
 {
+    // Whether the launch button can be on a ship's computer core at all: for everyone once the ending is built, and until
+    // then only in dev mode.
+    public static bool LaunchOffered => EndingBuilt || Prefs.DevMode;
+
+    // What the mainframe says once nothing is missing. It must not send the player to a button that is not there.
+    public static string LaunchReadyText() => (LaunchOffered ? "BOR_SkipGate_LaunchReady" : "BOR_SkipGate_LaunchNotYet").Translate();
+
     // Stage 3 sets this once the mission can be won. Until then the launch is for testing and needs dev mode.
     public const bool EndingBuilt = false;
 

@@ -1,6 +1,7 @@
 #if DEBUG
 using System.Text;
 using RimWorld;
+using RimWorld.Planet;
 using UnityEngine;
 using Verse;
 
@@ -824,6 +825,35 @@ public static class SkipGateSelfTestSteps
             }
             return core!.GetGizmos().OfType<Command>().Any(c => c.defaultLabel == "CommandShipLaunch".Translate()) ? null : "the vanilla launch button is gone";
         });
+        t.Step("while the ending is unfinished and dev mode is off, there is no launch button and the mainframe does not promise one", () =>
+        {
+            if (SkipGateUtility.EndingBuilt)
+            {
+                return null;
+            }
+            string ready = "BOR_SkipGate_LaunchReady".Translate();
+            if (SkipGateUtility.LaunchReadyText() != ready)
+            {
+                return "with dev mode on the mainframe should describe the launch";
+            }
+            bool god = DebugSettings.godMode;
+            Prefs.DevMode = false;
+            try
+            {
+                if (LaunchButton() != null)
+                {
+                    return "launch button shown without dev mode";
+                }
+                string text = SkipGateUtility.LaunchReadyText();
+                return text == ready ? "the mainframe still points at a button that is not there"
+                    : text == "BOR_SkipGate_LaunchNotYet".Translate() && !text.Contains("BOR_SkipGate") ? null : "text: " + text;
+            }
+            finally
+            {
+                Prefs.DevMode = true;
+                DebugSettings.godMode = god;
+            }
+        });
         t.Step("a cold reactor is reported, then a reactor still warming up", () =>
         {
             reactor = BuildBeside("Ship_Reactor", steelBeam!, Rot4.North);
@@ -1105,6 +1135,34 @@ public static class SkipGateSelfTestSteps
         });
         t.Step("with every colonist aboard and nobody left at home, the game does not call the colony lost", () =>
             GameWouldEndWithNobodyHome() ? "the game began its game-over countdown" : null);
+        // Close zoom, where the colony has no floating icon and the game goes by what is nearest the cursor.
+        bool icons = true;
+        t.Step("", () =>
+        {
+            icons = Find.PlaySettings.showImportantExpandingIcons;
+            Find.PlaySettings.showImportantExpandingIcons = false;
+            CameraJumper.TryJump(new GlobalTargetInfo(Map.Tile));
+            return null;
+        });
+        t.Frames(20);
+        t.Step("on the world map the flight does not sit in front of the colony, so pods and shuttles can still be sent home", () =>
+        {
+            WorldObject_SkipGateFlight? flight = Flight();
+            if (flight == null || !WorldRendererUtility.WorldRendered)
+            {
+                return "flight " + (flight != null) + ", world shown " + WorldRendererUtility.WorldRendered;
+            }
+            Vector2 cursor = (Vector2)Find.WorldCamera.WorldToScreenPoint(flight.DrawPos) / Prefs.UIScale;
+            List<WorldObject> under = GenWorldUI.WorldObjectsUnderMouse(cursor);
+            Find.PlaySettings.showImportantExpandingIcons = icons;
+            CameraJumper.TryHideWorld();
+            if (under.Count == 0)
+            {
+                return "nothing under the cursor";
+            }
+            return under[0] == Map.Parent ? null : "first under the cursor: " + under[0].GetType().Name;
+        });
+        t.Frames(5);
         t.Wait(5000);
         t.Step("no time passes aboard: hunger, rest and food freshness are what they were at launch", () =>
         {
@@ -1177,6 +1235,29 @@ public static class SkipGateSelfTestSteps
         {
             Building core2 = Map.listerBuildings.AllBuildingsColonistOfDef(ThingDefOf.Ship_ComputerCore).First();
             return SkipGateShipUtility.LaunchFailReasons(core2).Contains("BOR_SkipGate_MissionRunning".Translate().ToString()) ? "still reported" : null;
+        });
+        t.Step("a load group that reaches beyond the ship: while anything in the group is still to be loaded, the launch is refused", () =>
+        {
+            Building core2 = Map.listerBuildings.AllBuildingsColonistOfDef(ThingDefOf.Ship_ComputerCore).First();
+            List<Building> docked = SkipGateShipUtility.DockedPods(core2);
+            Building? loose = Map.listerBuildings.AllBuildingsColonistOfDef(Def("BOR_SolarDropPod")).FirstOrDefault(p => !docked.Contains(p));
+            if (docked.Count == 0 || loose == null)
+            {
+                return "docked pods " + docked.Count + ", loose pod " + (loose != null);
+            }
+            CompTransporter onShip = docked[0].GetComp<CompTransporter>();
+            CompTransporter offShip = loose.GetComp<CompTransporter>();
+            TransporterUtility.InitiateLoading(new[] { onShip, offShip });
+            Thing steel = ThingMaker.MakeThing(ThingDefOf.Steel);
+            steel.stackCount = 10;
+            GenPlace.TryPlaceThing(steel, loose.Position, Map, ThingPlaceMode.Near);
+            TransferableOneWay load = new();
+            load.things.Add(steel);
+            offShip.AddToTheToLoadList(load, steel.stackCount);
+            bool refused = SkipGateShipUtility.LaunchFailReasons(core2).Contains("BOR_SkipGate_StillLoading".Translate().ToString());
+            onShip.CancelLoad();
+            steel.Destroy();
+            return refused ? null : "the launch was allowed with cargo for the group still on the ground";
         });
         t.Step("a second launch begins", () =>
         {
