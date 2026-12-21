@@ -74,7 +74,20 @@
 	<BOR_SkipGate_Alert_Countdown>Atak mechanoidów za {0}</BOR_SkipGate_Alert_Countdown>
 	<BOR_SkipGate_Alert_Countdown_Desc>Mechanoidy na statku-matce trzymają posterunki. Gdy czas minie, wszystkie zaatakują naraz i żaden się nie wycofa.\n\nKażdy zabity mechanoid skraca odliczanie ({2}). Wieżyczki się nie liczą.\n\nZhakowano {0} z {1} konsol.</BOR_SkipGate_Alert_Countdown_Desc>
 
-	<!-- At the mothership. {0} consoles hacked so far; {1} consoles in all -->
+	<!-- The countdown has run out. In the alert text {0} is consoles hacked so far, {1} consoles in all -->
+	<BOR_SkipGate_Frenzy_Label>Atak mechanoidów</BOR_SkipGate_Frenzy_Label>
+	<BOR_SkipGate_Frenzy_Text>Czas minął. Wszystkie mechanoidy na statku-matce opuściły posterunki i idą po drużynę. Nie zatrzymają się i nie wycofają.\n\nTylko konsole mogą to zakończyć.</BOR_SkipGate_Frenzy_Text>
+	<BOR_SkipGate_Alert_Frenzy>Wszystkie mechanoidy atakują</BOR_SkipGate_Alert_Frenzy>
+	<BOR_SkipGate_Alert_Frenzy_Desc>Wszystkie mechanoidy na statku-matce atakują i żaden się nie wycofa.\n\nZhakowano {0} z {1} konsol.</BOR_SkipGate_Alert_Frenzy_Desc>
+	<BOR_SkipGate_AtMothership_Frenzy>Drużyna jest na statku-matce. Atakują ją wszystkie tamtejsze mechanoidy.</BOR_SkipGate_AtMothership_Frenzy>
+
+	<!-- A console is hacked and mechanoids land beside it. {0} consoles hacked so far; {1} consoles in all. ConsoleHacked is the short message for a console hacked on a test map with no mission -->
+	<BOR_SkipGate_Drop_Label>Posiłki</BOR_SkipGate_Drop_Label>
+	<BOR_SkipGate_Drop_Text>Konsola zhakowana ({0} z {1}). Statek-matka odpowiada mechanoidami, które lądują w kapsułach tuż obok niej i od razu atakują.</BOR_SkipGate_Drop_Text>
 	<BOR_SkipGate_ConsoleHacked>Konsola statku-matki zhakowana ({0} z {1}).</BOR_SkipGate_ConsoleHacked>
+
+	<!-- All consoles hacked. Stands in until the last part of the ending is built -->
+	<BOR_SkipGate_Stage2End_Label>Ostatnia konsola</BOR_SkipGate_Stage2End_Label>
+	<BOR_SkipGate_Stage2End_Text>Wszystkie trzy konsole są zhakowane. Dalszej części tego zakończenia nie ma jeszcze w modzie. Dopóki jej nie ma, misja kończy się tutaj. Statek-matka znika z oczu, a drużyna razem z nim.</BOR_SkipGate_Stage2End_Text>
 
 </LanguageData>

@@ -222,6 +222,7 @@ public static class SkipGateUtility
         {
             SkipGateState.InFlight => "BOR_SkipGate_InFlight".Translate(mission.FlightTicksLeft.ToStringTicksToPeriod()),
             SkipGateState.Countdown => "BOR_SkipGate_AtMothership".Translate(mission.CountdownTicksLeft.ToStringTicksToPeriod()),
+            SkipGateState.Frenzy => "BOR_SkipGate_AtMothership_Frenzy".Translate(),
             _ => null,
         };
     }

@@ -228,6 +228,54 @@ public static class MothershipAssault
         return placed;
     }
 
+    // Reinforcements for a hacked console: a share of the garrison's points in ordinary mechanoids, coming down in pods
+    // through the roof beside it and attacking as soon as they are out.
+    public static List<Pawn> DropReinforcements(Map map, Thing console, float share)
+    {
+        Faction? faction = Faction.OfMechanoids;
+        if (faction == null || share <= 0f)
+        {
+            return new List<Pawn>();
+        }
+        List<Pawn> pawns = MakeMechanoids(GarrisonPoints * share);
+        if (pawns.Count == 0)
+        {
+            return pawns;
+        }
+        DropPodUtility.DropThingsNear(console.Position, map, pawns, 110, false, false, true, false, true, faction);
+        foreach (Pawn pawn in pawns)
+        {
+            // In its pod the mechanoid is already at the mothership, where nothing is switched off.
+            Activate(pawn);
+        }
+        LordMaker.MakeNewLord(faction, new LordJob_MothershipGarrison(true), map, pawns);
+        return pawns;
+    }
+
+    // The frenzy: the garrison leaves its posts, and any mechanoid of theirs with no orders is given the same ones.
+    // Safe to call again; mechanoids already attacking are left as they are.
+    public static void Frenzy(Map map)
+    {
+        Faction? faction = Faction.OfMechanoids;
+        if (faction == null)
+        {
+            return;
+        }
+        foreach (Lord lord in map.lordManager.lords.ToList())
+        {
+            if (lord.LordJob is LordJob_MothershipGarrison)
+            {
+                lord.ReceiveMemo(LordJob_MothershipGarrison.FrenzyMemo);
+            }
+        }
+        List<Pawn> loose = map.mapPawns.AllPawnsSpawned.Where(p => p.RaceProps.IsMechanoid && p.Faction == faction && !p.Dead && !p.Downed
+            && p.GetLord() == null).ToList();
+        if (loose.Count > 0)
+        {
+            LordMaker.MakeNewLord(faction, new LordJob_MothershipGarrison(true), map, loose);
+        }
+    }
+
     private static List<Thing> Standing(Map map, IEnumerable<ThingDef?> defs) => defs.OfType<ThingDef>().Distinct()
         .SelectMany(d => map.listerThings.ThingsOfDef(d)).Where(t => t.Faction != null && t.Faction == Faction.OfMechanoids).ToList();
 
@@ -314,7 +362,7 @@ public class LordToil_HoldPosts : LordToil
     }
 }
 
-// The time left before the mechanoids all attack, on screen for as long as the countdown runs.
+// The time left before the mechanoids all attack, on screen for as long as the team is at the mothership.
 public class Alert_SkipGateCountdown : Alert
 {
     public Alert_SkipGateCountdown()
@@ -324,9 +372,12 @@ public class Alert_SkipGateCountdown : Alert
 
     private static GameComponent_SkipGateMission? Mission => Current.Game?.GetComponent<GameComponent_SkipGateMission>();
 
-    public override AlertReport GetReport() => SkipGateSettings.Def != null && Mission?.State == SkipGateState.Countdown;
+    private static bool InFrenzy => Mission?.State == SkipGateState.Frenzy;
 
-    public override string GetLabel() => "BOR_SkipGate_Alert_Countdown".Translate((Mission?.CountdownTicksLeft ?? 0).ToStringTicksToPeriod());
+    public override AlertReport GetReport() => SkipGateSettings.Def != null && (Mission?.State == SkipGateState.Countdown || InFrenzy);
+
+    public override string GetLabel() => InFrenzy ? "BOR_SkipGate_Alert_Frenzy".Translate()
+        : "BOR_SkipGate_Alert_Countdown".Translate((Mission?.CountdownTicksLeft ?? 0).ToStringTicksToPeriod());
 
     public override TaggedString GetExplanation()
     {
@@ -334,6 +385,10 @@ public class Alert_SkipGateCountdown : Alert
         if (settings == null || Mission == null)
         {
             return "";
+        }
+        if (InFrenzy)
+        {
+            return "BOR_SkipGate_Alert_Frenzy_Desc".Translate(Mission.ConsolesHacked, settings.consoleCount);
         }
         return "BOR_SkipGate_Alert_Countdown_Desc".Translate(Mission.ConsolesHacked, settings.consoleCount,
             Mathf.RoundToInt(settings.hoursPerKill * GenDate.TicksPerHour).ToStringTicksToPeriod());

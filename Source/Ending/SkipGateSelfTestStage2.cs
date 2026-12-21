@@ -394,6 +394,37 @@ public static partial class SkipGateSelfTestSteps
         });
         t.Frames(20);
         t.Shot("garrison");
+        Assault(t);
+        t.Reload("borselftest-frenzy");
+    }
+
+    private static void AfterFrenzyReload(GameComponent_SkipGateSelfTest t)
+    {
+        t.Step("a save made during the frenzy loads still attacking", () =>
+        {
+            Evade();
+            if (Mission.State != SkipGateState.Frenzy || Mission.ConsolesHacked != 2)
+            {
+                return "state " + Mission.State + ", consoles hacked " + Mission.ConsolesHacked;
+            }
+            Pawn? idle = Mechs().FirstOrDefault(m => !Assaulting(m));
+            return idle == null ? null : idle.LabelShort + " at " + idle.Position + " is doing " + (idle.GetLord()?.CurLordToil?.GetType().Name ?? "nothing, with no lord");
+        });
+        HashSet<int> before = new();
+        t.Step("", () =>
+        {
+            before = Mechs().Select(m => m.thingIDNumber).ToHashSet();
+            NextConsole().TryGetComp<CompHackable>().HackNow();
+            return null;
+        });
+        WaitSafely(t, 600);
+        t.Step("the third console brings nothing down and ends the stage", () =>
+        {
+            int fresh = Mechs().Count(m => !before.Contains(m.thingIDNumber));
+            int pods = MotherMap!.listerThings.AllThings.Count(x => x is DropPodIncoming);
+            return fresh == 0 && pods == 0 && HasLetter("BOR_SkipGate_Stage2End_Label") ? null
+                : $"new mechanoids {fresh}, pods in the air {pods}, letter {HasLetter("BOR_SkipGate_Stage2End_Label")}";
+        });
         t.Step("", () =>
         {
             Current.Game.CurrentMap = Find.Maps.First(m => m.IsPlayerHome);
@@ -404,6 +435,147 @@ public static partial class SkipGateSelfTestSteps
         t.Step("the dev reset closes the mothership too", () =>
             Mission.State == SkipGateState.None && MotherMap == null ? null : "state " + Mission.State + ", mothership map " + (MotherMap != null));
         AfterMission(t);
+    }
+
+    private static Thing NextConsole() => SkipGateMothership.Consoles(MotherMap!).First(c => c.TryGetComp<CompHackable>().IsHacked == false);
+
+    private static bool Assaulting(Pawn mech) => mech.GetLord()?.CurLordToil is LordToil_AssaultColony;
+
+    // The test's crew has to outlive what it sets off. Whenever a mechanoid comes within 60 cells, the crew is moved to
+    // the corner of the map farthest from all of them.
+    private static void Evade()
+    {
+        Map map = MotherMap!;
+        List<Pawn> crew = Mission.Crew.Where(p => p.Spawned && p.Map == map).ToList();
+        List<Pawn> mechs = Mechs();
+        if (crew.Count == 0 || mechs.Count == 0 || !crew.Any(p => mechs.Any(m => m.Position.InHorDistOf(p.Position, 60f))))
+        {
+            return;
+        }
+        int far = map.Size.x - 5;
+        IntVec3 corner = new[] { new IntVec3(4, 0, 4), new IntVec3(far, 0, 4), new IntVec3(4, 0, far), new IntVec3(far, 0, far) }
+            .MaxBy(c => mechs.Min(m => m.Position.DistanceToSquared(c)));
+        foreach (Pawn pawn in crew)
+        {
+            pawn.Position = corner;
+            pawn.Notify_Teleported();
+        }
+    }
+
+    private static void WaitSafely(GameComponent_SkipGateSelfTest t, int ticks)
+    {
+        int until = 0;
+        t.Step("", () =>
+        {
+            until = Find.TickManager.TicksGame + ticks;
+            return null;
+        });
+        t.Until("", ticks + 200, () =>
+        {
+            Evade();
+            return Find.TickManager.TicksGame >= until;
+        });
+    }
+
+    // Consoles hacked and the countdown run out, with the team out of reach.
+    private static void Assault(GameComponent_SkipGateSelfTest t)
+    {
+        SkipGateSettingsDef settings = SkipGateSettings.Def!;
+        HashSet<int> before = new();
+        Thing? console = null;
+        List<Pawn> Dropped() => Mechs().Where(m => !before.Contains(m.thingIDNumber)).ToList();
+        float Worth() => Dropped().Sum(m => m.kindDef.combatPower);
+        void Hack()
+        {
+            before = Mechs().Select(m => m.thingIDNumber).ToHashSet();
+            console = NextConsole();
+            console.TryGetComp<CompHackable>().HackNow();
+        }
+        t.Step("pods come down beside a hacked console", () =>
+        {
+            Hack();
+            List<Thing> pods = MotherMap!.listerThings.AllThings.Where(x => x is DropPodIncoming).ToList();
+            Thing? stray = pods.FirstOrDefault(x => !x.Position.InHorDistOf(console!.Position, 20f));
+            return pods.Count > 0 && stray == null ? null : $"pods {pods.Count}; one at {stray?.Position}, the console at {console!.Position}";
+        });
+        t.Until("the first console brings a quarter of the garrison down", 600, () =>
+        {
+            Evade();
+            return Worth() >= MothershipAssault.GarrisonPoints * 0.22f;
+        }, () => $"new mechanoids worth {Worth()} of {MothershipAssault.GarrisonPoints}");
+        t.Step("no more than a quarter, no boss among them, with a letter", () =>
+            Worth() <= MothershipAssault.GarrisonPoints * settings.dropShares[0] && Dropped().All(m => MothershipAssault.KindAllowed(m.kindDef)) && HasLetter("BOR_SkipGate_Drop_Label")
+                ? null : $"worth {Worth()} of {MothershipAssault.GarrisonPoints}; kinds {Dropped().Select(m => m.kindDef.defName).Distinct().ToCommaList()}; letter {HasLetter("BOR_SkipGate_Drop_Label")}");
+        t.Step("the drop attacks at once and its deaths shorten the countdown", () =>
+        {
+            Pawn? idle = Dropped().FirstOrDefault(m => !Assaulting(m));
+            Pawn? left = Mechs().FirstOrDefault(m => posts.ContainsKey(m.thingIDNumber) && m.GetLord()?.CurLordToil is not LordToil_HoldPosts);
+            if (idle != null || left != null)
+            {
+                return $"a dropped mechanoid not attacking: {idle?.LabelShort}; a garrison mechanoid off its post: {left?.LabelShort}";
+            }
+            int was = Mission.CountdownTicksLeft;
+            Dropped().First().Kill(null);
+            int hour = Mathf.RoundToInt(settings.hoursPerKill * 2500f);
+            return Mathf.Abs(was - Mission.CountdownTicksLeft - hour) <= 5 ? null : $"countdown {was} -> {Mission.CountdownTicksLeft}";
+        });
+        t.Step("", () =>
+        {
+            Mission.DebugEndCountdown();
+            return null;
+        });
+        t.Until("when the countdown ends the frenzy begins", 120, () =>
+        {
+            Evade();
+            return Mission.State == SkipGateState.Frenzy;
+        }, () => "state " + Mission.State);
+        t.Step("then every mechanoid attacks, and the team is told", () =>
+        {
+            Pawn? idle = Mechs().FirstOrDefault(m => !Assaulting(m));
+            if (idle != null)
+            {
+                return idle.LabelShort + " at " + idle.Position + " is doing " + (idle.GetLord()?.CurLordToil?.GetType().Name ?? "nothing, with no lord");
+            }
+            Alert_SkipGateCountdown alert = new();
+            string label = "BOR_SkipGate_Alert_Frenzy".Translate();
+            string line = "BOR_SkipGate_AtMothership_Frenzy".Translate();
+            return HasLetter("BOR_SkipGate_Frenzy_Label") && alert.GetReport().active && alert.GetLabel() == label && SkipGateUtility.MissionStatusText() == line ? null
+                : $"letter {HasLetter("BOR_SkipGate_Frenzy_Label")}, alert active {alert.GetReport().active} with label {alert.GetLabel()}, mainframe says {SkipGateUtility.MissionStatusText()}";
+        });
+        t.Until("the garrison comes out of the complex after the team", 3000, () =>
+        {
+            Evade();
+            CellRect near = SkipGateMothership.ComplexRect(MotherMap!).ExpandedBy(10);
+            return Mechs().Any(m => posts.ContainsKey(m.thingIDNumber) && !near.Contains(m.Position));
+        });
+        bool wasOff = false;
+        t.Step("", () =>
+        {
+            wasOff = Faction.OfMechanoids.deactivated;
+            Faction.OfMechanoids.deactivated = true;
+            Hack();
+            return null;
+        });
+        t.Until("the second console brings 40% down, after the mechanoid faction was switched off", 600, () =>
+        {
+            Evade();
+            return Worth() >= MothershipAssault.GarrisonPoints * 0.36f;
+        }, () => $"new mechanoids worth {Worth()} of {MothershipAssault.GarrisonPoints}");
+        WaitSafely(t, 120);
+        t.Step("that drop is awake and attacking", () =>
+        {
+            try
+            {
+                Pawn? asleep = Dropped().FirstOrDefault(m => !AwakeAndUp(m));
+                Pawn? idle = Dropped().FirstOrDefault(m => !Assaulting(m));
+                return Worth() <= MothershipAssault.GarrisonPoints * settings.dropShares[1] && asleep == null && idle == null ? null
+                    : $"worth {Worth()} of {MothershipAssault.GarrisonPoints}; switched off: {asleep?.LabelShort}; not attacking: {idle?.LabelShort}";
+            }
+            finally
+            {
+                Faction.OfMechanoids.deactivated = wasOff;
+            }
+        });
     }
 
     private static readonly Dictionary<int, IntVec3> posts = new();

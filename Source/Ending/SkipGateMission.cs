@@ -15,6 +15,15 @@ public enum SkipGateState
     Frenzy,
 }
 
+// How a mission at the mothership ends.
+public enum SkipGateEnd
+{
+    TeamLost,
+    GivenUp,
+    // All consoles hacked. The win itself is not built yet.
+    ShutdownPlaceholder,
+}
+
 // Where the Skip Gate mission stands. The three findings are not kept here: they are the game's own analysis records.
 public class GameComponent_SkipGateMission : GameComponent
 {
@@ -84,10 +93,15 @@ public class GameComponent_SkipGateMission : GameComponent
         }
         if (state == SkipGateState.Countdown && Find.TickManager.TicksGame >= countdownEndTick)
         {
-            state = SkipGateState.Frenzy;
+            StartFrenzy();
         }
         if ((state == SkipGateState.Countdown || state == SkipGateState.Frenzy) && Find.TickManager.TicksGame % 250 == 0)
         {
+            // A mechanoid that turns up later with no orders (one brought back by an apocriton, say) joins the attack.
+            if (state == SkipGateState.Frenzy && MothershipMap != null)
+            {
+                MothershipAssault.Frenzy(MothershipMap);
+            }
             // The ship overhead drops the pods. If it is lost with pods still aboard, another takes its place and lets
             // them all go: nobody may be left in the flight.
             Map? map = MothershipMap;
@@ -232,7 +246,54 @@ public class GameComponent_SkipGateMission : GameComponent
         {
             return;
         }
-        Messages.Message("BOR_SkipGate_ConsoleHacked".Translate(ConsolesHacked, settings.consoleCount), console, MessageTypeDefOf.PositiveEvent);
+        int hacked = ConsolesHacked;
+        Map? map = console.MapHeld;
+        if (map == null || (state != SkipGateState.Countdown && state != SkipGateState.Frenzy))
+        {
+            // A console on a map with no mission (made with the dev tool): nothing answers.
+            Messages.Message("BOR_SkipGate_ConsoleHacked".Translate(hacked, settings.consoleCount), console, MessageTypeDefOf.PositiveEvent);
+            return;
+        }
+        if (hacked >= settings.consoleCount)
+        {
+            Notify_AllConsolesHacked();
+            return;
+        }
+        float share = hacked >= 1 && hacked <= settings.dropShares.Count ? settings.dropShares[hacked - 1] : 0f;
+        MothershipAssault.DropReinforcements(map, console, share);
+        Find.LetterStack.ReceiveLetter("BOR_SkipGate_Drop_Label".Translate(), "BOR_SkipGate_Drop_Text".Translate(hacked, settings.consoleCount),
+            LetterDefOf.ThreatBig, new TargetInfo(console.Position, map));
+    }
+
+    // The countdown has run out: every mechanoid at the mothership attacks, and none will fall back.
+    public void StartFrenzy()
+    {
+        if (state != SkipGateState.Countdown)
+        {
+            return;
+        }
+        state = SkipGateState.Frenzy;
+        Map? map = MothershipMap;
+        if (map == null)
+        {
+            return;
+        }
+        MothershipAssault.Frenzy(map);
+        Find.LetterStack.ReceiveLetter("BOR_SkipGate_Frenzy_Label".Translate(), "BOR_SkipGate_Frenzy_Text".Translate(), LetterDefOf.ThreatBig,
+            new TargetInfo(map.Center, map));
+    }
+
+    public void Notify_AllConsolesHacked()
+    {
+        EndMission(SkipGateEnd.ShutdownPlaceholder);
+    }
+
+    public void EndMission(SkipGateEnd how)
+    {
+        if (how == SkipGateEnd.ShutdownPlaceholder)
+        {
+            Find.LetterStack.ReceiveLetter("BOR_SkipGate_Stage2End_Label".Translate(), "BOR_SkipGate_Stage2End_Text".Translate(), LetterDefOf.NeutralEvent);
+        }
     }
 
     // One of the mothership's mechanoids is dead. While they still hold their posts, each death brings the attack closer.

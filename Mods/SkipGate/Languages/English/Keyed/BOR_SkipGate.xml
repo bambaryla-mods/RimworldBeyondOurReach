@@ -74,7 +74,20 @@
 	<BOR_SkipGate_Alert_Countdown>Mechanoid assault in {0}</BOR_SkipGate_Alert_Countdown>
 	<BOR_SkipGate_Alert_Countdown_Desc>The mechanoids aboard the mothership are holding their posts. When the time runs out, every one of them attacks at once and none will retreat.\n\nEvery mechanoid killed takes {2} off the countdown. Turrets do not count.\n\n{0} of {1} consoles hacked.</BOR_SkipGate_Alert_Countdown_Desc>
 
-	<!-- At the mothership. {0} consoles hacked so far; {1} consoles in all -->
+	<!-- The countdown has run out. In the alert text {0} is consoles hacked so far, {1} consoles in all -->
+	<BOR_SkipGate_Frenzy_Label>Mechanoid assault</BOR_SkipGate_Frenzy_Label>
+	<BOR_SkipGate_Frenzy_Text>Time is up. Every mechanoid aboard the mothership has left its post and is coming for the team. They will not stop and they will not retreat.\n\nOnly the consoles can end this.</BOR_SkipGate_Frenzy_Text>
+	<BOR_SkipGate_Alert_Frenzy>All mechanoids attacking</BOR_SkipGate_Alert_Frenzy>
+	<BOR_SkipGate_Alert_Frenzy_Desc>Every mechanoid aboard the mothership is attacking, and none will retreat.\n\n{0} of {1} consoles hacked.</BOR_SkipGate_Alert_Frenzy_Desc>
+	<BOR_SkipGate_AtMothership_Frenzy>The team is at the mothership. Every mechanoid aboard is attacking it.</BOR_SkipGate_AtMothership_Frenzy>
+
+	<!-- A console is hacked and mechanoids land beside it. {0} consoles hacked so far; {1} consoles in all. ConsoleHacked is the short message for a console hacked on a test map with no mission -->
+	<BOR_SkipGate_Drop_Label>Reinforcements</BOR_SkipGate_Drop_Label>
+	<BOR_SkipGate_Drop_Text>A console has been hacked ({0} of {1}). The mothership answers with mechanoids, coming down in pods right beside it and attacking at once.</BOR_SkipGate_Drop_Text>
 	<BOR_SkipGate_ConsoleHacked>Mothership console hacked ({0} of {1}).</BOR_SkipGate_ConsoleHacked>
+
+	<!-- All consoles hacked. Stands in until the last part of the ending is built -->
+	<BOR_SkipGate_Stage2End_Label>The last console</BOR_SkipGate_Stage2End_Label>
+	<BOR_SkipGate_Stage2End_Text>All three consoles are hacked. The rest of this ending is not in the mod yet. Until it is, the mission ends here. The mothership is lost to sight, and the team with it.</BOR_SkipGate_Stage2End_Text>
 
 </LanguageData>
