@@ -83,6 +83,41 @@ public static partial class SkipGateSelfTestSteps
             }
             return null;
         });
+        t.Step("the gate is the game's skip, opening as the ship comes up to it and open until the ship is through", () =>
+        {
+            float lead = SkipGateShipLeaving.GateOpenTicks / 60f;
+            float open = lead + settings.launchJumpTicks / 60f;
+            foreach ((string name, string shader) in new[] { ("BOR_SkipGateInner", "MotePsychicSkipInner"), ("BOR_SkipGateRing", "MotePsychicSkipRing") })
+            {
+                FleckDef? def = DefDatabase<FleckDef>.GetNamedSilentFail(name);
+                if (def == null)
+                {
+                    return "no " + name;
+                }
+                float Param(string p) => def.graphicData.shaderParameters?.Select(s => HarmonyLib.Traverse.Create(s))
+                    .Where(s => s.Field<string>("name").Value == p).Select(s => (float?)s.Field<Vector4>("value").Value.x).FirstOrDefault() ?? -1f;
+                float opening = Param("_inTime");
+                float stays = Param("_solidTime");
+                if (def.graphicData.shaderType?.defName != shader || def.Lifetime < open - 0.001f || Mathf.Abs(opening - lead) > 0.001f || opening + stays < open - 0.001f)
+                {
+                    return $"{name}: shader {def.graphicData.shaderType?.defName}, lives {def.Lifetime} s, opens over {opening} s and stays {stays} s; "
+                        + $"the ship needs it open {lead} s before the jump and for {open} s in all";
+                }
+            }
+            return null;
+        });
+        t.Step("the ship and its flames are drawn after the gate's hole, so they show over it", () =>
+        {
+            Material hole = DefDatabase<FleckDef>.GetNamed("BOR_SkipGateInner").graphicData.Graphic.MatSingle;
+            Material part = ThingDefOf.Ship_ComputerCore.graphic.MatAt(Rot4.North);
+            Material flame = SkipGateLaunchTex.Flame;
+            Material overPart = SkipGateShipDrawer.OverGate(part);
+            Material overFlame = SkipGateShipDrawer.OverGate(flame);
+            return overPart.renderQueue > hole.renderQueue && overFlame.renderQueue > hole.renderQueue && overPart.mainTexture == part.mainTexture ? null
+                : $"hole {hole.shader.name} at {hole.renderQueue}; ship part {part.shader.name} at {part.renderQueue}, over the gate {overPart.renderQueue}; "
+                    + $"flame {flame.shader.name} at {flame.renderQueue}, over the gate {overFlame.renderQueue}; "
+                    + $"ground at {Find.CurrentMap.terrainGrid.TerrainAt(0).DrawMatSingle.renderQueue}";
+        });
         t.Step("each engine burns two flames, one over each of its nozzles: a quarter of its length towards its back, a third of its width to either side", () =>
         {
             // An engine is 3 by 4 cells and pushes the way it faces: its two nozzles are one cell towards its back and one

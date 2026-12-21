@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+	<!-- The Skip Gate as the launch shows it: the game's own skip, the look of the skip psycast, with the same shaders and
+	     textures. The two parts are made much larger for a ship (SkipGateLaunch.cs) and are timed for it: they open over
+	     the 18 ticks before the ship starts to shrink (SkipGateShipLeaving.GateOpenTicks), stay open while it goes through
+	     (launchJumpTicks in SkipGate_Settings.xml, 60 ticks) and then close. The self-test checks these times against both. -->
+
+	<!-- The hole: the dark of the other side. -->
+	<FleckDef ParentName="FleckBase_Thrown">
+		<defName>BOR_SkipGateInner</defName>
+		<altitudeLayer>MoteOverhead</altitudeLayer>
+		<solidTime>1.5</solidTime>
+		<graphicData>
+			<graphicClass>Graphic_FleckPulse</graphicClass>
+			<shaderType>MotePsychicSkipInner</shaderType>
+			<texPath>Things/Mote/SkipInnerDimension</texPath>
+			<shaderParameters>
+				<_innerRingSize>0.65</_innerRingSize>
+				<_inTime>0.3</_inTime>
+				<_solidTime>1.0</_solidTime>
+				<_outTime>0.2</_outTime>
+			</shaderParameters>
+			<drawSize>3.4</drawSize>
+		</graphicData>
+	</FleckDef>
+
+	<!-- The ring of bent air around the hole. -->
+	<FleckDef ParentName="FleckBase_Thrown">
+		<defName>BOR_SkipGateRing</defName>
+		<altitudeLayer>MoteOverheadLow</altitudeLayer>
+		<solidTime>1.5</solidTime>
+		<graphicData>
+			<graphicClass>Graphic_FleckPulse</graphicClass>
+			<shaderType>MotePsychicSkipRing</shaderType>
+			<texPath>Things/Mote/Black</texPath>
+			<shaderParameters>
+				<_innerRingSize>0.55</_innerRingSize>
+				<_outerRingSize>1.0</_outerRingSize>
+				<_distortionIntensity>0.01</_distortionIntensity>
+				<_brightnessMultiplier>1.1</_brightnessMultiplier>
+				<_inTime>0.3</_inTime>
+				<_solidTime>1.0</_solidTime>
+				<_outTime>0.2</_outTime>
+			</shaderParameters>
+			<drawSize>4</drawSize>
+		</graphicData>
+	</FleckDef>
+
+</Defs>

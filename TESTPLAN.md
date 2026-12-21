@@ -347,12 +347,12 @@ The automated run: build the Debug configuration (`dotnet build Source/BeyondOur
 
 - [ ] The take-off sound plays and the camera moves to the ship's climb.
 - [ ] The whole ship lifts off in the shape it was built, its shadow shrinking. *(auto, with a screenshot)*
-- [ ] It leaves the way its engines push it: an engine pushes the way it faces, so a ship with its engines facing north climbs north, and the ring opens ahead of it. *(auto: all four ways)*
+- [ ] It leaves the way its engines push it: an engine pushes the way it faces, so a ship with its engines facing north climbs north, and the gate opens ahead of it. *(auto: all four ways)*
 - [ ] Each engine burns two flames, one over each of its two nozzles (the grilles at its back end), on top of the engine and not under it. *(auto: the place; the look by screenshot)*
 - [ ] Build a ship with its engines facing east and launch it. It leaves to the east, flames at the west end of the engines. With engines facing different ways it goes the way most of them face.
 - [ ] The solar pods keep their pale tint as the ship rises. *(auto, with a screenshot)*
 - [ ] Build a ship in an odd shape: an L, pods on both sides of a beam, beams turned both ways. It rises in exactly that shape.
-- [ ] The air ripples around the ship, more often as it climbs. Then a golden ring opens, the ship shrinks into it and is gone. Then the letter. *(auto, with a screenshot)*
+- [ ] The air ripples around the ship, more often as it climbs. Then the gate opens ahead of it as a skip, like the skip psycast but as large as the ship: a flash, the skip's sound, a dark hole with the air bent around it. The ship shrinks into the hole, the hole closes after it, and the ship is gone. Then the letter. *(auto: the gate stays open until the ship is through; the look by screenshot)*
 - [ ] At speed 3, the game drops to normal speed when the launch starts. Pausing freezes the ship in the air.
 - [ ] Switch to the world map during the launch. No errors, and the letter still arrives. *(auto)*
 - [ ] Save while the ship is halfway up and load. It carries on from the same height and finishes. *(auto)*

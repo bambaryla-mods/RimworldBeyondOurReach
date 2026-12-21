@@ -109,9 +109,6 @@ public static class SkipGateLaunch
 [StaticConstructorOnStartup]
 public static class SkipGateLaunchTex
 {
-    // BOR's shockwave ring as it is: gold. The texture is gold all over, so a tint can only darken it, never make it pale.
-    public static readonly Material Ring = MaterialPool.MatFrom("BOR/UI/Orientis/Shockwave", ShaderDatabase.MoteGlow);
-
     // The vanilla shadow of a falling ship chunk.
     public static readonly Material Shadow = MaterialPool.MatFrom("Things/Skyfaller/SkyfallerShadowRectangle", ShaderDatabase.Transparent);
 
@@ -122,7 +119,8 @@ public static class SkipGateLaunchTex
 }
 
 // The launch as the player sees it: the ship, drawn from the parts it was built of, lifts off the way its engines push it,
-// the Skip Gate opens ahead of it as a ring of light, and the ship shrinks into the ring. The real ship is already gone and its crew already in flight;
+// the Skip Gate opens ahead of it as a skip, the hole and bent air of the skip psycast at the size of a ship, and the ship
+// shrinks into the hole. The real ship is already gone and its crew already in flight;
 // this only shows it, then tells the mission the flight may be announced.
 public class SkipGateShipLeaving : Thing
 {
@@ -143,6 +141,13 @@ public class SkipGateShipLeaving : Thing
     private static float RiseHeight => SkipGateSettings.Def?.launchRiseHeight ?? 14f;
 
     public static int TotalTicks => RiseTicks + JumpTicks;
+
+    // How long before the jump the gate starts to open, so that it stands open when the ship reaches it.
+    public const int GateOpenTicks = 18;
+
+    // The gate's size for each cell of the ship's length. The skip's hole is 3.4 cells across at size 1, so this makes it
+    // a quarter wider than the ship is long.
+    private const float GateSize = 0.37f;
 
     private float RiseProgress => Mathf.Clamp01((float)ticksDone / RiseTicks);
 
@@ -202,7 +207,11 @@ public class SkipGateShipLeaving : Thing
             {
                 RiseEffects();
             }
-            else if (ticksDone == RiseTicks)
+            if (ticksDone == Mathf.Max(0, RiseTicks - GateOpenTicks))
+            {
+                OpenGate();
+            }
+            if (ticksDone == RiseTicks)
             {
                 Vector3 gate = Gate;
                 burstFleck ??= DefDatabase<FleckDef>.GetNamedSilentFail("BOR_HarbingerWarpBurst");
@@ -218,6 +227,26 @@ public class SkipGateShipLeaving : Thing
             Destroy();
             GameComponent_SkipGateMission.Instance.Notify_LaunchSequenceDone();
         }
+    }
+
+    // The gate: the game's skip, as large as the ship, with the skip's flash and sound.
+    private void OpenGate()
+    {
+        Vector3 gate = Gate;
+        if (!gate.ShouldSpawnMotesAt(Map))
+        {
+            return;
+        }
+        float size = Mathf.Max(footprint.x, footprint.y) * GateSize;
+        foreach (string name in new[] { "PsycastSkipFlashEntry", "BOR_SkipGateRing", "BOR_SkipGateInner" })
+        {
+            FleckDef? fleck = DefDatabase<FleckDef>.GetNamedSilentFail(name);
+            if (fleck != null)
+            {
+                FleckMaker.Static(gate, Map, fleck, size);
+            }
+        }
+        DefDatabase<SoundDef>.GetNamedSilentFail("Psycast_Skip_Entry")?.PlayOneShot(new TargetInfo(gate.ToIntVec3(), Map));
     }
 
     private void RiseEffects()
@@ -255,19 +284,14 @@ public class SkipGateShipLeaving : Thing
 
     protected override void DrawAt(Vector3 drawLoc, bool flip = false)
     {
-        SkipGateShipDrawer.Draw(parts, Center + Lift, Scale);
-        SkipGateShipDrawer.DrawFlames(parts, Center + Lift, Scale);
+        // From the moment the gate opens the ship is drawn over it.
+        bool overGate = ticksDone >= RiseTicks - GateOpenTicks;
+        SkipGateShipDrawer.Draw(parts, Center + Lift, Scale, 0, overGate);
+        SkipGateShipDrawer.DrawFlames(parts, Center + Lift, Scale, 0, overGate);
         if (ticksDone < RiseTicks)
         {
             // The shadow on the ground shrinks as the ship climbs and fades with its height.
             SkipGateShipDrawer.DrawShadow(Center, footprint * Mathf.Lerp(1f, 0.5f, RiseProgress), 1f - RiseProgress * RiseProgress);
-        }
-        else
-        {
-            // The gate: a ring of light opening where the ship is, wide enough to take it.
-            Vector3 gate = Gate;
-            float radius = Mathf.Max(footprint.x, footprint.y) * Mathf.Lerp(0.15f, 0.9f, JumpProgress);
-            ShockwaveRing.Draw(Map, gate.ToIntVec3(), radius, SkipGateLaunchTex.Ring);
         }
     }
 

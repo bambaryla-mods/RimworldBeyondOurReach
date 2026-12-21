@@ -100,7 +100,25 @@ public static class SkipGateShipDrawer
         return pos;
     }
 
-    public static void Draw(List<SkipGateShipPart> parts, Vector3 shipCenter, float scale, int turn = 0)
+    private static readonly Dictionary<Material, Material> overGateMaterials = new();
+
+    private static int? gateQueue;
+
+    // The material to draw with while the gate is open. The game draws by render queue before height, and the skip's hole
+    // comes late in that order, after buildings and glows: drawn as usual, the ship would be hidden under the hole it
+    // flies into. This is the same material, moved to just after the hole.
+    public static Material OverGate(Material material)
+    {
+        if (!overGateMaterials.TryGetValue(material, out Material over))
+        {
+            gateQueue ??= DefDatabase<FleckDef>.GetNamedSilentFail("BOR_SkipGateInner")?.graphicData.Graphic.MatSingle.renderQueue ?? 0;
+            over = new Material(material) { renderQueue = Mathf.Max(material.renderQueue, gateQueue.Value + 1) };
+            overGateMaterials[material] = over;
+        }
+        return over;
+    }
+
+    public static void Draw(List<SkipGateShipPart> parts, Vector3 shipCenter, float scale, int turn = 0, bool overGate = false)
     {
         if (scale <= 0.01f)
         {
@@ -117,20 +135,22 @@ public static class SkipGateShipDrawer
             // As Graphic.DrawWorker places a building, with the scale added.
             Vector3 pos = PartPos(parts, part, shipCenter, scale, turn) + graphic.DrawOffset(rot) * scale;
             Matrix4x4 matrix = Matrix4x4.TRS(pos, graphic.QuatFromRot(rot), new Vector3(scale, 1f, scale));
-            Graphics.DrawMesh(graphic.MeshAt(rot), matrix, graphic.MatAt(rot), 0);
+            Material material = graphic.MatAt(rot);
+            Graphics.DrawMesh(graphic.MeshAt(rot), matrix, overGate ? OverGate(material) : material, 0);
         }
     }
 
     // Two flickering flames over the nozzle end of every engine, one for each nozzle, lying along the engine. The glow
     // texture is faint on its own (the game piles dozens of them into one fire), so it is laid down in layers from a wide
     // halo to a hot core.
-    public static void DrawFlames(List<SkipGateShipPart> parts, Vector3 shipCenter, float scale, int turn = 0)
+    public static void DrawFlames(List<SkipGateShipPart> parts, Vector3 shipCenter, float scale, int turn = 0, bool overGate = false)
     {
         if (scale <= 0.01f)
         {
             return;
         }
         int ticks = Find.TickManager.TicksGame;
+        Material flame = overGate ? OverGate(SkipGateLaunchTex.Flame) : SkipGateLaunchTex.Flame;
         for (int i = 0; i < parts.Count; i++)
         {
             SkipGateShipPart part = parts[i];
@@ -149,7 +169,7 @@ public static class SkipGateShipDrawer
                     // Each flame is as wide as its nozzle, half the engine, and as long as the one flame was.
                     Vector3 size = new(part.def.size.x * 0.5f * spread, 1f, part.def.size.z * spread);
                     pos.y += 0.001f;
-                    Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(pos, along, size), SkipGateLaunchTex.Flame, 0);
+                    Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(pos, along, size), flame, 0);
                 }
             }
         }

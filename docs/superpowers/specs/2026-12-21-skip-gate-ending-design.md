@@ -96,7 +96,7 @@ A confirmation names the crew and says plainly that nobody comes back. With Odys
 
 1. The vanilla take-off sound plays and the camera holds on the ship.
 2. The ship the player built lifts off as one piece: every part and docked pod, drawn as it stood on the ground, its shadow shrinking. It leaves the way its engines push it (an engine pushes the way it faces; with engines facing different ways, the way most of them face), and each engine burns two flames, one over each of its two nozzles: a quarter of the engine's length from its middle towards the nozzle end, and a third of its width to either side.
-3. The air ripples around it as it climbs, then the Skip Gate opens ahead of it as a ring of light. The ship jumps through and is gone (call: the gate is BOR's existing ripple and ring effects, with no new art).
+3. The air ripples around it as it climbs, then the Skip Gate opens ahead of it as a skip: the dark hole, bent air, flash and sound of the game's skip psycast, at the size of the ship and open for as long as the ship takes to go through. The ship shrinks into the hole and is gone (decided: the gate looks like a skip, not a ring of light; it uses the game's skip shaders and textures and BOR's existing ripples, with no new art).
 4. A letter confirms the launch. No credits yet.
 
 The ship is drawn from its own parts, so it needs no new art and always matches what was built. Odyssey's gravship take-off can't be used for this, because it works only with Odyssey loaded.
