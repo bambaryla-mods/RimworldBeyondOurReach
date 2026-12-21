@@ -1,4 +1,5 @@
 using RimWorld;
+using RimWorld.Planet;
 using Verse;
 
 namespace BeyondOurReach;
@@ -16,6 +17,9 @@ public class GameComponent_SkipGateMission : GameComponent
 {
     private SkipGateState state;
     public bool firstTalkDone;
+    private List<Pawn> crew = new();
+    private List<SkipGateShipPart> shipParts = new();
+    private WorldObject_SkipGateFlight? flight;
 
     public GameComponent_SkipGateMission(Game game)
     {
@@ -26,7 +30,83 @@ public class GameComponent_SkipGateMission : GameComponent
     public SkipGateState State => state;
 
     // Ticks until the ship arrives. Only meaningful while it is in flight.
-    public int FlightTicksLeft => 0;
+    public int FlightTicksLeft => flight?.TicksLeft ?? 0;
+
+    // Everyone who left with the ship.
+    public List<Pawn> Crew => crew;
+
+    // The ship as it stood at launch, for drawing it again on arrival.
+    public List<SkipGateShipPart> ShipParts => shipParts;
+
+    public void Notify_Launched(WorldObject_SkipGateFlight flight, List<Pawn> crew, List<SkipGateShipPart> parts)
+    {
+        this.flight = flight;
+        this.crew = crew;
+        shipParts = parts;
+        state = SkipGateState.InFlight;
+    }
+
+    // Stage 2 replaces this body with the arrival at the mothership. Until the mothership exists, the pods come back home.
+    public void Notify_FlightArrived(WorldObject_SkipGateFlight arrived)
+    {
+        Map? home = Find.Maps.FirstOrDefault(m => m.IsPlayerHome && m.Tile == arrived.Tile) ?? Find.AnyPlayerHomeMap;
+        if (home == null)
+        {
+            // Nowhere to land; look again tomorrow.
+            arrived.arrivalTick = Find.TickManager.TicksGame + GenDate.TicksPerDay;
+            return;
+        }
+        // As TravellingTransporters does before it hands its pods to an arrival action.
+        List<ActiveTransporterInfo> pods = arrived.Pods.ToList();
+        foreach (ActiveTransporterInfo pod in pods)
+        {
+            pod.savePawnsWithReferenceMode = false;
+            pod.parent = null;
+        }
+        arrived.Pods.Clear();
+        TransportersArrivalActionUtility.DropTravellingDropPods(pods, DropCellFinder.TradeDropSpot(home), home);
+        arrived.Destroy();
+        Find.LetterStack.ReceiveLetter("BOR_SkipGate_Stage1Return_Label".Translate(), "BOR_SkipGate_Stage1Return_Text".Translate(),
+            LetterDefOf.NeutralEvent, new TargetInfo(DropCellFinder.TradeDropSpot(home), home));
+        Reset();
+    }
+
+    public void Reset()
+    {
+        state = SkipGateState.None;
+        crew = new List<Pawn>();
+        shipParts = new List<SkipGateShipPart>();
+        flight = null;
+    }
+
+    // Dev: the ship arrives at the next tick of the flight.
+    public void DebugArriveNow()
+    {
+        if (flight != null)
+        {
+            flight.arrivalTick = Find.TickManager.TicksGame;
+        }
+    }
+
+    // Dev: drops the mission where it stands. Whoever is in flight is lost with it.
+    public void DebugReset()
+    {
+        if (flight != null && !flight.Destroyed)
+        {
+            flight.Destroy();
+        }
+        Reset();
+    }
+
+    public override void FinalizeInit()
+    {
+        // A flight that did not load (its def is gone when Ideology or Biotech is switched off) leaves nothing to wait for.
+        if (state == SkipGateState.InFlight && flight == null)
+        {
+            Log.Warning("[BOR] The Skip Gate mission was in flight, but its ship is not in this save. The mission has been reset.");
+            Reset();
+        }
+    }
 
     public static ThingDef? CorpseDef(SkipGateFinding finding)
     {
@@ -47,5 +127,15 @@ public class GameComponent_SkipGateMission : GameComponent
     {
         Scribe_Values.Look(ref state, "borSkipGateState");
         Scribe_Values.Look(ref firstTalkDone, "borSkipGateFirstTalk");
+        Scribe_Collections.Look(ref crew, "borSkipGateCrew", LookMode.Reference);
+        Scribe_Collections.Look(ref shipParts, "borSkipGateShipParts", LookMode.Deep);
+        Scribe_References.Look(ref flight, "borSkipGateFlight");
+        if (Scribe.mode == LoadSaveMode.PostLoadInit)
+        {
+            crew ??= new List<Pawn>();
+            crew.RemoveAll(p => p == null);
+            shipParts ??= new List<SkipGateShipPart>();
+            shipParts.RemoveAll(p => p?.def == null);
+        }
     }
 }

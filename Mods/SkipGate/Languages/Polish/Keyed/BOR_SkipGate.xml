@@ -53,4 +53,11 @@
 	<BOR_SkipGate_Confirm_NoVacuum>Tam, dokąd lecą, nie ma powietrza. Bez ochrony przed próżnią: {0}.</BOR_SkipGate_Confirm_NoVacuum>
 	<BOR_SkipGate_Confirm_Go>Start</BOR_SkipGate_Confirm_Go>
 
+	<!-- Launch and flight. {0} the crew's names; {1} how long the crossing takes -->
+	<BOR_SkipGate_Launched_Label>Przez Wrota Skoku</BOR_SkipGate_Launched_Label>
+	<BOR_SkipGate_Launched_Text>Statek przeszedł przez Wrota Skoku i zniknął. Na pokładzie: {0}.\n\nPrzejście potrwa {1}. Dla załogi czas nie płynie.</BOR_SkipGate_Launched_Text>
+	<!-- Stage 1 only: the mothership is not built yet, so the pods come home. Dev mode sees this. -->
+	<BOR_SkipGate_Stage1Return_Label>Kapsuły wracają</BOR_SkipGate_Stage1Return_Label>
+	<BOR_SkipGate_Stage1Return_Text>Tym razem Wrota Skoku prowadziły donikąd. Statek zawrócił, puścił kapsuły nad kolonią i rozpadł się w górnych warstwach powietrza.\n\n(Statek-matka nie jest jeszcze zbudowany. Do tego czasu start kończy się tutaj.)</BOR_SkipGate_Stage1Return_Text>
+
 </LanguageData>

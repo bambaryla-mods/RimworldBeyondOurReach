@@ -23,6 +23,8 @@
 	<ItemGroup>
 		<!-- <Publicize Include="Assembly-CSharp:RimWorld.CompRefuelable.fuel" /> -->
 		<Publicize Include="Assembly-CSharp:Verse.GameDataSaveLoader.isSavingOrLoadingExternalIdeo" />
+		<!-- The Skip Gate flight is a TravellingTransporters that lands its pods itself. -->
+		<Publicize Include="Assembly-CSharp:RimWorld.Planet.TravellingTransporters.transporters" />
 
 		<Reference Include="Assembly-CSharp">
 			<HintPath>..\..\..\Assembly-CSharp.dll</HintPath>

@@ -52,6 +52,15 @@ public class CompMainframe : ThingComp
             }
         }
         yield return new Command_Action { defaultLabel = "DEV: Forget findings", action = ForgetFindings };
+        GameComponent_SkipGateMission mission = GameComponent_SkipGateMission.Instance;
+        if (mission.State == SkipGateState.InFlight)
+        {
+            yield return new Command_Action { defaultLabel = "DEV: Arrive now", action = mission.DebugArriveNow };
+        }
+        if (mission.State != SkipGateState.None)
+        {
+            yield return new Command_Action { defaultLabel = "DEV: Reset mission (crew in flight is lost)", action = mission.DebugReset };
+        }
     }
 
     // Records the boss's analysis as done, as if its corpse had been studied.

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+	<!-- The ship while it is beyond the Skip Gate. It holds the crew and cargo and is never shown on the world map:
+	     no texture, no icon, not selectable (its class draws nothing). -->
+	<WorldObjectDef>
+		<defName>BOR_SkipGateFlight</defName>
+		<label>ship beyond the Skip Gate</label>
+		<description>A ship on its way through the Skip Gate.</description>
+		<worldObjectClass>BeyondOurReach.WorldObject_SkipGateFlight</worldObjectClass>
+		<useDynamicDrawer>true</useDynamicDrawer>
+		<selectable>false</selectable>
+		<expandingIcon>false</expandingIcon>
+		<validLaunchTarget>false</validLaunchTarget>
+	</WorldObjectDef>
+
+</Defs>
