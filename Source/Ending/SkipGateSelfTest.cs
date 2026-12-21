@@ -33,6 +33,9 @@ public class GameComponent_SkipGateSelfTest : GameComponent
     private int waitUntilTick;
     private int waitFrames;
     private int frames;
+    private int nextClearTick;
+    private int noMapFrames;
+    private const int NoMapFrameLimit = 600;
     private bool done;
 
     // Set once the test has handed the game over at a stop point: from then on it does nothing, in this game or in one
@@ -110,11 +113,46 @@ public class GameComponent_SkipGateSelfTest : GameComponent
         return null;
     } });
 
+    // The colony's map is random and the storyteller is running: an ancient danger opened by the test's building work,
+    // or a raid, has killed the test's colony before. The mothership's map is left alone: its mechanoids are the test.
+    private void ClearColonyOfThreats()
+    {
+        if (Find.TickManager.TicksGame < nextClearTick)
+        {
+            return;
+        }
+        nextClearTick = Find.TickManager.TicksGame + 60;
+        foreach (Map map in Find.Maps.Where(m => m.IsPlayerHome && !SkipGateMothership.IsMothership(m)))
+        {
+            foreach (Pawn pawn in map.mapPawns.AllPawnsSpawned.Where(SkipGateSelfTestSteps.ColonyThreat).ToList())
+            {
+                pawn.Destroy();
+            }
+        }
+    }
+
     public override void GameComponentUpdate()
     {
         // The first frames belong to map generation and the letters it sends. After a reload there is nothing to wait for,
         // and waiting would let a ship that was saved in mid-air fly on unobserved.
-        if (!Requested || done || (Find.CurrentMap == null && !SkipGateSelfTestSteps.AllowNoMap) || ++frames < (stage == 0 ? 120 : 10))
+        if (!Requested || done)
+        {
+            return;
+        }
+        ClearColonyOfThreats();
+        if (Find.CurrentMap == null && !SkipGateSelfTestSteps.AllowNoMap)
+        {
+            // No step can go on without a map, and none is coming: say so instead of waiting for ever.
+            if (++noMapFrames >= NoMapFrameLimit)
+            {
+                report.AppendLine("FAIL the test was left without a map to work on, at step " + next + " of stage " + stage
+                    + (next < steps.Count && steps[next].name != "" ? " (" + steps[next].name + ")" : ""));
+                Finish();
+            }
+            return;
+        }
+        noMapFrames = 0;
+        if (++frames < (stage == 0 ? 120 : 10))
         {
             return;
         }
@@ -212,6 +250,11 @@ public static partial class SkipGateSelfTestSteps
 {
     private static Map Map => Find.CurrentMap;
 
+    // What would kill the test's colony if left on its map: the sleepers of an ancient danger or an insect hive on the
+    // random map, a raid from the storyteller, an animal turned manhunter. A prisoner of the colony is not one.
+    public static bool ColonyThreat(Pawn p) => p.Faction != Faction.OfPlayer && !p.IsPrisonerOfColony
+        && (p.Faction?.HostileTo(Faction.OfPlayer) == true || p.HostileTo(Faction.OfPlayer));
+
     // Colonists who get tired or hungry drop the job a check is waiting on.
     private static void KeepFresh()
     {
@@ -294,15 +337,27 @@ public static partial class SkipGateSelfTestSteps
             afterReload[stage - 1](t);
             return;
         }
-        // The random map may hold an ancient danger or an insect hive right where the test builds. Its sleepers wake when
-        // a wall goes and kill the test's colony, so they are taken off the map first.
-        t.Step("", () =>
+        // The harness keeps the colony's map clear of whatever would kill the colony (see ColonyThreat). This shows it does,
+        // for a mechanoid that turns up in the middle of the run and is asleep.
+        Pawn? sleeper = null;
+        t.Step("a sleeping mechanoid on the colony's map counts as a threat to the test's colony", () =>
         {
-            foreach (Pawn pawn in Find.CurrentMap.mapPawns.AllPawnsSpawned.Where(p => p.Faction != null && p.HostileTo(Faction.OfPlayer)).ToList())
+            sleeper = PawnGenerator.GeneratePawn(PawnKindDef.Named("Mech_Scyther"), Faction.OfMechanoids);
+            GenSpawn.Spawn(sleeper, FreeSpot(new IntVec2(3, 3)), Map);
+            Verse.AI.Group.LordMaker.MakeNewLord(Faction.OfMechanoids, new LordJob_SleepThenAssaultColony(Faction.OfMechanoids, false), Map, new[] { sleeper });
+            CompCanBeDormant? dormant = sleeper.TryGetComp<CompCanBeDormant>();
+            dormant?.ToSleep();
+            return dormant?.Awake == false && ColonyThreat(sleeper) ? null : $"asleep {dormant?.Awake == false}, a threat {ColonyThreat(sleeper)}";
+        });
+        t.Wait(150);
+        t.Step("hostile creatures that turn up on the colony's map are taken off it, sleeping ones too", () =>
+        {
+            if (sleeper!.Destroyed)
             {
-                pawn.Destroy();
+                return null;
             }
-            return null;
+            sleeper.Destroy();
+            return "the sleeping scyther was left there";
         });
         Tracker(t, expectActive);
         Findings(t, expectActive);
