@@ -57,7 +57,7 @@ BANNER_ALT = {
 NAV = [
     ("Factions", [("factions", "Factions")]),
     ("Tech", [("research", "Research & artifacts"), ("materials", "Materials & neutronium"),
-              ("buildings", "Buildings")]),
+              ("buildings", "Buildings"), ("skip-gate", "The Skip Gate")]),
     ("Gear", [("weapons", "Weapons"), ("turrets", "Turrets"), ("armor", "Armor"),
               ("apparel", "Apparel"), ("mechs", "Mechs & vehicles")]),
     ("Bionics & medicine", [("bionics", "Bionics"), ("medicine", "Medicine & drugs")]),
