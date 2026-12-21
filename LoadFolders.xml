@@ -38,6 +38,8 @@
 		<li IfModActiveAll="ceteam.combatextended,shunthewitch.mechsuitframework">Mods/CE/MechsuitFramework</li>
 		<li IfModActive="smashphil.vehicleframework">Mods/VehicleFramework</li>
 		<li IfModActive="bambaryla.expeditions">Mods/Expeditions</li>
+		<!-- The Skip Gate mission (the Solar ending): the bosses are Biotech's, the complex and its consoles are Ideology's. -->
+		<li IfModActiveAll="ludeon.rimworld.ideology,ludeon.rimworld.biotech">Mods/SkipGate</li>
 		<li IfModActiveAll="ceteam.combatextended,smashphil.vehicleframework">Mods/CE/VehicleFramework</li>
 		<!-- Umbral Harbinger: an Odyssey shuttle if Odyssey is loaded, else a Vehicle Framework aircraft. -->
 		<li IfModActive="ludeon.rimworld.odyssey,smashphil.vehicleframework">Mods/Harbinger</li>

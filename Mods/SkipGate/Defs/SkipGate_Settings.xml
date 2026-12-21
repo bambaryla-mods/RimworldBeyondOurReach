@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+	<!-- The Skip Gate mission (the Solar ending). This folder loads only with Ideology and Biotech; without this def the
+	     mission's code does nothing. -->
+	<BeyondOurReach.SkipGateSettingsDef>
+		<defName>BOR_SkipGateSettings</defName>
+		<!-- One finding per Biotech boss. `boss` is the pawn's defName: its corpse is what gets studied at the solar array. -->
+		<findings>
+			<li>
+				<finding>DropPods</finding>
+				<boss>Mech_Diabolus</boss>
+				<analysisID>839427201</analysisID>
+			</li>
+			<li>
+				<finding>Mothership</finding>
+				<boss>Mech_Warqueen</boss>
+				<analysisID>839427202</analysisID>
+			</li>
+			<li>
+				<finding>SkipGate</finding>
+				<boss>Mech_Apocriton</boss>
+				<analysisID>839427203</analysisID>
+			</li>
+		</findings>
+		<analysisHours>4</analysisHours>
+		<flightDays>3</flightDays>
+		<launchRiseTicks>420</launchRiseTicks>
+		<launchJumpTicks>60</launchJumpTicks>
+		<launchRiseHeight>14</launchRiseHeight>
+	</BeyondOurReach.SkipGateSettingsDef>
+
+</Defs>
