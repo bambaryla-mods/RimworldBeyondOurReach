@@ -95,7 +95,7 @@ public class GameComponent_SkipGateSelfTest : GameComponent
     {
         // The first frames belong to map generation and the letters it sends. After a reload there is nothing to wait for,
         // and waiting would let a ship that was saved in mid-air fly on unobserved.
-        if (!Requested || done || Find.CurrentMap == null || ++frames < (stage == 0 ? 120 : 10))
+        if (!Requested || done || (Find.CurrentMap == null && !SkipGateSelfTestSteps.AllowNoMap) || ++frames < (stage == 0 ? 120 : 10))
         {
             return;
         }
@@ -258,14 +258,11 @@ public static partial class SkipGateSelfTestSteps
 
     public static void Add(GameComponent_SkipGateSelfTest t, bool expectActive, int stage)
     {
-        if (stage == 1)
+        // Each save and load in the middle of the test moves on to the next of these.
+        Action<GameComponent_SkipGateSelfTest>[] afterReload = { AfterLaunchReload, AfterReload, AfterFlyoverReload };
+        if (stage >= 1)
         {
-            AfterLaunchReload(t);
-            return;
-        }
-        if (stage == 2)
-        {
-            AfterReload(t);
+            afterReload[stage - 1](t);
             return;
         }
         Tracker(t, expectActive);
@@ -1248,26 +1245,14 @@ public static partial class SkipGateSelfTestSteps
             Mission().DebugArriveNow();
             return null;
         });
-        t.Until("the flight ends: the mission is over and the flight is gone from the world", 3000,
-            () => Mission().State == SkipGateState.None && !Find.WorldObjects.AllWorldObjects.OfType<WorldObject_SkipGateFlight>().Any(),
-            () => "state " + Mission().State);
-        t.Step("the crew arrives as it left, and the return letter is sent", () =>
-        {
-            if (crewman!.Dead || crewman.Destroyed)
-            {
-                return "the crewman did not survive the arrival";
-            }
-            if (Mathf.Abs(crewman.needs.food.CurLevel - savedFood) > 0.02f || Mathf.Abs(crewman.needs.rest.CurLevel - savedRest) > 0.02f)
-            {
-                return $"food {savedFood} -> {crewman.needs.food.CurLevel}, rest {savedRest} -> {crewman.needs.rest.CurLevel}";
-            }
-            string label = "BOR_SkipGate_Stage1Return_Label".Translate();
-            return Find.LetterStack.LettersListForReading.Any(l => l.Label.ToString() == label) ? null : "no return letter";
-        });
-        t.Until("the pods land at the colony with the crew and the cargo, the food still fresh", 4000,
-            () => crewman!.Spawned && crewman.Map.IsPlayerHome && Map.listerThings.ThingsOfDef(ThingDefOf.MealSimple).Any(m => m.Spawned
-                && m.TryGetComp<CompRottable>().RotProgress - savedRot < 4000f),
-            () => "crewman spawned " + crewman?.Spawned + ", meals on the map " + Map.listerThings.ThingsOfDef(ThingDefOf.MealSimple).Count);
+        Arrival(t);
+    }
+
+    // Back at the colony, with the mission over.
+    private static void AfterMission(GameComponent_SkipGateSelfTest t)
+    {
+        GameComponent_SkipGateMission Mission() => GameComponent_SkipGateMission.Instance;
+
         t.Step("with the mission over, the second ship is no longer told one is running", () =>
         {
             Building core2 = Map.listerBuildings.AllBuildingsColonistOfDef(ThingDefOf.Ship_ComputerCore).First();
@@ -1296,9 +1281,13 @@ public static partial class SkipGateSelfTestSteps
             steel.Destroy();
             return refused ? null : "the launch was allowed with cargo for the group still on the ground";
         });
+        Pawn? rider = null;
         t.Step("a second launch begins", () =>
         {
             Building core2 = Map.listerBuildings.AllBuildingsColonistOfDef(ThingDefOf.Ship_ComputerCore).First();
+            rider = Map.mapPawns.FreeColonistsSpawned.First(p => !p.Downed);
+            rider.DeSpawn();
+            SkipGateShipUtility.DockedPods(core2)[0].GetComp<CompTransporter>().GetDirectlyHeldThings().TryAdd(rider);
             SkipGateLaunch.Launch((Building_ShipComputerCore)core2);
             if (Mission().State != SkipGateState.Launching || Leaving() == null)
             {
@@ -1310,11 +1299,18 @@ public static partial class SkipGateSelfTestSteps
         });
         t.Until("a launch whose leaving ship was lost still becomes a flight", SkipGateShipLeaving.TotalTicks + 600,
             () => Mission().State == SkipGateState.InFlight, () => "state " + Mission().State);
-        t.Step("", () =>
+        t.Step("with no mothership to go to, the ship turns back and the mission ends", () =>
         {
-            Mission().DebugReset();
-            return null;
+            Mission().ReturnHome(Flight()!);
+            string label = "BOR_SkipGate_TurnedBack_Label".Translate();
+            if (Mission().State != SkipGateState.None || Flight() != null)
+            {
+                return "state " + Mission().State + ", flight " + (Flight() != null);
+            }
+            return Find.LetterStack.LettersListForReading.Any(l => l.Label.ToString() == label) ? null : "no letter";
         });
+        t.Until("its pods land at the colony with whoever was aboard", 4000, () => rider!.Spawned && rider.Map.IsPlayerHome,
+            () => "rider spawned " + rider?.Spawned);
         t.Step("control: with no flight and nobody at home, the game does call the colony lost", () =>
             GameWouldEndWithNobodyHome() ? null : "the nobody-home check cannot tell the difference");
 
@@ -1389,6 +1385,7 @@ public static partial class SkipGateSelfTestSteps
         });
         t.Frames(30);
         t.Shot("dev-ship");
+        NoColony(t);
     }
 }
 #endif

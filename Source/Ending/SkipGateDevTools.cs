@@ -48,6 +48,18 @@ public static class SkipGateDevTools
         console.TryGetComp<CompHackable>().HackNow();
     }
 
+    [DebugAction("BOR", "Skip Gate: arrive now", allowedGameStates = AllowedGameStates.Playing)]
+    private static void ArriveNow()
+    {
+        GameComponent_SkipGateMission mission = GameComponent_SkipGateMission.Instance;
+        if (mission.State != SkipGateState.InFlight)
+        {
+            Messages.Message("No Skip Gate ship is in flight.", MessageTypeDefOf.RejectInput, false);
+            return;
+        }
+        mission.DebugArriveNow();
+    }
+
     // Clears a square around the cell and builds a complete ship there with a sunsteel docking beam and six solar drop
     // pods, its reactor already running. Grants the three findings and the pod research and leaves supplies by the pods,
     // so that the only thing the launch still lacks is a crew. Returns the ship's computer core.

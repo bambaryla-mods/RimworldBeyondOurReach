@@ -1,5 +1,6 @@
 using RimWorld;
 using RimWorld.Planet;
+using UnityEngine;
 using Verse;
 
 namespace BeyondOurReach;
@@ -10,6 +11,8 @@ public enum SkipGateState
     None,
     Launching,
     InFlight,
+    Countdown,
+    Frenzy,
 }
 
 // Where the Skip Gate mission stands. The three findings are not kept here: they are the game's own analysis records.
@@ -21,6 +24,11 @@ public class GameComponent_SkipGateMission : GameComponent
     private List<SkipGateShipPart> shipParts = new();
     private WorldObject_SkipGateFlight? flight;
     private int launchingUntilTick;
+    private int countdownEndTick;
+
+    // The arrival is worked out in a loading screen a moment after the flight reports; it must not be started twice.
+    private bool arriving;
+    private WorldObject_SkipGateFlight? pendingArrival;
 
     public GameComponent_SkipGateMission(Game game)
     {
@@ -32,6 +40,12 @@ public class GameComponent_SkipGateMission : GameComponent
 
     // Ticks until the ship arrives. Only meaningful while it is in flight.
     public int FlightTicksLeft => flight?.TicksLeft ?? 0;
+
+    // The ship beyond the gate. At the mothership it stays until its last pod has been dropped.
+    public WorldObject_SkipGateFlight? Flight => flight;
+
+    // Ticks until the mechanoids at the mothership all attack.
+    public int CountdownTicksLeft => state == SkipGateState.Countdown ? Mathf.Max(0, countdownEndTick - Find.TickManager.TicksGame) : 0;
 
     // Everyone who left with the ship.
     public List<Pawn> Crew => crew;
@@ -68,10 +82,93 @@ public class GameComponent_SkipGateMission : GameComponent
         {
             Notify_LaunchSequenceDone();
         }
+        if ((state == SkipGateState.Countdown || state == SkipGateState.Frenzy) && Find.TickManager.TicksGame % 250 == 0)
+        {
+            // The ship overhead drops the pods. If it is lost with pods still aboard, another takes its place and lets
+            // them all go: nobody may be left in the flight.
+            Map? map = MothershipMap;
+            if (map != null && flight != null && !map.listerThings.AllThings.Any(t => t is SkipGateShipFlyover))
+            {
+                SpawnFlyover(map, SkipGateSettings.Def?.flyoverTicks ?? 0);
+            }
+        }
     }
 
-    // Stage 2 replaces this body with the arrival at the mothership. Until the mothership exists, the pods come back home.
+    private void SpawnFlyover(Map map, int ticksDone)
+    {
+        ThingDef? def = DefDatabase<ThingDef>.GetNamedSilentFail("BOR_SkipGateShipFlyover");
+        if (def == null)
+        {
+            return;
+        }
+        SkipGateShipFlyover flyover = (SkipGateShipFlyover)ThingMaker.MakeThing(def);
+        flyover.parts = shipParts.ToList();
+        flyover.ticksDone = ticksDone;
+        GenSpawn.Spawn(flyover, new IntVec3(map.Size.x / 2, 0, SkipGateShipFlyover.DropLineZ(map)), map);
+    }
+
+    // The flight is over. The mothership map is made in a loading screen, so this only starts it.
     public void Notify_FlightArrived(WorldObject_SkipGateFlight arrived)
+    {
+        if (state != SkipGateState.InFlight || arriving)
+        {
+            return;
+        }
+        arriving = true;
+        pendingArrival = arrived;
+    }
+
+    public override void GameComponentUpdate()
+    {
+        // The loading screen is asked for here, after the frame's drawing, and only when no other is waiting. With the
+        // world map on screen the game may owe the world a redraw of its own; queued around the arrival, it would try to
+        // draw a half-made world.
+        if (pendingArrival == null || LongEventHandler.AnyEventNowOrWaiting)
+        {
+            return;
+        }
+        WorldObject_SkipGateFlight arrived = pendingArrival;
+        pendingArrival = null;
+        LongEventHandler.QueueLongEvent(() =>
+        {
+            try
+            {
+                Arrive(arrived);
+            }
+            catch (Exception e)
+            {
+                Log.Error("[BOR] The Skip Gate ship could not arrive; it will try again tomorrow. " + e);
+                arrived.arrivalTick = Find.TickManager.TicksGame + GenDate.TicksPerDay;
+            }
+            finally
+            {
+                arriving = false;
+            }
+        }, "BOR_SkipGate_Generating", false, null);
+    }
+
+    private void Arrive(WorldObject_SkipGateFlight arrived)
+    {
+        SkipGateSettingsDef? settings = SkipGateSettings.Def;
+        // With no mechanoids in this world there is no mothership to find.
+        Map? map = settings == null || Faction.OfMechanoids == null ? null : SkipGateMothership.GenerateMap();
+        if (settings == null || map == null)
+        {
+            ReturnHome(arrived);
+            return;
+        }
+        countdownEndTick = Find.TickManager.TicksGame + Mathf.RoundToInt(settings.countdownHours * GenDate.TicksPerHour);
+        state = SkipGateState.Countdown;
+        SpawnFlyover(map, 0);
+        IntVec3 landing = new(map.Size.x / 2, 0, SkipGateShipFlyover.DropLineZ(map));
+        CameraJumper.TryJump(new GlobalTargetInfo(landing, map));
+        Find.TickManager.Pause();
+        Find.LetterStack.ReceiveLetter("BOR_SkipGate_Arrived_Label".Translate(),
+            "BOR_SkipGate_Arrived_Text".Translate(CountdownTicksLeft.ToStringTicksToPeriod()), LetterDefOf.ThreatBig, new TargetInfo(landing, map));
+    }
+
+    // The gate led nowhere: the pods come down at the colony and the mission is over.
+    public void ReturnHome(WorldObject_SkipGateFlight arrived)
     {
         Map? home = Find.Maps.FirstOrDefault(m => m.IsPlayerHome && m.Tile == arrived.Tile) ?? Find.AnyPlayerHomeMap;
         if (home == null)
@@ -90,9 +187,22 @@ public class GameComponent_SkipGateMission : GameComponent
         arrived.Pods.Clear();
         TransportersArrivalActionUtility.DropTravellingDropPods(pods, DropCellFinder.TradeDropSpot(home), home);
         arrived.Destroy();
-        Find.LetterStack.ReceiveLetter("BOR_SkipGate_Stage1Return_Label".Translate(), "BOR_SkipGate_Stage1Return_Text".Translate(),
+        Find.LetterStack.ReceiveLetter("BOR_SkipGate_TurnedBack_Label".Translate(), "BOR_SkipGate_TurnedBack_Text".Translate(),
             LetterDefOf.NeutralEvent, new TargetInfo(DropCellFinder.TradeDropSpot(home), home));
         Reset();
+    }
+
+    // The last pod is out and the flight is gone from the world.
+    public void Notify_FlightEmptied()
+    {
+        flight = null;
+    }
+
+    // The ship has flown on past the edge of the mothership and is lost.
+    public void Notify_FlyoverDone(Map map)
+    {
+        Find.LetterStack.ReceiveLetter("BOR_SkipGate_ShipLost_Label".Translate(), "BOR_SkipGate_ShipLost_Text".Translate(),
+            LetterDefOf.NeutralEvent, new TargetInfo(new IntVec3(map.Size.x / 2, 0, SkipGateShipFlyover.DropLineZ(map)), map));
     }
 
     // The mothership map of the mission under way, if the ship has arrived.
@@ -124,6 +234,7 @@ public class GameComponent_SkipGateMission : GameComponent
         crew = new List<Pawn>();
         shipParts = new List<SkipGateShipPart>();
         flight = null;
+        countdownEndTick = 0;
     }
 
     // Dev: the ship arrives at the next tick of the flight.
@@ -135,20 +246,27 @@ public class GameComponent_SkipGateMission : GameComponent
         }
     }
 
-    // Dev: drops the mission where it stands. Whoever is in flight is lost with it.
+    // Dev: drops the mission where it stands. Whoever is in flight or at the mothership is lost with it.
     public void DebugReset()
     {
         if (flight != null && !flight.Destroyed)
         {
             flight.Destroy();
         }
+        Map? map = MothershipMap;
+        if (map != null)
+        {
+            PocketMapUtility.DestroyPocketMap(map);
+        }
         Reset();
     }
 
     public override void FinalizeInit()
     {
-        // A flight that did not load (its def is gone when Ideology or Biotech is switched off) leaves nothing to wait for.
-        if (state != SkipGateState.None && flight == null)
+        // A flight or a mothership that did not load (their defs are gone when Ideology or Biotech is switched off)
+        // leaves nothing to wait for.
+        bool atMothership = state == SkipGateState.Countdown || state == SkipGateState.Frenzy;
+        if (state != SkipGateState.None && (atMothership ? MothershipMap == null : flight == null))
         {
             Log.Warning("[BOR] The Skip Gate mission was under way, but its ship is not in this save. The mission has been reset.");
             Reset();
@@ -178,6 +296,7 @@ public class GameComponent_SkipGateMission : GameComponent
         Scribe_Collections.Look(ref shipParts, "borSkipGateShipParts", LookMode.Deep);
         Scribe_References.Look(ref flight, "borSkipGateFlight");
         Scribe_Values.Look(ref launchingUntilTick, "borSkipGateLaunchUntil");
+        Scribe_Values.Look(ref countdownEndTick, "borSkipGateCountdownEnd");
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
             crew ??= new List<Pawn>();

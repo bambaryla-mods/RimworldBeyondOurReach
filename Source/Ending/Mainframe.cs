@@ -158,9 +158,10 @@ public class Window_Mainframe : BorWindow
         y += Gap;
 
         GameComponent_SkipGateMission mission = GameComponent_SkipGateMission.Instance;
-        if (mission.State == SkipGateState.InFlight)
+        string? status = SkipGateUtility.MissionStatusText();
+        if (status != null)
         {
-            y = Paragraph(inRect, y, "BOR_SkipGate_InFlight".Translate(mission.FlightTicksLeft.ToStringTicksToPeriod()), skin.ToneColor(BorTone.Info)) + Gap;
+            y = Paragraph(inRect, y, status, skin.ToneColor(BorTone.Info)) + Gap;
         }
         else
         {
@@ -212,6 +213,18 @@ public static class SkipGateUtility
 
     // Stage 3 sets this once the mission can be won. Until then the launch is for testing and needs dev mode.
     public const bool EndingBuilt = false;
+
+    // What the mainframe says about a mission under way; null when there is none.
+    public static string? MissionStatusText()
+    {
+        GameComponent_SkipGateMission mission = GameComponent_SkipGateMission.Instance;
+        return mission.State switch
+        {
+            SkipGateState.InFlight => "BOR_SkipGate_InFlight".Translate(mission.FlightTicksLeft.ToStringTicksToPeriod()),
+            SkipGateState.Countdown => "BOR_SkipGate_AtMothership".Translate(mission.CountdownTicksLeft.ToStringTicksToPeriod()),
+            _ => null,
+        };
+    }
 
     private static JobDef? talkJob;
 

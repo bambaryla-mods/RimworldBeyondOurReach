@@ -58,9 +58,17 @@
 	<!-- Launch and flight. {0} the crew's names; {1} how long the crossing takes -->
 	<BOR_SkipGate_Launched_Label>Przez Wrota Skoku</BOR_SkipGate_Launched_Label>
 	<BOR_SkipGate_Launched_Text>Statek przeszedł przez Wrota Skoku i zniknął. Na pokładzie: {0}.\n\nPrzejście potrwa {1}. Dla załogi czas nie płynie.</BOR_SkipGate_Launched_Text>
-	<!-- Stage 1 only: the mothership is not built yet, so the pods come home. Dev mode sees this. -->
-	<BOR_SkipGate_Stage1Return_Label>Kapsuły wracają</BOR_SkipGate_Stage1Return_Label>
-	<BOR_SkipGate_Stage1Return_Text>Tym razem Wrota Skoku prowadziły donikąd. Statek zawrócił, puścił kapsuły nad kolonią i rozpadł się w górnych warstwach powietrza.\n\n(Statek-matka nie jest jeszcze zbudowany. Do tego czasu start kończy się tutaj.)</BOR_SkipGate_Stage1Return_Text>
+	<!-- No mechanoids are left in this world, so there is no mothership to find: the pods come home. -->
+	<BOR_SkipGate_TurnedBack_Label>Kapsuły wracają</BOR_SkipGate_TurnedBack_Label>
+	<BOR_SkipGate_TurnedBack_Text>Tym razem Wrota Skoku prowadziły donikąd. Statek zawrócił, puścił kapsuły nad kolonią i rozpadł się w górnych warstwach powietrza.</BOR_SkipGate_TurnedBack_Text>
+
+	<!-- Arrival at the mothership. Generating is shown while the map is made. {0} in the letter and in the mainframe's line is the time left on the countdown -->
+	<BOR_SkipGate_Generating>Wyjście z Wrót Skoku...</BOR_SkipGate_Generating>
+	<BOR_SkipGate_Arrived_Label>Statek-matka</BOR_SkipGate_Arrived_Label>
+	<BOR_SkipGate_Arrived_Text>Statek wyszedł z Wrót Skoku nad statkiem-matką mechanoidów i puszcza kapsuły wzdłuż krawędzi kadłuba.\n\nMechanoidy w środku wiedzą, że drużyna tu jest. Na razie trzymają posterunki. Za {0} wyjdą wszystkie naraz, a każdy, który zginie, przybliża tę chwilę o godzinę.\n\nW środku są trzy konsole. Zhakuj wszystkie trzy.</BOR_SkipGate_Arrived_Text>
+	<BOR_SkipGate_ShipLost_Label>Statku już nie ma</BOR_SkipGate_ShipLost_Label>
+	<BOR_SkipGate_ShipLost_Text>Po zrzuceniu kapsuł statek poleciał dalej za krawędź kadłuba i się rozpadł. Drogi powrotnej nie ma.</BOR_SkipGate_ShipLost_Text>
+	<BOR_SkipGate_AtMothership>Drużyna jest na statku-matce. Tamtejsze mechanoidy trzymają posterunki jeszcze przez {0}.</BOR_SkipGate_AtMothership>
 
 	<!-- At the mothership. {0} consoles hacked so far; {1} consoles in all -->
 	<BOR_SkipGate_ConsoleHacked>Konsola statku-matki zhakowana ({0} z {1}).</BOR_SkipGate_ConsoleHacked>

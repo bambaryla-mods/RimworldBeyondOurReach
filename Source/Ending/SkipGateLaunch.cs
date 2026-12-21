@@ -156,30 +156,15 @@ public class SkipGateShipLeaving : Thing
         {
             if (center == null)
             {
-                CellRect? bounds = null;
-                foreach (SkipGateShipPart part in parts)
-                {
-                    CellRect rect = GenAdj.OccupiedRect(Position + part.offset, part.rot, part.def.size);
-                    bounds = bounds == null ? rect : bounds.Value.Encapsulate(rect);
-                }
-                CellRect all = bounds ?? CellRect.SingleCell(Position);
-                center = new Vector3((all.minX + all.maxX + 1) / 2f, 0f, (all.minZ + all.maxZ + 1) / 2f);
-                footprint = new Vector2(all.Width, all.Height);
+                center = new Vector3(Position.x, 0f, Position.z) + SkipGateShipDrawer.CenterOffset(parts);
+                footprint = SkipGateShipDrawer.Footprint(parts);
             }
             return center.Value;
         }
     }
 
     // Where a part is drawn now: its place in the ship, pulled towards the middle as the ship shrinks, lifted by the climb.
-    private Vector3 DrawnPos(SkipGateShipPart part)
-    {
-        Vector3 ground = GenThing.TrueCenter(Position + part.offset, part.rot, part.def.size, 0f);
-        Vector3 pos = Center + (ground - Center) * Scale;
-        pos.z += Height;
-        // Pods hang over the beams they are docked to.
-        pos.y = AltitudeLayer.Skyfaller.AltitudeFor() + (part.def.altitudeLayer == AltitudeLayer.BuildingOnTop ? 0.05f : 0f);
-        return pos;
-    }
+    private Vector3 DrawnPos(SkipGateShipPart part) => SkipGateShipDrawer.PartPos(parts, part, Center, Height, Scale);
 
     public override void SpawnSetup(Map map, bool respawningAfterLoad)
     {
@@ -257,31 +242,11 @@ public class SkipGateShipLeaving : Thing
 
     protected override void DrawAt(Vector3 drawLoc, bool flip = false)
     {
-        float scale = Scale;
-        if (scale > 0.01f)
-        {
-            foreach (SkipGateShipPart part in parts)
-            {
-                Graphic graphic = part.def.graphic;
-                if (part.stuff != null)
-                {
-                    graphic = graphic.GetColoredVersion(graphic.Shader, part.def.GetColorForStuff(part.stuff), graphic.ColorTwo);
-                }
-                // As Graphic.DrawWorker places a building, with the shrink added.
-                Vector3 pos = DrawnPos(part) + graphic.DrawOffset(part.rot) * scale;
-                Matrix4x4 matrix = Matrix4x4.TRS(pos, graphic.QuatFromRot(part.rot), new Vector3(scale, 1f, scale));
-                Graphics.DrawMesh(graphic.MeshAt(part.rot), matrix, graphic.MatAt(part.rot), 0);
-            }
-        }
+        SkipGateShipDrawer.Draw(parts, Center, Height, Scale);
         if (ticksDone < RiseTicks)
         {
             // The shadow on the ground shrinks as the ship climbs and fades with its height.
-            Vector3 pos = Center;
-            pos.y = AltitudeLayer.Shadows.AltitudeFor();
-            float size = Mathf.Lerp(1f, 0.5f, RiseProgress);
-            SkipGateLaunchTex.ShadowBlock.SetColor(ShaderPropertyIDs.Color, new Color(1f, 1f, 1f, 1f - RiseProgress * RiseProgress));
-            Matrix4x4 matrix = Matrix4x4.TRS(pos, Quaternion.identity, new Vector3(footprint.x * size, 1f, footprint.y * size));
-            Graphics.DrawMesh(MeshPool.plane10Back, matrix, SkipGateLaunchTex.Shadow, 0, null, 0, SkipGateLaunchTex.ShadowBlock);
+            SkipGateShipDrawer.DrawShadow(Center, footprint * Mathf.Lerp(1f, 0.5f, RiseProgress), 1f - RiseProgress * RiseProgress);
         }
         else
         {

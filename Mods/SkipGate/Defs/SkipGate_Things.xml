@@ -16,4 +16,19 @@
 		<useHitPoints>false</useHitPoints>
 	</ThingDef>
 
+	<!-- The same ship as the team sees it from the mothership: it crosses the sky along the south edge and drops its
+	     pods (SkipGateArrival.cs). -->
+	<ThingDef ParentName="EtherealThingBase">
+		<defName>BOR_SkipGateShipFlyover</defName>
+		<label>ship over the mothership</label>
+		<thingClass>BeyondOurReach.SkipGateShipFlyover</thingClass>
+		<tickerType>Normal</tickerType>
+		<drawerType>RealtimeOnly</drawerType>
+		<altitudeLayer>Skyfaller</altitudeLayer>
+		<drawOffscreen>true</drawOffscreen>
+		<seeThroughFog>true</seeThroughFog>
+		<selectable>false</selectable>
+		<useHitPoints>false</useHitPoints>
+	</ThingDef>
+
 </Defs>
