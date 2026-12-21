@@ -5,6 +5,7 @@ using RimWorld.Planet;
 using UnityEngine;
 using Verse;
 using Verse.AI;
+using Verse.AI.Group;
 
 namespace BeyondOurReach;
 
@@ -253,6 +254,7 @@ public static partial class SkipGateSelfTestSteps
             }
             return HasLetter("BOR_SkipGate_Arrived_Label") ? null : "no arrival letter";
         });
+        GarrisonAtLanding(t);
         t.Step("the crew is still counted while the pods are aboard", () =>
         {
             WorldObject_SkipGateFlight? flight = Flight();
@@ -351,6 +353,47 @@ public static partial class SkipGateSelfTestSteps
             string expected = "BOR_SkipGate_AtMothership".Translate(Mission.CountdownTicksLeft.ToStringTicksToPeriod());
             return SkipGateUtility.MissionStatusText() == expected ? null : "says: " + SkipGateUtility.MissionStatusText();
         });
+        GarrisonCountdown(t);
+        t.Reload("borselftest-countdown");
+    }
+
+    private static void AfterCountdownReload(GameComponent_SkipGateSelfTest t)
+    {
+        SkipGateSettingsDef settings = SkipGateSettings.Def!;
+        t.Step("a save made during the countdown loads with the same time left, the posts kept and the turrets in place", () =>
+        {
+            if (Mission.State != SkipGateState.Countdown || Mathf.Abs(Mission.CountdownTicksLeft - savedCountdown) > 600)
+            {
+                return "state " + Mission.State + ", countdown " + Mission.CountdownTicksLeft + ", saved at " + savedCountdown;
+            }
+            if (MothershipAssault.Turrets(MotherMap!).Count != savedTurrets || Mechs().Count != savedMechs)
+            {
+                return $"turrets {MothershipAssault.Turrets(MotherMap!).Count} of {savedTurrets}, mechanoids {Mechs().Count} of {savedMechs}";
+            }
+            Lord? lord = Mechs().Select(m => m.GetLord()).FirstOrDefault(l => l?.LordJob is LordJob_MothershipGarrison);
+            return lord?.CurLordToil is LordToil_HoldPosts ? null : "the garrison's lord is doing " + lord?.CurLordToil?.GetType().Name;
+        });
+        t.Wait(600);
+        t.Step("after the load the garrison still holds its posts", () => OffPost(settings));
+        t.Step("the countdown is on screen", () =>
+        {
+            Alert_SkipGateCountdown alert = new();
+            string period = Mission.CountdownTicksLeft.ToStringTicksToPeriod();
+            if (!alert.GetReport().active || !alert.GetLabel().Contains(period))
+            {
+                return "active " + alert.GetReport().active + ", label " + alert.GetLabel();
+            }
+            return alert.GetExplanation().ToString().Contains(settings.consoleCount.ToString()) ? null : "explanation: " + alert.GetExplanation();
+        });
+        t.Step("", () =>
+        {
+            // The fog is lifted for the picture and stays lifted: nothing the mechanoids do depends on it.
+            MotherMap!.fogGrid.ClearAllFog();
+            LookAt(MotherMap!, MotherMap!.Center, 40f);
+            return null;
+        });
+        t.Frames(20);
+        t.Shot("garrison");
         t.Step("", () =>
         {
             Current.Game.CurrentMap = Find.Maps.First(m => m.IsPlayerHome);
@@ -361,6 +404,313 @@ public static partial class SkipGateSelfTestSteps
         t.Step("the dev reset closes the mothership too", () =>
             Mission.State == SkipGateState.None && MotherMap == null ? null : "state " + Mission.State + ", mothership map " + (MotherMap != null));
         AfterMission(t);
+    }
+
+    private static readonly Dictionary<int, IntVec3> posts = new();
+    private static int savedArrivalTick;
+    private static int savedCountdown;
+    private static int savedTurrets;
+    private static int savedMechs;
+
+    private static float ThreatScale => Find.Storyteller.difficulty.threatScale;
+
+    private static List<Pawn> Mechs() => MotherMap!.mapPawns.AllPawnsSpawned.Where(p => p.RaceProps.IsMechanoid && p.Faction == Faction.OfMechanoids).ToList();
+
+    private static bool AwakeAndUp(Pawn p) => !p.Downed && !p.IsDeactivated() && p.TryGetComp<CompCanBeDormant>()?.Awake != false;
+
+    private static int Quarter(Map map, IntVec3 c)
+    {
+        IntVec3 middle = SkipGateMothership.ComplexRect(map).CenterCell;
+        return (c.x > middle.x ? 1 : 0) + (c.z > middle.z ? 2 : 0);
+    }
+
+    // A mechanoid that has left its post, if any.
+    private static string? OffPost(SkipGateSettingsDef settings)
+    {
+        CellRect complex = SkipGateMothership.ComplexRect(MotherMap!);
+        foreach (Pawn mech in Mechs())
+        {
+            if (!posts.TryGetValue(mech.thingIDNumber, out IntVec3 post))
+            {
+                continue;
+            }
+            if (!complex.ExpandedBy(3).Contains(mech.Position) || mech.Position.DistanceTo(post) > settings.garrisonPostRadius + 2f)
+            {
+                return $"{mech.LabelShort} is at {mech.Position}, {mech.Position.DistanceTo(post):F0} cells from its post";
+            }
+        }
+        return posts.Count > 0 ? null : "no posts on record";
+    }
+
+    // Right after the arrival, before anyone is on the ground.
+    private static void GarrisonAtLanding(GameComponent_SkipGateSelfTest t)
+    {
+        SkipGateSettingsDef settings = SkipGateSettings.Def!;
+        t.Step("the garrison is at full strength, bosses included", () =>
+        {
+            List<Pawn> mechs = Mechs();
+            float budget = settings.garrisonPoints * ThreatScale;
+            Pawn? odd = mechs.FirstOrDefault(m => !MothershipAssault.KindAllowed(m.kindDef) && !settings.garrisonBosses.Contains(m.kindDef));
+            if (odd != null)
+            {
+                return "unexpected kind: " + odd.kindDef.defName;
+            }
+            float total = mechs.Sum(m => m.kindDef.combatPower);
+            if (total > budget || total < budget * 0.9f)
+            {
+                return $"combat power {total} of {budget} ({mechs.Count} mechanoids, threat scale {ThreatScale})";
+            }
+            float was = Find.Storyteller.difficulty.threatScale;
+            Find.Storyteller.difficulty.threatScale = was / 2f;
+            List<Pawn> half = MothershipAssault.MakeMechanoids(MothershipAssault.GarrisonPoints);
+            Find.Storyteller.difficulty.threatScale = was;
+            float halfTotal = half.Sum(m => m.kindDef.combatPower);
+            foreach (Pawn pawn in half)
+            {
+                pawn.Destroy();
+            }
+            return halfTotal <= budget / 2f && halfTotal >= budget / 2f * 0.9f ? null : $"at half the threat scale: {halfTotal} of {budget / 2f}";
+        });
+        t.Step("each boss guards a console", () =>
+        {
+            List<LayoutRoom?> consoleRooms = SkipGateMothership.Consoles(MotherMap!).Select(c => RoomOf(MotherMap!, c.Position)).ToList();
+            List<LayoutRoom?> taken = new();
+            foreach (PawnKindDef kind in settings.garrisonBosses)
+            {
+                List<Pawn> bosses = Mechs().Where(m => m.kindDef == kind).ToList();
+                if (bosses.Count != 1)
+                {
+                    return bosses.Count + " of " + kind.defName;
+                }
+                LayoutRoom? room = RoomOf(MotherMap!, bosses[0].Position);
+                if (room == null || !consoleRooms.Contains(room) || taken.Contains(room))
+                {
+                    return kind.defName + " at " + bosses[0].Position + " is not alone in a console's room";
+                }
+                taken.Add(room);
+            }
+            return settings.garrisonBosses.Count == 3 ? null : "bosses in the settings: " + settings.garrisonBosses.Count;
+        });
+        t.Step("the garrison starts inside, awake, in many rooms", () =>
+        {
+            CellRect complex = SkipGateMothership.ComplexRect(MotherMap!);
+            List<Pawn> mechs = Mechs();
+            Pawn? bad = mechs.FirstOrDefault(m => !complex.Contains(m.Position) || !AwakeAndUp(m));
+            if (bad != null)
+            {
+                return $"{bad.LabelShort} at {bad.Position}: awake and up {AwakeAndUp(bad)}";
+            }
+            int rooms = mechs.Select(m => RoomOf(MotherMap!, m.Position)).Distinct().Count();
+            int halls = SkipGateMothership.Rooms(MotherMap!).Count(r => !SkipGateMothership.IsCorridor(r));
+            if (rooms < Mathf.Min(mechs.Count / 2, halls / 3))
+            {
+                return $"{mechs.Count} mechanoids in {rooms} rooms, of {halls} halls";
+            }
+            posts.Clear();
+            foreach (Pawn mech in mechs)
+            {
+                posts[mech.thingIDNumber] = mech.Position;
+            }
+            savedArrivalTick = Find.TickManager.TicksGame;
+            return mechs.All(m => m.GetLord()?.LordJob is LordJob_MothershipGarrison) ? null : "a mechanoid is not under the garrison's orders";
+        });
+        t.Step("charge and inferno turrets stand in the rooms", () =>
+        {
+            Map m = MotherMap!;
+            List<Thing> turrets = MothershipAssault.Turrets(m);
+            float budget = settings.turretPoints * ThreatScale;
+            float total = turrets.Sum(x => x.def.building.combatPower);
+            if (total > budget || total < budget * 0.85f || settings.turretDefs.Any(d => turrets.All(x => x.def != d)))
+            {
+                return $"turret power {total} of {budget}: " + turrets.GroupBy(x => x.def.defName).Select(g => g.Key + " x" + g.Count()).ToCommaList();
+            }
+            foreach (Thing turret in turrets)
+            {
+                LayoutRoom? room = RoomOf(m, turret.Position);
+                if (!settings.turretDefs.Contains(turret.def) || turret.Faction != Faction.OfMechanoids || turret.TryGetComp<CompCanBeDormant>()?.Awake == false || room == null)
+                {
+                    return $"{turret} at {turret.Position}: faction {turret.Faction?.Name}, awake {turret.TryGetComp<CompCanBeDormant>()?.Awake}, in a room {room != null}";
+                }
+                if (turret.OccupiedRect().ExpandedBy(1).Cells.Any(c => c.GetDoor(m) != null))
+                {
+                    return "turret at " + turret.Position + " touches a door";
+                }
+            }
+            foreach (Thing console in SkipGateMothership.Consoles(m))
+            {
+                if (!turrets.Any(x => RoomOf(m, x.Position) == RoomOf(m, console.Position)))
+                {
+                    return "no turret in the room of the console at " + console.Position;
+                }
+            }
+            return turrets.GroupBy(x => RoomOf(m, x.Position)).Any(g => g.Count() > 2) ? "more than two turrets in one room" : null;
+        });
+        t.Step("four mortars stand under open sky inside the complex, one in each quarter, silent at first", () =>
+        {
+            Map m = MotherMap!;
+            List<Thing> mortars = MothershipAssault.Mortars(m);
+            if (mortars.Count != settings.mortarCount || settings.mortarCount != 4)
+            {
+                return "mortars: " + mortars.Count;
+            }
+            if (mortars.Select(x => Quarter(m, x.Position)).Distinct().Count() != 4)
+            {
+                return "quarters: " + mortars.Select(x => Quarter(m, x.Position).ToString()).ToCommaList();
+            }
+            foreach (Thing mortar in mortars)
+            {
+                LayoutRoom? room = RoomOf(m, mortar.Position);
+                if (room == null || mortar.Faction != Faction.OfMechanoids || SkipGateMothership.Consoles(m).Any(c => RoomOf(m, c.Position) == room))
+                {
+                    return "mortar at " + mortar.Position + ": in a room " + (room != null) + ", faction " + mortar.Faction?.Name;
+                }
+                if (mortar.OccupiedRect().ExpandedBy(1).Cells.Any(c => c.Roofed(m)))
+                {
+                    return "mortar at " + mortar.Position + " is under a roof";
+                }
+                if (mortar.TryGetComp<CompInitiatable>().Initiated)
+                {
+                    return "mortar at " + mortar.Position + " may fire at once";
+                }
+            }
+            IntVec3 start = new(m.Size.x / 2, 0, 2);
+            LayoutRoom? cut = SkipGateMothership.Rooms(m).FirstOrDefault(room => !Inside(room).Any(c => c.Standable(m)
+                && m.reachability.CanReach(start, c, PathEndMode.OnCell, TraverseParms.For(TraverseMode.PassDoors))));
+            return cut == null ? null : "no way into the room at " + cut.Boundary;
+        });
+    }
+
+    // With Odyssey the mothership is in vacuum. The test's crew did not pack for it; a player's would.
+    private static void SuitUp()
+    {
+        foreach (Pawn pawn in Mission.Crew.Where(p => p.RaceProps.Humanlike && !p.Dead))
+        {
+            foreach (Hediff hediff in pawn.health.hediffSet.hediffs.Where(h => h.def.defName.StartsWith("Vacuum")).ToList())
+            {
+                pawn.health.RemoveHediff(hediff);
+            }
+            foreach (string name in new[] { "Apparel_Vacsuit", "Apparel_VacsuitHelmet" })
+            {
+                ThingDef? suit = DefDatabase<ThingDef>.GetNamedSilentFail(name);
+                if (suit != null && !pawn.apparel.WornApparel.Any(a => a.def == suit))
+                {
+                    pawn.apparel.Wear((Apparel)ThingMaker.MakeThing(suit, GenStuff.DefaultStuffFor(suit)), false);
+                }
+            }
+        }
+    }
+
+    // With the team on the ground at the south edge.
+    private static void GarrisonCountdown(GameComponent_SkipGateSelfTest t)
+    {
+        SkipGateSettingsDef settings = SkipGateSettings.Def!;
+        List<Building_TurretGun> Mortars() => MothershipAssault.Mortars(MotherMap!).OfType<Building_TurretGun>().ToList();
+        t.Step("", () =>
+        {
+            SuitUp();
+            return null;
+        });
+        t.Step("the mortars came through the save still waiting", () =>
+            Mortars().Count == settings.mortarCount && Mortars().All(x => x.GetComp<CompInitiatable>().initiationDelayTicksOverride == Mathf.RoundToInt(settings.mortarDelayHours * 2500f))
+                ? null : "mortars " + Mortars().Count + ", delays " + Mortars().Select(x => x.GetComp<CompInitiatable>().initiationDelayTicksOverride.ToString()).ToCommaList());
+        t.Until("", 3000, () => Find.TickManager.TicksGame >= savedArrivalTick + 2000);
+        t.Step("during the countdown the garrison holds its posts", () => OffPost(settings));
+        t.Until("an hour after landing the mortars come alive", 2000, () => Mortars().All(x => x.GetComp<CompInitiatable>().Initiated),
+            () => "ticks since arrival " + (Find.TickManager.TicksGame - savedArrivalTick));
+        t.Step("the mortars were silent for the whole of that hour", () =>
+            Find.TickManager.TicksGame - savedArrivalTick >= settings.mortarDelayHours * 2500f ? null : "alive after " + (Find.TickManager.TicksGame - savedArrivalTick) + " ticks");
+        t.Until("then they shell the team", 900, () => Mortars().Any(x => x.CurrentTarget.IsValid),
+            () => "no mortar has a target; crew: " + Mission.Crew.Select(p => $"{p.LabelShort} at {p.PositionHeld} spawned {p.Spawned} downed {p.Downed} dead {p.Dead} [{p.health.hediffSet.hediffs.Select(h => h.def.defName + " " + h.Severity.ToString("F2")).ToCommaList()}]").ToCommaList()
+                + "; mortars: " + Mortars().Select(x => $"at {x.Position} active {x.Active} roofed {x.Position.Roofed(x.Map)} verb ready {x.AttackVerb.Available()}").ToCommaList());
+        t.Step("a mortar's target is the team or what it brought", () =>
+        {
+            Building_TurretGun aimed = Mortars().First(x => x.CurrentTarget.IsValid);
+            Thing? target = aimed.CurrentTarget.Thing;
+            string? result = target != null && (target.Faction == Faction.OfPlayer || Mission.Crew.Contains(target)) ? null : "target: " + (target?.ToString() ?? aimed.CurrentTarget.ToString());
+            // The rest of the test needs its one crewman alive.
+            foreach (Building_TurretGun mortar in Mortars())
+            {
+                mortar.Destroy();
+            }
+            return result;
+        });
+        t.Step("each mechanoid that dies takes an hour off the countdown, and a turret does not", () =>
+        {
+            int hour = Mathf.RoundToInt(settings.hoursPerKill * 2500f);
+            int Left() => Mission.CountdownTicksLeft;
+            int before = Left();
+            Mechs().First(m => !settings.garrisonBosses.Contains(m.kindDef)).Kill(null);
+            int afterKill = Left();
+            Pawn second = Mechs().First(m => !settings.garrisonBosses.Contains(m.kindDef));
+            // Shot to pieces, not removed by decree.
+            for (int i = 0; i < 300 && !second.Dead; i++)
+            {
+                second.TakeDamage(new DamageInfo(DamageDefOf.Bomb, 300f, 999f));
+            }
+            int afterDamage = Left();
+            if (!second.Dead || Mathf.Abs(before - afterKill - hour) > 5 || Mathf.Abs(afterKill - afterDamage - hour) > 5)
+            {
+                return $"countdown {before} -> {afterKill} -> {afterDamage}, second dead {second.Dead}";
+            }
+            Mechs().First(m => settings.garrisonBosses.Contains(m.kindDef)).Kill(null);
+            int afterBoss = Left();
+            MothershipAssault.Turrets(MotherMap!).First().Destroy();
+            int afterTurret = Left();
+            Pawn own = PawnGenerator.GeneratePawn(Mechs().First(m => !settings.garrisonBosses.Contains(m.kindDef)).kindDef, Faction.OfPlayer);
+            GenSpawn.Spawn(own, Mission.Crew[0].Position, MotherMap!);
+            own.Kill(null);
+            int afterOwn = Left();
+            return Mathf.Abs(afterDamage - afterBoss - hour) <= 5 && afterTurret == afterBoss && afterOwn == afterBoss ? null
+                : $"boss {afterDamage} -> {afterBoss}, turret -> {afterTurret}, the team's own mechanoid -> {afterOwn}";
+        });
+        bool wasOff = false;
+        t.Step("", () =>
+        {
+            wasOff = Faction.OfMechanoids.deactivated;
+            Faction.OfMechanoids.deactivated = true;
+            return null;
+        });
+        t.Wait(300);
+        t.Step("the garrison and the turrets are awake even after the mechanoid faction was switched off", () =>
+        {
+            try
+            {
+                Pawn? asleep = Mechs().FirstOrDefault(m => !AwakeAndUp(m));
+                if (asleep != null)
+                {
+                    return asleep.LabelShort + " at " + asleep.Position + " is switched off";
+                }
+                Thing? dormant = MothershipAssault.Turrets(MotherMap!).FirstOrDefault(x => x.TryGetComp<CompCanBeDormant>()?.Awake == false);
+                if (dormant != null)
+                {
+                    return "turret at " + dormant.Position + " is dormant";
+                }
+                // Made while the faction is off, as the whole garrison is when the core was destroyed before the launch.
+                Pawn made = MothershipAssault.MakeMechanoids(200f).First();
+                GenSpawn.Spawn(made, Mechs().First().Position, MotherMap!);
+                MothershipAssault.Activate(made);
+                bool madeAwake = AwakeAndUp(made);
+                made.Destroy();
+                // Control: anywhere else the same faction's mechanoids are switched off.
+                Map home = Find.Maps.First(x => x.IsPlayerHome);
+                Pawn control = PawnGenerator.GeneratePawn(Mechs().First().kindDef, Faction.OfMechanoids);
+                GenSpawn.Spawn(control, home.Center, home);
+                bool controlOff = control.IsDeactivated();
+                control.Destroy();
+                return madeAwake && controlOff ? null : $"a new mechanoid at the mothership is awake {madeAwake}; one at the colony is switched off {controlOff}";
+            }
+            finally
+            {
+                Faction.OfMechanoids.deactivated = wasOff;
+            }
+        });
+        t.Step("", () =>
+        {
+            savedCountdown = Mission.CountdownTicksLeft;
+            savedTurrets = MothershipAssault.Turrets(MotherMap!).Count;
+            savedMechs = Mechs().Count;
+            return null;
+        });
     }
 
     // The colony is abandoned while its ship is in flight. Run last: nothing is left of the test colony afterwards.

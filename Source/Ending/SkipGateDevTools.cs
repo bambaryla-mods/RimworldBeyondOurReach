@@ -48,6 +48,18 @@ public static class SkipGateDevTools
         console.TryGetComp<CompHackable>().HackNow();
     }
 
+    [DebugAction("BOR", "Skip Gate: end countdown", allowedGameStates = AllowedGameStates.Playing)]
+    private static void EndCountdown()
+    {
+        GameComponent_SkipGateMission mission = GameComponent_SkipGateMission.Instance;
+        if (mission.State != SkipGateState.Countdown)
+        {
+            Messages.Message("No Skip Gate countdown is running.", MessageTypeDefOf.RejectInput, false);
+            return;
+        }
+        mission.DebugEndCountdown();
+    }
+
     [DebugAction("BOR", "Skip Gate: arrive now", allowedGameStates = AllowedGameStates.Playing)]
     private static void ArriveNow()
     {

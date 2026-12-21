@@ -82,6 +82,10 @@ public class GameComponent_SkipGateMission : GameComponent
         {
             Notify_LaunchSequenceDone();
         }
+        if (state == SkipGateState.Countdown && Find.TickManager.TicksGame >= countdownEndTick)
+        {
+            state = SkipGateState.Frenzy;
+        }
         if ((state == SkipGateState.Countdown || state == SkipGateState.Frenzy) && Find.TickManager.TicksGame % 250 == 0)
         {
             // The ship overhead drops the pods. If it is lost with pods still aboard, another takes its place and lets
@@ -157,6 +161,9 @@ public class GameComponent_SkipGateMission : GameComponent
             ReturnHome(arrived);
             return;
         }
+        // The turrets first: the garrison then takes the room that is left.
+        MothershipAssault.SpawnTurrets(map);
+        MothershipAssault.SpawnGarrison(map);
         countdownEndTick = Find.TickManager.TicksGame + Mathf.RoundToInt(settings.countdownHours * GenDate.TicksPerHour);
         state = SkipGateState.Countdown;
         SpawnFlyover(map, 0);
@@ -228,6 +235,17 @@ public class GameComponent_SkipGateMission : GameComponent
         Messages.Message("BOR_SkipGate_ConsoleHacked".Translate(ConsolesHacked, settings.consoleCount), console, MessageTypeDefOf.PositiveEvent);
     }
 
+    // One of the mothership's mechanoids is dead. While they still hold their posts, each death brings the attack closer.
+    public void Notify_MechanoidDied(Pawn mechanoid)
+    {
+        SkipGateSettingsDef? settings = SkipGateSettings.Def;
+        if (settings == null || state != SkipGateState.Countdown)
+        {
+            return;
+        }
+        countdownEndTick -= Mathf.RoundToInt(settings.hoursPerKill * GenDate.TicksPerHour);
+    }
+
     public void Reset()
     {
         state = SkipGateState.None;
@@ -243,6 +261,15 @@ public class GameComponent_SkipGateMission : GameComponent
         if (flight != null)
         {
             flight.arrivalTick = Find.TickManager.TicksGame;
+        }
+    }
+
+    // Dev: the countdown runs out at the next tick.
+    public void DebugEndCountdown()
+    {
+        if (state == SkipGateState.Countdown)
+        {
+            countdownEndTick = Find.TickManager.TicksGame + 1;
         }
     }
 

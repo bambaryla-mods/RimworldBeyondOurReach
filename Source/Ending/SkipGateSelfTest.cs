@@ -259,7 +259,7 @@ public static partial class SkipGateSelfTestSteps
     public static void Add(GameComponent_SkipGateSelfTest t, bool expectActive, int stage)
     {
         // Each save and load in the middle of the test moves on to the next of these.
-        Action<GameComponent_SkipGateSelfTest>[] afterReload = { AfterLaunchReload, AfterReload, AfterFlyoverReload };
+        Action<GameComponent_SkipGateSelfTest>[] afterReload = { AfterLaunchReload, AfterReload, AfterFlyoverReload, AfterCountdownReload };
         if (stage >= 1)
         {
             afterReload[stage - 1](t);

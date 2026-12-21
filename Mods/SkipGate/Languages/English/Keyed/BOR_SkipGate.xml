@@ -65,10 +65,14 @@
 	<!-- Arrival at the mothership. Generating is shown while the map is made. {0} in the letter and in the mainframe's line is the time left on the countdown -->
 	<BOR_SkipGate_Generating>Coming out of the Skip Gate...</BOR_SkipGate_Generating>
 	<BOR_SkipGate_Arrived_Label>The mothership</BOR_SkipGate_Arrived_Label>
-	<BOR_SkipGate_Arrived_Text>The ship has come out of the Skip Gate above the mechanoid mothership and is letting its pods go along the edge of the hull.\n\nThe mechanoids inside know the team is here. For now they hold their posts. In {0} they all come out at once, and every one of them that dies brings that moment an hour closer.\n\nThere are three consoles inside. Hack all three.</BOR_SkipGate_Arrived_Text>
+	<BOR_SkipGate_Arrived_Text>The ship has come out of the Skip Gate above the mechanoid mothership and is letting its pods go along the edge of the hull.\n\nThe mechanoids inside know the team is here. For now they hold their posts. In {0} they all come out at once, and every one of them that dies brings that moment an hour closer. Their mortars will have the landing site ranged within the hour.\n\nThere are three consoles inside. Hack all three.</BOR_SkipGate_Arrived_Text>
 	<BOR_SkipGate_ShipLost_Label>The ship is gone</BOR_SkipGate_ShipLost_Label>
 	<BOR_SkipGate_ShipLost_Text>With its pods away, the ship flew on past the edge of the hull and broke apart. There is no way back.</BOR_SkipGate_ShipLost_Text>
 	<BOR_SkipGate_AtMothership>The team is at the mothership. The mechanoids there hold their posts for another {0}.</BOR_SkipGate_AtMothership>
+
+	<!-- The countdown alert. In the label {0} is the time left. In the text {0} is consoles hacked so far, {1} consoles in all, {2} the time one dead mechanoid takes off the countdown (e.g. 1 hour) -->
+	<BOR_SkipGate_Alert_Countdown>Mechanoid assault in {0}</BOR_SkipGate_Alert_Countdown>
+	<BOR_SkipGate_Alert_Countdown_Desc>The mechanoids aboard the mothership are holding their posts. When the time runs out, every one of them attacks at once and none will retreat.\n\nEvery mechanoid killed takes {2} off the countdown. Turrets do not count.\n\n{0} of {1} consoles hacked.</BOR_SkipGate_Alert_Countdown_Desc>
 
 	<!-- At the mothership. {0} consoles hacked so far; {1} consoles in all -->
 	<BOR_SkipGate_ConsoleHacked>Mothership console hacked ({0} of {1}).</BOR_SkipGate_ConsoleHacked>

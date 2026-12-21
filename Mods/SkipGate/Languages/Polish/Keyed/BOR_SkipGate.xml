@@ -65,10 +65,14 @@
 	<!-- Arrival at the mothership. Generating is shown while the map is made. {0} in the letter and in the mainframe's line is the time left on the countdown -->
 	<BOR_SkipGate_Generating>Wyjście z Wrót Skoku...</BOR_SkipGate_Generating>
 	<BOR_SkipGate_Arrived_Label>Statek-matka</BOR_SkipGate_Arrived_Label>
-	<BOR_SkipGate_Arrived_Text>Statek wyszedł z Wrót Skoku nad statkiem-matką mechanoidów i puszcza kapsuły wzdłuż krawędzi kadłuba.\n\nMechanoidy w środku wiedzą, że drużyna tu jest. Na razie trzymają posterunki. Za {0} wyjdą wszystkie naraz, a każdy, który zginie, przybliża tę chwilę o godzinę.\n\nW środku są trzy konsole. Zhakuj wszystkie trzy.</BOR_SkipGate_Arrived_Text>
+	<BOR_SkipGate_Arrived_Text>Statek wyszedł z Wrót Skoku nad statkiem-matką mechanoidów i puszcza kapsuły wzdłuż krawędzi kadłuba.\n\nMechanoidy w środku wiedzą, że drużyna tu jest. Na razie trzymają posterunki. Za {0} wyjdą wszystkie naraz, a każdy, który zginie, przybliża tę chwilę o godzinę. Ich moździerze wstrzelają się w lądowisko w ciągu godziny.\n\nW środku są trzy konsole. Zhakuj wszystkie trzy.</BOR_SkipGate_Arrived_Text>
 	<BOR_SkipGate_ShipLost_Label>Statku już nie ma</BOR_SkipGate_ShipLost_Label>
 	<BOR_SkipGate_ShipLost_Text>Po zrzuceniu kapsuł statek poleciał dalej za krawędź kadłuba i się rozpadł. Drogi powrotnej nie ma.</BOR_SkipGate_ShipLost_Text>
 	<BOR_SkipGate_AtMothership>Drużyna jest na statku-matce. Tamtejsze mechanoidy trzymają posterunki jeszcze przez {0}.</BOR_SkipGate_AtMothership>
+
+	<!-- The countdown alert. In the label {0} is the time left. In the text {0} is consoles hacked so far, {1} consoles in all, {2} the time one dead mechanoid takes off the countdown (e.g. 1 hour) -->
+	<BOR_SkipGate_Alert_Countdown>Atak mechanoidów za {0}</BOR_SkipGate_Alert_Countdown>
+	<BOR_SkipGate_Alert_Countdown_Desc>Mechanoidy na statku-matce trzymają posterunki. Gdy czas minie, wszystkie zaatakują naraz i żaden się nie wycofa.\n\nKażdy zabity mechanoid skraca odliczanie ({2}). Wieżyczki się nie liczą.\n\nZhakowano {0} z {1} konsol.</BOR_SkipGate_Alert_Countdown_Desc>
 
 	<!-- At the mothership. {0} consoles hacked so far; {1} consoles in all -->
 	<BOR_SkipGate_ConsoleHacked>Konsola statku-matki zhakowana ({0} z {1}).</BOR_SkipGate_ConsoleHacked>

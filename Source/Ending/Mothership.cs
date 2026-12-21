@@ -66,6 +66,9 @@ public static class SkipGateMothership
         return def == null ? new List<Thing>() : map.listerThings.ThingsOfDef(def).ToList();
     }
 
+    // The room of the complex this cell is in. A cell in a wall between two rooms belongs to either.
+    public static LayoutRoom? RoomAt(Map map, IntVec3 c) => Rooms(map).FirstOrDefault(r => r.Contains(c));
+
     public static List<LayoutRoom> Rooms(Map map) => map.layoutStructureSketches
         .Where(s => s.layoutDef?.defName == LayoutName && s.structureLayout != null)
         .SelectMany(s => s.structureLayout.Rooms).ToList();

@@ -1,0 +1,355 @@
+using HarmonyLib;
+using RimWorld;
+using UnityEngine;
+using Verse;
+using Verse.AI;
+using Verse.AI.Group;
+
+namespace BeyondOurReach;
+
+// Who defends the mothership: the garrison in the rooms, the turrets beside it and the mortars under the open roof.
+public static class MothershipAssault
+{
+    private static float ThreatScale => Find.Storyteller?.difficulty?.threatScale ?? 1f;
+
+    // What the whole garrison is worth, bosses included, at this game's difficulty.
+    public static float GarrisonPoints => (SkipGateSettings.Def?.garrisonPoints ?? 0f) * ThreatScale;
+
+    // What the close-range turrets are worth. The mortars come on top.
+    public static float TurretPoints => (SkipGateSettings.Def?.turretPoints ?? 0f) * ThreatScale;
+
+    // The rank and file: any fighting mechanoid the game would put in a cluster. The bosses are placed by name.
+    public static bool KindAllowed(PawnKindDef kind) => kind.race?.race != null && kind.RaceProps.IsMechanoid && kind.isFighter
+        && kind.allowInMechClusters && !kind.isBoss;
+
+    // Mechanoids worth the given points, not yet placed anywhere. Cheap kinds are picked more often than dear ones, so
+    // the points do not all go into a few centipedes.
+    public static List<Pawn> MakeMechanoids(float points)
+    {
+        List<Pawn> made = new();
+        Faction? faction = Faction.OfMechanoids;
+        if (faction == null)
+        {
+            return made;
+        }
+        List<PawnKindDef> kinds = DefDatabase<PawnKindDef>.AllDefsListForReading.Where(k => KindAllowed(k) && k.combatPower > 0f).ToList();
+        float left = points;
+        while (kinds.Where(k => k.combatPower <= left).TryRandomElementByWeight(k => 1f / Mathf.Sqrt(k.combatPower), out PawnKindDef kind))
+        {
+            made.Add(PawnGenerator.GeneratePawn(kind, faction));
+            left -= kind.combatPower;
+        }
+        return made;
+    }
+
+    // A mechanoid or a turret made after the mechanoid faction was switched off comes out switched off itself. At the
+    // mothership nothing is: this wakes it once it is there.
+    public static void Activate(Thing thing)
+    {
+        CompMechanoid? comp = thing.TryGetComp<CompMechanoid>();
+        if (comp == null)
+        {
+            return;
+        }
+        comp.deactivated = false;
+        comp.WakeUp();
+        (thing as Pawn)?.health.CheckForStateChange(null, null);
+    }
+
+    private static bool PlacePawn(Pawn pawn, Map map, LayoutRoom room)
+    {
+        if (!room.TryGetRandomCellInRoom(map, out IntVec3 cell, 1, 0, c => c.Standable(map)))
+        {
+            return false;
+        }
+        GenSpawn.Spawn(pawn, cell, map, Rot4.Random);
+        Activate(pawn);
+        return true;
+    }
+
+    // The garrison: a boss in each console's room, and the rest of the points in ordinary mechanoids spread over the
+    // rooms, more of them in the larger ones. All of them hold their posts under one lord.
+    public static List<Pawn> SpawnGarrison(Map map)
+    {
+        List<Pawn> garrison = new();
+        SkipGateSettingsDef? settings = SkipGateSettings.Def;
+        Faction? faction = Faction.OfMechanoids;
+        if (settings == null || faction == null)
+        {
+            return garrison;
+        }
+        List<LayoutRoom> halls = SkipGateMothership.Rooms(map).Where(r => !SkipGateMothership.IsCorridor(r)).ToList();
+        if (halls.Count == 0)
+        {
+            return garrison;
+        }
+        List<LayoutRoom> consoleRooms = SkipGateMothership.Consoles(map).Select(c => SkipGateMothership.RoomAt(map, c.Position))
+            .OfType<LayoutRoom>().Distinct().ToList();
+        float bossPower = 0f;
+        for (int i = 0; i < settings.garrisonBosses.Count; i++)
+        {
+            PawnKindDef kind = settings.garrisonBosses[i];
+            // One console each; with fewer consoles than bosses they double up, and with none they take any room.
+            LayoutRoom room = consoleRooms.Count > 0 ? consoleRooms[i % consoleRooms.Count] : halls.RandomElement();
+            Pawn boss = PawnGenerator.GeneratePawn(kind, faction);
+            if (PlacePawn(boss, map, room) || PlacePawn(boss, map, halls.RandomElement()))
+            {
+                garrison.Add(boss);
+                bossPower += kind.combatPower;
+            }
+            else
+            {
+                boss.Destroy();
+            }
+        }
+        foreach (Pawn mech in MakeMechanoids(GarrisonPoints - bossPower))
+        {
+            bool placed = false;
+            for (int attempt = 0; attempt < 8 && !placed; attempt++)
+            {
+                placed = PlacePawn(mech, map, halls.RandomElementByWeight(r => r.Area));
+            }
+            if (placed)
+            {
+                garrison.Add(mech);
+            }
+            else
+            {
+                mech.Destroy();
+            }
+        }
+        if (garrison.Count > 0)
+        {
+            LordMaker.MakeNewLord(faction, new LordJob_MothershipGarrison(false), map, garrison);
+        }
+        return garrison;
+    }
+
+    private static Thing? PlaceTurret(ThingDef def, Map map, LayoutRoom room, Faction faction, Func<IntVec3, bool>? validator = null)
+    {
+        // One clear cell all round: the turret touches no wall or door and blocks no way through the room.
+        if (!room.TryGetRandomCellInRoom(def, map, out IntVec3 cell, Rot4.North, 1, 1, validator))
+        {
+            return null;
+        }
+        Thing turret = ThingMaker.MakeThing(def);
+        turret.SetFaction(faction);
+        GenSpawn.Spawn(turret, cell, map, Rot4.North);
+        Activate(turret);
+        return turret;
+    }
+
+    // The fixed defences. The mortars go in first, one in each quarter of the complex under a hole in the roof, and stay
+    // silent for a while after the landing. Then charge and inferno turrets are bought with the turret points: one for
+    // each console's room, the rest anywhere.
+    public static List<Thing> SpawnTurrets(Map map)
+    {
+        List<Thing> placed = new();
+        SkipGateSettingsDef? settings = SkipGateSettings.Def;
+        Faction? faction = Faction.OfMechanoids;
+        if (settings == null || faction == null)
+        {
+            return placed;
+        }
+        List<LayoutRoom> halls = SkipGateMothership.Rooms(map).Where(r => !SkipGateMothership.IsCorridor(r)).ToList();
+        List<LayoutRoom> consoleRooms = SkipGateMothership.Consoles(map).Select(c => SkipGateMothership.RoomAt(map, c.Position))
+            .OfType<LayoutRoom>().Distinct().ToList();
+        List<LayoutRoom> mortarRooms = new();
+        CellRect complex = SkipGateMothership.ComplexRect(map);
+        IntVec3 middle = complex.CenterCell;
+        if (settings.mortarDef != null)
+        {
+            for (int i = 0; i < settings.mortarCount; i++)
+            {
+                bool east = i % 2 == 1;
+                bool north = i / 2 % 2 == 1;
+                IntVec3 quarter = new(complex.minX + complex.Width * (east ? 3 : 1) / 4, 0, complex.minZ + complex.Height * (north ? 3 : 1) / 4);
+                // The whole footprint and the cells around it stay inside the quarter.
+                bool InQuarter(IntVec3 c) => c.x > middle.x == east && c.z > middle.z == north;
+                foreach (LayoutRoom room in halls.Where(r => !consoleRooms.Contains(r) && !mortarRooms.Contains(r))
+                    .OrderBy(r => r.Boundary.CenterCell.DistanceToSquared(quarter)).Take(12))
+                {
+                    Thing? mortar = PlaceTurret(settings.mortarDef, map, room, faction, InQuarter);
+                    if (mortar == null)
+                    {
+                        continue;
+                    }
+                    foreach (IntVec3 c in mortar.OccupiedRect().ExpandedBy(1))
+                    {
+                        map.roofGrid.SetRoof(c, null);
+                    }
+                    CompInitiatable? fuse = mortar.TryGetComp<CompInitiatable>();
+                    if (fuse != null)
+                    {
+                        fuse.initiationDelayTicksOverride = Mathf.RoundToInt(settings.mortarDelayHours * GenDate.TicksPerHour);
+                    }
+                    // The game's mortar also waits two minutes once it is live; the delay above is the only wait here.
+                    if (mortar is Building_TurretGun gun)
+                    {
+                        gun.burstCooldownTicksLeft = 0;
+                    }
+                    mortarRooms.Add(room);
+                    placed.Add(mortar);
+                    break;
+                }
+            }
+        }
+        List<ThingDef> defs = settings.turretDefs.Where(d => d.building != null && d.building.combatPower > 0f).ToList();
+        Dictionary<LayoutRoom, int> perRoom = new();
+        Queue<LayoutRoom> first = new(consoleRooms);
+        float left = TurretPoints;
+        int next = Rand.Range(0, 100);
+        int failures = 0;
+        while (failures < 30 && defs.Any(d => d.building.combatPower <= left))
+        {
+            // The kinds take turns, as long as the next one can still be paid for.
+            ThingDef def = defs[next % defs.Count];
+            if (def.building.combatPower > left)
+            {
+                def = defs.First(d => d.building.combatPower <= left);
+            }
+            LayoutRoom? room = first.Count > 0 ? first.Dequeue()
+                : halls.Where(r => !mortarRooms.Contains(r) && perRoom.TryGetValue(r, 0) < 2).RandomElementWithFallback();
+            if (room == null)
+            {
+                break;
+            }
+            Thing? turret = PlaceTurret(def, map, room, faction);
+            if (turret == null)
+            {
+                failures++;
+                continue;
+            }
+            perRoom[room] = perRoom.TryGetValue(room, 0) + 1;
+            left -= def.building.combatPower;
+            next++;
+            placed.Add(turret);
+        }
+        return placed;
+    }
+
+    private static List<Thing> Standing(Map map, IEnumerable<ThingDef?> defs) => defs.OfType<ThingDef>().Distinct()
+        .SelectMany(d => map.listerThings.ThingsOfDef(d)).Where(t => t.Faction != null && t.Faction == Faction.OfMechanoids).ToList();
+
+    // The mechanoids' close-range turrets still standing.
+    public static List<Thing> Turrets(Map map) => SkipGateSettings.Def is { } s ? Standing(map, s.turretDefs) : new List<Thing>();
+
+    public static List<Thing> Mortars(Map map) => SkipGateSettings.Def is { } s ? Standing(map, new[] { s.mortarDef }) : new List<Thing>();
+}
+
+// The mothership's mechanoids. They hold their posts until the mission calls the frenzy, then attack and never fall
+// back. Reinforcements start out attacking.
+public class LordJob_MothershipGarrison : LordJob
+{
+    public const string FrenzyMemo = "BOR_Frenzy";
+
+    private bool assaultNow;
+
+    public LordJob_MothershipGarrison()
+    {
+    }
+
+    public LordJob_MothershipGarrison(bool assaultNow)
+    {
+        this.assaultNow = assaultNow;
+    }
+
+    // Mechanoids at the mothership never retreat.
+    public override bool AddFleeToil => false;
+
+    public override StateGraph CreateGraph()
+    {
+        StateGraph graph = new();
+        LordToil_AssaultColony assault = new();
+        if (assaultNow)
+        {
+            graph.AddToil(assault);
+            return graph;
+        }
+        LordToil_HoldPosts hold = new();
+        graph.AddToil(hold);
+        graph.AddToil(assault);
+        Transition frenzy = new(hold, assault);
+        frenzy.AddTrigger(new Trigger_Memo(FrenzyMemo));
+        graph.AddTransition(frenzy);
+        return graph;
+    }
+
+    public override void Notify_PawnLost(Pawn p, PawnLostCondition condition)
+    {
+        if (condition == PawnLostCondition.Killed)
+        {
+            GameComponent_SkipGateMission.Instance?.Notify_MechanoidDied(p);
+        }
+    }
+
+    public override void ExposeData()
+    {
+        Scribe_Values.Look(ref assaultNow, "borAssaultNow");
+    }
+}
+
+// Every mechanoid defends the spot it was standing on when the toil began, and keeps that spot for as long as it lasts.
+public class LordToil_HoldPosts : LordToil
+{
+    // Short enough that an idle mechanoid stays in its own room.
+    private const float WanderRadius = 5f;
+
+    public override void UpdateAllDuties()
+    {
+        float radius = SkipGateSettings.Def?.garrisonPostRadius ?? 9f;
+        foreach (Pawn pawn in lord.ownedPawns)
+        {
+            if (pawn.mindState == null || !pawn.Spawned || pawn.mindState.duty?.def == DutyDefOf.Defend)
+            {
+                continue;
+            }
+            pawn.mindState.duty = new PawnDuty(DutyDefOf.Defend, pawn.Position)
+            {
+                focusSecond = pawn.Position,
+                radius = radius,
+                wanderRadius = Mathf.Min(radius, WanderRadius),
+            };
+        }
+    }
+}
+
+// The time left before the mechanoids all attack, on screen for as long as the countdown runs.
+public class Alert_SkipGateCountdown : Alert
+{
+    public Alert_SkipGateCountdown()
+    {
+        defaultPriority = AlertPriority.High;
+    }
+
+    private static GameComponent_SkipGateMission? Mission => Current.Game?.GetComponent<GameComponent_SkipGateMission>();
+
+    public override AlertReport GetReport() => SkipGateSettings.Def != null && Mission?.State == SkipGateState.Countdown;
+
+    public override string GetLabel() => "BOR_SkipGate_Alert_Countdown".Translate((Mission?.CountdownTicksLeft ?? 0).ToStringTicksToPeriod());
+
+    public override TaggedString GetExplanation()
+    {
+        SkipGateSettingsDef? settings = SkipGateSettings.Def;
+        if (settings == null || Mission == null)
+        {
+            return "";
+        }
+        return "BOR_SkipGate_Alert_Countdown_Desc".Translate(Mission.ConsolesHacked, settings.consoleCount,
+            Mathf.RoundToInt(settings.hoursPerKill * GenDate.TicksPerHour).ToStringTicksToPeriod());
+    }
+}
+
+// Odyssey's cerebrex core switches every mechanoid of the faction off for good. The mothership is where they are still
+// running: nothing on it counts as switched off. Patched via the assembly-wide PatchAll in SettingsWindowPatch.
+[HarmonyPatch(typeof(CompMechanoid), nameof(CompMechanoid.Deactivated), MethodType.Getter)]
+public static class Patch_MothershipNeverDeactivated
+{
+    public static void Postfix(CompMechanoid __instance, ref bool __result)
+    {
+        if (__result && SkipGateSettings.Def != null && SkipGateMothership.IsMothership(__instance.parent.MapHeld))
+        {
+            __result = false;
+        }
+    }
+}
