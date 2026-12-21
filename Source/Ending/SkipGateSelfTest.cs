@@ -1306,6 +1306,52 @@ public static class SkipGateSelfTestSteps
             return pod.GetCompProperties<CompProperties_Transporter>()?.compClass == typeof(CompTransporter) && pod.HasComp<CompLaunchable>() ? null
                 : "the vanilla transport pod's parts changed";
         });
+
+        t.Step("the dev tool builds a ship with the findings and the research, lacking only a crew; with a colonist aboard it may launch", () =>
+        {
+            CompMainframe.ForgetFindings();
+            Building? core = SkipGateDevTools.BuildTestShip(Map.Center, Map);
+            if (core == null)
+            {
+                return "no ship built";
+            }
+            List<string> reasons = SkipGateShipUtility.LaunchFailReasons(core).ToList();
+            if (reasons.Count != 1 || reasons[0] != "BOR_SkipGate_NoCrew".Translate())
+            {
+                return "reasons: " + reasons.ToCommaList();
+            }
+            List<Building> docked = SkipGateShipUtility.DockedPods(core);
+            if (docked.Count < 4)
+            {
+                return "docked pods: " + docked.Count;
+            }
+            foreach (SkipGateFinding finding in System.Enum.GetValues(typeof(SkipGateFinding)))
+            {
+                if (!GameComponent_SkipGateMission.HasFinding(finding))
+                {
+                    return "finding not granted: " + finding;
+                }
+            }
+            if (DefDatabase<ResearchProjectDef>.GetNamed("BOR_Research_SolarDropPods").IsFinished == false)
+            {
+                return "solar drop pod research not finished";
+            }
+            if (!Map.listerThings.ThingsOfDef(ThingDefOf.MealSurvivalPack).Any(m => m.Position.InHorDistOf(core.Position, 16f)))
+            {
+                return "no supplies by the ship";
+            }
+            Pawn crewman = Map.mapPawns.FreeColonistsSpawned.First();
+            IntVec3 was = crewman.Position;
+            crewman.DeSpawn();
+            ThingOwner hold = docked[0].GetComp<CompTransporter>().GetDirectlyHeldThings();
+            hold.TryAdd(crewman);
+            List<string> manned = SkipGateShipUtility.LaunchFailReasons(core).ToList();
+            hold.TryDrop(crewman, was, Map, ThingPlaceMode.Near, out _);
+            Find.CameraDriver.SetRootPosAndSize(core.Position.ToVector3Shifted() + new Vector3(0f, 0f, 6f), 24f);
+            return manned.Count == 0 ? null : "with a colonist aboard: " + manned.ToCommaList();
+        });
+        t.Frames(30);
+        t.Shot("dev-ship");
     }
 }
 #endif

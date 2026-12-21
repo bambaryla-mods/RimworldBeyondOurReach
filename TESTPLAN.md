@@ -275,6 +275,7 @@ Dev buttons added for these tests:
 | Solar array, ship in flight | DEV: Arrive now | Ends the three days at once |
 | Solar array, mission running | DEV: Reset mission (crew in flight is lost) | Ends the mission and destroys the flight with everyone in it |
 | Ship computer core, dev gizmos shown | DEV: Skip Gate launch, no checks | Launches without any of the checks |
+| Debug actions, BOR | Skip Gate: build test ship (clears 29x29) | Click a spot at least 16 cells from the map edge. Clears a square there and builds a complete ship with a sunsteel beam and six solar drop pods, reactor running, all three findings and the pod research granted, supplies beside it. Only a crew is missing |
 
 The automated run: build the Debug configuration (`dotnet build Source/BeyondOurReach.csproj -c Debug`) and start the game with `-quicktest -borselftest -borselftestexpect=active -borselftestout=<result file> -savedatafolder=<an empty folder with its own Config>`. It writes one PASS or FAIL line per check, every red error the game logged, and closes the game. Use `-borselftestexpect=inactive` with Ideology or Biotech off. Rebuild Release afterwards; the run is compiled out of it.
 
