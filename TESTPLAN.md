@@ -348,7 +348,7 @@ The automated run: build the Debug configuration (`dotnet build Source/BeyondOur
 - [ ] The take-off sound plays and the camera moves to the ship's climb.
 - [ ] The whole ship lifts off in the shape it was built, its shadow shrinking. *(auto, with a screenshot)*
 - [ ] It leaves the way its engines push it: an engine pushes the way it faces, so a ship with its engines facing north climbs north, and the ring opens ahead of it. *(auto: all four ways)*
-- [ ] A flame burns over each engine, towards its nozzle end, on top of the engine and not under it. *(auto: the place; the look by screenshot)*
+- [ ] Each engine burns two flames, one over each of its two nozzles (the grilles at its back end), on top of the engine and not under it. *(auto: the place; the look by screenshot)*
 - [ ] Build a ship with its engines facing east and launch it. It leaves to the east, flames at the west end of the engines. With engines facing different ways it goes the way most of them face.
 - [ ] The solar pods keep their pale tint as the ship rises. *(auto, with a screenshot)*
 - [ ] Build a ship in an odd shape: an L, pods on both sides of a beam, beams turned both ways. It rises in exactly that shape.

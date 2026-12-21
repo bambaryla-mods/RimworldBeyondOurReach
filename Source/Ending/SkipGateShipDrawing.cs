@@ -11,6 +11,9 @@ public static class SkipGateShipDrawer
     // How far along its length an engine's flame sits from its middle, towards the nozzle end.
     private const float FlameOffset = 0.25f;
 
+    // How far across its width each of an engine's two nozzles sits from its middle line.
+    private const float FlameSide = 1f / 3f;
+
     private const int FlameLayers = 14;
 
     private static CellRect Bounds(List<SkipGateShipPart> parts)
@@ -85,11 +88,14 @@ public static class SkipGateShipDrawer
         return pos;
     }
 
-    // Where an engine's flame is drawn: over the engine, towards its nozzle end, which is the end it faces away from.
-    public static Vector3 FlamePos(List<SkipGateShipPart> parts, SkipGateShipPart engine, Vector3 shipCenter, float scale, int turn = 0)
+    // Where one of an engine's two flames is drawn: over the nozzle on its left (side -1) or its right (side 1), at the
+    // end it faces away from.
+    public static Vector3 FlamePos(List<SkipGateShipPart> parts, SkipGateShipPart engine, int side, Vector3 shipCenter, float scale, int turn = 0)
     {
-        Vector3 back = -Turned(engine.rot, turn).FacingCell.ToVector3();
-        Vector3 pos = PartPos(parts, engine, shipCenter, scale, turn) + back * (engine.def.size.z * FlameOffset * scale);
+        Rot4 rot = Turned(engine.rot, turn);
+        Vector3 pos = PartPos(parts, engine, shipCenter, scale, turn)
+            - rot.FacingCell.ToVector3() * (engine.def.size.z * FlameOffset * scale)
+            + rot.RighthandCell.ToVector3() * (side * engine.def.size.x * FlameSide * scale);
         pos.y = AltitudeLayer.Skyfaller.AltitudeFor() + 0.1f;
         return pos;
     }
@@ -115,8 +121,9 @@ public static class SkipGateShipDrawer
         }
     }
 
-    // A flickering flame over the nozzle end of every engine, lying along the engine. The glow texture is faint on its
-    // own (the game piles dozens of them into one fire), so it is laid down in layers from a wide halo to a hot core.
+    // Two flickering flames over the nozzle end of every engine, one for each nozzle, lying along the engine. The glow
+    // texture is faint on its own (the game piles dozens of them into one fire), so it is laid down in layers from a wide
+    // halo to a hot core.
     public static void DrawFlames(List<SkipGateShipPart> parts, Vector3 shipCenter, float scale, int turn = 0)
     {
         if (scale <= 0.01f)
@@ -131,15 +138,19 @@ public static class SkipGateShipDrawer
             {
                 continue;
             }
-            Vector3 pos = FlamePos(parts, part, shipCenter, scale, turn);
             Quaternion along = Turned(part.rot, turn).AsQuat;
-            for (int layer = 0; layer < FlameLayers; layer++)
+            for (int side = -1; side <= 1; side += 2)
             {
-                float flicker = 0.9f + 0.2f * Mathf.PerlinNoise(ticks * 0.15f, i * 7.3f + layer * 1.7f);
-                float spread = Mathf.Lerp(1.7f, 0.5f, layer / (FlameLayers - 1f)) * flicker * scale;
-                Vector3 size = new(part.def.size.x * spread, 1f, part.def.size.z * spread);
-                pos.y += 0.001f;
-                Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(pos, along, size), SkipGateLaunchTex.Flame, 0);
+                Vector3 pos = FlamePos(parts, part, side, shipCenter, scale, turn);
+                for (int layer = 0; layer < FlameLayers; layer++)
+                {
+                    float flicker = 0.9f + 0.2f * Mathf.PerlinNoise(ticks * 0.15f, i * 7.3f + side * 3.1f + layer * 1.7f);
+                    float spread = Mathf.Lerp(1.7f, 0.5f, layer / (FlameLayers - 1f)) * flicker * scale;
+                    // Each flame is as wide as its nozzle, half the engine, and as long as the one flame was.
+                    Vector3 size = new(part.def.size.x * 0.5f * spread, 1f, part.def.size.z * spread);
+                    pos.y += 0.001f;
+                    Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(pos, along, size), SkipGateLaunchTex.Flame, 0);
+                }
             }
         }
     }

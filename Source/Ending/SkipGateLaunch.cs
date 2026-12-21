@@ -229,10 +229,13 @@ public class SkipGateShipLeaving : Thing
             {
                 if (part.def == ThingDefOf.Ship_Engine)
                 {
-                    Vector3 pos = SkipGateShipDrawer.FlamePos(parts, part, Center + Lift, Scale);
-                    if (pos.InBounds(Map))
+                    for (int side = -1; side <= 1; side += 2)
                     {
-                        FleckMaker.ThrowSmoke(pos, Map, 2f);
+                        Vector3 pos = SkipGateShipDrawer.FlamePos(parts, part, side, Center + Lift, Scale);
+                        if (pos.InBounds(Map))
+                        {
+                            FleckMaker.ThrowSmoke(pos, Map, 1.5f);
+                        }
                     }
                 }
             }

@@ -83,9 +83,10 @@ public static partial class SkipGateSelfTestSteps
             }
             return null;
         });
-        t.Step("each engine's flame is drawn over it, a quarter of its length towards its nozzle end", () =>
+        t.Step("each engine burns two flames, one over each of its nozzles: a quarter of its length towards its back, a third of its width to either side", () =>
         {
-            // An engine is 3 by 4 cells and pushes the way it faces: a quarter of its length is one cell towards its back.
+            // An engine is 3 by 4 cells and pushes the way it faces: its two nozzles are one cell towards its back and one
+            // cell to the left and to the right of its middle.
             foreach (float scale in new[] { 1f, 0.5f })
             {
                 foreach (Rot4 heading in new[] { Rot4.North, Rot4.East, Rot4.South, Rot4.West })
@@ -93,20 +94,26 @@ public static partial class SkipGateSelfTestSteps
                     List<SkipGateShipPart> parts = ShipFlying(heading);
                     Vector3 center = new(100f, 0f, 50f);
                     Vector3 engine = SkipGateShipDrawer.PartPos(parts, parts[1], center, scale, 0);
-                    Vector3 flame = SkipGateShipDrawer.FlamePos(parts, parts[1], center, scale, 0);
-                    Vector3 want = engine - heading.FacingCell.ToVector3() * scale;
-                    if (!Near(flame, want) || flame.y <= engine.y)
+                    foreach (int side in new[] { -1, 1 })
                     {
-                        return $"engine facing {heading.ToStringHuman()} at scale {scale}: engine at {engine}, flame at {flame}, expected {want} and above the engine";
+                        Vector3 flame = SkipGateShipDrawer.FlamePos(parts, parts[1], side, center, scale, 0);
+                        Vector3 want = engine - heading.FacingCell.ToVector3() * scale + heading.RighthandCell.ToVector3() * (side * scale);
+                        if (!Near(flame, want) || flame.y <= engine.y)
+                        {
+                            return $"engine facing {heading.ToStringHuman()} at scale {scale}, side {side}: engine at {engine}, flame at {flame}, expected {want} and above the engine";
+                        }
                     }
                 }
-                // Turned to fly east, a north-built engine's nozzle end is to the west.
+                // Turned to fly east, a north-built engine's nozzle end is to the west, its right-hand nozzle to the south.
                 List<SkipGateShipPart> north = ShipFlying(Rot4.North);
                 Vector3 turnedEngine = SkipGateShipDrawer.PartPos(north, north[1], Vector3.zero, scale, 1);
-                Vector3 turnedFlame = SkipGateShipDrawer.FlamePos(north, north[1], Vector3.zero, scale, 1);
-                if (!Near(turnedFlame, turnedEngine - new Vector3(scale, 0f, 0f)))
+                foreach (int side in new[] { -1, 1 })
                 {
-                    return $"turned east at scale {scale}: engine at {turnedEngine}, flame at {turnedFlame}";
+                    Vector3 turnedFlame = SkipGateShipDrawer.FlamePos(north, north[1], side, Vector3.zero, scale, 1);
+                    if (!Near(turnedFlame, turnedEngine + new Vector3(-scale, 0f, -side * scale)))
+                    {
+                        return $"turned east at scale {scale}, side {side}: engine at {turnedEngine}, flame at {turnedFlame}";
+                    }
                 }
             }
             return null;
@@ -885,6 +892,9 @@ public static partial class SkipGateSelfTestSteps
         void Hack()
         {
             before = Mechs().Select(m => m.thingIDNumber).ToHashSet();
+            // A dead mechanoid an apocriton brings back later was here before the drop too.
+            before.UnionWith(MotherMap!.listerThings.ThingsInGroup(ThingRequestGroup.Corpse).OfType<Corpse>()
+                .Where(c => c.InnerPawn != null).Select(c => c.InnerPawn.thingIDNumber));
             console = NextConsole();
             console.TryGetComp<CompHackable>().HackNow();
         }
@@ -978,7 +988,8 @@ public static partial class SkipGateSelfTestSteps
                 Pawn? asleep = Dropped().FirstOrDefault(m => !AwakeAndUp(m));
                 Pawn? idle = Dropped().FirstOrDefault(m => !Assaulting(m));
                 return Worth() <= MothershipAssault.GarrisonPoints * settings.dropShares[1] && asleep == null && idle == null ? null
-                    : $"worth {Worth()} of {MothershipAssault.GarrisonPoints}; switched off: {asleep?.LabelShort}; not attacking: {idle?.LabelShort}";
+                    : $"worth {Worth()} of {MothershipAssault.GarrisonPoints}; switched off: {asleep?.LabelShort}; not attacking: {idle?.LabelShort}; kinds "
+                        + Dropped().GroupBy(m => m.kindDef).Select(g => g.Count() + " " + g.Key.defName).ToCommaList();
             }
             finally
             {
