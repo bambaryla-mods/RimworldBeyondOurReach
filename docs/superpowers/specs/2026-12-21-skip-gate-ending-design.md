@@ -129,9 +129,11 @@ Decided: the mechanoids hold the complex while a countdown runs. When it ends, a
 
 **The garrison.**
 
-- A fixed strength: 12,000 raid points, multiplied only by the difficulty's threat scale (call). It does not look at the colony's or the team's wealth.
+- Decided: 10,000 raid points multiplied by the difficulty's threat scale, with no cap. That is 10,000 on Strive to Survive, 15,500 on Blood and Dust and 22,000 on Losing is Fun. It does not look at the colony's or the team's wealth.
 - All of it starts inside the complex, awake, defending its rooms.
-- The mix of mechanoid kinds is left to the builder.
+- Decided: the three bosses are part of it, one diabolus, one war queen and one apocriton, each guarding a console. Their strength counts towards the garrison's points. The rest of the mix is left to the builder.
+- Decided: the complex has mechanoid turrets, both close-range ones in the rooms and artillery. The artillery stands inside the complex under openings in the roof, so the team has to fight its way in to silence it. The turrets are on top of the garrison's points (call): 2,500 points of charge and inferno turrets, scaled by difficulty, and four auto mortars that open fire an hour after landing.
+- Only a mechanoid's death shortens the countdown. A destroyed turret does not (call).
 
 **The countdown.**
 
@@ -207,7 +209,7 @@ Each stage can be played and tested on its own, and each gets its own plan.
 - C# stays in the single `BeyondOurReach` namespace. The classes exist whether or not the DLCs are loaded, so they must do nothing when the load folder is absent.
 - Text in English and Polish. The builder drafts it and the user reviews it.
 - New art: the solar drop pod (standing and falling), the mothership console, the mainframe button icon. The docking beam uses the vanilla beam's look. Placeholders until the art exists.
-- Combat Extended must still work: the garrison and drops use ordinary mechanoid kinds, and nothing here adds weapons.
+- Combat Extended must still work: the garrison and drops use vanilla mechanoid kinds, the turrets are the vanilla mechanoid turrets, and nothing here adds weapons.
 
 ## What the 1.7 code already gives
 
@@ -228,7 +230,7 @@ Checked in the decompiled game, so the builder doesn't have to rediscover it. Ch
 - How the crew and cargo are held during the flight, as long as they count as living colonists.
 - How pods dock: footprint, which sides of the beam, and how the loading group is formed.
 - The complex's room list, and how the three consoles are kept apart.
-- The garrison's mix of mechanoids, and whether the complex has turrets.
+- The garrison's mix of ordinary mechanoids, and where exactly the turrets stand.
 - The costs of the beam and the pod. They follow the mod's tier steps.
 - The research project's cost and place in the tree.
 - How the explosions are staged.
@@ -248,7 +250,7 @@ Checked in the decompiled game, so the builder doesn't have to rediscover it. Ch
 9. The launch confirmation lists crew without vacuum protection.
 10. The Skip Gate is shown with BOR's existing ripple and ring effects, with no new art. The ship trails smoke as it leaves the mothership map.
 11. 3 days of flight with time stopped for the crew and cargo, a 250 map, a complex of about 130, and the four-block fallback.
-12. 12,000 garrison points, scaled only by difficulty.
+12. 10,000 garrison points times the difficulty's threat scale.
 13. A 24-hour countdown, minus one hour per mechanoid that dies.
 14. Consoles take about twice an ancient terminal to hack and cannot be destroyed. Drops of a quarter and 40%.
 15. The attempt is lost when the last colonist there dies, or when the player gives it up from the mainframe.
