@@ -80,6 +80,7 @@
 	<BOR_SkipGate_Alert_Frenzy>Wszystkie mechanoidy atakują</BOR_SkipGate_Alert_Frenzy>
 	<BOR_SkipGate_Alert_Frenzy_Desc>Wszystkie mechanoidy na statku-matce atakują i żaden się nie wycofa.\n\nZhakowano {0} z {1} konsol.</BOR_SkipGate_Alert_Frenzy_Desc>
 	<BOR_SkipGate_AtMothership_Frenzy>Drużyna jest na statku-matce. Atakują ją wszystkie tamtejsze mechanoidy.</BOR_SkipGate_AtMothership_Frenzy>
+	<BOR_SkipGate_AtMothership_Shutdown>Ostatnia konsola została zhakowana. Statek-matka rozpada się wokół drużyny.</BOR_SkipGate_AtMothership_Shutdown>
 
 	<!-- A console is hacked and mechanoids land beside it. {0} consoles hacked so far; {1} consoles in all. ConsoleHacked is the short message for a console hacked on a test map with no mission -->
 	<BOR_SkipGate_Drop_Label>Posiłki</BOR_SkipGate_Drop_Label>

@@ -66,6 +66,13 @@ public class SkipGateSettingsDef : Def
     public int flyoverInset = 14;
     public float flyoverScale = 0.5f;
 
+    // The mothership's end, from the last console to the white screen: how long it lasts, how much of that is the fade,
+    // and how often and how widely the complex blows up.
+    public int shutdownTicks = 480;
+    public int shutdownFadeTicks = 180;
+    public int shutdownBlastInterval = 30;
+    public float shutdownBlastRadius = 7.9f;
+
     public SkipGateFindingEntry? Entry(SkipGateFinding finding) => findings.FirstOrDefault(e => e.finding == finding);
 }
 

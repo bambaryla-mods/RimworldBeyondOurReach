@@ -62,6 +62,18 @@ public static class SkipGateDevTools
         mission.DebugEndCountdown();
     }
 
+    [DebugAction("BOR", "Skip Gate: win mission", allowedGameStates = AllowedGameStates.Playing)]
+    private static void WinMission()
+    {
+        GameComponent_SkipGateMission mission = GameComponent_SkipGateMission.Instance;
+        if (mission.State != SkipGateState.Countdown && mission.State != SkipGateState.Frenzy)
+        {
+            Messages.Message("No Skip Gate team is at the mothership.", MessageTypeDefOf.RejectInput, false);
+            return;
+        }
+        mission.StartShutdown();
+    }
+
     [DebugAction("BOR", "Skip Gate: lose mission", allowedGameStates = AllowedGameStates.Playing)]
     private static void LoseMission()
     {

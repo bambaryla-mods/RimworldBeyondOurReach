@@ -642,23 +642,128 @@ public static partial class SkipGateSelfTestSteps
             Pawn? idle = Mechs().FirstOrDefault(m => !Assaulting(m));
             return idle == null ? null : idle.LabelShort + " at " + idle.Position + " is doing " + (idle.GetLord()?.CurLordToil?.GetType().Name ?? "nothing, with no lord");
         });
+        SkipGateSettingsDef settings = SkipGateSettings.Def!;
         List<Pawn> team = new();
         int drops = 0;
-        t.Step("", () =>
+        t.Step("the third console starts the shutdown, at normal speed, with no drop", () =>
         {
+            Evade();
             drops = CountLetters("BOR_SkipGate_Drop_Label");
             team = Mission.Crew.ToList();
             Current.Game.CurrentMap = MotherMap;
+            Find.TickManager.CurTimeSpeed = TimeSpeed.Ultrafast;
             NextConsole().TryGetComp<CompHackable>().HackNow();
+            return Mission.State == SkipGateState.Shutdown && Find.TickManager.CurTimeSpeed == TimeSpeed.Normal && Find.MusicManagerPlay.NextSongTimer >= 30f
+                && CountLetters("BOR_SkipGate_Drop_Label") == drops ? null
+                : $"state {Mission.State}, speed {Find.TickManager.CurTimeSpeed}, next song in {Find.MusicManagerPlay.NextSongTimer:F0} s, drop letters {drops} -> {CountLetters("BOR_SkipGate_Drop_Label")}";
+        });
+        t.Step("while it shuts down nobody can give up, no alert counts down and the mainframe says so", () =>
+        {
+            string giveUp = "BOR_SkipGate_GiveUp_Label".Translate();
+            bool offered = team.Where(p => !p.Dead && p.Spawned).Any(p => p.GetGizmos().OfType<Command_Action>().Any(c => c.defaultLabel == giveUp));
+            string? status = SkipGateUtility.MissionStatusText();
+            string line = "BOR_SkipGate_AtMothership_Shutdown".Translate();
+            return !SkipGateUtility.CanGiveUp && !offered && !new Alert_SkipGateCountdown().GetReport().active && status == line && !line.Contains("BOR_SkipGate") ? null
+                : $"can give up {SkipGateUtility.CanGiveUp}, command on a colonist {offered}, alert {new Alert_SkipGateCountdown().GetReport().active}, mainframe says {status}";
+        });
+        t.Until("the complex blows up around the team first", 100,
+            () => Blasts().Any(e => team.Any(p => !p.Dead && p.Spawned && p.Position.InHorDistOf(e.Position, 20f))),
+            () => "explosions at " + Blasts().Select(e => e.Position.ToString()).ToCommaList() + ", team at " + team.Where(p => p.Spawned).Select(p => p.Position.ToString()).ToCommaList());
+        t.Step("the blasts are set beside the team while it lives, and in the rooms when it does not", () =>
+        {
+            Map map = MotherMap!;
+            List<Pawn> alive = team.Where(p => !p.Dead && p.Spawned).ToList();
+            IntVec3 near = MothershipShutdown.BlastCell(map, 0, team);
+            IntVec3 room = MothershipShutdown.BlastCell(map, 1, team);
+            IntVec3 alone = MothershipShutdown.BlastCell(map, 0, new List<Pawn>());
+            bool nearOk = alive.Count == 0 || (near.InBounds(map) && alive.Any(p => p.Position.InHorDistOf(near, 18.5f) && !p.Position.InHorDistOf(near, 5.5f)));
+            return nearOk && room.InBounds(map) && RoomOf(map, room) != null && alone.InBounds(map) && RoomOf(map, alone) != null ? null
+                : $"beside the team {near} (team at {alive.Select(p => p.Position.ToString()).ToCommaList()}), in a room {room}, with nobody left {alone}";
+        });
+        HashSet<int> seen = new();
+        t.Step("", () =>
+        {
+            foreach (Pawn pawn in team.Where(p => !p.Dead))
+            {
+                pawn.Kill(null);
+            }
+            seen = Blasts().Select(e => e.thingIDNumber).ToHashSet();
             return null;
         });
-        t.Until("the third console ends the stage", 300, () => Mission.State == SkipGateState.None, () => "state " + Mission.State);
-        t.Step("the placeholder ending brings nothing down and closes the mission the way a loss does", () =>
+        t.Wait(70);
+        t.Until("with the team dead the complex goes on blowing up", 100, () => Blasts().Any(e => !seen.Contains(e.thingIDNumber)));
+        t.Step("the team dying now does not lose the mission", () =>
+            Mission.State == SkipGateState.Shutdown && !HasLetter("BOR_SkipGate_Lost_Label") ? null
+                : "state " + Mission.State + ", lost letter " + HasLetter("BOR_SkipGate_Lost_Label"));
+        t.Step("", () =>
+        {
+            LookAt(MotherMap!, SkipGateMothership.ComplexRect(MotherMap!).CenterCell, 40f);
+            seen = Blasts().Select(e => e.thingIDNumber).ToHashSet();
+            return null;
+        });
+        t.Until("", 100, () => Blasts().Any(e => !seen.Contains(e.thingIDNumber)));
+        t.Shot("shutdown");
+        t.Step("", () =>
+        {
+            savedShutdownTicks = Mission.ShutdownTicksDone;
+            return null;
+        });
+        t.Reload("borselftest-shutdown");
+    }
+
+    private static int savedShutdownTicks;
+
+    private static List<Thing> Blasts() => MotherMap?.listerThings.ThingsOfDef(ThingDefOf.Explosion) ?? new List<Thing>();
+
+    // The colour the game's fade overlay is at, or is heading for.
+    private static Color FadeColor() => HarmonyLib.Traverse.Create(typeof(ScreenFader)).Field<Color>("targetColor").Value;
+
+    private static void AfterShutdownReload(GameComponent_SkipGateSelfTest t)
+    {
+        SkipGateSettingsDef settings = SkipGateSettings.Def!;
+        List<Pawn> team = new();
+        t.Step("a save made during the shutdown carries on from the same moment", () =>
+        {
+            team = Mission.Crew.ToList();
+            return Mission.State == SkipGateState.Shutdown && Mathf.Abs(Mission.ShutdownTicksDone - savedShutdownTicks) <= 10 ? null
+                : $"state {Mission.State}, {Mission.ShutdownTicksDone} ticks into it, saved at {savedShutdownTicks}";
+        });
+        t.Until("", settings.shutdownTicks, () => Mission.ShutdownTicksDone > settings.shutdownTicks - settings.shutdownFadeTicks / 2);
+        float alpha = 0f;
+        int ticks = 0;
+        t.Step("near the end the screen is going white", () =>
+        {
+            Color c = FadeColor();
+            alpha = c.a;
+            ticks = Mission.ShutdownTicksDone;
+            Find.TickManager.CurTimeSpeed = TimeSpeed.Paused;
+            return c.r == 1f && c.g == 1f && c.b == 1f && c.a > 0f && c.a < 1f ? null : $"the overlay is {c}, {ticks} ticks into the shutdown";
+        });
+        t.Frames(30);
+        t.Step("and the white holds while the game is paused", () =>
+        {
+            float now = FadeColor().a;
+            int ticksNow = Mission.ShutdownTicksDone;
+            Find.TickManager.CurTimeSpeed = TimeSpeed.Normal;
+            return Mathf.Abs(now - alpha) < 0.001f && ticksNow == ticks ? null : $"alpha {alpha} -> {now}, ticks {ticks} -> {ticksNow}";
+        });
+        float whitest = 0f;
+        t.Until("when the sequence ends, so does the mission", settings.shutdownTicks + 120, () =>
+        {
+            if (Mission.State == SkipGateState.Shutdown)
+            {
+                whitest = Mathf.Max(whitest, FadeColor().a);
+            }
+            return Mission.State == SkipGateState.None;
+        }, () => "state " + Mission.State);
+        t.Step("by then the screen was white, the team is dead, the mothership is gone and the game is back at the colony", () =>
         {
             bool letter = TakeLetter("BOR_SkipGate_Stage2End_Label") != null;
             Pawn? alive = team.FirstOrDefault(p => !p.Dead);
-            return letter && MotherMap == null && alive == null && CountLetters("BOR_SkipGate_Drop_Label") == drops && Find.CurrentMap?.IsPlayerHome == true ? null
-                : $"letter {letter}, map closed {MotherMap == null}, still alive: {alive?.LabelShort}, drop letters {drops} -> {CountLetters("BOR_SkipGate_Drop_Label")}, at the colony {Find.CurrentMap?.IsPlayerHome}";
+            float start = MothershipShutdown.FadeAlpha(0, settings);
+            float end = MothershipShutdown.FadeAlpha(settings.shutdownTicks, settings);
+            return whitest >= 0.9f && start == 0f && end == 1f && letter && MotherMap == null && alive == null && Find.CurrentMap?.IsPlayerHome == true ? null
+                : $"whitest {whitest}, fade from {start} to {end}, letter {letter}, map closed {MotherMap == null}, still alive: {alive?.LabelShort}, at the colony {Find.CurrentMap?.IsPlayerHome}";
         });
         AfterMission(t);
     }

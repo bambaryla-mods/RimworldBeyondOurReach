@@ -13,6 +13,8 @@ public enum SkipGateState
     InFlight,
     Countdown,
     Frenzy,
+    // Stage 3. The last console is hacked and the mothership is coming apart.
+    Shutdown,
 }
 
 // How a mission at the mothership ends.
@@ -20,8 +22,8 @@ public enum SkipGateEnd
 {
     TeamLost,
     GivenUp,
-    // All consoles hacked. The win itself is not built yet.
-    ShutdownPlaceholder,
+    // All consoles hacked and the mothership's end seen through.
+    Won,
 }
 
 // Where the Skip Gate mission stands. The three findings are not kept here: they are the game's own analysis records.
@@ -34,6 +36,7 @@ public class GameComponent_SkipGateMission : GameComponent
     private WorldObject_SkipGateFlight? flight;
     private int launchingUntilTick;
     private int countdownEndTick;
+    private int shutdownStartTick;
 
     // The arrival is worked out in a loading screen a moment after the flight reports; it must not be started twice.
     private bool arriving;
@@ -114,17 +117,23 @@ public class GameComponent_SkipGateMission : GameComponent
             SkipGateSettingsDef? settings = SkipGateSettings.Def;
             if (settings != null && ConsolesHacked >= settings.consoleCount)
             {
-                pendingEnd = SkipGateEnd.ShutdownPlaceholder;
+                // Found here after a load, or after a hack that reported to nobody.
+                StartShutdown();
             }
             else if (!TeamAlive)
             {
                 pendingEnd = SkipGateEnd.TeamLost;
             }
         }
-        if ((state == SkipGateState.Countdown || state == SkipGateState.Frenzy) && Find.TickManager.TicksGame % 250 == 0)
+        if (state == SkipGateState.Shutdown)
+        {
+            ShutdownTick();
+        }
+        if ((state is SkipGateState.Countdown or SkipGateState.Frenzy or SkipGateState.Shutdown) && Find.TickManager.TicksGame % 250 == 0)
         {
             // A mechanoid that turns up later with no orders (one brought back by an apocriton, say) joins the attack.
-            if (state == SkipGateState.Frenzy && MothershipMap != null)
+            // Once the mothership is coming apart they all attack, whether the countdown had run out or not.
+            if (state != SkipGateState.Countdown && MothershipMap != null)
             {
                 MothershipAssault.Frenzy(MothershipMap);
             }
@@ -165,6 +174,11 @@ public class GameComponent_SkipGateMission : GameComponent
 
     public override void GameComponentUpdate()
     {
+        // Set from the tick count every frame: a pause holds the white where it is, and a load finds it again.
+        if (state == SkipGateState.Shutdown && SkipGateSettings.Def is { } shutdown)
+        {
+            ScreenFader.SetColor(new Color(1f, 1f, 1f, MothershipShutdown.FadeAlpha(ShutdownTicksDone, shutdown)));
+        }
         if (pendingEnd is { } how)
         {
             pendingEnd = null;
@@ -323,7 +337,7 @@ public class GameComponent_SkipGateMission : GameComponent
         int hacked = ConsolesHacked;
         if (hacked >= settings.consoleCount)
         {
-            Notify_AllConsolesHacked();
+            StartShutdown();
             return;
         }
         float share = hacked >= 1 && hacked <= settings.dropShares.Count ? settings.dropShares[hacked - 1] : 0f;
@@ -350,10 +364,53 @@ public class GameComponent_SkipGateMission : GameComponent
             new TargetInfo(map.Center, map));
     }
 
-    // The hack ends inside the hacker's own job; the mission ends once that tick is over.
-    public void Notify_AllConsolesHacked()
+    // Ticks since the last console was hacked. 0 when the mothership is not shutting down.
+    public int ShutdownTicksDone => state == SkipGateState.Shutdown ? Mathf.Max(0, Find.TickManager.TicksGame - shutdownStartTick) : 0;
+
+    // Every console is hacked: the mothership comes apart over the next seconds, and then the mission is over. The hack
+    // ends inside the hacker's own job, so nothing blows up here; the first blast is on the next tick.
+    public void StartShutdown()
     {
-        pendingEnd = SkipGateEnd.ShutdownPlaceholder;
+        if (SkipGateSettings.Def == null || (state != SkipGateState.Countdown && state != SkipGateState.Frenzy))
+        {
+            return;
+        }
+        state = SkipGateState.Shutdown;
+        shutdownStartTick = Find.TickManager.TicksGame;
+        Find.TickManager.CurTimeSpeed = TimeSpeed.Normal;
+        Find.MusicManagerPlay?.ForceFadeoutAndSilenceFor(60f, 2f, preventDangerTransition: true);
+        Map? map = MothershipMap;
+        if (map != null && Find.CurrentMap != map)
+        {
+            Pawn? someone = crew.FirstOrDefault(p => p != null && !p.Dead && p.Spawned && p.Map == map);
+            CameraJumper.TryJump(new GlobalTargetInfo(someone?.Position ?? map.Center, map));
+        }
+    }
+
+    private void ShutdownTick()
+    {
+        SkipGateSettingsDef? settings = SkipGateSettings.Def;
+        Map? map = MothershipMap;
+        if (settings == null || map == null)
+        {
+            return;
+        }
+        if (Find.TickManager.CurTimeSpeed > TimeSpeed.Normal)
+        {
+            Find.TickManager.CurTimeSpeed = TimeSpeed.Normal;
+        }
+        int done = ShutdownTicksDone;
+        if (done >= settings.shutdownTicks)
+        {
+            // Not saved: a save made on the last tick finds its way here again.
+            pendingEnd ??= SkipGateEnd.Won;
+            return;
+        }
+        int interval = Mathf.Max(1, settings.shutdownBlastInterval);
+        if (done >= 1 && (done - 1) % interval == 0)
+        {
+            MothershipShutdown.Blast(map, MothershipShutdown.BlastCell(map, (done - 1) / interval, crew));
+        }
     }
 
     // The team's humans, for the letters: those still alive, or those who are not.
@@ -364,7 +421,8 @@ public class GameComponent_SkipGateMission : GameComponent
     // mainframe learned stays, so another ship can be sent. Must not be called from inside a map's tick.
     public void EndMission(SkipGateEnd how)
     {
-        if (state != SkipGateState.Countdown && state != SkipGateState.Frenzy)
+        // A win comes only at the end of the shutdown, and from then on the team can neither lose nor give up.
+        if (how == SkipGateEnd.Won ? state != SkipGateState.Shutdown : state != SkipGateState.Countdown && state != SkipGateState.Frenzy)
         {
             return;
         }
@@ -407,6 +465,7 @@ public class GameComponent_SkipGateMission : GameComponent
                 break;
             default:
                 Find.LetterStack.ReceiveLetter("BOR_SkipGate_Stage2End_Label".Translate(), "BOR_SkipGate_Stage2End_Text".Translate(), LetterDefOf.NeutralEvent);
+                ScreenFader.StartFade(Color.clear, 3f);
                 break;
         }
     }
@@ -430,6 +489,7 @@ public class GameComponent_SkipGateMission : GameComponent
         flight = null;
         mothership = null;
         countdownEndTick = 0;
+        shutdownStartTick = 0;
         pendingEnd = null;
     }
 
@@ -463,6 +523,10 @@ public class GameComponent_SkipGateMission : GameComponent
         {
             PocketMapUtility.DestroyPocketMap(map);
         }
+        if (state == SkipGateState.Shutdown)
+        {
+            ScreenFader.SetColor(Color.clear);
+        }
         Reset();
     }
 
@@ -470,7 +534,7 @@ public class GameComponent_SkipGateMission : GameComponent
     {
         // A flight or a mothership that did not load (their defs are gone when Ideology or Biotech is switched off)
         // leaves nothing to wait for.
-        bool atMothership = state == SkipGateState.Countdown || state == SkipGateState.Frenzy;
+        bool atMothership = state is SkipGateState.Countdown or SkipGateState.Frenzy or SkipGateState.Shutdown;
         if (atMothership && mothership == null)
         {
             // A save from before the map was kept by reference.
@@ -508,6 +572,7 @@ public class GameComponent_SkipGateMission : GameComponent
         Scribe_References.Look(ref mothership, "borSkipGateMap");
         Scribe_Values.Look(ref launchingUntilTick, "borSkipGateLaunchUntil");
         Scribe_Values.Look(ref countdownEndTick, "borSkipGateCountdownEnd");
+        Scribe_Values.Look(ref shutdownStartTick, "borSkipGateShutdownStart");
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
             crew ??= new List<Pawn>();

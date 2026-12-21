@@ -74,6 +74,10 @@
 		<flyoverTicks>600</flyoverTicks>
 		<flyoverInset>14</flyoverInset>
 		<flyoverScale>0.5</flyoverScale>
+		<shutdownTicks>480</shutdownTicks>
+		<shutdownFadeTicks>180</shutdownFadeTicks>
+		<shutdownBlastInterval>30</shutdownBlastInterval>
+		<shutdownBlastRadius>7.9</shutdownBlastRadius>
 	</BeyondOurReach.SkipGateSettingsDef>
 
 </Defs>

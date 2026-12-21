@@ -355,7 +355,7 @@ public static class MothershipAssault
     }
 
     // A mechanoid that is back with no orders (an apocriton brought it back to life) goes back to what the others are
-    // doing: holding a post where it stands, or attacking once the frenzy has begun.
+    // doing: holding a post where it stands, or attacking once the frenzy has begun or the mothership is coming apart.
     public static void Rejoin(Pawn mech)
     {
         Map? map = mech.Map;
@@ -363,7 +363,7 @@ public static class MothershipAssault
         {
             return;
         }
-        bool attack = GameComponent_SkipGateMission.Instance.State == SkipGateState.Frenzy;
+        bool attack = GameComponent_SkipGateMission.Instance.State is SkipGateState.Frenzy or SkipGateState.Shutdown;
         Lord? lord = map.lordManager.lords.FirstOrDefault(l => l.LordJob is LordJob_MothershipGarrison && l.faction == mech.Faction
             && l.CurLordToil is LordToil_HoldPosts != attack);
         if (lord != null)
