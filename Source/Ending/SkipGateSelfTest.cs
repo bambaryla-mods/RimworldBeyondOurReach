@@ -933,6 +933,42 @@ public static partial class SkipGateSelfTestSteps
             ((Building_CryptosleepCasket)casket).EjectContents();
             return Reasons().Count == 0 ? null : "after emptying the casket: " + Reasons().ToCommaList();
         });
+        t.Step("the confirmation warns when nobody aboard can hack", () =>
+        {
+            string warning = "BOR_SkipGate_Confirm_NoHacker".Translate();
+            Pawn p = passenger!;
+            bool Warned() => SkipGateShipUtility.ConfirmText(core!).Contains(warning);
+            void Refresh()
+            {
+                p.Notify_DisabledWorkTypesChanged();
+                p.skills.Notify_SkillDisablesChanged();
+            }
+            BackstoryDef was = p.story.Childhood;
+            BackstoryDef? able = DefDatabase<BackstoryDef>.AllDefs.FirstOrDefault(b => b.slot == BackstorySlot.Childhood && b.workDisables == WorkTags.None);
+            BackstoryDef? unable = DefDatabase<BackstoryDef>.AllDefs.FirstOrDefault(b => b.slot == BackstorySlot.Childhood && (b.workDisables & WorkTags.Intellectual) != 0);
+            if (able == null || unable == null)
+            {
+                return "no backstory to test with";
+            }
+            p.story.Childhood = unable;
+            Refresh();
+            bool unableWarned = Warned();
+            bool unableCan = SkipGateShipUtility.CanAnyoneHack(new[] { p });
+            p.story.Childhood = was;
+            Refresh();
+            bool ableCan = SkipGateShipUtility.CanAnyoneHack(SkipGateShipUtility.Crew(core!));
+            bool ableWarned = Warned();
+            if (!unableWarned || unableCan)
+            {
+                return $"with nobody able: warned {unableWarned}, can hack {unableCan}";
+            }
+            // The passenger as the game made them may be unable too; the warning must follow the answer either way.
+            if (ableWarned == ableCan)
+            {
+                return $"as boarded: warned {ableWarned}, can hack {ableCan}";
+            }
+            return SkipGateShipUtility.CanAnyoneHack(new[] { p, Researcher }) ? null : "a crew with an able colonist is told nobody can hack";
+        });
         t.Step("the confirmation names the crew and the cargo mass, and going back changes nothing", () =>
         {
             string text = SkipGateShipUtility.ConfirmText(core!);

@@ -138,6 +138,9 @@ public static class SkipGateShipUtility
     public static List<Pawn> Crew(Building root) =>
         DockedPods(root).SelectMany(p => p.GetComp<CompTransporter>()?.innerContainer.OfType<Pawn>() ?? Enumerable.Empty<Pawn>()).ToList();
 
+    // Whether anyone in this crew can hack; the consoles at the mothership need it.
+    public static bool CanAnyoneHack(IEnumerable<Pawn> crew) => crew.Any(p => p.IsColonist && HackUtility.IsCapableOfHacking(p));
+
     public static string ConfirmText(Building root)
     {
         List<Pawn> crew = Crew(root);
@@ -148,6 +151,10 @@ public static class SkipGateShipUtility
         if (exposed.Count > 0)
         {
             text += "\n\n" + "BOR_SkipGate_Confirm_NoVacuum".Translate(exposed.Select(p => p.LabelShortCap).ToCommaList(useAnd: true));
+        }
+        if (!CanAnyoneHack(crew))
+        {
+            text += "\n\n" + "BOR_SkipGate_Confirm_NoHacker".Translate();
         }
         return text;
     }

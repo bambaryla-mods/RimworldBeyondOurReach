@@ -60,6 +60,12 @@ public static class SkipGateMothership
         return blocks;
     }
 
+    public static List<Thing> Consoles(Map map)
+    {
+        ThingDef? def = DefDatabase<ThingDef>.GetNamedSilentFail(MothershipConsole.DefName);
+        return def == null ? new List<Thing>() : map.listerThings.ThingsOfDef(def).ToList();
+    }
+
     public static List<LayoutRoom> Rooms(Map map) => map.layoutStructureSketches
         .Where(s => s.layoutDef?.defName == LayoutName && s.structureLayout != null)
         .SelectMany(s => s.structureLayout.Rooms).ToList();
@@ -105,6 +111,7 @@ public class GenStep_MothershipComplex : GenStep
             map.layoutStructureSketches.Add(sketch);
             layout.Worker.Spawn(sketch, map, block.Min, null, null, roofs: true, canReuseSketch: false, mechanoids);
         }
+        MothershipConsole.PlaceConsoles(map);
     }
 }
 

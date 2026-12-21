@@ -52,6 +52,7 @@
 	<BOR_SkipGate_Confirm_Text>Statek wzniesie się, przejdzie przez Wrota Skoku i zużyje się w przejściu. Nie wróci, tak jak ludzie na pokładzie.\n\nLecą:\n{0}\n\nKapsuły niosą łącznie {1}, razem z załogą.\n\nReszta kolonii zostaje i radzi sobie dalej.</BOR_SkipGate_Confirm_Text>
 	<!-- {0} names -->
 	<BOR_SkipGate_Confirm_NoVacuum>Tam, dokąd lecą, nie ma powietrza. Bez ochrony przed próżnią: {0}.</BOR_SkipGate_Confirm_NoVacuum>
+	<BOR_SkipGate_Confirm_NoHacker>Nikt na pokładzie nie umie hakować. Bez hakera drużyna nie dokończy tego, po co leci.</BOR_SkipGate_Confirm_NoHacker>
 	<BOR_SkipGate_Confirm_Go>Start</BOR_SkipGate_Confirm_Go>
 
 	<!-- Launch and flight. {0} the crew's names; {1} how long the crossing takes -->
@@ -60,5 +61,8 @@
 	<!-- Stage 1 only: the mothership is not built yet, so the pods come home. Dev mode sees this. -->
 	<BOR_SkipGate_Stage1Return_Label>Kapsuły wracają</BOR_SkipGate_Stage1Return_Label>
 	<BOR_SkipGate_Stage1Return_Text>Tym razem Wrota Skoku prowadziły donikąd. Statek zawrócił, puścił kapsuły nad kolonią i rozpadł się w górnych warstwach powietrza.\n\n(Statek-matka nie jest jeszcze zbudowany. Do tego czasu start kończy się tutaj.)</BOR_SkipGate_Stage1Return_Text>
+
+	<!-- At the mothership. {0} consoles hacked so far; {1} consoles in all -->
+	<BOR_SkipGate_ConsoleHacked>Konsola statku-matki zhakowana ({0} z {1}).</BOR_SkipGate_ConsoleHacked>
 
 </LanguageData>

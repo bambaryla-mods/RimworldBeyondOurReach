@@ -95,6 +95,29 @@ public class GameComponent_SkipGateMission : GameComponent
         Reset();
     }
 
+    // The mothership map of the mission under way, if the ship has arrived.
+    public Map? MothershipMap => Find.Maps.FirstOrDefault(SkipGateMothership.IsMothership);
+
+    // Counted on the map itself, so there is nothing to keep in step with it.
+    public int ConsolesHacked
+    {
+        get
+        {
+            Map? map = MothershipMap;
+            return map == null ? 0 : SkipGateMothership.Consoles(map).Count(c => c.TryGetComp<CompHackable>()?.IsHacked == true);
+        }
+    }
+
+    public void Notify_ConsoleHacked(Thing console)
+    {
+        SkipGateSettingsDef? settings = SkipGateSettings.Def;
+        if (settings == null)
+        {
+            return;
+        }
+        Messages.Message("BOR_SkipGate_ConsoleHacked".Translate(ConsolesHacked, settings.consoleCount), console, MessageTypeDefOf.PositiveEvent);
+    }
+
     public void Reset()
     {
         state = SkipGateState.None;

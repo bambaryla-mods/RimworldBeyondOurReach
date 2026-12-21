@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+	<!-- One of the three consoles in the mothership's complex. Hacking all of them is the point of the mission. It has
+	     the look of the vanilla ancient terminal until it gets art of its own. How long it takes to hack is in
+	     BOR_SkipGateSettings (consoleHackDefence) and is applied when the console is placed. -->
+	<ThingDef ParentName="AncientTerminalBase">
+		<defName>BOR_MothershipConsole</defName>
+		<label>mothership console</label>
+		<description>A control console of the mechanoid mothership. It can be hacked. Nothing the team carries can destroy it.</description>
+		<graphicData>
+			<color>(150,200,215)</color>
+		</graphicData>
+		<useHitPoints>false</useHitPoints>
+		<destroyable>false</destroyable>
+		<comps>
+			<li Class="CompProperties_Hackable">
+				<defence>10000</defence>
+				<effectHacking>HackingTerminal</effectHacking>
+			</li>
+			<li Class="BeyondOurReach.CompProperties_MothershipConsole" />
+		</comps>
+	</ThingDef>
+
+</Defs>

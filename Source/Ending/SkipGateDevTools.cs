@@ -35,6 +35,19 @@ public static class SkipGateDevTools
         Find.CameraDriver.SetRootPosAndSize(map.Center.ToVector3Shifted(), 60f);
     }
 
+    [DebugAction("BOR", "Skip Gate: hack next console", allowedGameStates = AllowedGameStates.PlayingOnMap)]
+    private static void HackNextConsole()
+    {
+        Map? map = GameComponent_SkipGateMission.Instance.MothershipMap;
+        Thing? console = map == null ? null : SkipGateMothership.Consoles(map).FirstOrDefault(c => c.TryGetComp<CompHackable>()?.IsHacked == false);
+        if (console == null)
+        {
+            Messages.Message("No mothership console left to hack.", MessageTypeDefOf.RejectInput, false);
+            return;
+        }
+        console.TryGetComp<CompHackable>().HackNow();
+    }
+
     // Clears a square around the cell and builds a complete ship there with a sunsteel docking beam and six solar drop
     // pods, its reactor already running. Grants the three findings and the pod research and leaves supplies by the pods,
     // so that the only thing the launch still lacks is a crew. Returns the ship's computer core.

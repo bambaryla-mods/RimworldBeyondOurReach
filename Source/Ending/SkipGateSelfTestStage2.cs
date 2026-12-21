@@ -205,9 +205,81 @@ public static partial class SkipGateSelfTestSteps
         t.Frames(5);
     }
 
-    // Filled in by the consoles' task.
+    private static LayoutRoom? RoomOf(Map map, IntVec3 c) => SkipGateMothership.Rooms(map).FirstOrDefault(r => r.Contains(c));
+
     private static void MothershipConsoles(GameComponent_SkipGateSelfTest t)
     {
+        SkipGateSettingsDef settings = SkipGateSettings.Def!;
+        List<Thing> Consoles() => SkipGateMothership.Consoles(mother!);
+        t.Step("three consoles stand in the complex", () =>
+        {
+            CellRect inner = SkipGateMothership.ComplexRect(mother!).ContractedBy(settings.consoleWallMargin);
+            if (Consoles().Count != settings.consoleCount || settings.consoleCount != 3)
+            {
+                return "consoles: " + Consoles().Count;
+            }
+            Thing? outside = Consoles().FirstOrDefault(c => !inner.Contains(c.Position));
+            return outside == null ? null : "console at " + outside.Position + " is outside " + inner;
+        });
+        t.Step("the consoles are far apart", () =>
+        {
+            List<Thing> consoles = Consoles();
+            for (int i = 0; i < consoles.Count; i++)
+            {
+                for (int j = i + 1; j < consoles.Count; j++)
+                {
+                    float dist = consoles[i].Position.DistanceTo(consoles[j].Position);
+                    if (dist < settings.consoleMinSpacing || RoomOf(mother!, consoles[i].Position) == RoomOf(mother!, consoles[j].Position))
+                    {
+                        return $"consoles at {consoles[i].Position} and {consoles[j].Position} are {dist:F0} apart";
+                    }
+                }
+            }
+            return consoles.Any(c => RoomOf(mother!, c.Position) == null || SkipGateMothership.IsCorridor(RoomOf(mother!, c.Position)!)) ? "a console is in no room, or in a corridor" : null;
+        });
+        t.Step("a console cannot be destroyed", () =>
+        {
+            Thing console = Consoles()[0];
+            if (console.def.useHitPoints || console.def.destroyable || console.def.building.claimable)
+            {
+                return $"useHitPoints {console.def.useHitPoints}, destroyable {console.def.destroyable}, claimable {console.def.building.claimable}";
+            }
+            console.TakeDamage(new DamageInfo(DamageDefOf.Bomb, 10000f));
+            return console.Spawned && !console.Destroyed ? null : "the console is gone";
+        });
+        t.Step("a console takes twice an ancient terminal to hack, and a colonist standing at it may hack it", () =>
+        {
+            Thing console = Consoles()[0];
+            CompHackable hackable = console.TryGetComp<CompHackable>();
+            float terminal = DefDatabase<ThingDef>.GetNamed("AncientTerminal").GetCompProperties<CompProperties_Hackable>().defence;
+            if (hackable.defence != settings.consoleHackDefence || hackable.defence != terminal * 2f)
+            {
+                return "defence " + hackable.defence + ", ancient terminal " + terminal;
+            }
+            Pawn hacker = PawnGenerator.GeneratePawn(PawnKindDefOf.Colonist, Faction.OfPlayer);
+            for (int i = 0; i < 40 && !HackUtility.IsCapableOfHacking(hacker); i++)
+            {
+                hacker.Destroy();
+                hacker = PawnGenerator.GeneratePawn(PawnKindDefOf.Colonist, Faction.OfPlayer);
+            }
+            GenSpawn.Spawn(hacker, console.InteractionCell, mother!);
+            AcceptanceReport may = hackable.CanHackNow(hacker);
+            hacker.Destroy();
+            return may.Accepted ? null : "refused: " + may.Reason;
+        });
+        t.Step("a hacked console is counted once", () =>
+        {
+            GameComponent_SkipGateMission mission = GameComponent_SkipGateMission.Instance;
+            int before = mission.ConsolesHacked;
+            CompHackable hackable = Consoles()[0].TryGetComp<CompHackable>();
+            hackable.HackNow();
+            int once = mission.ConsolesHacked;
+            hackable.HackNow();
+            int twice = mission.ConsolesHacked;
+            string message = "BOR_SkipGate_ConsoleHacked".Translate(1, settings.consoleCount);
+            int told = Find.Archive.ArchivablesListForReading.Count(a => a.ArchivedLabel == message);
+            return before == 0 && once == 1 && twice == 1 && told == 1 ? null : $"hacked count {before}, {once}, {twice}; told {told} times";
+        });
     }
 }
 #endif

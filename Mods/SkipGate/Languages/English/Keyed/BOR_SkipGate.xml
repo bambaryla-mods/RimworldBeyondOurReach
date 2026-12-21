@@ -52,6 +52,7 @@
 	<BOR_SkipGate_Confirm_Text>The ship will rise, pass through the Skip Gate and be spent in the crossing. It does not come back, and neither do the people aboard.\n\nGoing:\n{0}\n\nThe pods carry {1} in all, crew included.\n\nThe rest of the colony stays behind and carries on.</BOR_SkipGate_Confirm_Text>
 	<!-- {0} names -->
 	<BOR_SkipGate_Confirm_NoVacuum>There is no air where they are going. Not protected against vacuum: {0}.</BOR_SkipGate_Confirm_NoVacuum>
+	<BOR_SkipGate_Confirm_NoHacker>Nobody aboard is able to hack. Without a hacker the team cannot finish what it is sent to do.</BOR_SkipGate_Confirm_NoHacker>
 	<BOR_SkipGate_Confirm_Go>Launch</BOR_SkipGate_Confirm_Go>
 
 	<!-- Launch and flight. {0} the crew's names; {1} how long the crossing takes -->
@@ -60,5 +61,8 @@
 	<!-- Stage 1 only: the mothership is not built yet, so the pods come home. Dev mode sees this. -->
 	<BOR_SkipGate_Stage1Return_Label>The pods come back</BOR_SkipGate_Stage1Return_Label>
 	<BOR_SkipGate_Stage1Return_Text>The Skip Gate led nowhere this time. The ship turned back, let its pods go over the colony and broke up in the upper air.\n\n(The mothership is not built yet. Until it is, a launch ends here.)</BOR_SkipGate_Stage1Return_Text>
+
+	<!-- At the mothership. {0} consoles hacked so far; {1} consoles in all -->
+	<BOR_SkipGate_ConsoleHacked>Mothership console hacked ({0} of {1}).</BOR_SkipGate_ConsoleHacked>
 
 </LanguageData>
