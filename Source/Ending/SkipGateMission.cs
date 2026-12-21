@@ -20,6 +20,7 @@ public class GameComponent_SkipGateMission : GameComponent
     private List<Pawn> crew = new();
     private List<SkipGateShipPart> shipParts = new();
     private WorldObject_SkipGateFlight? flight;
+    private int launchingUntilTick;
 
     public GameComponent_SkipGateMission(Game game)
     {
@@ -43,7 +44,30 @@ public class GameComponent_SkipGateMission : GameComponent
         this.flight = flight;
         this.crew = crew;
         shipParts = parts;
+        state = SkipGateState.Launching;
+        launchingUntilTick = Find.TickManager.TicksGame + SkipGateShipLeaving.TotalTicks + GenTicks.TickRareInterval;
+    }
+
+    // The ship has been seen to leave: the flight is announced.
+    public void Notify_LaunchSequenceDone()
+    {
+        if (state != SkipGateState.Launching)
+        {
+            return;
+        }
         state = SkipGateState.InFlight;
+        Find.LetterStack.ReceiveLetter("BOR_SkipGate_Launched_Label".Translate(),
+            "BOR_SkipGate_Launched_Text".Translate(crew.Select(p => p.LabelShortCap).ToCommaList(useAnd: true), FlightTicksLeft.ToStringTicksToPeriod()),
+            LetterDefOf.NeutralEvent);
+    }
+
+    public override void GameComponentTick()
+    {
+        // The leaving ship reports its own end. If it never does (its map was abandoned under it), the flight begins anyway.
+        if (state == SkipGateState.Launching && Find.TickManager.TicksGame > launchingUntilTick)
+        {
+            Notify_LaunchSequenceDone();
+        }
     }
 
     // Stage 2 replaces this body with the arrival at the mothership. Until the mothership exists, the pods come back home.
@@ -101,9 +125,9 @@ public class GameComponent_SkipGateMission : GameComponent
     public override void FinalizeInit()
     {
         // A flight that did not load (its def is gone when Ideology or Biotech is switched off) leaves nothing to wait for.
-        if (state == SkipGateState.InFlight && flight == null)
+        if (state != SkipGateState.None && flight == null)
         {
-            Log.Warning("[BOR] The Skip Gate mission was in flight, but its ship is not in this save. The mission has been reset.");
+            Log.Warning("[BOR] The Skip Gate mission was under way, but its ship is not in this save. The mission has been reset.");
             Reset();
         }
     }
@@ -130,6 +154,7 @@ public class GameComponent_SkipGateMission : GameComponent
         Scribe_Collections.Look(ref crew, "borSkipGateCrew", LookMode.Reference);
         Scribe_Collections.Look(ref shipParts, "borSkipGateShipParts", LookMode.Deep);
         Scribe_References.Look(ref flight, "borSkipGateFlight");
+        Scribe_Values.Look(ref launchingUntilTick, "borSkipGateLaunchUntil");
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
             crew ??= new List<Pawn>();

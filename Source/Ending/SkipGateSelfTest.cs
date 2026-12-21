@@ -241,7 +241,12 @@ public static class SkipGateSelfTestSteps
 
     public static void Add(GameComponent_SkipGateSelfTest t, bool expectActive, int stage)
     {
-        if (stage > 0)
+        if (stage == 1)
+        {
+            AfterLaunchReload(t);
+            return;
+        }
+        if (stage == 2)
         {
             AfterReload(t);
             return;
@@ -537,7 +542,7 @@ public static class SkipGateSelfTestSteps
         {
             foreach (Thing thing in c.GetThingList(Map).ToList())
             {
-                if (thing is not Pawn && !thing.Destroyed)
+                if (thing is not Pawn && !thing.Destroyed && thing.def.destroyable)
                 {
                     thing.Destroy();
                 }
@@ -901,21 +906,16 @@ public static class SkipGateSelfTestSteps
             SkipGateShipUtility.Crew(core!).Contains(passenger!) && GameComponent_SkipGateMission.Instance.State == SkipGateState.None
                 ? null : "state " + GameComponent_SkipGateMission.Instance.State);
 
-        // ---- Task 6: launch, flight and coming home.
-        Building? core2 = null;
-        Building? pod2 = null;
-        Thing? meal = null;
-        GameComponent_SkipGateMission Mission() => GameComponent_SkipGateMission.Instance;
-
+        // ---- Tasks 6 and 7: launch, the ship rising through the gate, flight and coming home.
         t.Step("the launch takes the ship, its docked pods and what is in them, and nothing else", () =>
         {
-            core2 = BuildAt("Ship_ComputerCore", Yard().Min + new IntVec3(4, 0, 4));
+            Building core2 = BuildAt("Ship_ComputerCore", Yard().Min + new IntVec3(4, 0, 4));
             Building beam2 = BuildBeside(Beam, core2, Rot4.East);
-            pod2 = BuildAt(Pod, SideCells(beam2, Rot4.East).First());
+            Building pod2 = BuildAt(Pod, SideCells(beam2, Rot4.East).First());
             Thing silver = ThingMaker.MakeThing(ThingDefOf.Silver);
             silver.stackCount = 25;
             pod2.GetComp<CompTransporter>().innerContainer.TryAdd(silver);
-            meal = ThingMaker.MakeThing(ThingDefOf.MealSimple);
+            Thing meal = ThingMaker.MakeThing(ThingDefOf.MealSimple);
             Comps()[2].innerContainer.TryAdd(meal);
             List<Building> shipParts = ShipUtility.ShipBuildingsAttachedTo(core!).ToList();
             savedParts = shipParts.Count + pods.Count;
@@ -923,6 +923,7 @@ public static class SkipGateSelfTestSteps
             savedRest = passenger.needs.rest.CurLevel;
             savedRot = meal.TryGetComp<CompRottable>().RotProgress;
             passengerName = passenger.LabelShort;
+            savedLaunchTick = Find.TickManager.TicksGame;
             SkipGateLaunch.Launch((Building_ShipComputerCore)core!);
             if (shipParts.Any(p => !p.Destroyed) || pods.Any(p => !p.Destroyed))
             {
@@ -938,19 +939,117 @@ public static class SkipGateSelfTestSteps
             }
             return Map.listerThings.ThingsOfDef(ThingDefOf.MealSimple).Any() ? "cargo was dropped on the ground" : null;
         });
+        t.Step("the ship is shown leaving before the flight begins", () =>
+        {
+            if (GameComponent_SkipGateMission.Instance.State != SkipGateState.Launching)
+            {
+                return "state " + GameComponent_SkipGateMission.Instance.State;
+            }
+            SkipGateShipLeaving? leaving = Leaving();
+            if (leaving == null || leaving.parts.Count != savedParts)
+            {
+                return "leaving ship: " + (leaving == null ? "none" : leaving.parts.Count + " parts of " + savedParts);
+            }
+            string label = "BOR_SkipGate_Launched_Label".Translate();
+            return Find.LetterStack.LettersListForReading.Any(l => l.Label.ToString() == label) ? "the letter came before the ship was gone" : null;
+        });
+        t.Until("", 400, () => Leaving()?.ticksDone >= 200);
+        t.Step("", () =>
+        {
+            Find.TickManager.CurTimeSpeed = TimeSpeed.Paused;
+            savedLeavingTicks = Leaving()!.ticksDone;
+            return null;
+        });
+        t.Frames(10);
+        t.Step("", () => { Find.CameraDriver.SetRootPosAndSize(Find.CameraDriver.MapPosition.ToVector3Shifted(), 26f); return null; });
+        t.Frames(3);
+        t.Shot("launch-rising");
+        t.Reload("borselftest-launch");
+    }
+
+    private static SkipGateShipLeaving? Leaving() => Map.listerThings.AllThings.OfType<SkipGateShipLeaving>().FirstOrDefault();
+
+    private static WorldObject_SkipGateFlight? Flight() => Find.WorldObjects.AllWorldObjects.OfType<WorldObject_SkipGateFlight>().FirstOrDefault();
+
+    // Values carried across the saves and loads in the middle of the test.
+    private static int savedParts;
+    private static int savedTicksLeft;
+    private static int savedLaunchTick;
+    private static int savedLeavingTicks;
+    private static float savedFood;
+    private static float savedRest;
+    private static float savedRot;
+    private static string passengerName = "";
+
+    private static void AfterLaunchReload(GameComponent_SkipGateSelfTest t)
+    {
+        GameComponent_SkipGateMission Mission() => GameComponent_SkipGateMission.Instance;
+        SkipGateSettingsDef settings = SkipGateSettings.Def!;
+        Pawn? passenger = null;
+        Thing? meal = null;
+
+        t.Step("a save made mid-launch loads with the ship still rising from where it was", () =>
+        {
+            if (Mission().State != SkipGateState.Launching)
+            {
+                return "state " + Mission().State;
+            }
+            SkipGateShipLeaving? leaving = Leaving();
+            if (leaving == null)
+            {
+                return "no leaving ship on the map";
+            }
+            if (leaving.parts.Count != savedParts || leaving.parts.Any(p => p.def == null))
+            {
+                return "parts: " + leaving.parts.Count + " of " + savedParts;
+            }
+            return leaving.ticksDone >= savedLeavingTicks && leaving.ticksDone < savedLeavingTicks + 120 ? null
+                : "ticks done " + leaving.ticksDone + ", saved at " + savedLeavingTicks;
+        });
+        t.Until("", 600, () => Leaving() == null || Leaving()!.ticksDone >= settings.launchRiseTicks + settings.launchJumpTicks / 2);
+        t.Step("", () =>
+        {
+            Find.TickManager.CurTimeSpeed = TimeSpeed.Paused;
+            return null;
+        });
+        t.Frames(10);
+        t.Step("", () => { Find.CameraDriver.SetRootPosAndSize(Find.CameraDriver.MapPosition.ToVector3Shifted(), 26f); return null; });
+        t.Frames(3);
+        t.Shot("launch-gate");
+        // The player looks away at the world map: the launch must still finish, without errors.
+        t.Step("", () => { Find.TickManager.CurTimeSpeed = TimeSpeed.Normal; CameraJumper.TryShowWorld(); return null; });
+        t.Until("the ship jumps through the gate and the flight begins, even while the world map is shown", 600,
+            () => Mission().State == SkipGateState.InFlight, () => "state " + Mission().State);
+        t.Step("", () => { CameraJumper.TryHideWorld(); return null; });
+        t.Step("the leaving ship is gone, the letter arrives, and the crossing is timed from the launch", () =>
+        {
+            if (Leaving() != null)
+            {
+                return "the leaving ship is still on the map";
+            }
+            string label = "BOR_SkipGate_Launched_Label".Translate();
+            if (!Find.LetterStack.LettersListForReading.Any(l => l.Label.ToString() == label))
+            {
+                return "no launch letter";
+            }
+            int expected = savedLaunchTick + Mathf.RoundToInt(settings.flightDays * 60000f) - Find.TickManager.TicksGame;
+            return Mathf.Abs(Mission().FlightTicksLeft - expected) <= 5 ? null : "ticks left " + Mission().FlightTicksLeft + ", expected " + expected;
+        });
         t.Step("the crew is in flight: off the map, alive, suspended and still counted as colonists", () =>
         {
             GameComponent_SkipGateMission m = Mission();
-            if (m.State != SkipGateState.InFlight)
-            {
-                return "state " + m.State;
-            }
             List<WorldObject_SkipGateFlight> flights = Find.WorldObjects.AllWorldObjects.OfType<WorldObject_SkipGateFlight>().ToList();
             if (flights.Count != 1)
             {
                 return flights.Count + " flights in the world";
             }
-            if (passenger!.Spawned || passenger.Dead || passenger.Destroyed)
+            if (m.Crew.Count != 1 || m.Crew[0]?.LabelShort != passengerName || m.ShipParts.Count != savedParts)
+            {
+                return $"crew {m.Crew.Count}, parts {m.ShipParts.Count} of {savedParts}";
+            }
+            passenger = m.Crew[0];
+            meal = flights[0].Pods.SelectMany(p => p.innerContainer).FirstOrDefault(x => x.def == ThingDefOf.MealSimple);
+            if (passenger.Spawned || passenger.Dead || passenger.Destroyed)
             {
                 return $"passenger spawned {passenger.Spawned}, dead {passenger.Dead}, destroyed {passenger.Destroyed}";
             }
@@ -958,24 +1057,17 @@ public static class SkipGateSelfTestSteps
             {
                 return "the passenger is not suspended";
             }
-            if (!flights[0].PodsHaveAnyFreeColonist)
+            if (meal == null)
             {
-                return "the game would not count the crew as living colonists";
+                return "the meal is not aboard";
             }
-            if (!m.Crew.Contains(passenger) || m.ShipParts.Count != savedParts)
-            {
-                return $"crew {m.Crew.Count}, parts {m.ShipParts.Count} of {savedParts}";
-            }
-            int expected = Mathf.RoundToInt(SkipGateSettings.Def!.flightDays * 60000f);
-            if (Mathf.Abs(m.FlightTicksLeft - expected) > 600)
-            {
-                return "ticks left " + m.FlightTicksLeft + ", expected about " + expected;
-            }
-            string label = "BOR_SkipGate_Launched_Label".Translate();
-            return Find.LetterStack.LettersListForReading.Any(l => l.Label.ToString() == label) ? null : "no launch letter";
+            return flights[0].PodsHaveAnyFreeColonist ? null : "the game would not count the crew as living colonists";
         });
         t.Step("a second ship is told a mission is already running", () =>
-            SkipGateShipUtility.LaunchFailReasons(core2!).Contains(Line("BOR_SkipGate_MissionRunning")) ? null : "not reported");
+        {
+            Building core2 = Map.listerBuildings.AllBuildingsColonistOfDef(ThingDefOf.Ship_ComputerCore).First();
+            return SkipGateShipUtility.LaunchFailReasons(core2).Contains("BOR_SkipGate_MissionRunning".Translate().ToString()) ? null : "not reported";
+        });
         t.Wait(5000);
         t.Step("no time passes aboard: hunger, rest and food freshness are what they were at launch", () =>
         {
@@ -984,16 +1076,8 @@ public static class SkipGateSelfTestSteps
                 && Mathf.Approximately(meal!.TryGetComp<CompRottable>().RotProgress, savedRot)
                 ? null : $"food {savedFood} -> {passenger.needs.food.CurLevel}, rest {savedRest} -> {passenger.needs.rest.CurLevel}, rot {savedRot} -> {meal!.TryGetComp<CompRottable>().RotProgress}";
         });
-        t.Reload("borselftest");
+        t.Reload("borselftest-flight");
     }
-
-    // Values carried across the save and load in the middle of the test.
-    private static int savedParts;
-    private static int savedTicksLeft;
-    private static float savedFood;
-    private static float savedRest;
-    private static float savedRot;
-    private static string passengerName = "";
 
     private static void AfterReload(GameComponent_SkipGateSelfTest t)
     {
@@ -1056,6 +1140,25 @@ public static class SkipGateSelfTestSteps
         {
             Building core2 = Map.listerBuildings.AllBuildingsColonistOfDef(ThingDefOf.Ship_ComputerCore).First();
             return SkipGateShipUtility.LaunchFailReasons(core2).Contains("BOR_SkipGate_MissionRunning".Translate().ToString()) ? "still reported" : null;
+        });
+        t.Step("a second launch begins", () =>
+        {
+            Building core2 = Map.listerBuildings.AllBuildingsColonistOfDef(ThingDefOf.Ship_ComputerCore).First();
+            SkipGateLaunch.Launch((Building_ShipComputerCore)core2);
+            if (Mission().State != SkipGateState.Launching || Leaving() == null)
+            {
+                return "state " + Mission().State + ", leaving ship " + (Leaving() != null);
+            }
+            // The leaving ship is lost before it can report, as when its map is abandoned under it.
+            Leaving()!.Destroy();
+            return null;
+        });
+        t.Until("a launch whose leaving ship was lost still becomes a flight", SkipGateShipLeaving.TotalTicks + 600,
+            () => Mission().State == SkipGateState.InFlight, () => "state " + Mission().State);
+        t.Step("", () =>
+        {
+            Mission().DebugReset();
+            return null;
         });
     }
 }

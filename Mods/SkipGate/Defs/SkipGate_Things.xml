@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+	<!-- The ship as it is shown lifting off and passing through the Skip Gate. It has no texture of its own: it draws the
+	     parts the ship was built of (SkipGateLaunch.cs). -->
+	<ThingDef ParentName="EtherealThingBase">
+		<defName>BOR_SkipGateShipLeaving</defName>
+		<label>ship leaving through the Skip Gate</label>
+		<thingClass>BeyondOurReach.SkipGateShipLeaving</thingClass>
+		<tickerType>Normal</tickerType>
+		<drawerType>RealtimeOnly</drawerType>
+		<altitudeLayer>Skyfaller</altitudeLayer>
+		<drawOffscreen>true</drawOffscreen>
+		<seeThroughFog>true</seeThroughFog>
+		<selectable>false</selectable>
+		<useHitPoints>false</useHitPoints>
+	</ThingDef>
+
+</Defs>
