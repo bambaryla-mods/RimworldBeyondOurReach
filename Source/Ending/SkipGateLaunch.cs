@@ -116,10 +116,13 @@ public static class SkipGateLaunchTex
     public static readonly Material Shadow = MaterialPool.MatFrom("Things/Skyfaller/SkyfallerShadowRectangle", ShaderDatabase.Transparent);
 
     public static readonly MaterialPropertyBlock ShadowBlock = new();
+
+    // The vanilla fire glow, for the engines' flames.
+    public static readonly Material Flame = MaterialPool.MatFrom("Things/Mote/FireGlow", ShaderDatabase.MoteGlow);
 }
 
-// The launch as the player sees it: the ship, drawn from the parts it was built of, lifts off, the Skip Gate opens above it
-// as a ring of light, and the ship shrinks into the ring. The real ship is already gone and its crew already in flight;
+// The launch as the player sees it: the ship, drawn from the parts it was built of, lifts off the way its engines push it,
+// the Skip Gate opens ahead of it as a ring of light, and the ship shrinks into the ring. The real ship is already gone and its crew already in flight;
 // this only shows it, then tells the mission the flight may be announced.
 public class SkipGateShipLeaving : Thing
 {
@@ -131,6 +134,7 @@ public class SkipGateShipLeaving : Thing
 
     private Vector3? center;
     private Vector2 footprint;
+    private Rot4? heading;
 
     private static int RiseTicks => SkipGateSettings.Def?.launchRiseTicks ?? 420;
 
@@ -149,6 +153,15 @@ public class SkipGateShipLeaving : Thing
 
     private float Scale => 1f - JumpProgress;
 
+    // The way the ship leaves: the way its engines push it.
+    private Rot4 Heading => heading ??= SkipGateShipDrawer.Heading(parts);
+
+    // How far the ship has moved from where it stood.
+    public Vector3 Lift => Heading.FacingCell.ToVector3() * Height;
+
+    // Where the gate opens: where the climb ends.
+    private Vector3 Gate => Center + Heading.FacingCell.ToVector3() * RiseHeight;
+
     // The middle of the ship as it stood on the ground.
     private Vector3 Center
     {
@@ -163,8 +176,8 @@ public class SkipGateShipLeaving : Thing
         }
     }
 
-    // Where a part is drawn now: its place in the ship, pulled towards the middle as the ship shrinks, lifted by the climb.
-    private Vector3 DrawnPos(SkipGateShipPart part) => SkipGateShipDrawer.PartPos(parts, part, Center, Height, Scale);
+    // Where a part is drawn now: its place in the ship, pulled towards the middle as the ship shrinks, carried by the climb.
+    private Vector3 DrawnPos(SkipGateShipPart part) => SkipGateShipDrawer.PartPos(parts, part, Center + Lift, Scale);
 
     public override void SpawnSetup(Map map, bool respawningAfterLoad)
     {
@@ -173,9 +186,7 @@ public class SkipGateShipLeaving : Thing
         {
             SoundDefOf.ShipTakeoff.PlayOneShotOnCamera(map);
             // Look at the middle of the climb, so both the ground it leaves and the gate it enters are in view.
-            Vector3 view = Center;
-            view.z += RiseHeight / 2f;
-            IntVec3 cell = view.ToIntVec3();
+            IntVec3 cell = ((Center + Gate) / 2f).ToIntVec3();
             CameraJumper.TryJump(new GlobalTargetInfo(cell.InBounds(map) ? cell : Position, map));
             Find.TickManager.slower.SignalForceNormalSpeed();
         }
@@ -193,8 +204,7 @@ public class SkipGateShipLeaving : Thing
             }
             else if (ticksDone == RiseTicks)
             {
-                Vector3 gate = Center;
-                gate.z += RiseHeight;
+                Vector3 gate = Gate;
                 burstFleck ??= DefDatabase<FleckDef>.GetNamedSilentFail("BOR_HarbingerWarpBurst");
                 if (burstFleck != null && gate.ShouldSpawnMotesAt(Map))
                 {
@@ -212,15 +222,15 @@ public class SkipGateShipLeaving : Thing
 
     private void RiseEffects()
     {
-        if (ticksDone % 3 == 0)
+        // The flames are drawn with the ship; the smoke they leave stays behind.
+        if (ticksDone % 6 == 0)
         {
             foreach (SkipGateShipPart part in parts)
             {
                 if (part.def == ThingDefOf.Ship_Engine)
                 {
-                    Vector3 pos = DrawnPos(part);
-                    FleckMaker.ThrowFireGlow(pos, Map, 1.5f);
-                    if (ticksDone % 6 == 0)
+                    Vector3 pos = SkipGateShipDrawer.FlamePos(parts, part, Center + Lift, Scale);
+                    if (pos.InBounds(Map))
                     {
                         FleckMaker.ThrowSmoke(pos, Map, 2f);
                     }
@@ -242,7 +252,8 @@ public class SkipGateShipLeaving : Thing
 
     protected override void DrawAt(Vector3 drawLoc, bool flip = false)
     {
-        SkipGateShipDrawer.Draw(parts, Center, Height, Scale);
+        SkipGateShipDrawer.Draw(parts, Center + Lift, Scale);
+        SkipGateShipDrawer.DrawFlames(parts, Center + Lift, Scale);
         if (ticksDone < RiseTicks)
         {
             // The shadow on the ground shrinks as the ship climbs and fades with its height.
@@ -251,8 +262,7 @@ public class SkipGateShipLeaving : Thing
         else
         {
             // The gate: a ring of light opening where the ship is, wide enough to take it.
-            Vector3 gate = Center;
-            gate.z += RiseHeight;
+            Vector3 gate = Gate;
             float radius = Mathf.Max(footprint.x, footprint.y) * Mathf.Lerp(0.15f, 0.9f, JumpProgress);
             ShockwaveRing.Draw(Map, gate.ToIntVec3(), radius, SkipGateLaunchTex.Ring);
         }

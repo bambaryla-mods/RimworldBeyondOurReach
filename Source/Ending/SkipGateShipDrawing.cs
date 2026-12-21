@@ -4,9 +4,15 @@ using Verse;
 
 namespace BeyondOurReach;
 
-// Draws the ship from the record of its parts, for the launch and for the pass over the mothership.
+// Draws the ship from the record of its parts, for the launch and for the pass over the mothership. The ship can be drawn
+// turned: `turn` is the number of quarter turns clockwise from how it was built.
 public static class SkipGateShipDrawer
 {
+    // How far along its length an engine's flame sits from its middle, towards the nozzle end.
+    private const float FlameOffset = 0.25f;
+
+    private const int FlameLayers = 14;
+
     private static CellRect Bounds(List<SkipGateShipPart> parts)
     {
         CellRect? bounds = null;
@@ -18,6 +24,42 @@ public static class SkipGateShipDrawer
         return bounds ?? CellRect.SingleCell(IntVec3.Zero);
     }
 
+    // The way the ship flies: the way most of its engines face, since an engine pushes the way it faces. North with none.
+    public static Rot4 Heading(List<SkipGateShipPart> parts)
+    {
+        int[] votes = new int[4];
+        foreach (SkipGateShipPart part in parts)
+        {
+            if (part.def == ThingDefOf.Ship_Engine)
+            {
+                votes[part.rot.AsInt]++;
+            }
+        }
+        int best = 0;
+        for (int i = 1; i < 4; i++)
+        {
+            if (votes[i] > votes[best])
+            {
+                best = i;
+            }
+        }
+        return new Rot4(best);
+    }
+
+    // Quarter turns clockwise that bring a ship built to fly one way round to fly another.
+    public static int TurnTo(Rot4 from, Rot4 to) => (to.AsInt - from.AsInt + 4) % 4;
+
+    private static Rot4 Turned(Rot4 rot, int turn) => new((rot.AsInt + turn) % 4);
+
+    private static Vector3 Turned(Vector3 v, int turn)
+    {
+        for (int i = 0; i < turn % 4; i++)
+        {
+            v = new Vector3(v.z, v.y, -v.x);
+        }
+        return v;
+    }
+
     // The middle of the ship, measured from the corner of the computer core's cell.
     public static Vector3 CenterOffset(List<SkipGateShipPart> parts)
     {
@@ -26,25 +68,33 @@ public static class SkipGateShipDrawer
     }
 
     // The ship's width and depth in cells.
-    public static Vector2 Footprint(List<SkipGateShipPart> parts)
+    public static Vector2 Footprint(List<SkipGateShipPart> parts, int turn = 0)
     {
         CellRect all = Bounds(parts);
-        return new Vector2(all.Width, all.Height);
+        return turn % 2 == 0 ? new Vector2(all.Width, all.Height) : new Vector2(all.Height, all.Width);
     }
 
-    // Where one part is drawn when the middle of the ship is over this spot on the ground: its place in the ship, pulled
-    // towards the middle by the scale, lifted by the height.
-    public static Vector3 PartPos(List<SkipGateShipPart> parts, SkipGateShipPart part, Vector3 centerOnGround, float height, float scale)
+    // Where one part is drawn when the middle of the ship is here: its place in the ship, turned with the ship and pulled
+    // towards the middle by the scale.
+    public static Vector3 PartPos(List<SkipGateShipPart> parts, SkipGateShipPart part, Vector3 shipCenter, float scale, int turn = 0)
     {
         Vector3 fromCenter = GenThing.TrueCenter(part.offset, part.rot, part.def.size, 0f) - CenterOffset(parts);
-        Vector3 pos = centerOnGround + fromCenter * scale;
-        pos.z += height;
+        Vector3 pos = shipCenter + Turned(fromCenter, turn) * scale;
         // Pods hang over the beams they are docked to.
         pos.y = AltitudeLayer.Skyfaller.AltitudeFor() + (part.def.altitudeLayer == AltitudeLayer.BuildingOnTop ? 0.05f : 0f);
         return pos;
     }
 
-    public static void Draw(List<SkipGateShipPart> parts, Vector3 centerOnGround, float height, float scale)
+    // Where an engine's flame is drawn: over the engine, towards its nozzle end, which is the end it faces away from.
+    public static Vector3 FlamePos(List<SkipGateShipPart> parts, SkipGateShipPart engine, Vector3 shipCenter, float scale, int turn = 0)
+    {
+        Vector3 back = -Turned(engine.rot, turn).FacingCell.ToVector3();
+        Vector3 pos = PartPos(parts, engine, shipCenter, scale, turn) + back * (engine.def.size.z * FlameOffset * scale);
+        pos.y = AltitudeLayer.Skyfaller.AltitudeFor() + 0.1f;
+        return pos;
+    }
+
+    public static void Draw(List<SkipGateShipPart> parts, Vector3 shipCenter, float scale, int turn = 0)
     {
         if (scale <= 0.01f)
         {
@@ -52,15 +102,45 @@ public static class SkipGateShipDrawer
         }
         foreach (SkipGateShipPart part in parts)
         {
+            Rot4 rot = Turned(part.rot, turn);
             Graphic graphic = part.def.graphic;
             if (part.stuff != null)
             {
                 graphic = graphic.GetColoredVersion(graphic.Shader, part.def.GetColorForStuff(part.stuff), graphic.ColorTwo);
             }
             // As Graphic.DrawWorker places a building, with the scale added.
-            Vector3 pos = PartPos(parts, part, centerOnGround, height, scale) + graphic.DrawOffset(part.rot) * scale;
-            Matrix4x4 matrix = Matrix4x4.TRS(pos, graphic.QuatFromRot(part.rot), new Vector3(scale, 1f, scale));
-            Graphics.DrawMesh(graphic.MeshAt(part.rot), matrix, graphic.MatAt(part.rot), 0);
+            Vector3 pos = PartPos(parts, part, shipCenter, scale, turn) + graphic.DrawOffset(rot) * scale;
+            Matrix4x4 matrix = Matrix4x4.TRS(pos, graphic.QuatFromRot(rot), new Vector3(scale, 1f, scale));
+            Graphics.DrawMesh(graphic.MeshAt(rot), matrix, graphic.MatAt(rot), 0);
+        }
+    }
+
+    // A flickering flame over the nozzle end of every engine, lying along the engine. The glow texture is faint on its
+    // own (the game piles dozens of them into one fire), so it is laid down in layers from a wide halo to a hot core.
+    public static void DrawFlames(List<SkipGateShipPart> parts, Vector3 shipCenter, float scale, int turn = 0)
+    {
+        if (scale <= 0.01f)
+        {
+            return;
+        }
+        int ticks = Find.TickManager.TicksGame;
+        for (int i = 0; i < parts.Count; i++)
+        {
+            SkipGateShipPart part = parts[i];
+            if (part.def != ThingDefOf.Ship_Engine)
+            {
+                continue;
+            }
+            Vector3 pos = FlamePos(parts, part, shipCenter, scale, turn);
+            Quaternion along = Turned(part.rot, turn).AsQuat;
+            for (int layer = 0; layer < FlameLayers; layer++)
+            {
+                float flicker = 0.9f + 0.2f * Mathf.PerlinNoise(ticks * 0.15f, i * 7.3f + layer * 1.7f);
+                float spread = Mathf.Lerp(1.7f, 0.5f, layer / (FlameLayers - 1f)) * flicker * scale;
+                Vector3 size = new(part.def.size.x * spread, 1f, part.def.size.z * spread);
+                pos.y += 0.001f;
+                Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(pos, along, size), SkipGateLaunchTex.Flame, 0);
+            }
         }
     }
 

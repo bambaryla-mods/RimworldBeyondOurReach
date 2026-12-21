@@ -7,7 +7,7 @@ using Verse.Sound;
 namespace BeyondOurReach;
 
 // The ship's last moments, as the team sees them from the mothership: it crosses the sky along the south edge, small and
-// high, letting its pods go one after another, flies on past the far edge and is lost. The crew stays in the flight (so
+// high, turned so its engines push it along, letting its pods go one after another, flies on past the far edge and is lost. The crew stays in the flight (so
 // the game goes on counting them as colonists) until their own pod is dropped.
 public class SkipGateShipFlyover : Thing
 {
@@ -20,6 +20,7 @@ public class SkipGateShipFlyover : Thing
     public int podsDropped;
 
     private Vector2? footprint;
+    private int? turn;
 
     private static SkipGateSettingsDef? Settings => SkipGateSettings.Def;
 
@@ -29,7 +30,15 @@ public class SkipGateShipFlyover : Thing
 
     public static int TotalTicks => FlyTicks + AfterTicks;
 
-    private Vector2 Footprint => footprint ??= SkipGateShipDrawer.Footprint(parts);
+    // Quarter turns clockwise from how the ship was built to how it is drawn here: it crosses from west to east.
+    public static int TurnFor(List<SkipGateShipPart> parts) => SkipGateShipDrawer.TurnTo(SkipGateShipDrawer.Heading(parts), Rot4.East);
+
+    private int Turn => turn ??= TurnFor(parts);
+
+    private Vector2 Footprint => footprint ??= SkipGateShipDrawer.Footprint(parts, Turn);
+
+    // The middle of the ship as it is drawn: high above the spot on the ground it is over.
+    private Vector3 InSky => Ground + new Vector3(0f, 0f, FlyHeight);
 
     // The line the pods fall on.
     public static int DropLineZ(Map map) => Mathf.Clamp(Settings?.flyoverInset ?? 14, 2, map.Size.z - 3);
@@ -65,8 +74,7 @@ public class SkipGateShipFlyover : Thing
             }
             if (Map == Find.CurrentMap && !WorldRendererUtility.WorldRendered && ticksDone % 5 == 0)
             {
-                Vector3 trail = Ground;
-                trail.z += FlyHeight;
+                Vector3 trail = InSky;
                 if (trail.InBounds(Map))
                 {
                     FleckMaker.ThrowSmoke(trail, Map, 2.5f);
@@ -123,7 +131,8 @@ public class SkipGateShipFlyover : Thing
         {
             return;
         }
-        SkipGateShipDrawer.Draw(parts, Ground, FlyHeight, Scale);
+        SkipGateShipDrawer.Draw(parts, InSky, Scale, Turn);
+        SkipGateShipDrawer.DrawFlames(parts, InSky, Scale, Turn);
         SkipGateShipDrawer.DrawShadow(Ground, Footprint * Scale, 0.6f);
     }
 

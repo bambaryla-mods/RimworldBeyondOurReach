@@ -95,8 +95,8 @@ A confirmation names the crew and says plainly that nobody comes back. With Odys
 **The launch is shown.** Decided: the ship rises, passes through the Skip Gate and disappears.
 
 1. The vanilla take-off sound plays and the camera holds on the ship.
-2. The ship the player built lifts off as one piece: every part and docked pod, drawn as it stood on the ground, rising with engine glow under it and its shadow shrinking.
-3. The air ripples around it as it climbs, then the Skip Gate opens above it as a ring of light. The ship jumps through and is gone (call: the gate is BOR's existing ripple and ring effects, with no new art).
+2. The ship the player built lifts off as one piece: every part and docked pod, drawn as it stood on the ground, its shadow shrinking. It leaves the way its engines push it (an engine pushes the way it faces; with engines facing different ways, the way most of them face), and a flame is drawn over each engine, a quarter of the engine's length from its middle towards the nozzle end.
+3. The air ripples around it as it climbs, then the Skip Gate opens ahead of it as a ring of light. The ship jumps through and is gone (call: the gate is BOR's existing ripple and ring effects, with no new art).
 4. A letter confirms the launch. No credits yet.
 
 The ship is drawn from its own parts, so it needs no new art and always matches what was built. Odyssey's gravship take-off can't be used for this, because it works only with Odyssey loaded.
@@ -118,7 +118,7 @@ Decided: a large map dominated by a square plasteel structure. No animals, no pl
 - **Ground:** barren rock that nothing grows on, under BOR's own biome with no wild plants or animals and no weather (call). With Odyssey loaded, the biome is a vacuum one, so suits matter and unprotected colonists take vacuum burns. BOR's Solar armor already has vacuum resistance.
 - **The complex:** BOR's own layout (`BOR_MothershipComplex`), built by Ideology's complex generator: plasteel walls and doors, roofed, rooms and corridors generated fresh for every mission. It sits in the middle of the map and is about 130 cells on a side (call). No loot rooms worth the name: nothing leaves this map.
 - **Three consoles** (`BOR_MothershipConsole`): BOR's own hackable building, placed in three rooms far apart from each other and away from the outer wall. They cannot be destroyed.
-- **Landing:** the ship is shown again. It crosses the sky along one edge of the map, drawn from the same parts, small and high with its shadow on the ground. The pods detach one after another as it passes and fall in a line along that edge. The ship flies on over the far edge, trailing smoke (call). Then a flash and a distant explosion from beyond the edge, and a letter: the ship is gone.
+- **Landing:** the ship is shown again. It crosses the sky along one edge of the map, drawn from the same parts, small and high with its shadow on the ground, turned so that it flies the way its engines push it, with the same flames. The pods detach one after another as it passes and fall in a line along that edge. The ship flies on over the far edge, trailing smoke (call). Then a flash and a distant explosion from beyond the edge, and a letter: the ship is gone.
 - The inside of the complex is hidden until the team sees it.
 
 **A risk to settle first.** The vanilla quest builds complexes 30 to 50 cells across, and its map step caps them at 100. Nobody has asked the generator for 130. Stage 2 starts by trying it. If it fails, is slow, or looks wrong, the fallback is four generated blocks of about 60 arranged in a square with a cross of open ground between them (call).
