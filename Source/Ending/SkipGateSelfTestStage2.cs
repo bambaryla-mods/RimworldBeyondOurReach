@@ -194,6 +194,28 @@ public static partial class SkipGateSelfTestSteps
         });
         t.Frames(20);
         t.Shot("mothership-map");
+        t.Step("a console's room too crowded for a free-standing turret still gets one, clear of the console and the doors", () =>
+        {
+            Map map = mother!;
+            Thing console = SkipGateMothership.Consoles(map)[0];
+            LayoutRoom room = RoomOf(map, console.Position)!;
+            // A pillar in every 4x4 block of the room: nowhere is left for a turret with a clear cell all round it.
+            foreach (IntVec3 c in Inside(room).Where(c => c.x % 4 == 0 && c.z % 4 == 0 && c.GetEdifice(map) == null && c != console.InteractionCell).ToList())
+            {
+                GenSpawn.Spawn(ThingMaker.MakeThing(ThingDefOf.Wall, ThingDefOf.Steel), c, map);
+            }
+            MothershipAssault.SpawnTurrets(map);
+            Thing? turret = MothershipAssault.Turrets(map).FirstOrDefault(x => RoomOf(map, x.Position) == room);
+            if (turret == null)
+            {
+                return "no turret in the console's room";
+            }
+            CellRect around = turret.OccupiedRect().ExpandedBy(1);
+            IntVec3 start = new(map.Size.x / 2, 0, 2);
+            bool reachable = map.reachability.CanReach(start, console.InteractionCell, PathEndMode.OnCell, TraverseParms.For(TraverseMode.PassDoors));
+            return !around.Cells.Any(c => c.GetDoor(map) != null) && !around.Overlaps(console.OccupiedRect()) && reachable ? null
+                : $"turret at {turret.Position}, console at {console.Position}: by a door {around.Cells.Any(c => c.GetDoor(map) != null)}, against the console {around.Overlaps(console.OccupiedRect())}, console reachable {reachable}";
+        });
         t.Step("the map can be removed again without a trace", () =>
         {
             DebugViewSettings.drawFog = true;
@@ -592,6 +614,20 @@ public static partial class SkipGateSelfTestSteps
                 && worth <= MothershipAssault.GarrisonPoints && worth >= MothershipAssault.GarrisonPoints * 0.9f ? null
                 : $"map {map.uniqueID} after {firstMap}, consoles hacked {Mission.ConsolesHacked}, countdown at arrival {countdownAtArrival} of {full}, garrison lords {lords}, garrison worth {worth}";
         });
+        t.Step("", () =>
+        {
+            Current.Game.CurrentMap = Home;
+            Find.WindowStack.Add(new Window_Mainframe(Home.mapPawns.FreeColonistsSpawned.First()));
+            return null;
+        });
+        t.Frames(30);
+        t.Shot("mainframe-give-up");
+        t.Step("the mainframe's window stays open during a mission, with the give-up button", () =>
+        {
+            bool open = Find.WindowStack.IsOpen<Window_Mainframe>();
+            Find.WindowStack.TryRemove(typeof(Window_Mainframe));
+            return open && SkipGateUtility.CanGiveUp ? null : "window open " + open + ", can give up " + SkipGateUtility.CanGiveUp;
+        });
         t.Step("a team can give the mission up from the mainframe, after a warning that names who is there", () =>
         {
             SuitUp();
@@ -904,11 +940,16 @@ public static partial class SkipGateSelfTestSteps
                     return "turret at " + turret.Position + " touches a door";
                 }
             }
+            IntVec3 start = new(m.Size.x / 2, 0, 2);
             foreach (Thing console in SkipGateMothership.Consoles(m))
             {
                 if (!turrets.Any(x => RoomOf(m, x.Position) == RoomOf(m, console.Position)))
                 {
                     return "no turret in the room of the console at " + console.Position;
+                }
+                if (!m.reachability.CanReach(start, console.InteractionCell, PathEndMode.OnCell, TraverseParms.For(TraverseMode.PassDoors)))
+                {
+                    return "the console at " + console.Position + " cannot be reached any more";
                 }
             }
             return turrets.GroupBy(x => RoomOf(m, x.Position)).Any(g => g.Count() > 2) ? "more than two turrets in one room" : null;

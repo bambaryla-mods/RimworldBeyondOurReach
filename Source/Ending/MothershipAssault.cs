@@ -125,10 +125,16 @@ public static class MothershipAssault
         return garrison;
     }
 
-    private static Thing? PlaceTurret(ThingDef def, Map map, LayoutRoom room, Faction faction, Func<IntVec3, bool>? validator = null)
+    private static Thing? PlaceTurret(ThingDef def, Map map, LayoutRoom room, Faction faction, Func<IntVec3, bool>? validator = null,
+        bool mayHugWall = false)
     {
-        // One clear cell all round: the turret touches no wall or door and blocks no way through the room.
-        if (!room.TryGetRandomCellInRoom(def, map, out IntVec3 cell, Rot4.North, 1, 1, validator))
+        // One clear cell all round: the turret touches no wall or door and blocks no way through the room. A small room
+        // with a console in its middle has no such spot; there the turret may stand against a wall, as long as it keeps
+        // a cell away from doors, the console and other turrets, so the console can still be walked up to.
+        bool Apart(IntVec3 c) => !CellRect.CenteredOn(c, 1).Cells.Any(n => n.InBounds(map)
+            && (n.GetDoor(map) != null || n.GetThingList(map).Any(x => x is Building_Turret || x.TryGetComp<CompHackable>() != null)));
+        if (!room.TryGetRandomCellInRoom(def, map, out IntVec3 cell, Rot4.North, 1, 1, validator)
+            && !(mayHugWall && room.TryGetRandomCellInRoom(def, map, out cell, Rot4.North, 1, 0, Apart)))
         {
             return null;
         }
@@ -208,13 +214,14 @@ public static class MothershipAssault
             {
                 def = defs.First(d => d.building.combatPower <= left);
             }
-            LayoutRoom? room = first.Count > 0 ? first.Dequeue()
+            bool consoleRoom = first.Count > 0;
+            LayoutRoom? room = consoleRoom ? first.Dequeue()
                 : halls.Where(r => !mortarRooms.Contains(r) && perRoom.TryGetValue(r, 0) < 2).RandomElementWithFallback();
             if (room == null)
             {
                 break;
             }
-            Thing? turret = PlaceTurret(def, map, room, faction);
+            Thing? turret = PlaceTurret(def, map, room, faction, null, consoleRoom);
             if (turret == null)
             {
                 failures++;
