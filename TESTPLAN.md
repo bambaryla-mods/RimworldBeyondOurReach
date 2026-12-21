@@ -248,3 +248,115 @@ This is existing behavior, not part of this update, and the code was not changed
 - [ ] Put a hurt tenebral pawn in the dark mirror's pod in healing mode and wait for the wounds to heal. The pawn should be put out on their own.
 
 If they stay inside after every wound is healed, the tenebral pod has the bug that was fixed in the Orientis pod: a pawn inside a pod doesn't clear healed wounds on their own, so the pod never sees them as healed. The same small fix applies.
+
+# Test plan: Skip Gate mission, stage 1 (findings and ship)
+
+This is the first of three stages: the findings, the ship and the launch. There is no mothership yet, so three days after the launch the pods come back to the colony with everyone aboard.
+
+Nothing in this list has been played by hand. Items marked *(auto)* were checked by an automated run inside the game (see the end of Setup), on a fresh quick-test colony. Tick each box as you confirm it in the game.
+
+- Design: `docs/superpowers/specs/2026-12-21-skip-gate-ending-design.md`
+- Plan: `docs/superpowers/plans/2026-12-21-skip-gate-stage-1.md`
+
+## Setup
+
+- Mods: Ideology and Biotech on. Odyssey is optional; run sections 4 and 5 once with it and once without.
+- Turn on dev mode and god mode.
+- Build and power a solar fluid simulation array.
+- Spawn the three bosses' corpses: debug actions, **Spawn pawn**, a diabolus, a war queen and an apocriton, then kill each. Their corpses start forbidden; allow them.
+- The **Launch through the Skip Gate** button only shows in dev mode at this stage. It becomes a normal button when the ending is finished.
+
+Dev buttons added for these tests:
+
+| Where | Button | What it does |
+|---|---|---|
+| Solar array | DEV: Grant finding DropPods / Mothership / SkipGate | Records that finding as if the corpse had been analyzed |
+| Solar array | DEV: Forget findings | Clears all three findings and the first talk |
+| Solar array, ship in flight | DEV: Arrive now | Ends the three days at once |
+| Solar array, mission running | DEV: Reset mission (crew in flight is lost) | Ends the mission and destroys the flight with everyone in it |
+| Ship computer core, dev gizmos shown | DEV: Skip Gate launch, no checks | Launches without any of the checks |
+
+The automated run: build the Debug configuration (`dotnet build Source/BeyondOurReach.csproj -c Debug`) and start the game with `-quicktest -borselftest -borselftestexpect=active -borselftestout=<result file> -savedatafolder=<an empty folder with its own Config>`. It writes one PASS or FAIL line per check, every red error the game logged, and closes the game. Use `-borselftestexpect=inactive` with Ideology or Biotech off. Rebuild Release afterwards; the run is compiled out of it.
+
+## 1. Findings and research
+
+- [ ] Select a boss corpse. It has an **Analyze...** button. A centipede corpse does not. *(auto)*
+- [ ] With no solar array the order is refused with the reason shown. *(auto)* The same with an unpowered one.
+- [ ] A forbidden corpse cannot be ordered. Allow it and the order works.
+- [ ] A colonist carries the corpse to the array and works on it. With Intellectual 10 this takes about four hours. *(auto)*
+- [ ] When they finish, a letter arrives, named after the boss ("Diabolus analyzed"), and the corpse is still there. *(auto)*
+- [ ] The same corpse cannot be analyzed again. *(auto)* A second corpse of the same boss cannot either.
+- [ ] **Solar drop pods** research is locked until the diabolus is analyzed. *(auto)* The research screen says why.
+- [ ] The war queen gives the mothership finding and the apocriton gives the Skip Gate finding. *(auto)*
+- [ ] The colonist doing the analysis does not need to be a mechanitor.
+- [ ] Read the three letters in Polish.
+
+## 2. The mainframe
+
+- [ ] The powered array has a **Talk to the mainframe** button. Unpowered, it is greyed out with the reason. *(auto)*
+- [ ] Pick a colonist. They walk to the array and a window opens. *(auto)*
+- [ ] The first talk opens with a longer introduction that names the colonist and the three bosses. *(auto, with a screenshot)* Later talks open with the short one.
+- [ ] With nothing found, all three rows say what is still needed. *(auto, with a screenshot)*
+- [ ] Each finding turns its row into what was learned. *(auto, with a screenshot)*
+- [ ] With the mothership and the Skip Gate found, the window says the launch is possible. With one missing, it names which.
+- [ ] Deactivate the mechanoids (Odyssey: finish the mechhive, or remove the mechanoid faction in a test world) with a finding still missing. The window says the trail has gone cold, and the button is still there. *(auto)*
+- [ ] While a ship is in flight, the window says so and how long is left.
+- [ ] The window uses the Solar look and fits the screen at 1280×720.
+
+## 3. Sunsteel docking beam and solar drop pods
+
+- [ ] After **Solar drop pods** research, the Ship category has the sunsteel docking beam and the solar drop pod.
+- [ ] The beam looks like the vanilla structural beam in sunsteel, and a ship built with it instead of the vanilla beam is not told a beam is missing. *(auto)*
+- [ ] A solar drop pod can only be placed touching a sunsteel docking beam, on any of its sides. Against a vanilla beam or in the open it is refused with the reason. *(auto)*
+- [ ] It cannot be placed under a roof.
+- [ ] A pod has **Load** and no launch button, and needs no pod launcher. *(auto)*
+- [ ] One pod holds 450 kg. Select four and load them as a group: one dialog, 1800 kg. *(auto)*
+- [ ] Colonists haul the cargo and the chosen colonists board. Cancelling the load puts everything back out. *(auto)*
+- [ ] Deconstruct the beam a loaded pod is docked to. The pod stays, with its contents.
+- [ ] Read the beam's and the pod's names and descriptions in Polish.
+
+## 4. Launch checks
+
+- [ ] The ship's computer core shows **Launch through the Skip Gate** only once the mothership and the Skip Gate are both found. *(auto)*
+- [ ] The button is greyed out, with every reason listed, when: a ship part is missing, the reactor is cold or still warming up, no solar drop pod is docked, a pod is still being loaded, no colonist is aboard, or someone is in one of the ship's cryptosleep caskets. *(auto)*
+- [ ] It never asks for a cryptosleep casket. *(auto)*
+- [ ] Cargo alone is not a crew: a pod with only items does not make the button live. *(auto)*
+- [ ] Press the button. The confirmation lists who is aboard and the cargo mass, and warns that nobody comes back. **Go back** changes nothing. *(auto)*
+- [ ] With Odyssey, the confirmation names anyone aboard who is not protected against vacuum. Without Odyssey that line is absent.
+- [ ] With a ship already in flight, a second ship's button says a mission is running. *(auto)*
+
+## 5. Launch and flight
+
+- [ ] Confirm the launch. The ship, its docked pods and everything in them leave the map. Nothing else does: a pod docked to another ship, or to no ship, stays. *(auto)*
+- [ ] The crew is gone from the colonist bar's map group and the colony does not count them as lost or dead. No "died" thoughts or letters.
+- [ ] Put every colonist aboard and launch. The game does not show its "everyone is gone" letter during the three days. *(auto, by taking everyone who stayed off the map for one check; not by waiting three days)*
+- [ ] A letter says the ship has passed the gate and when it arrives (three days). *(auto)*
+- [ ] Nothing shows on the world map for the flight, and no transport pod can target it.
+- [ ] Save during the flight and load. The mission, the crew and the time left are unchanged. *(auto)*
+- [ ] After three days (or **DEV: Arrive now**), the pods land near the colony's drop spot with the crew and cargo, and a letter explains. *(auto)*
+- [ ] No time passed aboard: hunger and rest are what they were at launch, and food has not spoiled further. *(auto)*
+- [ ] Abandon the colony map while the ship is in flight, with another colony standing. The pods land there. With no colony at all, the arrival waits.
+- [ ] After the return, a new ship can be launched. *(auto)*
+
+## 6. The launch sequence
+
+- [ ] The take-off sound plays and the camera moves to the ship's climb.
+- [ ] The whole ship lifts off in the shape it was built, engines glowing, its shadow shrinking. *(auto, with a screenshot)*
+- [ ] Sunsteel beams and solar pods are drawn in their own colors. *(auto, with a screenshot)*
+- [ ] Build a ship in an odd shape: an L, pods on both sides of a beam, beams turned both ways. It rises in exactly that shape.
+- [ ] The air ripples around the ship, more often as it climbs. Then a pale ring opens, the ship shrinks into it and is gone. Then the letter. *(auto, with a screenshot)*
+- [ ] At speed 3, the game drops to normal speed when the launch starts. Pausing freezes the ship in the air.
+- [ ] Switch to the world map during the launch. No errors, and the letter still arrives. *(auto)*
+- [ ] Save while the ship is halfway up and load. It carries on from the same height and finishes. *(auto)*
+- [ ] Launch a ship close to the north edge of the map. No errors.
+
+## 7. Things that must still work
+
+- [ ] The vanilla ship ending: a ship with caskets and a vanilla structural beam launches and ends the game as before. A ship with no beam at all is still told it lacks one. *(auto for the report and the button, not for the ending)*
+- [ ] A vanilla ship that also has a sunsteel beam and solar pods can still use the vanilla launch.
+- [ ] Ordinary transport pods load and launch from a pod launcher as before. *(auto: their parts are unchanged)*
+- [ ] The strange-signals button on the solar array still works.
+- [ ] Data drive analysis at the solar array still works.
+- [ ] With Ideology off, the game loads with no red errors, the array has only its old buttons and a ship's computer core has only the vanilla ones. *(auto: no red errors, no mainframe on the array, no beam, pod or research)*
+- [ ] With Biotech off, the same. *(auto: nothing from this feature loads. The game does log six red errors about the solar and quasar subcore encoding coprocessor recipes, which come from the implant defs, were there before this work, and are not part of it.)*
+- [ ] Load a save from before this update. No errors, and the mission starts idle.

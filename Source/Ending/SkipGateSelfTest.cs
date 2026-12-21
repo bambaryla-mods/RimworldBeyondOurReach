@@ -92,8 +92,9 @@ public class GameComponent_SkipGateSelfTest : GameComponent
 
     public override void GameComponentUpdate()
     {
-        // The first frames belong to map generation and the letters it sends.
-        if (!Requested || done || Find.CurrentMap == null || ++frames < 120)
+        // The first frames belong to map generation and the letters it sends. After a reload there is nothing to wait for,
+        // and waiting would let a ship that was saved in mid-air fly on unobserved.
+        if (!Requested || done || Find.CurrentMap == null || ++frames < (stage == 0 ? 120 : 10))
         {
             return;
         }
@@ -198,7 +199,22 @@ public static class SkipGateSelfTestSteps
     {
         get
         {
-            Pawn pawn = Map.mapPawns.FreeColonistsSpawned.First(p => !StatDefOf.ResearchSpeed.Worker.IsDisabledFor(p) && !p.Downed);
+            Pawn? pawn = Map.mapPawns.FreeColonistsSpawned.FirstOrDefault(p => !StatDefOf.ResearchSpeed.Worker.IsDisabledFor(p) && !p.Downed);
+            // A random start can hand out three colonists who all refuse to research: then one who can joins.
+            for (int i = 0; pawn == null && i < 40; i++)
+            {
+                Pawn made = PawnGenerator.GeneratePawn(PawnKindDefOf.Colonist, Faction.OfPlayer);
+                if (StatDefOf.ResearchSpeed.Worker.IsDisabledFor(made))
+                {
+                    made.Destroy();
+                    continue;
+                }
+                pawn = (Pawn)GenSpawn.Spawn(made, CellFinder.RandomClosewalkCellNear(Map.Center, Map, 12), Map);
+            }
+            if (pawn == null)
+            {
+                throw new System.InvalidOperationException("no colonist can research");
+            }
             pawn.skills.GetSkill(SkillDefOf.Intellectual).Level = 10;
             return pawn;
         }
@@ -286,8 +302,9 @@ public static class SkipGateSelfTestSteps
     private static void Findings(GameComponent_SkipGateSelfTest t, bool expectActive)
     {
         ResearchProjectDef? Research() => DefDatabase<ResearchProjectDef>.GetNamedSilentFail("BOR_Research_SolarDropPods");
+        // Without Biotech the boss corpses do not exist at all.
         CompProperties_CompAnalyzableUnlockResearch? Props(string corpse) =>
-            Def(corpse).GetCompProperties<CompProperties_CompAnalyzableUnlockResearch>();
+            DefDatabase<ThingDef>.GetNamedSilentFail(corpse)?.GetCompProperties<CompProperties_CompAnalyzableUnlockResearch>();
 
         if (!expectActive)
         {
@@ -981,6 +998,24 @@ public static class SkipGateSelfTestSteps
     private static float savedRot;
     private static string passengerName = "";
 
+    // What the game concludes when no colonist is left on any map: everyone who stayed is taken off the map for one check.
+    private static bool GameWouldEndWithNobodyHome()
+    {
+        var home = Find.Maps.SelectMany(m => m.mapPawns.FreeColonistsSpawned).Select(p => (pawn: p, map: p.Map, pos: p.Position)).ToList();
+        foreach (var h in home)
+        {
+            h.pawn.DeSpawn();
+        }
+        Find.GameEnder.CheckOrUpdateGameOver();
+        bool ending = Find.GameEnder.gameEnding;
+        foreach (var h in home)
+        {
+            GenSpawn.Spawn(h.pawn, h.pos, h.map);
+        }
+        Find.GameEnder.CheckOrUpdateGameOver();
+        return ending;
+    }
+
     private static void AfterLaunchReload(GameComponent_SkipGateSelfTest t)
     {
         GameComponent_SkipGateMission Mission() => GameComponent_SkipGateMission.Instance;
@@ -1068,6 +1103,8 @@ public static class SkipGateSelfTestSteps
             Building core2 = Map.listerBuildings.AllBuildingsColonistOfDef(ThingDefOf.Ship_ComputerCore).First();
             return SkipGateShipUtility.LaunchFailReasons(core2).Contains("BOR_SkipGate_MissionRunning".Translate().ToString()) ? null : "not reported";
         });
+        t.Step("with every colonist aboard and nobody left at home, the game does not call the colony lost", () =>
+            GameWouldEndWithNobodyHome() ? "the game began its game-over countdown" : null);
         t.Wait(5000);
         t.Step("no time passes aboard: hunger, rest and food freshness are what they were at launch", () =>
         {
@@ -1159,6 +1196,34 @@ public static class SkipGateSelfTestSteps
         {
             Mission().DebugReset();
             return null;
+        });
+        t.Step("control: with no flight and nobody at home, the game does call the colony lost", () =>
+            GameWouldEndWithNobodyHome() ? null : "the nobody-home check cannot tell the difference");
+
+        // What was there before must be untouched.
+        t.Step("a ship of vanilla parts alone is still told it lacks a structural beam, and keeps the vanilla launch button", () =>
+        {
+            IntVec3 spot = CellFinder.RandomClosewalkCellNear(Map.Center + new IntVec3(40, 0, 0), Map, 8, c => c.Standable(Map) && c.GetEdifice(Map) == null);
+            Building core = BuildAt("Ship_ComputerCore", spot);
+            if (!ShipUtility.LaunchFailReasons(core).Any(r => r.Contains(ThingDefOf.Ship_Beam.label)))
+            {
+                return "reasons: " + ShipUtility.LaunchFailReasons(core).ToCommaList();
+            }
+            string launch = "CommandShipLaunch".Translate();
+            bool vanillaButton = core.GetGizmos().OfType<Command>().Any(c => c.defaultLabel == launch);
+            core.Destroy();
+            return vanillaButton ? null : "no vanilla launch button";
+        });
+        t.Step("the array keeps its strange-signals part next to the mainframe, and an ordinary transport pod is unchanged", () =>
+        {
+            ThingDef array = Def("BOR_Research_Unlocker_I");
+            if (!array.comps.OfType<CompProperties_StrangeSignals>().Any() || array.comps.Count(c => c is CompProperties_Mainframe) != 1)
+            {
+                return "the array's comps: " + array.comps.Select(c => c.GetType().Name).ToCommaList();
+            }
+            ThingDef pod = ThingDefOf.TransportPod;
+            return pod.GetCompProperties<CompProperties_Transporter>()?.compClass == typeof(CompTransporter) && pod.HasComp<CompLaunchable>() ? null
+                : "the vanilla transport pod's parts changed";
         });
     }
 }
