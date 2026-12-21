@@ -251,7 +251,7 @@ If they stay inside after every wound is healed, the tenebral pod has the bug th
 
 # Test plan: Skip Gate mission, stage 1 (findings and ship)
 
-This is the first of three stages: the findings, the ship and the launch. There is no mothership yet, so three days after the launch the pods come back to the colony with everyone aboard.
+This is the first of three stages: the findings, the ship and the launch. Three days after the launch the ship arrives at the mothership, which is the second stage (its test plan follows this one).
 
 Nothing in this list has been played by hand. Items marked *(auto)* were checked by an automated run inside the game (see the end of Setup), on a fresh quick-test colony. Tick each box as you confirm it in the game.
 
@@ -337,10 +337,11 @@ The automated run: build the Debug configuration (`dotnet build Source/BeyondOur
 - [ ] Nothing shows on the world map for the flight.
 - [ ] During the flight, send ordinary transport pods or a shuttle from another map to the home colony, zoomed in close on the world map. The colony can be picked as the destination. *(auto: the colony is what the game finds under the cursor)*
 - [ ] Save during the flight and load. The mission, the crew and the time left are unchanged. *(auto)*
-- [ ] After three days (or **DEV: Arrive now**), the pods land near the colony's drop spot with the crew and cargo, and a letter explains. *(auto)*
+- [ ] After three days (or **DEV: Arrive now**), the ship arrives at the mothership (stage 2, section 3). *(auto)*
+- [ ] In a world with no mechanoid faction the gate leads nowhere: the pods land near the colony's drop spot with the crew and cargo, a letter explains, and the mission is over. *(auto)*
 - [ ] No time passed aboard: hunger and rest are what they were at launch, and food has not spoiled further. *(auto)*
-- [ ] Abandon the colony map while the ship is in flight, with another colony standing. The pods land there. With no colony at all, the arrival waits.
-- [ ] After the return, a new ship can be launched. *(auto)*
+- [ ] Abandon the colony map while the ship is in flight. The ship still arrives at the mothership. *(auto)* In a world with no mechanoid faction, the pods land at another colony if one stands, and with no colony at all the arrival waits.
+- [ ] Once a mission is over, a new ship can be launched. *(auto)*
 
 ## 6. The launch sequence
 
@@ -364,3 +365,139 @@ The automated run: build the Debug configuration (`dotnet build Source/BeyondOur
 - [ ] With Ideology off, the game loads with no red errors, the array has only its old buttons and a ship's computer core has only the vanilla ones. *(auto: no red errors, no mainframe on the array, no beam, pod or research)*
 - [ ] With Biotech off, the same. *(auto: nothing from this feature loads. The game does log six red errors about the solar and quasar subcore encoding coprocessor recipes, which come from the implant defs, were there before this work, and are not part of it.)*
 - [ ] Load a save from before this update. No errors, and the mission starts idle.
+
+# Test plan: Skip Gate mission, stage 2 (the mothership)
+
+This is the second of three stages: the arrival at the mothership, its garrison, the countdown, the three consoles, and how a mission is lost. There is no win yet. Hacking the third console shows a letter that says so and ends the mission the way giving up does: the team dies and the map closes. Stage 3 replaces that.
+
+Nothing in this list has been played by hand. Items marked *(auto)* were checked by the automated run described in stage 1's Setup, on a fresh quick-test colony at threat scale 1. Tick each box as you confirm it in the game.
+
+- Design: `docs/superpowers/specs/2026-12-21-skip-gate-ending-design.md`
+- Plan: `docs/superpowers/plans/2026-12-21-skip-gate-stage-2.md`
+
+## Setup
+
+- Mods: Ideology and Biotech on. Odyssey is optional. With it the mothership is in vacuum; run sections 3 and 4 once with it and once without.
+- Turn on dev mode. Use a save you do not mind losing: a mission kills its team.
+- The quick way to a mission: debug action **Skip Gate: build test ship**, load colonists and supplies into its solar drop pods, press **Launch through the Skip Gate** on the computer core, then **Skip Gate: arrive now**. Send at least one colonist who can hack, and with Odyssey put everyone in vacsuits.
+- The garrison follows the difficulty's threat scale. Check the numbers on at least two difficulties:
+
+| Difficulty | Threat scale | Garrison points (bosses included) | Turret points |
+|---|---|---|---|
+| Peaceful | 0.10 | 1,000 (the three bosses alone) | 250 |
+| Community builder | 0.30 | 3,000 | 750 |
+| Adventure story | 0.60 | 6,000 | 1,500 |
+| Strive to survive | 1.00 | 10,000 | 2,500 |
+| Blood and dust | 1.55 | 15,500 | 3,875 |
+| Losing is fun | 2.20 | 22,000 | 5,500 |
+
+Dev buttons added for these tests (debug actions, category BOR, unless another place is named):
+
+| Button | What it does |
+|---|---|
+| Skip Gate: arrive now | Ends the three-day flight at once |
+| Skip Gate: generate mothership map (no crew) | Makes a mothership map with its consoles and shows it. It has no garrison, no turrets and no mission, and a console hacked there only shows a short message. The map stays in the save |
+| Skip Gate: hack next console | Hacks the next unhacked console at once |
+| Skip Gate: end countdown | The countdown runs out at the next tick |
+| Skip Gate: lose mission | Ends the mission as lost: everyone the colony has at the mothership dies and the map closes |
+| Solar array: DEV: Reset mission | Now also closes the mothership map. Whoever is there is left to the game, which reports them lost |
+
+Screenshots from the automated run: `mothership-map`, `flyover`, `garrison`, `mainframe-give-up`.
+
+## 1. The map
+
+- [ ] The mothership is a 250×250 map of bare rough slate with nothing growing or living on it, and a plasteel complex about 130 cells across in the middle. *(auto, with a screenshot)*
+- [ ] Making it takes several seconds behind a loading screen that says "Coming out of the Skip Gate...". *(auto: about 7 seconds)*
+- [ ] Every room of the complex can be reached through its doors, and the doors belong to the mechanoids. *(auto)*
+- [ ] There is no loot inside: no crates, no shelves, nothing to carry off. *(auto)*
+- [ ] The inside is hidden until the team sees into it. *(auto)*
+- [ ] With Odyssey the whole map is in vacuum. Without it there is air. *(auto)*
+- [ ] Spend a day there. No raid, trader, visitor or weather event arrives.
+- [ ] The mothership does not show on the world map, and the colonist bar shows the team in a group of its own.
+
+## 2. The consoles
+
+- [ ] There are three consoles, each in a room of its own, far apart and away from the outer wall. *(auto)*
+- [ ] A console cannot be damaged, destroyed, claimed or deconstructed. *(auto: damage and the claim setting)*
+- [ ] Hacking one takes twice as long as an ancient terminal. *(auto)*
+- [ ] A colonist who is able to hack can start on it. *(auto)* One with Intellectual disabled cannot.
+- [ ] The launch confirmation warns when nobody aboard can hack. *(auto)*
+- [ ] A hacker who walks away and comes back carries on from where they stopped.
+- [ ] A hacked console is counted once and cannot be hacked again. *(auto)*
+- [ ] Read the console's name and description in Polish.
+
+## 3. Arrival and landing
+
+- [ ] When the flight ends, the loading screen shows, then the mothership is on screen with the game paused and a letter, "The mothership", that gives the time left. *(auto)*
+- [ ] The ship crosses the map along the south edge from west to east, small, in the shape it was built, trailing smoke, and lets its pods go one after another. *(auto, with a screenshot)*
+- [ ] The pods come down in a line along the south edge, and everyone and everything aboard is out. *(auto)*
+- [ ] Hunger, rest and food freshness are what they were at launch. *(auto)*
+- [ ] The ship flies on past the east edge and is gone with a flash and an explosion, and a letter says there is no way back. *(auto: the letter and that the ship is gone)*
+- [ ] Save while the ship is crossing and load. It carries on and the rest of the pods come down. *(auto)*
+- [ ] With every colonist aboard, the game does not call the colony lost, in flight or at the mothership. *(auto)*
+- [ ] The mainframe's window says the team is at the mothership and how long the mechanoids will hold. *(auto)*
+- [ ] With Odyssey, a colonist without a vacsuit starts taking vacuum burns at once and is down within the hour. One in a vacsuit is fine.
+- [ ] Read the two arrival letters in Polish.
+
+## 4. The garrison, the bosses and the turrets
+
+- [ ] The garrison is worth the points in the table above for the difficulty, bosses included. *(auto at threat scale 1)*
+- [ ] One diabolus, one war queen and one apocriton each stand in a different console's room. *(auto)*
+- [ ] The ordinary mechanoids are spread over many rooms, awake, and none is outside the complex at the landing. *(auto, with a screenshot)*
+- [ ] While the team stays out of sight they keep to their posts and do not come out to the landing site. *(auto, over 2,000 ticks and again after a load)*
+- [ ] Walk into a room. Its mechanoids fight: the ones with guns stay near their posts, the ones without charge.
+- [ ] Charge and inferno turrets stand in the rooms, worth the turret points in the table: at least one in each console's room, at most two in a room, none against a door, and every console can still be walked up to. *(auto)*
+- [ ] Four auto mortars stand inside the complex, one in each quarter, each under a hole in the roof and none in a console's room. *(auto)*
+- [ ] The mortars are silent for the first hour after the landing. Then they shell the team, wherever it is. *(auto)*
+- [ ] With Odyssey, destroy the cerebrex core so the mechanoids shut down, then fly a mission. At the mothership the garrison, the turrets and every later drop are awake, while mechanoids at the colony stay shut down. *(auto, by switching the faction off during the mission)*
+- [ ] On Losing is fun the map still runs at a playable speed.
+
+## 5. The countdown
+
+- [ ] From the landing an alert shows "Mechanoid assault in" and the time left, starting at 24 hours. *(auto)*
+- [ ] Hovering over it shows how many consoles are hacked and what each kill costs. *(auto)*
+- [ ] Each mechanoid that dies takes one hour off, whether an ordinary one or a boss. *(auto)*
+- [ ] A destroyed turret takes nothing off, and neither does one of the colony's own mechanoids dying there. *(auto)*
+- [ ] Save during the countdown and load. The time left, the posts and the turrets are unchanged. *(auto)*
+- [ ] Read the alert in Polish.
+
+## 6. The frenzy and the drops
+
+- [ ] When the countdown runs out (or **Skip Gate: end countdown**), a letter, "Mechanoid assault", arrives, every mechanoid leaves its post and attacks, and the alert changes to "All mechanoids attacking". *(auto)*
+- [ ] They come out of the complex after the team wherever it is. *(auto)*
+- [ ] They do not fall back, however many of them die.
+- [ ] The mainframe's window says every mechanoid is attacking. *(auto)*
+- [ ] Hack the first console during the countdown. A letter, "Reinforcements", arrives and pods come down within 20 cells of that console through holes that open in the roof. No roof falls on anyone. *(auto)*
+- [ ] That drop is worth a quarter of the garrison's points and has no boss in it. *(auto)*
+- [ ] The dropped mechanoids attack at once while the garrison still holds its posts, and their deaths shorten the countdown too. *(auto)*
+- [ ] The second console brings a drop worth 40% of the garrison's points. *(auto)*
+- [ ] The third console brings nothing down. A letter, "The last console", says the rest is not built yet, the team dies and the map closes. *(auto)*
+- [ ] Save during the frenzy and load. Everything is still attacking and the hacked consoles are still counted. *(auto)*
+- [ ] Hack a console with a colonist and not with the dev button. The drop comes when the hack finishes.
+- [ ] Read the frenzy and reinforcement letters in Polish.
+
+## 7. Losing and giving up
+
+- [ ] With the whole team downed and nobody dead, the mission goes on. *(auto)*
+- [ ] When the last colonist there dies, within a second a letter, "The team is lost", names the dead, the map closes and the view goes back to the colony. The game's own "pawns lost" letter does not appear. *(auto)*
+- [ ] Select the solar array at the colony during a mission. It has a **Give up the mission** command that needs no colonist. *(auto)* The mainframe's window has the same button. *(auto, with a screenshot)*
+- [ ] The confirmation names who is still alive there. **Go back** changes nothing. *(auto: the names)*
+- [ ] Confirm. Everyone the colony has at the mothership dies, animals and prisoners included, the map closes and a letter, "Mission given up", arrives. *(auto)*
+- [ ] With no mission at the mothership the command is not there. *(auto)*
+- [ ] After a loss the three findings are still known and a new ship can be built and sent. *(auto)*
+- [ ] The second mission's mothership is a new one: no console hacked, the full countdown, the full garrison. *(auto)*
+- [ ] Abandon the colony during the flight and then lose the team. The mission ends, no map is left, and the game shows its usual ending for a colony with nobody left. *(auto, up to the game deciding it may end)*
+- [ ] The colonists who died there get the usual death letters, and colonists at home the usual thoughts.
+- [ ] Read the loss letters and the confirmation in Polish.
+
+## 8. Things that must still work
+
+- [ ] Everything in stage 1's sections 4 to 6: the launch checks, the launch, the launch sequence. *(auto)*
+- [ ] The vanilla ship ending. *(auto for the report and the button, not for the ending)*
+- [ ] Ordinary transport pods load and launch as before. *(auto: their parts are unchanged)*
+- [ ] An ancient complex from an Ideology quest still generates with its loot, its shelves and its own doors.
+- [ ] With Anomaly loaded, a pocket map of its own (a pit gate's undercave, the labyrinth) still generates, can be left, and raids sized from it are as before.
+- [ ] With Odyssey, mechanoids anywhere but the mothership still shut down when the cerebrex core is destroyed. *(auto)*
+- [ ] With Ideology off, the game loads with no red errors and has no countdown alert, no mothership and none of the debug actions doing anything. *(auto: no red errors and nothing from the feature loaded)*
+- [ ] With Biotech off, the same. *(auto, with the six known red errors about the subcore encoding coprocessor recipes)*
+- [ ] Load a stage 1 save with a ship in flight. It arrives at the mothership.
