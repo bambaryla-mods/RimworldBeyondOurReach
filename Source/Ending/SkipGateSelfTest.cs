@@ -215,6 +215,7 @@ public static class SkipGateSelfTestSteps
         Tracker(t, expectActive);
         Findings(t, expectActive);
         Mainframe(t, expectActive);
+        Ship(t, expectActive);
     }
 
     private static void Tracker(GameComponent_SkipGateSelfTest t, bool expectActive)
@@ -480,6 +481,234 @@ public static class SkipGateSelfTestSteps
             Faction.OfMechanoids.deactivated = false;
             CompMainframe.ForgetFindings();
             return there ? null : "button missing";
+        });
+    }
+
+    // A cleared, concreted, roofless square near the map centre to build test ships on.
+    private static CellRect? yard;
+
+    private static CellRect Yard()
+    {
+        if (yard != null)
+        {
+            return yard.Value;
+        }
+        CellRect rect = CellRect.CenteredOn(Map.Center, 14);
+        foreach (IntVec3 c in rect)
+        {
+            foreach (Thing thing in c.GetThingList(Map).ToList())
+            {
+                if (thing is not Pawn && !thing.Destroyed)
+                {
+                    thing.Destroy();
+                }
+            }
+            Map.terrainGrid.SetTerrain(c, TerrainDefOf.Concrete);
+            Map.roofGrid.SetRoof(c, null);
+        }
+        FloodFillerFog.FloodUnfog(rect.CenterCell, Map);
+        yard = rect;
+        return rect;
+    }
+
+    private static bool Free(IntVec3 c) => c.InBounds(Map) && c.GetEdifice(Map) == null && c.Standable(Map);
+
+    private static Building BuildAt(string defName, IntVec3 c)
+    {
+        ThingDef def = Def(defName);
+        Thing thing = ThingMaker.MakeThing(def, def.MadeFromStuff ? GenStuff.DefaultStuffFor(def) : null);
+        thing.SetFactionDirect(Faction.OfPlayer);
+        return (Building)GenSpawn.Spawn(thing, c, Map, Rot4.North);
+    }
+
+    private static bool Touches(CellRect r, CellRect a, Rot4 side) =>
+        side == Rot4.East ? r.minX == a.maxX + 1 && r.minZ <= a.maxZ && r.maxZ >= a.minZ
+        : side == Rot4.West ? r.maxX == a.minX - 1 && r.minZ <= a.maxZ && r.maxZ >= a.minZ
+        : side == Rot4.North ? r.minZ == a.maxZ + 1 && r.minX <= a.maxX && r.maxX >= a.minX
+        : r.maxZ == a.minZ - 1 && r.minX <= a.maxX && r.maxX >= a.minX;
+
+    // Builds the thing so that it touches the anchor on the given side.
+    private static Building BuildBeside(string defName, Thing anchor, Rot4 side)
+    {
+        ThingDef def = Def(defName);
+        CellRect a = anchor.OccupiedRect();
+        foreach (IntVec3 c in GenRadial.RadialCellsAround(anchor.Position, 14f, true))
+        {
+            CellRect r = GenAdj.OccupiedRect(c, Rot4.North, def.size);
+            if (Touches(r, a, side) && r.Cells.All(Free))
+            {
+                return BuildAt(defName, c);
+            }
+        }
+        throw new InvalidOperationException("no room for " + defName + " beside " + anchor);
+    }
+
+    // Free cells just outside the thing on the given side.
+    private static List<IntVec3> SideCells(Thing thing, Rot4 side)
+    {
+        CellRect a = thing.OccupiedRect();
+        return a.ExpandedBy(1).Cells.Where(c => Free(c) && Touches(CellRect.SingleCell(c), a, side)).ToList();
+    }
+
+    private static void Ship(GameComponent_SkipGateSelfTest t, bool expectActive)
+    {
+        if (!expectActive)
+        {
+            t.Step("without the feature, there is no sunsteel beam or solar drop pod", () =>
+                DefDatabase<ThingDef>.GetNamedSilentFail("BOR_Ship_SunsteelBeam") != null ? "beam def loaded"
+                : DefDatabase<ThingDef>.GetNamedSilentFail("BOR_SolarDropPod") != null ? "pod def loaded" : null);
+            return;
+        }
+
+        const string Beam = "BOR_Ship_SunsteelBeam";
+        const string Pod = "BOR_SolarDropPod";
+        ThingDef? PodDef() => DefDatabase<ThingDef>.GetNamedSilentFail(Pod);
+        Building? core = null;
+        Building? beam = null;
+        Building? steelBeam = null;
+        List<Building> pods = new();
+        Building? strayPod = null;
+        Thing? steel = null;
+        Pawn? passenger = null;
+        string MissingBeamLine() => string.Format("{0}: {1}x {2} ({3} {4})", "ShipReportMissingPart".Translate(), 1,
+            ThingDefOf.Ship_Beam.label, "ShipReportMissingPartRequires".Translate(), 1);
+        List<CompTransporter> Comps() => pods.Select(p => p.GetComp<CompTransporter>()).ToList();
+
+        t.Step("the beam and the pod are defined as designed", () =>
+        {
+            ThingDef? beamDef = DefDatabase<ThingDef>.GetNamedSilentFail(Beam);
+            ThingDef? podDef = PodDef();
+            if (beamDef == null || podDef == null)
+            {
+                return "missing def: beam " + (beamDef != null) + ", pod " + (podDef != null);
+            }
+            ThingDef vanilla = ThingDefOf.Ship_Beam;
+            if (!beamDef.building.shipPart || beamDef.size != vanilla.size || beamDef.graphicData.texPath != vanilla.graphicData.texPath
+                || beamDef.designationCategory != vanilla.designationCategory || !beamDef.HasComp<CompPowerTransmitter>())
+            {
+                return "the beam does not match the vanilla beam";
+            }
+            if (beamDef.CostList.FirstOrDefault(c => c.thingDef.defName == "BOR_Sunsteel")?.count != 34 || beamDef.CostList.Any(c => c.thingDef == ThingDefOf.Steel))
+            {
+                return "beam cost: " + beamDef.CostList.Select(c => c.ToString()).ToCommaList();
+            }
+            if (!beamDef.researchPrerequisites.Any(r => r.defName == "BOR_Research_SolarDropPods") || !beamDef.researchPrerequisites.Any(r => r.defName == "ShipBasics")
+                || beamDef.IsResearchFinished)
+            {
+                return "beam research gate is wrong";
+            }
+            CompProperties_Transporter? tp = podDef.GetCompProperties<CompProperties_Transporter>();
+            if (tp == null || tp.compClass != typeof(CompSolarPodTransporter) || !Mathf.Approximately(tp.massCapacity, 450f))
+            {
+                return "pod transporter: " + tp?.compClass + ", " + tp?.massCapacity + " kg";
+            }
+            if (podDef.building.shipPart || podDef.HasComp<CompLaunchable>() || podDef.size != IntVec2.One
+                || podDef.designationCategory != vanilla.designationCategory || podDef.IsResearchFinished)
+            {
+                return "pod is a ship part, launchable, the wrong size or category, or not research-gated";
+            }
+            return null;
+        });
+        t.Step("a ship with only a sunsteel beam is not told it lacks a structural beam", () =>
+        {
+            core = BuildAt("Ship_ComputerCore", Yard().CenterCell);
+            if (!ShipUtility.LaunchFailReasons(core).Contains(MissingBeamLine()))
+            {
+                return "the bare core does not report the missing beam, so this check proves nothing";
+            }
+            beam = BuildBeside(Beam, core, Rot4.East);
+            List<string> reasons = ShipUtility.LaunchFailReasons(core).ToList();
+            if (reasons.Contains(MissingBeamLine()))
+            {
+                return "still reports the missing beam";
+            }
+            return reasons.Any(r => r.Contains(ThingDefOf.Ship_CryptosleepCasket.label)) ? null : "the missing casket line is gone too";
+        });
+        t.Step("a pod can be placed only against a sunsteel beam, on any side", () =>
+        {
+            ThingDef podDef = PodDef()!;
+            steelBeam = BuildBeside("Ship_Beam", core!, Rot4.West);
+            AcceptanceReport open = GenConstruct.CanPlaceBlueprintAt(podDef, Yard().Min + new IntVec3(1, 0, 1), Rot4.North, Map);
+            if (open.Accepted || open.Reason != "BOR_SkipGate_NeedsDockingBeam".Translate())
+            {
+                return "open ground: accepted " + open.Accepted + ", reason " + open.Reason;
+            }
+            IntVec3 bySteel = SideCells(steelBeam, Rot4.West).First();
+            if (GenConstruct.CanPlaceBlueprintAt(podDef, bySteel, Rot4.North, Map).Accepted)
+            {
+                return "accepted next to a vanilla beam";
+            }
+            foreach (Rot4 side in new[] { Rot4.North, Rot4.East, Rot4.South })
+            {
+                AcceptanceReport report = GenConstruct.CanPlaceBlueprintAt(podDef, SideCells(beam!, side).First(), Rot4.North, Map);
+                if (!report.Accepted)
+                {
+                    return "refused on the " + side.ToStringHuman() + " side: " + report.Reason;
+                }
+            }
+            return null;
+        });
+        t.Step("the ship's docked pods are the ones on its sunsteel beam, each once", () =>
+        {
+            List<IntVec3> east = SideCells(beam!, Rot4.East);
+            pods.Add(BuildAt(Pod, east[0]));
+            pods.Add(BuildAt(Pod, east[2]));
+            pods.Add(BuildAt(Pod, SideCells(beam!, Rot4.North).First()));
+            pods.Add(BuildAt(Pod, SideCells(beam!, Rot4.South).First()));
+            strayPod = BuildAt(Pod, SideCells(steelBeam!, Rot4.West).First());
+            List<Building> docked = SkipGateShipUtility.DockedPods(core!);
+            if (docked.Count != 4 || pods.Any(p => !docked.Contains(p)))
+            {
+                return docked.Count + " docked, expected the 4 on the sunsteel beam";
+            }
+            return SkipGateShipUtility.DockedPods(strayPod).Count == 0 ? null : "a pod that is no ship part has docked pods";
+        });
+        t.Step("", () =>
+        {
+            Find.CameraDriver.SetRootPosAndSize(beam!.Position.ToVector3Shifted(), 12f);
+            return null;
+        });
+        t.Frames(20);
+        t.Shot("ship-docked-pods");
+        t.Step("a pod has a load button, no launcher, and four pods hold 1800 kg", () =>
+        {
+            if (!pods[0].GetGizmos().OfType<Command_LoadToTransporter>().Any())
+            {
+                return "no load button";
+            }
+            if (pods[0].GetComp<CompLaunchable>() != null)
+            {
+                return "has a launchable comp";
+            }
+            float capacity = Comps().Sum(c => c.MassCapacity);
+            return Mathf.Approximately(capacity, 1800f) ? null : "capacity " + capacity;
+        });
+        t.Step("four pods take one load order", () =>
+        {
+            steel = GenSpawn.Spawn(ThingMaker.MakeThing(ThingDefOf.Steel), Yard().Min + new IntVec3(2, 0, 2), Map);
+            steel.stackCount = 60;
+            steel.SetForbidden(false);
+            passenger = Map.mapPawns.FreeColonistsSpawned.First(p => !p.Downed);
+            List<CompTransporter> comps = Comps();
+            TransporterUtility.InitiateLoading(comps);
+            TransferableOneWay cargo = new();
+            cargo.things.Add(steel);
+            comps[0].AddToTheToLoadList(cargo, 60);
+            TransferableOneWay rider = new();
+            rider.things.Add(passenger);
+            comps[1].AddToTheToLoadList(rider, 1);
+            TransporterUtility.MakeLordsAsAppropriate(new List<Pawn> { passenger }, comps, Map);
+            int group = comps[0].groupID;
+            return group >= 0 && comps.All(c => c.groupID == group) && comps[0].TransportersInGroup(Map).Count == 4 ? null : "pods are not one group";
+        });
+        t.Until("colonists haul the cargo in and the passenger boards", 20000,
+            () => Comps().Sum(c => c.innerContainer.TotalStackCountOfDef(ThingDefOf.Steel)) == 60 && Comps().Any(c => c.innerContainer.Contains(passenger!)),
+            () => "steel aboard " + Comps().Sum(c => c.innerContainer.TotalStackCountOfDef(ThingDefOf.Steel)) + ", passenger job " + passenger?.CurJobDef
+                + ", passenger spawned " + passenger?.Spawned);
+        t.Step("cancelling the load puts everything back out", () =>
+        {
+            Comps()[0].CancelLoad(Map);
+            return Comps().Any(c => c.innerContainer.Any) ? "something is still inside" : passenger!.Spawned ? null : "the passenger is not back on the map";
         });
     }
 }

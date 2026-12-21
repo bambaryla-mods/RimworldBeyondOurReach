@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+	<BOR_Ship_SunsteelBeam.label>belka dokująca z solarstali</BOR_Ship_SunsteelBeam.label>
+	<BOR_Ship_SunsteelBeam.description>Belka strukturalna statku wykuta z solarstali, z zaczepami dokującymi na całej długości. Robi wszystko to, co belka strukturalna, i statek liczy ją jako taką. Do każdego jej boku można podwiesić solarne kapsuły desantowe.</BOR_Ship_SunsteelBeam.description>
+	<BOR_SolarDropPod.label>solarna kapsuła desantowa</BOR_SolarDropPod.label>
+	<BOR_SolarDropPod.description>Kapsuła desantowa z solarstali, która zamiast stać na wyrzutni wisi na belce dokującej z solarstali. Mieści 450 kg ludzi i ładunku, trzy razy więcej niż kapsuła transportowa. Sama nie wystartuje. Niesie ją statek i puszcza nad celem.</BOR_SolarDropPod.description>
+
+</LanguageData>

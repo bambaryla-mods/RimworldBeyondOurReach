@@ -36,4 +36,7 @@
 	<!-- {0} time left -->
 	<BOR_SkipGate_InFlight>The ship is past the Skip Gate. No time passes for those aboard. It arrives in {0}.</BOR_SkipGate_InFlight>
 
+	<!-- The ship: sunsteel docking beam and solar drop pods. -->
+	<BOR_SkipGate_NeedsDockingBeam>Must be placed against a sunsteel docking beam.</BOR_SkipGate_NeedsDockingBeam>
+
 </LanguageData>
