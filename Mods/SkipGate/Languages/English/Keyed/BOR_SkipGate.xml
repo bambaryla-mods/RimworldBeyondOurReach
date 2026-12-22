@@ -61,10 +61,10 @@
 	<BOR_SkipGate_TurnedBack_Label>The pods come back</BOR_SkipGate_TurnedBack_Label>
 	<BOR_SkipGate_TurnedBack_Text>The Skip Gate led nowhere this time. The ship turned back, let its pods go over the colony and broke up in the upper air.</BOR_SkipGate_TurnedBack_Text>
 
-	<!-- Arrival at the mothership. Generating is shown while the map is made. {0} in the letter and in the mainframe's line is the time left on the countdown -->
+	<!-- Arrival at the mothership. Generating is shown while the map is made. {0} in the letter and in the mainframe's line is the time left on the countdown; {1} in the letter is the number of consoles -->
 	<BOR_SkipGate_Generating>Coming out of the Skip Gate...</BOR_SkipGate_Generating>
 	<BOR_SkipGate_Arrived_Label>The mothership</BOR_SkipGate_Arrived_Label>
-	<BOR_SkipGate_Arrived_Text>The ship has come out of the Skip Gate above the mechanoid mothership and is letting its pods go along the edge of the hull.\n\nThe mechanoids inside know the team is here. For now they hold their posts. In {0} they all come out at once, and every one of them that dies brings that moment an hour closer. Their mortars will have the landing site ranged within the hour.\n\nThere are three consoles inside. Hack all three.</BOR_SkipGate_Arrived_Text>
+	<BOR_SkipGate_Arrived_Text>The ship has come out of the Skip Gate above the mechanoid mothership and is letting its pods go along the edge of the hull.\n\nThe mechanoids inside know the team is here. For now they hold their posts. In {0} they all come out at once, and every one of them that dies brings that moment an hour closer. Their mortars will have the landing site ranged within the hour.\n\nThere are {1} consoles inside. Hack them all.</BOR_SkipGate_Arrived_Text>
 	<BOR_SkipGate_ShipLost_Label>The ship is gone</BOR_SkipGate_ShipLost_Label>
 	<BOR_SkipGate_ShipLost_Text>With its pods away, the ship flew on past the edge of the hull and broke apart. There is no way back.</BOR_SkipGate_ShipLost_Text>
 	<BOR_SkipGate_AtMothership>The team is at the mothership. The mechanoids there hold their posts for another {0}.</BOR_SkipGate_AtMothership>

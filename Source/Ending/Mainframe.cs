@@ -217,18 +217,24 @@ public class Window_Mainframe : BorWindow
 public static class SkipGateUtility
 {
     // What the credits say after a win: the faction by name, everyone who flew (those who fell on the way among them),
-    // then those who stayed, then the game's own list of the colony's dead.
+    // then those who stayed, then the game's own list of the colony's dead. Anyone of the colony at the mothership who
+    // did not fly (born there, or joined there) is named with the team, and nobody of the team is named twice.
     public static string VictoryCredits(GameComponent_SkipGateMission mission)
     {
+        List<Pawn> team = mission.Crew.Where(p => p != null && p.RaceProps.Humanlike && p.Faction == Faction.OfPlayer).ToList();
+        if (mission.MothershipMap is { } map)
+        {
+            team.AddRange(map.mapPawns.FreeColonists.Where(p => !team.Contains(p)));
+        }
         System.Text.StringBuilder text = new();
         text.AppendLine("BOR_SkipGate_Credits_Intro".Translate(Faction.OfPlayer.Name));
         text.AppendLine();
         text.AppendLine("BOR_SkipGate_Credits_Team".Translate());
-        foreach (Pawn pawn in mission.Crew.Where(p => p != null && p.RaceProps.Humanlike && p.Faction == Faction.OfPlayer))
+        foreach (Pawn pawn in team)
         {
             text.AppendLine("   " + pawn.LabelCap);
         }
-        string stayed = GameVictoryUtility.PawnsLeftBehind(mission.Crew);
+        string stayed = GameVictoryUtility.PawnsLeftBehind(mission.Crew.Concat(team).ToList());
         if (!stayed.NullOrEmpty())
         {
             text.AppendLine();
@@ -236,7 +242,16 @@ public static class SkipGateUtility
             text.Append(stayed);
         }
         text.AppendLine();
-        text.Append(GameVictoryUtility.InMemoryOfSection());
+        // As GameVictoryUtility.InMemoryOfSection, without the team's fallen: they are named above.
+        List<Pawn> dead = Find.WorldPawns.AllPawnsDead.Where(p => p.IsColonist && !team.Contains(p)).ToList();
+        if (dead.Count > 0)
+        {
+            text.AppendLine("GameOverInMemoryOf".Translate());
+            foreach (Pawn pawn in dead)
+            {
+                text.AppendLine("   " + pawn.LabelCap);
+            }
+        }
         return text.ToString();
     }
 

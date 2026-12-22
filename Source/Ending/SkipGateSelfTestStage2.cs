@@ -485,6 +485,14 @@ public static partial class SkipGateSelfTestSteps
             }
             return HasLetter("BOR_SkipGate_Arrived_Label") ? null : "no arrival letter";
         });
+        t.Step("the arrival letter gives the number of consoles from the settings", () =>
+        {
+            string label = "BOR_SkipGate_Arrived_Label".Translate();
+            string text = Find.LetterStack.LettersListForReading.OfType<ChoiceLetter>().LastOrDefault(l => l.Label.ToString() == label)?.Text.ToString() ?? "";
+            string want = "BOR_SkipGate_Arrived_Text".Translate(Mathf.RoundToInt(settings.countdownHours * 2500f).ToStringTicksToPeriod(), settings.consoleCount);
+            string other = "BOR_SkipGate_Arrived_Text".Translate("", 7);
+            return text == want && other.Contains("7") ? null : $"letter: {text}; with 7 consoles the text would say: {other}";
+        });
         t.StopPoint("arrival");
         GarrisonAtLanding(t);
         t.Step("the crew is still counted while the pods are aboard", () =>
@@ -617,6 +625,13 @@ public static partial class SkipGateSelfTestSteps
             }
             return alert.GetExplanation().ToString().Contains(settings.consoleCount.ToString()) ? null : "explanation: " + alert.GetExplanation();
         });
+        t.Step("the countdown alert is critical and points at the mothership", () =>
+        {
+            Alert_SkipGateCountdown alert = new();
+            List<GlobalTargetInfo> culprits = alert.GetReport().AllCulprits.ToList();
+            return alert.Priority == AlertPriority.Critical && culprits.Count > 0 && culprits.All(c => c.Map == MotherMap) ? null
+                : $"priority {alert.Priority}, points at {culprits.Select(c => c.ToString()).ToCommaList()}";
+        });
         t.Step("", () =>
         {
             // The fog is lifted for the picture and stays lifted: nothing the mechanoids do depends on it.
@@ -657,13 +672,21 @@ public static partial class SkipGateSelfTestSteps
             Mission.Crew.Add(fallen);
             team.Add(fallen);
             fallen.Kill(null);
+            // Kept through the reload: the credits must name these, whatever the save brings back.
+            teamNames = team.Where(p => p.RaceProps.Humanlike && p.Faction == Faction.OfPlayer).Select(p => p.LabelCap.ToString()).ToList();
+            fallenName = fallen.LabelCap;
+            // Looking at the world, with the mothership the map behind it.
             Current.Game.CurrentMap = MotherMap;
+            CameraJumper.TryShowWorld();
             Find.TickManager.CurTimeSpeed = TimeSpeed.Ultrafast;
             NextConsole().TryGetComp<CompHackable>().HackNow();
+            worldAfterHack = WorldRendererUtility.WorldSelected;
             return Mission.State == SkipGateState.Shutdown && Find.TickManager.CurTimeSpeed == TimeSpeed.Normal && Find.MusicManagerPlay.NextSongTimer >= 30f
                 && CountLetters("BOR_SkipGate_Drop_Label") == drops ? null
                 : $"state {Mission.State}, speed {Find.TickManager.CurTimeSpeed}, next song in {Find.MusicManagerPlay.NextSongTimer:F0} s, drop letters {drops} -> {CountLetters("BOR_SkipGate_Drop_Label")}";
         });
+        t.Step("hacked with the world on screen, the view goes to the mothership", () =>
+            !worldAfterHack && Find.CurrentMap == MotherMap ? null : $"the world still on screen {worldAfterHack}, the mothership the current map {Find.CurrentMap == MotherMap}");
         t.Step("while it shuts down nobody can give up, no alert counts down and the mainframe says so", () =>
         {
             string giveUp = "BOR_SkipGate_GiveUp_Label".Translate();
@@ -687,28 +710,29 @@ public static partial class SkipGateSelfTestSteps
             return nearOk && room.InBounds(map) && RoomOf(map, room) != null && alone.InBounds(map) && RoomOf(map, alone) != null ? null
                 : $"beside the team {near} (team at {alive.Select(p => p.Position.ToString()).ToCommaList()}), in a room {room}, with nobody left {alone}";
         });
-        HashSet<int> seen = new();
+        int seen = 0;
         t.Step("", () =>
         {
             foreach (Pawn pawn in team.Where(p => !p.Dead))
             {
                 pawn.Kill(null);
             }
-            seen = Blasts().Select(e => e.thingIDNumber).ToHashSet();
+            seen = Patch_SelfTestCountBlasts.count;
             return null;
         });
         t.Wait(70);
-        t.Until("with the team dead the complex goes on blowing up", 100, () => Blasts().Any(e => !seen.Contains(e.thingIDNumber)));
+        t.Until("with the team dead the complex goes on blowing up", 100, () => Patch_SelfTestCountBlasts.count > seen);
         t.Step("the team dying now does not lose the mission", () =>
             Mission.State == SkipGateState.Shutdown && !HasLetter("BOR_SkipGate_Lost_Label") ? null
                 : "state " + Mission.State + ", lost letter " + HasLetter("BOR_SkipGate_Lost_Label"));
         t.Step("", () =>
         {
             LookAt(MotherMap!, SkipGateMothership.ComplexRect(MotherMap!).CenterCell, 40f);
-            seen = Blasts().Select(e => e.thingIDNumber).ToHashSet();
+            seen = Patch_SelfTestCountBlasts.count;
             return null;
         });
-        t.Until("", 100, () => Blasts().Any(e => !seen.Contains(e.thingIDNumber)));
+        // A blast still on screen for the picture.
+        t.Until("", 100, () => Patch_SelfTestCountBlasts.count > seen && Blasts().Count > 0);
         t.Shot("shutdown");
         t.Step("", () =>
         {
@@ -720,6 +744,9 @@ public static partial class SkipGateSelfTestSteps
 
     private static int savedShutdownTicks;
     private static int lostLettersBefore;
+    private static bool worldAfterHack;
+    private static List<string> teamNames = new();
+    private static string fallenName = "";
 
     private static string CreditsText(Screen_Credits credits) =>
         HarmonyLib.Traverse.Create(credits).Field("creds").GetValue<List<CreditsEntry>>().OfType<CreditRecord_Text>().First().text;
@@ -785,7 +812,16 @@ public static partial class SkipGateSelfTestSteps
             return Mission.State == SkipGateState.Shutdown && Mission.ShutdownTicksDone >= savedShutdownTicks && Mission.ShutdownTicksDone - savedShutdownTicks <= 30 ? null
                 : $"state {Mission.State}, {Mission.ShutdownTicksDone} ticks into it, saved at {savedShutdownTicks}";
         });
-        t.Until("", settings.shutdownTicks, () => Mission.ShutdownTicksDone > settings.shutdownTicks - settings.shutdownFadeTicks / 2);
+        bool musicHeard = false;
+        t.Until("", settings.shutdownTicks, () =>
+        {
+            MusicManagerPlay music = Find.MusicManagerPlay;
+            musicHeard |= music.IsPlaying && music.State != MusicManagerPlay.MusicManagerState.Fadeout;
+            return Mission.ShutdownTicksDone > settings.shutdownTicks - settings.shutdownFadeTicks / 2;
+        });
+        t.Step("after the load the music stays silent to the end", () =>
+            !musicHeard && Find.MusicManagerPlay.NextSongTimer >= 30f ? null
+                : $"music heard {musicHeard}, playing {Find.MusicManagerPlay.IsPlaying} ({Find.MusicManagerPlay.CurrentSong?.defName}, {Find.MusicManagerPlay.State}), next song in {Find.MusicManagerPlay.NextSongTimer:F0} s");
         float alpha = 0f;
         int ticks = 0;
         t.Step("near the end the screen is going white", () =>
@@ -844,6 +880,7 @@ public static partial class SkipGateSelfTestSteps
                 : $"whitest {whitest}, fade from {start} to {end}, map closed {MotherMap == null}, a flight left {flight}, still alive: {alive?.LabelShort}, "
                     + $"letters of a loss {lostLettersBefore} -> {lost}, at the colony {Find.CurrentMap?.IsPlayerHome}";
         });
+        t.Step("after the win the white heads back to clear", () => FadeColor().a == 0f ? null : "the overlay is heading for " + FadeColor());
         t.Step("one colonist the game would not kill does not hold the win up, and it is logged", () =>
         {
             KillThrowsFor = null;
@@ -876,15 +913,35 @@ public static partial class SkipGateSelfTestSteps
                 return "no credits on screen";
             }
             string text = CreditsText(credits);
-            List<Pawn> humans = team.Where(p => p.RaceProps.Humanlike && p.Faction == Faction.OfPlayer).ToList();
-            string? unnamed = humans.Select(p => p.LabelCap).FirstOrDefault(n => !text.Contains(n));
+            // Compared with the names kept from before the reload, so a team member lost by the save shows.
+            string? unnamed = teamNames.FirstOrDefault(n => !text.Contains(n));
             Pawn stayer = Home.mapPawns.FreeColonistsSpawned.First();
             int teamAt = text.IndexOf("BOR_SkipGate_Credits_Team".Translate());
             int stayedAt = text.IndexOf("BOR_SkipGate_Credits_Stayed".Translate());
-            return credits.wonGame && !credits.exitToMainMenu && credits.endCreditsSong == SongDefOf.EndCreditsSong && humans.Count > 0 && unnamed == null
+            return credits.wonGame && !credits.exitToMainMenu && credits.endCreditsSong == SongDefOf.EndCreditsSong && teamNames.Count > 1 && unnamed == null
                 && text.Contains(Faction.OfPlayer.Name) && text.Contains(stayer.LabelCap) && teamAt >= 0 && stayedAt > teamAt && !text.Contains("BOR_SkipGate") ? null
-                : $"won {credits.wonGame}, to the main menu {credits.exitToMainMenu}, song {credits.endCreditsSong?.defName}, team of {humans.Count}, not named: {unnamed}, "
+                : $"won {credits.wonGame}, to the main menu {credits.exitToMainMenu}, song {credits.endCreditsSong?.defName}, team of {teamNames.Count}, not named: {unnamed}, "
                     + $"team heading at {teamAt}, stayed heading at {stayedAt}, text: {text}";
+        });
+        t.Step("a colonist at the mothership who did not fly is named with the team, and nobody of the team twice", () =>
+        {
+            string text = CreditsText(Find.WindowStack.WindowOfType<Screen_Credits>()!);
+            List<string> lines = text.Split('\n').Select(l => l.Trim()).ToList();
+            int teamAt = lines.IndexOf("BOR_SkipGate_Credits_Team".Translate());
+            int stayedAt = lines.IndexOf("BOR_SkipGate_Credits_Stayed".Translate());
+            int joinerAt = lines.IndexOf(unkillable!.LabelCap);
+            string? twice = teamNames.FirstOrDefault(n => lines.Count(l => l == n) != 1);
+            return teamAt >= 0 && joinerAt > teamAt && joinerAt < stayedAt && twice == null && lines.Contains(fallenName) ? null
+                : $"team heading at line {teamAt}, the joiner {unkillable.LabelCap} at {joinerAt}, stayed heading at {stayedAt}; "
+                    + $"not named exactly once: {twice} ({lines.Count(l => l == twice)} times); text: {text}";
+        });
+        // The credits fade the white out over three seconds: the picture is taken once it is gone, without the log that
+        // the expected error above opened.
+        t.Until("", 600, () => Time.realtimeSinceStartup > Screen_Credits.creationRealtime + 3.5f);
+        t.Step("", () =>
+        {
+            Find.WindowStack.TryRemove(typeof(LudeonTK.EditWindow_Log));
+            return null;
         });
         t.Shot("credits");
         t.Step("", () =>
@@ -936,8 +993,9 @@ public static partial class SkipGateSelfTestSteps
     private static int countdownAtArrival;
 
     // A ship built with the dev tool leaves the colony with a crew made for the occasion and arrives. Ends with that crew
-    // on the ground at the mothership.
-    private static void FlyOut(GameComponent_SkipGateSelfTest t, string what, Func<List<Pawn>> makeCrew, Action? onArrival = null, bool failFirstArrival = false)
+    // on the ground at the mothership, or, with land false, still aboard the ship overhead.
+    private static void FlyOut(GameComponent_SkipGateSelfTest t, string what, Func<List<Pawn>> makeCrew, Action? onArrival = null, bool failFirstArrival = false,
+        bool land = true)
     {
         SkipGateSettingsDef settings = SkipGateSettings.Def!;
         List<Pawn> crew = new();
@@ -991,6 +1049,10 @@ public static partial class SkipGateSelfTestSteps
             onArrival?.Invoke();
             return null;
         });
+        if (!land)
+        {
+            return;
+        }
         t.Until("", settings.flyoverTicks + 900, () => crew.All(p => p.Spawned && p.Map == MotherMap));
         t.Step("", () =>
         {
@@ -1022,19 +1084,52 @@ public static partial class SkipGateSelfTestSteps
     {
         SkipGateSettingsDef settings = SkipGateSettings.Def!;
         FlyOut(t, "a ship sent after the first mission ended arrives", () => new List<Pawn> { Recruit() }, failFirstArrival: true);
+        // The reset is used in the middle of the white.
         t.Step("", () =>
         {
+            Mission.StartShutdown();
+            return null;
+        });
+        t.Until("", settings.shutdownTicks, () => Mission.ShutdownTicksDone > settings.shutdownTicks - 60);
+        float whiteBefore = 0f;
+        t.Step("", () =>
+        {
+            whiteBefore = FadeColor().a;
             Current.Game.CurrentMap = Home;
             Mission.DebugReset();
             return null;
         });
         t.Frames(5);
-        t.Step("the dev reset closes the mothership too", () =>
+        t.Step("the dev reset closes the mothership too, and in the middle of the shutdown takes the white off", () =>
         {
             // The dev reset leaves the crew to the game, which reports them lost with the map. A real ending must not.
             TakeLetter("LetterLabelPawnsLostBecauseMapClosed_Home");
             TakeLetter("LetterLabelPawnsLostBecauseMapClosed_Caravan");
-            return Mission.State == SkipGateState.None && MotherMap == null ? null : "state " + Mission.State + ", mothership map " + (MotherMap != null);
+            return Mission.State == SkipGateState.None && MotherMap == null && whiteBefore > 0.5f && FadeColor().a == 0f ? null
+                : $"state {Mission.State}, mothership map {MotherMap != null}, the overlay {whiteBefore} before the reset and {FadeColor().a} after";
+        });
+
+        // A mothership taken away in the middle of the countdown, by another mod or a dev tool, while the team is still
+        // aboard the ship overhead: nobody is handed to the world, and the mission must still end.
+        Pawn? stranded = null;
+        int lostLetters = 0;
+        int givenUpLetters = 0;
+        FlyOut(t, "a ship sent to see a countdown interrupted arrives", () => new List<Pawn> { (stranded = Recruit()) }, () =>
+        {
+            lostLetters = CountLetters("BOR_SkipGate_Lost_Label");
+            givenUpLetters = CountLetters("BOR_SkipGate_GivenUp_Label");
+            Current.Game.CurrentMap = Home;
+            PocketMapUtility.DestroyPocketMap(MotherMap!);
+        }, land: false);
+        t.Until("a mission whose map is taken away before the last console ends, with the team still aboard the ship", 300,
+            () => Mission.State == SkipGateState.None, () => "state " + Mission.State + ", the team aboard " + (Flight()?.PodsHaveAnyFreeColonist == true));
+        t.Step("it ends as given up, with nobody named as dead who did not die, and nothing left in flight", () =>
+        {
+            int lost = CountLetters("BOR_SkipGate_Lost_Label") - lostLetters;
+            int givenUp = CountLetters("BOR_SkipGate_GivenUp_Label") - givenUpLetters;
+            TakeLetter("BOR_SkipGate_GivenUp_Label");
+            return lost == 0 && givenUp == 1 && stranded!.Dead && Flight() == null ? null
+                : $"lost letters {lost}, given-up letters {givenUp}, {stranded!.LabelShort} dead {stranded.Dead}, a flight left {Flight() != null}";
         });
 
         // A shutdown that loses its map half way, to another mod or a dev tool, must still end, and not leave the screen white.
@@ -1698,6 +1793,30 @@ public static partial class SkipGateSelfTestSteps
             int hour = Mathf.RoundToInt(settings.hoursPerKill * 2500f);
             return Mathf.Abs(before - Mission.CountdownTicksLeft - hour) <= 5 ? null : $"its second death: countdown {before} -> {Mission.CountdownTicksLeft}";
         });
+        Pawn? switchedOff = null;
+        t.Step("", () =>
+        {
+            // As Odyssey's cerebrex node switches off one mechanoid.
+            switchedOff = Mechs().First(m => !settings.garrisonBosses.Contains(m.kindDef));
+            switchedOff.GetComp<CompMechanoid>().Deactivate();
+            return null;
+        });
+        t.Wait(120);
+        t.Step("a mechanoid switched off by Odyssey's cerebrex node stays off at the mothership", () =>
+        {
+            Pawn mech = switchedOff!;
+            return mech.IsDeactivated() && !AwakeAndUp(mech) ? null : $"{mech.LabelShort}: switched off {mech.IsDeactivated()}, awake and up {AwakeAndUp(mech)}";
+        });
+        t.Step("a garrison mechanoid that went down without dying stays in the garrison, and its death takes an hour off", () =>
+        {
+            Pawn mech = switchedOff!;
+            bool kept = mech.GetLord()?.LordJob is LordJob_MothershipGarrison;
+            int before = Mission.CountdownTicksLeft;
+            mech.Kill(null);
+            int hour = Mathf.RoundToInt(settings.hoursPerKill * 2500f);
+            return kept && Mathf.Abs(before - Mission.CountdownTicksLeft - hour) <= 5 ? null
+                : $"downed {mech.Downed}, kept in the garrison {kept}; its death: countdown {before} -> {Mission.CountdownTicksLeft}";
+        });
         bool wasOff = false;
         t.Step("", () =>
         {
@@ -1850,13 +1969,15 @@ public static partial class SkipGateSelfTestSteps
         });
         t.Step("the consoles are far apart", () =>
         {
+            // The placement spreads them as far as the layout allows; on this map that has always been more than this.
+            const float farApart = 45f;
             List<Thing> consoles = Consoles();
             for (int i = 0; i < consoles.Count; i++)
             {
                 for (int j = i + 1; j < consoles.Count; j++)
                 {
                     float dist = consoles[i].Position.DistanceTo(consoles[j].Position);
-                    if (dist < settings.consoleMinSpacing || RoomOf(mother!, consoles[i].Position) == RoomOf(mother!, consoles[j].Position))
+                    if (dist < farApart || RoomOf(mother!, consoles[i].Position) == RoomOf(mother!, consoles[j].Position))
                     {
                         return $"consoles at {consoles[i].Position} and {consoles[j].Position} are {dist:F0} apart";
                     }
@@ -1913,6 +2034,22 @@ public static partial class SkipGateSelfTestSteps
 
 // For the self-test alone: a pawn the game cannot kill when told to with no cause given, as the mission's end tells it.
 // Anything else that would kill that pawn is ignored, so it is still alive when the end comes.
+// Counts the explosions that go off on a mothership. One lasts about a dozen ticks, which a slow frame can step over
+// before a check sees it on the map.
+[HarmonyLib.HarmonyPatch(typeof(Explosion), nameof(Explosion.SpawnSetup))]
+public static class Patch_SelfTestCountBlasts
+{
+    public static int count;
+
+    public static void Postfix(Explosion __instance)
+    {
+        if (SkipGateMothership.IsMothership(__instance.Map))
+        {
+            count++;
+        }
+    }
+}
+
 [HarmonyLib.HarmonyPatch(typeof(Pawn), nameof(Pawn.Kill))]
 public static class Patch_SelfTestUnkillable
 {

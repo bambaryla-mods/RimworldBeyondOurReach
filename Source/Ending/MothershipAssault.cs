@@ -1,5 +1,6 @@
 using HarmonyLib;
 using RimWorld;
+using RimWorld.Planet;
 using UnityEngine;
 using Verse;
 using Verse.AI;
@@ -42,8 +43,10 @@ public static class MothershipAssault
         return made;
     }
 
-    // A mechanoid or a turret made after the mechanoid faction was switched off comes out switched off itself. At the
-    // mothership nothing is: this wakes it once it is there.
+    // Wakes a new mechanoid or turret once it is at the mothership: one made after the mechanoid faction was switched off
+    // comes out asleep, and there the faction's switch does not hold (see Patch_MothershipNeverDeactivated). The flag
+    // cleared here is the mechanoid's own, which only Odyssey's cerebrex node sets, on one mechanoid at a time; a new one
+    // never has it, so clearing it is only a precaution.
     public static void Activate(Thing thing)
     {
         CompMechanoid? comp = thing.TryGetComp<CompMechanoid>();
@@ -405,6 +408,10 @@ public class LordJob_MothershipGarrison : LordJob
     // Mechanoids at the mothership never retreat.
     public override bool AddFleeToil => false;
 
+    // One that goes down without dying (switched off by a cerebrex node, say) stays in the garrison, so that its death
+    // later still counts.
+    public override bool ShouldRemovePawn(Pawn p, PawnLostCondition reason) => reason != PawnLostCondition.Incapped;
+
     public override StateGraph CreateGraph()
     {
         StateGraph graph = new();
@@ -462,19 +469,23 @@ public class LordToil_HoldPosts : LordToil
     }
 }
 
-// The time left before the mechanoids all attack, on screen for as long as the team is at the mothership.
+// The time left before the mechanoids all attack, on screen for as long as the team is at the mothership. A click on it
+// shows the mothership.
 public class Alert_SkipGateCountdown : Alert
 {
     public Alert_SkipGateCountdown()
     {
-        defaultPriority = AlertPriority.High;
+        defaultPriority = AlertPriority.Critical;
     }
 
     private static GameComponent_SkipGateMission? Mission => Current.Game?.GetComponent<GameComponent_SkipGateMission>();
 
     private static bool InFrenzy => Mission?.State == SkipGateState.Frenzy;
 
-    public override AlertReport GetReport() => SkipGateSettings.Def != null && (Mission?.State == SkipGateState.Countdown || InFrenzy);
+    public override AlertReport GetReport() =>
+        SkipGateSettings.Def != null && (Mission?.State == SkipGateState.Countdown || InFrenzy) && Mission?.MothershipMap is { } map
+            ? AlertReport.CulpritIs(new GlobalTargetInfo(map.Center, map))
+            : AlertReport.Inactive;
 
     public override string GetLabel() => InFrenzy ? "BOR_SkipGate_Alert_Frenzy".Translate()
         : "BOR_SkipGate_Alert_Countdown".Translate((Mission?.CountdownTicksLeft ?? 0).ToStringTicksToPeriod());
@@ -496,13 +507,14 @@ public class Alert_SkipGateCountdown : Alert
 }
 
 // Odyssey's cerebrex core switches every mechanoid of the faction off for good. The mothership is where they are still
-// running: nothing on it counts as switched off. Patched via the assembly-wide PatchAll in SettingsWindowPatch.
+// running: there the faction's switch does not hold. One switched off on its own, by a cerebrex node, stays off.
+// Patched via the assembly-wide PatchAll in SettingsWindowPatch.
 [HarmonyPatch(typeof(CompMechanoid), nameof(CompMechanoid.Deactivated), MethodType.Getter)]
 public static class Patch_MothershipNeverDeactivated
 {
     public static void Postfix(CompMechanoid __instance, ref bool __result)
     {
-        if (__result && SkipGateSettings.Def != null && SkipGateMothership.IsMothership(__instance.parent.MapHeld))
+        if (__result && !__instance.deactivated && SkipGateSettings.Def != null && SkipGateMothership.IsMothership(__instance.parent.MapHeld))
         {
             __result = false;
         }

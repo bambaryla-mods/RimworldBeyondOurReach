@@ -38,7 +38,6 @@ public class SkipGateSettingsDef : Def
     public int complexBlockGap;
     public int consoleCount = 3;
     public float consoleHackDefence = 10000f;
-    public int consoleMinSpacing = 45;
     public int consoleWallMargin = 12;
 
     // The garrison's points are multiplied by the difficulty's threat scale and by nothing else. The bosses are always
@@ -79,9 +78,22 @@ public class SkipGateSettingsDef : Def
 public static class SkipGateSettings
 {
     private static SkipGateSettingsDef? def;
+    private static bool missing;
 
     // Null when the load folder is off; every part of the mission checks Active first.
-    public static SkipGateSettingsDef? Def => def ??= DefDatabase<SkipGateSettingsDef>.GetNamedSilentFail("BOR_SkipGateSettings");
+    public static SkipGateSettingsDef? Def
+    {
+        get
+        {
+            if (def == null && !missing)
+            {
+                def = DefDatabase<SkipGateSettingsDef>.GetNamedSilentFail("BOR_SkipGateSettings");
+                // A miss is remembered only once every def is loaded: before that the def may simply not be in yet.
+                missing = def == null && PlayDataLoader.Loaded;
+            }
+            return def;
+        }
+    }
 
     public static bool Active => Def != null;
 }

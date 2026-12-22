@@ -67,7 +67,8 @@ The workflow builds with `--strict`, so a problem (a page naming a def that no l
                                draws it (turrets, mechsuit parts); facing="east" or "south" to turn it
 {{ abilities("BOR_OrientisManifest") }}         ability cards: cooldown and the gear that grants them
 {{ value("ThingDef", "BOR_Orientis_MeditationPod", "comps/li[@Class='...']/powerPerDay") }}
-                               a number from a def, inside a sentence; fmt: num, pct, days, seconds, across
+                               a number from a def, inside a sentence; fmt: num, pct, days, seconds, across;
+                               scale=0.3 multiplies it first
 {{ keyed_quote("BOR_OrientisChoiceText") }}    quote an English Keyed string (game UI text)
 {{ def_quote("XenotypeDef", "BOR_OrientisXenotype") }}   quote a def's in-game description
 {{ emblem("BOR/Things/Factions/OrientisIcon", "badge", ...) }}   an icon with badges

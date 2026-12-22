@@ -39,7 +39,6 @@
 		<consoleCount>3</consoleCount>
 		<!-- Twice the ancient terminal's 5000. -->
 		<consoleHackDefence>10000</consoleHackDefence>
-		<consoleMinSpacing>45</consoleMinSpacing>
 		<consoleWallMargin>12</consoleWallMargin>
 
 		<!-- Raid points, multiplied by the difficulty's threat scale and nothing else. 10000 is the most a vanilla raid

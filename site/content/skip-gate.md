@@ -33,7 +33,7 @@ A mechanitor calls the bosses the usual way. If the mechanoids have already been
 
 ### The ship
 
-The ship is the vanilla one, with a sunsteel docking beam somewhere in its structure and solar drop pods docked to that beam. The pods take the place of the sleepers: whoever and whatever you load into them is what arrives. People and supplies share the same space, so every crate of shells is a colonist's worth of weight you chose not to send.
+The ship is the vanilla one, with a sunsteel docking beam somewhere in its structure and solar drop pods docked to that beam. The pods take the place of the sleepers. Whoever and whatever you load into them is what arrives. People and supplies share the same space, so every crate of shells is a colonist's worth of weight you chose not to send.
 
 With the mothership and the Skip Gate both found, the ship's computer core gets a second launch button. The confirmation tells you who is going, who has no protection against vacuum, and whether anyone aboard can hack.
 
@@ -51,11 +51,12 @@ Inside are three consoles, far apart, each guarded by one of the three bosses, a
 
 | Difficulty | Garrison (raid points) |
 |---|---|
-| Community builder | 3,000 |
-| Adventure story | 6,000 |
+| Peaceful | {{ value(s, d, "garrisonPoints", scale=0.1) }}. The three bosses are worth more than that, so they come alone |
+| Community builder | {{ value(s, d, "garrisonPoints", scale=0.3) }} |
+| Adventure story | {{ value(s, d, "garrisonPoints", scale=0.6) }} |
 | Strive to survive | {{ value(s, d, "garrisonPoints") }} |
-| Blood and dust | 15,500 |
-| Losing is fun | 22,000 |
+| Blood and dust | {{ value(s, d, "garrisonPoints", scale=1.55) }} |
+| Losing is fun | {{ value(s, d, "garrisonPoints", scale=2.2) }} |
 
 There are mechanoid turrets as well, in the rooms and outside against the hull, and {{ value(s, d, "mortarCount") }} auto mortars deep inside that open fire {{ value(s, d, "mortarDelayHours") }} hour after you land.
 

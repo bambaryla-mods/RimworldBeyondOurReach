@@ -392,6 +392,14 @@ public static partial class SkipGateSelfTestSteps
         t.Step("trail is not cold while mechanoids are active", () => GameComponent_SkipGateMission.TrailCold ? "TrailCold" : null);
         if (!expectActive)
         {
+            // Every part of the mission asks for the settings def, many times a second; without it, nobody should go
+            // through the whole def database each time to find it is still not there.
+            t.Step("without the feature the settings def is not looked for again once it was found missing", () =>
+            {
+                bool absent = SkipGateSettings.Def == null;
+                bool remembered = HarmonyLib.Traverse.Create(typeof(SkipGateSettings)).Field<bool>("missing").Value;
+                return absent && remembered ? null : $"absent {absent}, the miss remembered {remembered}";
+            });
             return;
         }
         t.Step("settings name the three bosses", () =>
@@ -934,6 +942,8 @@ public static partial class SkipGateSelfTestSteps
         });
         t.Step("with dev mode off the launch button is still there", () =>
         {
+            // Turning dev mode off turns god mode off with it.
+            bool god = DebugSettings.godMode;
             Prefs.DevMode = false;
             try
             {
@@ -942,6 +952,7 @@ public static partial class SkipGateSelfTestSteps
             finally
             {
                 Prefs.DevMode = true;
+                DebugSettings.godMode = god;
             }
         });
         t.Step("a cold reactor is reported, then a reactor still warming up", () =>

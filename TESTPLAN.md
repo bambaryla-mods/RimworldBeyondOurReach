@@ -387,7 +387,7 @@ Nothing in this list has been played by hand. Items marked *(auto)* were checked
 
 | Difficulty | Threat scale | Garrison points (bosses included) | Turret points |
 |---|---|---|---|
-| Peaceful | 0.10 | 1,000 (the three bosses alone) | 250 |
+| Peaceful | 0.10 | 1,000, but the three bosses are always there: the garrison is the three of them alone, worth 1,700 | 250: one turret, in a console's room |
 | Community builder | 0.30 | 3,000 | 750 |
 | Adventure story | 0.60 | 6,000 | 1,500 |
 | Strive to survive | 1.00 | 10,000 | 2,500 |
@@ -435,7 +435,7 @@ Screenshots from the automated run: `mothership-map`, `flyover`, `garrison`, `ma
 
 ## 3. Arrival and landing
 
-- [ ] When the flight ends, the loading screen shows, then the mothership is on screen with the game paused and a letter, "The mothership", that gives the time left. *(auto)*
+- [ ] When the flight ends, the loading screen shows, then the mothership is on screen with the game paused and a letter, "The mothership", that gives the time left and the number of consoles. *(auto)*
 - [ ] The ship crosses the map along the south edge from west to east, small, in the shape it was built, trailing smoke, and lets its pods go one after another. *(auto, with a screenshot)*
 - [ ] It is turned so that it flies the way its engines push it, engines at the back with their flames, whichever way it was built. *(auto: the turn; the look by screenshot)*
 - [ ] If the ship overhead is lost before the pods are out (dev: destroy it), another takes its place within a few seconds, lets everyone go, and one letter says the ship is gone. *(auto)*
@@ -466,11 +466,12 @@ Screenshots from the automated run: `mothership-map`, `flyover`, `garrison`, `ma
 
 ## 5. The countdown
 
-- [ ] From the landing an alert shows "Mechanoid assault in" and the time left, starting at 24 hours. *(auto)*
+- [ ] From the landing a critical alert shows "Mechanoid assault in" and the time left, starting at 24 hours. Clicking it shows the mothership. *(auto)*
 - [ ] Hovering over it shows how many consoles are hacked and what each kill costs. *(auto)*
 - [ ] Each mechanoid that dies takes one hour off, whether an ordinary one or a boss. *(auto)*
 - [ ] Kill mechanoids near the apocriton. It walks over and brings some back; each one holds a post again where it rose and does not come after the team, and killing it again takes another hour off. *(auto: by bringing one back directly)*
 - [ ] A destroyed turret takes nothing off, and neither does one of the colony's own mechanoids dying there. *(auto)*
+- [ ] With Odyssey, switch off one of the garrison with a cerebrex node's "deactivate mechanoid". It stays off, and killing it later still takes an hour off. *(auto: by switching it off directly)*
 - [ ] Save during the countdown and load. The time left, the posts and the turrets are unchanged. *(auto)*
 - [ ] Read the alert in Polish.
 
@@ -499,6 +500,7 @@ Screenshots from the automated run: `mothership-map`, `flyover`, `garrison`, `ma
 - [ ] The confirmation names who is still alive there. **Go back** changes nothing. *(auto: the names)*
 - [ ] Confirm. Everyone the colony has at the mothership dies, animals and prisoners included, the map closes and a letter, "Mission given up", arrives. *(auto)*
 - [ ] With no mission at the mothership the command is not there. *(auto)*
+- [ ] During the countdown, destroy the mothership's map with the dev tool (Destroy map), once with the team on the ground and once right after arriving, with them still aboard the ship. Within a second the mission ends as given up, with the "Mission given up" letter, and nothing is left in flight. *(auto: with the team aboard)*
 - [ ] After a loss the three findings are still known and a new ship can be built and sent. *(auto)*
 - [ ] The second mission's mothership is a new one: no console hacked, the full countdown, the full garrison. *(auto)*
 - [ ] Abandon the colony during the flight and then lose the team. The mission ends, no map is left, and the game shows its usual ending for a colony with nobody left. *(the automated run now wins the mission at this point instead; see stage 3, section 4)*
@@ -551,16 +553,17 @@ Screenshots from the automated run: `shutdown`, `credits`.
 - [ ] The mainframe says the last console is hacked and the mothership is tearing itself apart. *(auto)*
 - [ ] If the whole team dies in these seconds, from a blast or a mechanoid, no "The team is lost" letter comes and the win still follows. *(auto)*
 - [ ] In the last three seconds the screen goes white. Pause in the middle of it: the white stays where it is. *(auto)*
-- [ ] Save during the explosions and load. They carry on from the same moment and the win follows. *(auto)*
-- [ ] Watching the colony's map when the third console is hacked (use the dev button), the view jumps to the mothership.
+- [ ] Save during the explosions and load. They carry on from the same moment, the music stays silent, and the win follows. *(auto)*
+- [ ] Watching the colony's map or the world map when the third console is hacked (use the dev button), the view jumps to the mothership. *(auto, from the world map)*
 - [ ] Pause in the middle of the white and quit to the main menu. The menu is not white. *(auto: the white is taken off when the menu starts)*
 - [ ] How it looks and sounds: are the blasts big enough, is eight seconds the right length?
 
 ## 2. The win
 
 - [ ] At the end everyone the colony has at the mothership is dead, animals and prisoners included, the map is closed and the view is back at the colony. No "The team is lost" or "Mission given up" letter comes, and the game's own "pawns lost" letter does not appear. *(auto, but for the game's own letter)*
-- [ ] The credits roll over the colony, the white clears behind them, and the credits song starts after about five seconds. Esc closes them and the game goes on; it does not go to the main menu. *(auto: the credits, the song chosen and no main menu, with a screenshot)*
-- [ ] The credits text names the player's faction as the mech slayers, lists everyone of the colony who flew, among them whoever died before the last console, then those who stayed, then the game's own "in memory of" list. *(auto, but for the last list)*
+- [ ] The credits roll on a black screen, the white clears from over them, and the credits song starts after about five seconds. Esc closes them and the game goes on; it does not go to the main menu. *(auto: the credits, the song chosen and no main menu, with a screenshot)*
+- [ ] The credits text names the player's faction as the mech slayers, lists everyone of the colony who flew, among them whoever died before the last console, then those who stayed, then the game's own "in memory of" list without the team in it. Nobody is named twice. *(auto)*
+- [ ] A colonist of the colony at the mothership who did not fly (born there, or a joiner) is named with the team, not with those who stayed. *(auto)*
 - [ ] Have one of the team die, save, load, and then win. The credits still name them. The same goes for a loss: "The team is lost" names the dead after a load. *(auto: the credits)*
 - [ ] Read the credits text in Polish, with a faction name that has several words.
 - [ ] Colonists at home have the memory "mech slayers" (+12 mood, 60 days), next to the usual grief for the dead. *(auto: the memory)*
@@ -583,6 +586,7 @@ Screenshots from the automated run: `shutdown`, `credits`.
 - [ ] Win with pods still aboard the ship overhead (the dev button, right after arriving). Those aboard die with the rest and nothing is left in flight.
 - [ ] With Odyssey's gravship scenario (the one with pursuing mechanoids), win while the grav engine is still there. The "mechanoid threat" warnings and their raids stop. *(auto: the pursuit is called off)*
 - [ ] During the explosions, destroy the mothership's map with the dev tool (Destroy map). The mission still ends in the win and the screen does not stay white. *(auto)*
+- [ ] In the middle of the white, press **DEV: Reset mission** on the solar array. The mothership closes and the white is gone at once. *(auto)*
 - [ ] Win the war ending in the same save, before or after. Neither gets in the other's way.
 - [ ] Load a stage 2 save with a team at the mothership and win it.
 - [ ] Remove Ideology or Biotech from a save that was won. It loads without red errors from this mod.

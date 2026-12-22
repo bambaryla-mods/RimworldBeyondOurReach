@@ -6,7 +6,7 @@
 	<BOR_SkipGate_AnalyzeDesc>Zbadaj wrak ({0}) przy solarowej matrycy symulacji płynów. Wrak zostaje.</BOR_SkipGate_AnalyzeDesc>
 	<BOR_SkipGate_AnalyzeJob>Analiza wraku ({0})</BOR_SkipGate_AnalyzeJob>
 	<BOR_SkipGate_AnalyzeChoose>Wybierz, kto ma to przeanalizować</BOR_SkipGate_AnalyzeChoose>
-	<BOR_SkipGate_AnalyzeInspect>Kolonista może to przeanalizować przy solarowej matrycy symulacji płynów.</BOR_SkipGate_AnalyzeInspect>
+	<BOR_SkipGate_AnalyzeInspect>Kolonista może to przeanalizować przy budynku ({0}).</BOR_SkipGate_AnalyzeInspect>
 
 	<BOR_SkipGate_Found_DropPods_Label>Diabolus zbadany</BOR_SkipGate_Found_DropPods_Label>
 	<BOR_SkipGate_Found_DropPods_Text>{PAWN_labelShort} rozbiera diabolusa aż do kołyski, która zniosła go na ziemię. Tak ciężka maszyna nie spada z orbity, tylko jest opuszczana. Kołyska hamuje, puszcza ładunek i sama się spala.\n\nTaka sama kołyska uniosłaby ludzi. Badacze mogą zacząć pracę nad solarnymi kapsułami desantowymi.</BOR_SkipGate_Found_DropPods_Text>
@@ -61,10 +61,10 @@
 	<BOR_SkipGate_TurnedBack_Label>Kapsuły wracają</BOR_SkipGate_TurnedBack_Label>
 	<BOR_SkipGate_TurnedBack_Text>Tym razem Wrota Skoku prowadziły donikąd. Statek zawrócił, puścił kapsuły nad kolonią i rozpadł się w górnych warstwach powietrza.</BOR_SkipGate_TurnedBack_Text>
 
-	<!-- Arrival at the mothership. Generating is shown while the map is made. {0} in the letter and in the mainframe's line is the time left on the countdown -->
+	<!-- Arrival at the mothership. Generating is shown while the map is made. {0} in the letter and in the mainframe's line is the time left on the countdown; {1} in the letter is the number of consoles -->
 	<BOR_SkipGate_Generating>Wyjście z Wrót Skoku...</BOR_SkipGate_Generating>
 	<BOR_SkipGate_Arrived_Label>Statek-matka</BOR_SkipGate_Arrived_Label>
-	<BOR_SkipGate_Arrived_Text>Statek wyszedł z Wrót Skoku nad statkiem-matką mechanoidów i puszcza kapsuły wzdłuż krawędzi kadłuba.\n\nMechanoidy w środku wiedzą, że drużyna tu jest. Na razie trzymają posterunki. Za {0} wyjdą wszystkie naraz, a każdy, który zginie, przybliża tę chwilę o godzinę. Ich moździerze wstrzelają się w lądowisko w ciągu godziny.\n\nW środku są trzy konsole. Zhakuj wszystkie trzy.</BOR_SkipGate_Arrived_Text>
+	<BOR_SkipGate_Arrived_Text>Statek wyszedł z Wrót Skoku nad statkiem-matką mechanoidów i puszcza kapsuły wzdłuż krawędzi kadłuba.\n\nMechanoidy w środku wiedzą, że drużyna tu jest. Na razie trzymają posterunki. Za {0} wyjdą wszystkie naraz, a każdy, który zginie, przybliża tę chwilę o godzinę. Ich moździerze wstrzelają się w lądowisko w ciągu godziny.\n\nLiczba konsol w środku: {1}. Zhakuj je wszystkie.</BOR_SkipGate_Arrived_Text>
 	<BOR_SkipGate_ShipLost_Label>Statku już nie ma</BOR_SkipGate_ShipLost_Label>
 	<BOR_SkipGate_ShipLost_Text>Po zrzuceniu kapsuł statek poleciał dalej za krawędź kadłuba i się rozpadł. Drogi powrotnej nie ma.</BOR_SkipGate_ShipLost_Text>
 	<BOR_SkipGate_AtMothership>Drużyna jest na statku-matce. Tamtejsze mechanoidy trzymają posterunki jeszcze przez {0}.</BOR_SkipGate_AtMothership>

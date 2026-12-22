@@ -122,6 +122,13 @@ public class GameComponent_SkipGateMission : GameComponent
                 // Found here after a load, or after a hack that reported to nobody.
                 StartShutdown();
             }
+            else if (MothershipMap == null)
+            {
+                // The map went some other way (a dev tool, another mod). Those on it were handed to the world, which gives
+                // them to another faction; any still aboard the ship would wait for ever. Nobody died there to be named,
+                // so the mission ends as one given up.
+                pendingEnd = SkipGateEnd.GivenUp;
+            }
             else if (!TeamAlive)
             {
                 pendingEnd = SkipGateEnd.TeamLost;
@@ -180,6 +187,8 @@ public class GameComponent_SkipGateMission : GameComponent
         if (state == SkipGateState.Shutdown && SkipGateSettings.Def is { } shutdown)
         {
             MothershipShutdown.ShowVeil(MothershipShutdown.FadeAlpha(ShutdownTicksDone, shutdown));
+            // The silence too: it is not saved, and a game loaded in the middle of it would bring the battle music back.
+            Find.MusicManagerPlay?.ForceFadeoutAndSilenceFor(60f, 2f, preventDangerTransition: true);
         }
         else
         {
@@ -257,7 +266,8 @@ public class GameComponent_SkipGateMission : GameComponent
         CameraJumper.TryJump(new GlobalTargetInfo(landing, map));
         Find.TickManager.Pause();
         Find.LetterStack.ReceiveLetter("BOR_SkipGate_Arrived_Label".Translate(),
-            "BOR_SkipGate_Arrived_Text".Translate(CountdownTicksLeft.ToStringTicksToPeriod()), LetterDefOf.ThreatBig, new TargetInfo(landing, map));
+            "BOR_SkipGate_Arrived_Text".Translate(CountdownTicksLeft.ToStringTicksToPeriod(), settings.consoleCount), LetterDefOf.ThreatBig,
+            new TargetInfo(landing, map));
     }
 
     // The gate led nowhere: the pods come down at the colony and the mission is over.
@@ -387,7 +397,8 @@ public class GameComponent_SkipGateMission : GameComponent
         Find.TickManager.CurTimeSpeed = TimeSpeed.Normal;
         Find.MusicManagerPlay?.ForceFadeoutAndSilenceFor(60f, 2f, preventDangerTransition: true);
         Map? map = MothershipMap;
-        if (map != null && Find.CurrentMap != map)
+        // From the world map too, which may have the mothership behind it as the current map.
+        if (map != null && (Find.CurrentMap != map || WorldRendererUtility.WorldSelected))
         {
             Pawn? someone = crew.FirstOrDefault(p => p != null && !p.Dead && p.Spawned && p.Map == map);
             CameraJumper.TryJump(new GlobalTargetInfo(someone?.Position ?? map.Center, map));

@@ -210,14 +210,15 @@ class Helpers:
             self.b.problems.append(f"{self.b.current_page}: made_at({bench!r}) found nothing")
         return self._macro("things", items=items, costs=False)
 
-    def value(self, tag: str, def_name: str, path: str, fmt: str = "num") -> Markup:
+    def value(self, tag: str, def_name: str, path: str, fmt: str = "num", scale: float = 1) -> Markup:
         """A number from a def, for use inside a sentence. fmt: num, pct, days (from ticks),
-        seconds (from ticks), across (a radius as a diameter)."""
+        seconds (from ticks), across (a radius as a diameter). scale multiplies it first."""
         d = self.b.ex.all.get(tag, def_name) or self.b.ex.v.get(tag, def_name)
         v = d.num(path) if d is not None else None
         if v is None:
             self.b.problems.append(f"{self.b.current_page}: value({tag}, {def_name}, {path}) not found")
             return Markup("?")
+        v *= scale
         out = {
             "num": lambda x: fmt_num(x),
             "pct": lambda x: f"{x * 100:g}%",
