@@ -44,7 +44,7 @@ Artifacts go the other way. A Kwazaari artifact has to be analyzed at the solar 
 
 ## Shields that look like BOR's
 
-With More Shader Visuals loaded, BOR's shields are drawn through that mod in their own colors and styles instead of the default dome. If an update to the mod changes something BOR relies on, the shields fall back to its normal drawing.
+With More Shader Visuals loaded, BOR's shields are drawn through that mod in their own colors and styles instead of the default dome. A style you pick for one of them in that mod's own settings still wins. If an update to the mod changes something BOR relies on, the shields fall back to its normal drawing.
 
 ## Mechsuit polish
 
