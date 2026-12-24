@@ -50,6 +50,9 @@
                         <li>BodyParts</li>
                         <li>ResourcesRaw</li>
                         <li>Manufactured</li>
+                        <li>ItemsMisc</li>
+                        <li>CorpsesAnimal</li>
+                        <li>CorpsesMechanoid</li>
                     </categories>
                 </filter>
             </fixedStorageSettings>
@@ -111,6 +114,9 @@
                         <li>BodyParts</li>
                         <li>ResourcesRaw</li>
                         <li>Manufactured</li>
+                        <li>ItemsMisc</li>
+                        <li>CorpsesAnimal</li>
+                        <li>CorpsesMechanoid</li>
                     </categories>
                 </filter>
             </fixedStorageSettings>
@@ -173,6 +179,9 @@
                         <li>BodyParts</li>
                         <li>ResourcesRaw</li>
                         <li>Manufactured</li>
+                        <li>ItemsMisc</li>
+                        <li>CorpsesAnimal</li>
+                        <li>CorpsesMechanoid</li>
                     </categories>
                 </filter>
             </fixedStorageSettings>
