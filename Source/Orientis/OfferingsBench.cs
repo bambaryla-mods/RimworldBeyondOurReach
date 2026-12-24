@@ -15,8 +15,8 @@ public class CompProperties_OfferingsBench : CompProperties
     }
 }
 
-// Runs the bench's bills on its own, paying only in meditation power. No work giver lists this bench, so no pawn ever
-// uses it; the player only manages the bills.
+// Runs the bench's bills on its own, paying only in meditation power. No work giver makes its bills, so no pawn ever
+// does; the player only manages them. Making an Orientis is the one thing a pawn works at here (CompMakeOrientis).
 public class CompOfferingsBench : ThingComp, IGlowSource
 {
     // Bills are only looked at this often: checking one can count every matching item on the map.

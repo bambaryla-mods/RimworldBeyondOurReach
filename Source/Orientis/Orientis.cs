@@ -40,6 +40,8 @@ public static class BOR_OrientisDefOf
     public static HediffDef BOR_TenebralPsychosis = null!;
     public static JobDef BOR_OrientisMeditate = null!;
     public static JobDef BOR_OrientisBless = null!;
+    public static JobDef BOR_MakeOrientis = null!;
+    public static ThingDef BOR_Orientis_OfferingsBench = null!;
     public static JobDef BOR_EnterOrientisPod = null!;
     public static JobDef BOR_CarryToOrientisPod = null!;
     public static WorkTypeDef BOR_Meditate = null!;

@@ -180,7 +180,15 @@ A pawn meditating near a meditation cache SHALL load meditation power into it. A
 The holy forge SHALL be automatic and SHALL be powered by meditation power, not neutronium. It SHALL have a 12x12 grid. Analysis SHALL remain manual.
 
 ### Requirement: Offerings bench
-The offerings bench SHALL be a bench with bills that cannot be interacted with directly. It SHALL produce only Orientis items, automatically. It SHALL be fueled by meditation power. It SHALL make its weapons and armor at normal quality, or at the best quality a finished offering quality pact of the light grants.
+The offerings bench SHALL be a bench with bills that no pawn works on. It SHALL produce only Orientis items, automatically. It SHALL be fueled by meditation power. It SHALL make its weapons and armor at normal quality, or at the best quality a finished offering quality pact of the light grants.
+
+### Requirement: Making an Orientis
+The offerings bench SHALL have a "Make an Orientis" gizmo (`CompMakeOrientis`) that targets a pawn of the colony who is not Orientis.
+
+- Umbral pawns, mutants and quest lodgers SHALL NOT be valid targets.
+- Another colonist SHALL then work at the bench for 2,500 ticks, as crafting work. The progress is kept by the bench, so it survives an interruption. Tenebral and Umbral pawns are kept off, as from every Orientis building.
+- When the work is done, a short golden beam SHALL strike the pawn wherever on the map they are, with its own sound, and SHALL always make them Orientis, with what the Path of Light does to a pawn: the golden glow, tenebral parts replaced by golden scars, dark gear burned, and the manifest ability.
+- It SHALL empty every meditation cache on the map. It SHALL NOT start or finish while the caches hold nothing.
 
 ### Requirement: Meditation bench and meditation mat
 The meditation bench and meditation mat SHALL generate a smaller amount of meditation power and load it into a cache, as a pod does. Using them SHALL be normal Meditate work for Orientis pawns. They SHALL NOT count as recreation or use the meditation schedule.
@@ -269,7 +277,6 @@ A symbol for the meditation resource, a faction symbol, and related icons.
 
 ## Open questions
 - What happens to tenebrite gear after the Path of Light. It is left as it is, and exposure can still give an Orientis pawn psychosis.
-- Whether a colony can get more Orientis pawns after the Path of Light, for example by recruiting or birth.
 - Which genes the Orientis xenotype carries. It has none yet.
 - Final name of the manifest ability (working name), and whether it should have a cooldown or casting time. It has neither.
 - Final art for the buildings, gear, and symbols.

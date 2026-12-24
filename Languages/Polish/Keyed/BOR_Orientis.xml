@@ -37,6 +37,20 @@
   <BOR_OfferingsWorking>W toku: {0} ({1})</BOR_OfferingsWorking>
   <BOR_OfferingsNoPower>Czeka na moc medytacji, by wytworzyć: {0}.</BOR_OfferingsNoPower>
 
+  <!-- Offerings bench: making an Orientis -->
+  <BOR_MakeOrientis>Przemień w Orientis</BOR_MakeOrientis>
+  <BOR_MakeOrientisDesc>Wybierz pionka kolonii, który nie jest Orientis. Potem ktoś inny musi popracować przy tej ławie (rzemiosło). Gdy skończy, złoty promień uderzy w wybranego pionka, gdziekolwiek jest na mapie, i uczyni go Orientis.\n\nMroczne części zostaną wyrwane, a części ciała odrosną ze złotymi bliznami. Mroczna broń i pancerze spłoną.\n\nTo zawsze się udaje i opróżnia wszystkie magazyny medytacji na mapie. Nie można wybrać Umbrala.</BOR_MakeOrientisDesc>
+  <BOR_MakeOrientisCancel>Anuluj przemianę w Orientis</BOR_MakeOrientisCancel>
+  <BOR_MakeOrientisCancelDesc>{0} pozostanie bez zmian. Dotychczasowa praca przepadnie. Moc medytacji nie została zużyta.</BOR_MakeOrientisCancelDesc>
+  <BOR_MakeOrientisChosen>{0}: przemiana w Orientis nastąpi, gdy ktoś wykona pracę przy ławie ofiar.</BOR_MakeOrientisChosen>
+  <BOR_MakeOrientisProgress>Przemiana w Orientis, {0}: {1}</BOR_MakeOrientisProgress>
+  <BOR_MakeOrientisNobody>Nikt nie został wybrany do przemiany w Orientis.</BOR_MakeOrientisNobody>
+  <BOR_MakeOrientisAway>{0}: nieobecność na tej mapie.</BOR_MakeOrientisAway>
+  <BOR_MakeOrientisNoPower>W magazynach nie ma mocy medytacji.</BOR_MakeOrientisNoPower>
+  <BOR_MakeOrientisNotSelf>Musi to zrobić ktoś inny.</BOR_MakeOrientisNotSelf>
+  <BOR_MakeOrientisDoneLabel>Nowy Orientis</BOR_MakeOrientisDoneLabel>
+  <BOR_MakeOrientisDoneText>Złoty promień uderzył: {0}. Wszystko, co mroczne, zniknęło i jest to już pionek Orientis.\n\nMagazyny medytacji są puste.</BOR_MakeOrientisDoneText>
+
   <!-- Blessing bench -->
   <BOR_BlessingOption>Wybierz części ciała do pobłogosławienia</BOR_BlessingOption>
   <BOR_BlessingOrientisOnly>Nie można błogosławić: potrafią to tylko pionki Orientis</BOR_BlessingOrientisOnly>

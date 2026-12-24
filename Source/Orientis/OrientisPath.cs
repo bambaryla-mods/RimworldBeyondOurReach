@@ -188,6 +188,21 @@ public class GameComponent_OrientisPath : GameComponent
         }
     }
 
+    // One pawn made Orientis outside the sequence, with all it does to a pawn: the glow, tenebral parts torn out and
+    // healed over with golden scars, dark gear burned, the change itself and the manifest ability.
+    public void Transform(Pawn pawn)
+    {
+        if (!glowing.Contains(pawn))
+        {
+            glowing.Add(pawn);
+        }
+        glowEnd = Find.TickManager.TicksGame + Orientis.Settings.glowTicks;
+        Orientis.Strip(pawn);
+        OrientisRestrictions.BurnDarkGear(pawn);
+        Orientis.Convert(pawn);
+        Orientis.GrantManifest(pawn);
+    }
+
     private void DrawAuras()
     {
         foreach (Pawn pawn in glowing)
@@ -420,7 +435,6 @@ public class LightShockwave : IExposable
 [StaticConstructorOnStartup]
 public class WeatherEvent_GoldenBeam : WeatherEvent
 {
-    private const int Duration = 120;
     private const float Width = 3f;
     private const float Length = 60f;
     private const int GroundEffectInterval = 8;
@@ -430,14 +444,19 @@ public class WeatherEvent_GoldenBeam : WeatherEvent
     private static readonly Material BeamEndMaterial = MaterialPool.MatFrom("Other/OrbitalBeamEnd", ShaderDatabase.MoteGlow, BeamColor);
 
     private readonly IntVec3 strikeLoc;
+    private readonly int duration;
+    private readonly SoundDef? sound;
     private int age;
 
-    public WeatherEvent_GoldenBeam(Map map, IntVec3 strikeLoc) : base(map)
+    // Thunder without a sound of its own.
+    public WeatherEvent_GoldenBeam(Map map, IntVec3 strikeLoc, int duration = 120, SoundDef? sound = null) : base(map)
     {
         this.strikeLoc = strikeLoc;
+        this.duration = duration;
+        this.sound = sound;
     }
 
-    public override bool Expired => age > Duration;
+    public override bool Expired => age > duration;
 
     public override void FireEvent()
     {
@@ -448,7 +467,7 @@ public class WeatherEvent_GoldenBeam : WeatherEvent
             data.instanceColor = BeamColor;
             map.flecks.CreateFleck(data);
         }
-        SoundDefOf.Thunder_OnMap.PlayOneShot(SoundInfo.InMap(new TargetInfo(strikeLoc, map)));
+        (sound ?? SoundDefOf.Thunder_OnMap).PlayOneShot(SoundInfo.InMap(new TargetInfo(strikeLoc, map)));
     }
 
     public override void WeatherEventTick()
@@ -468,7 +487,7 @@ public class WeatherEvent_GoldenBeam : WeatherEvent
     public override void WeatherEventDraw()
     {
         // The beam runs up from the target to the top of the screen, and vanilla's soft end sits at the target.
-        float alpha = 1f - age / (float)Duration;
+        float alpha = 1f - age / (float)duration;
         float endHeight = Width / 2f;
         Vector3 target = strikeLoc.ToVector3ShiftedWithAltitude(AltitudeLayer.Weather);
         Matrix4x4 beam = Matrix4x4.TRS(target + Vector3.forward * ((endHeight + Length) / 2f), Quaternion.identity, new Vector3(Width, 1f, Length));

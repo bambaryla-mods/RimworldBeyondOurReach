@@ -1474,6 +1474,21 @@
 	</SoundDef>
 
 	<SoundDef>
+		<defName>BOR_OrientisStrike</defName>
+		<context>MapOnly</context>
+		<maxSimultaneous>1</maxSimultaneous>
+		<subSounds>
+			<li>
+				<grains>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Explosions/OrientisStrike</clipPath></li>
+				</grains>
+				<volumeRange>80~80</volumeRange>
+				<sustainLoop>False</sustainLoop>
+			</li>
+		</subSounds>
+	</SoundDef>
+
+	<SoundDef>
 		<defName>BOR_Explosion_EMP</defName>
 		<context>MapOnly</context>
 		<maxVoices>8</maxVoices>

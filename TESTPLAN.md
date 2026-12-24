@@ -100,6 +100,16 @@ Dev buttons added for these tests:
 | Blessing bench, pact running | DEV: 100 ticks left | Lets the pact expire |
 | Pacts tab, dev gizmos shown | DEV: Complete pact / Expire pact | Same as above |
 
+## Making an Orientis
+
+- [ ] With empty caches the offerings bench's **Make an Orientis** is greyed out and says there is no meditation power.
+- [ ] With some power, press it. Only pawns of the colony who are not Orientis can be picked: no Umbral, prisoner, guest or animal.
+- [ ] A colonist with crafting work comes to the bench and works for an hour with a progress bar. The chosen pawn never does it themselves, and neither does a tenebral or Umbral pawn.
+- [ ] Draft the worker halfway, then let them go. The work carries on from the same point. The same after a save and load.
+- [ ] At the end a short golden beam strikes the chosen pawn with a deep impact and no thunder. They glow, are Orientis and have the manifest ability, and a letter says so. Every cache is empty.
+- [ ] Do it to a pawn with a tenebral arm and tenebral armor. The arm is natural with a golden scar, and the armor is gone.
+- [ ] Press **Cancel making an Orientis** partway. The pawn is unchanged and the caches keep their power.
+
 ## 1. Pod healing
 
 - [ ] Load a save made before this update that already has a meditation pod. The pod has the **Heal** button and heals.

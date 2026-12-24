@@ -94,6 +94,8 @@ The **offerings bench** makes Orientis weapons and armor from its bills, with no
 
 {{ made_at("BOR_Orientis_OfferingsBench") }}
 
+It is also where you **make more Orientis**. Press **Make an Orientis** on the bench and pick anyone in the colony who isn't one yet, except an Umbral. Someone else then works at the bench for about an hour, as crafting work. When they finish, a golden beam strikes the chosen pawn and they become Orientis. Tenebral parts are torn out and grow back with golden scars, and dark gear burns. It never fails, but it empties every meditation cache on the map, however much is in them.
+
 ## Blessings
 
 Orientis colonists have no bionics. Instead, a colonist meditates at the **blessing bench** and picks body parts to bless. When the meditation ends, each chosen part gets +{{ value("HediffDef", "BOR_Blessing", "stages/li/partEfficiencyOffset", "pct") }} efficiency for {{ value("HediffDef", "BOR_Blessing", "comps/li[@Class='HediffCompProperties_Disappears']/disappearsAfterTicks", "days") }} days. It works like a bionic, but the part isn't replaced.

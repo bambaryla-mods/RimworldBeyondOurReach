@@ -37,6 +37,20 @@
   <BOR_OfferingsWorking>Making {0}: {1}</BOR_OfferingsWorking>
   <BOR_OfferingsNoPower>Waiting on meditation power to make {0}.</BOR_OfferingsNoPower>
 
+  <!-- Offerings bench: making an Orientis -->
+  <BOR_MakeOrientis>Make an Orientis</BOR_MakeOrientis>
+  <BOR_MakeOrientisDesc>Choose a pawn of the colony who is not Orientis. Someone else then has to work at this bench (crafting). When they finish, a golden beam strikes the chosen pawn, wherever on the map they are, and makes them Orientis.\n\nTenebral parts are torn out and the body parts grow back with golden scars. Dark weapons and armor burn.\n\nThis always works, and it empties every meditation cache on the map. An Umbral cannot be chosen.</BOR_MakeOrientisDesc>
+  <BOR_MakeOrientisCancel>Cancel making an Orientis</BOR_MakeOrientisCancel>
+  <BOR_MakeOrientisCancelDesc>Leave {0} as they are. The work done so far is lost. No meditation power has been spent.</BOR_MakeOrientisCancelDesc>
+  <BOR_MakeOrientisChosen>{0} will be made Orientis once someone has worked at the offerings bench.</BOR_MakeOrientisChosen>
+  <BOR_MakeOrientisProgress>Making {0} Orientis: {1}</BOR_MakeOrientisProgress>
+  <BOR_MakeOrientisNobody>Nobody has been chosen to become Orientis.</BOR_MakeOrientisNobody>
+  <BOR_MakeOrientisAway>{0} is not on this map.</BOR_MakeOrientisAway>
+  <BOR_MakeOrientisNoPower>There is no meditation power in the caches.</BOR_MakeOrientisNoPower>
+  <BOR_MakeOrientisNotSelf>Someone else has to do this.</BOR_MakeOrientisNotSelf>
+  <BOR_MakeOrientisDoneLabel>A new Orientis</BOR_MakeOrientisDoneLabel>
+  <BOR_MakeOrientisDoneText>A golden beam struck {0}. Everything dark in them is gone, and they are Orientis now.\n\nThe meditation caches are empty.</BOR_MakeOrientisDoneText>
+
   <!-- Blessing bench -->
   <BOR_BlessingOption>Choose body parts to bless</BOR_BlessingOption>
   <BOR_BlessingOrientisOnly>Cannot bless: only Orientis pawns can</BOR_BlessingOrientisOnly>

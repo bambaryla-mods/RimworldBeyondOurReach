@@ -159,7 +159,7 @@
 	<ThingDef ParentName="BOR_OrientisBuildingBase">
 		<defName>BOR_Orientis_OfferingsBench</defName>
 		<label>offerings bench</label>
-		<description>Produces Orientis items on its own from its bills, fueled by meditation power. No pawn can work at it.</description>
+		<description>Produces Orientis items on its own from its bills, fueled by meditation power. No pawn is needed for that. A colonist can also work here to call the light onto a pawn of the colony and make them Orientis, which empties every meditation cache on the map.</description>
 		<thingClass>Building_WorkTable</thingClass>
 		<graphicData>
 			<texPath>BOR/Things/Building/orientis/offerings_bench</texPath>
@@ -189,6 +189,13 @@
 			</li>
 			<li Class="BeyondOurReach.CompProperties_OfferingsBench">
 				<powerPerWork>0.005</powerPerWork>
+			</li>
+			<!-- The "Make an Orientis" command: an hour of someone's work, and all the caches hold. -->
+			<li Class="BeyondOurReach.CompProperties_MakeOrientis">
+				<workTicks>2500</workTicks>
+				<minStoredPower>1</minStoredPower>
+				<beamTicks>60</beamTicks>
+				<beamSound>BOR_OrientisStrike</beamSound>
 			</li>
 		</comps>
 		<modExtensions>

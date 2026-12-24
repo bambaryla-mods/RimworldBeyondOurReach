@@ -14,6 +14,27 @@
 		<casualInterruptible>false</casualInterruptible>
 	</JobDef>
 
+	<!-- Someone works at the offerings bench to make the chosen pawn Orientis -->
+	<JobDef>
+		<defName>BOR_MakeOrientis</defName>
+		<driverClass>BeyondOurReach.JobDriver_MakeOrientis</driverClass>
+		<reportString>calling the light at TargetA.</reportString>
+		<allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+	</JobDef>
+
+	<WorkGiverDef>
+		<defName>BOR_MakeOrientis</defName>
+		<label>make Orientis at offerings benches</label>
+		<giverClass>BeyondOurReach.WorkGiver_MakeOrientis</giverClass>
+		<workType>Crafting</workType>
+		<priorityInType>110</priorityInType>
+		<verb>call the light at</verb>
+		<gerund>calling the light at</gerund>
+		<requiredCapacities>
+			<li>Manipulation</li>
+		</requiredCapacities>
+	</WorkGiverDef>
+
 	<!-- An Orientis pawn lies down in the meditation pod to be healed -->
 	<JobDef>
 		<defName>BOR_EnterOrientisPod</defName>
