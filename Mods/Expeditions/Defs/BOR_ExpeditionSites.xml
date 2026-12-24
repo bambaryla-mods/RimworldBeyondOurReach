@@ -205,11 +205,10 @@
 		<pawnEffects>
 			<li Class="BeyondOurReach.PawnEffect_TouchOfTheHoly"><chance>0.15</chance></li>
 		</pawnEffects>
-		<!-- Umbrals don't raid outside named events; enable once the Schism exists (openspec/specs/schism/spec.md).
+		<!-- A squad that hunts Umbrals down holds the wrath back while a war runs. -->
 		<outcomeEffects>
-			<li Class="BeyondOurReach.OutcomeEffect_SchismWrath"><amount>-15</amount></li>
+			<li Class="BeyondOurReach.OutcomeEffect_WarWrath"><amount>-3</amount></li>
 		</outcomeEffects>
-		-->
 		<successText>The Umbrals they found are gone.</successText>
 		<daysOnSite>1</daysOnSite>
 		<openness>0.8</openness>

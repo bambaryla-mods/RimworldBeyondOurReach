@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<!-- What a war pact asks for. Pacts name a research as their reward, so each side has one that grants nothing. Both cost
+	     nothing, so they count as finished from the start and never ask to be researched; they never show in the research
+	     screen (DefModExtension_WarPactReward). Their place is far off on their own, so the game's layout pass never moves
+	     a vanilla node to make room for them, and their tech level is the lowest there is, so nothing counts them. -->
+	<ResearchProjectDef>
+		<defName>BOR_War_PactDark</defName>
+		<label>wrath upon the Light</label>
+		<description>The Dark Archotechs' wrath, fed one price at a time.</description>
+		<baseCost>0</baseCost>
+		<techLevel>Animal</techLevel>
+		<researchViewX>90</researchViewX>
+		<researchViewY>90</researchViewY>
+		<modExtensions>
+			<li Class="BeyondOurReach.DefModExtension_WarPactReward" />
+		</modExtensions>
+	</ResearchProjectDef>
+
+	<ResearchProjectDef>
+		<defName>BOR_War_PactLight</defName>
+		<label>help against the Dark</label>
+		<description>The light's help in the war, earned one deed at a time.</description>
+		<baseCost>0</baseCost>
+		<techLevel>Animal</techLevel>
+		<researchViewX>90</researchViewX>
+		<researchViewY>93</researchViewY>
+		<modExtensions>
+			<li Class="BeyondOurReach.DefModExtension_WarPactReward" />
+		</modExtensions>
+	</ResearchProjectDef>
+</Defs>

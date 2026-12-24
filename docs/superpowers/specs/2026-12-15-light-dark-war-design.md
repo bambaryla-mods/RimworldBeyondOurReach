@@ -1,10 +1,10 @@
 # The war of light and dark
 
-Status: approved. Built in `Mods/BeyondOurReachWar`. All three stages are built, and not yet played through in the game (`docs/superpowers/plans/2026-12-15-war-stage-1.md`, `-2.md` and `-3.md`).
+Status: approved, built, and merged into BOR on 2026-12-24 from the test mod `Mods/BeyondOurReachWar`. Not yet played through in the game (`docs/superpowers/plans/2026-12-15-war-stage-1.md`, `-2.md` and `-3.md`).
 
 An optional late-game campaign. A colony that has chosen its path can join the war against the other side. The war takes about five years, runs through missions, and ends the game like any other RimWorld ending.
 
-It replaces the Schism (`openspec/specs/schism/spec.md`), which was never built. The Schism's raids and champion become the enemy's side of this war.
+It replaces the Schism, an earlier design that was never built. The Schism's raids and champion become the enemy's side of this war.
 
 In this document, **(call)** marks something the user did not decide. The main ones are listed again at the end.
 
@@ -66,7 +66,7 @@ Decided: the offer comes once, at a certain point in the colony's progress. "Not
 
 ## 2. The tracker
 
-`GameComponent_War`, in the test mod's `Source/War/` folder (section 8), `BeyondOurReach` namespace. It saves: the side, the state (not offered, offered, running, upload, won, lost), wrath, intel, the chapter, the next mission roll, the next attack, the recent changes, the upload site's tile, and which champion is alive.
+`GameComponent_War`, in `Source/War/`, `BeyondOurReach` namespace. It saves: the side, the state (not offered, offered, running, upload, won, lost), wrath, intel, the chapter, the next mission roll, the next attack, the recent changes, the upload site's tile, and which champion is alive.
 
 All numbers live in one def (`BOR_WarSettings`), so a balance update reaches running wars.
 
@@ -308,6 +308,8 @@ Testers can get each stage as it is finished. Until stage 3, the offer letter sa
 Each stage gets its own plan. Dev actions are needed from the start: start a war, set wrath and intel, jump to a chapter, force a mission or attack, win an ally, start the finale.
 
 ## 8. The test mod
+
+History: the war has been merged, and the test mod is retired.
 
 Decided: the war is built as a separate mod that testers can install, and is rolled back into the main mod afterwards.
 

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<!-- Which crusader carries which weapon: hand-picked, as with every BOR_Kind tag. The plasma crossbow and the power dagger
+	     stay player-only. The weapons keep generateCommonality 0, so only DefModExtension_Crusader ever hands them out. -->
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/ThingDef[defName="BOR_Orientis_PowerLongsword"]</xpath>
+		<value>
+			<weaponTags><li>BOR_Kind_Orientis_Crusader</li></weaponTags>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/ThingDef[defName="BOR_Orientis_PowerAxe"]</xpath>
+		<value>
+			<weaponTags><li>BOR_Kind_Orientis_Crusader</li></weaponTags>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/ThingDef[defName="BOR_Orientis_LaserCrossbow"]</xpath>
+		<value>
+			<weaponTags><li>BOR_Kind_Orientis_Marksman</li></weaponTags>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/ThingDef[defName="BOR_Orientis_Musket"]</xpath>
+		<value>
+			<weaponTags><li>BOR_Kind_Orientis_Marksman</li></weaponTags>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/ThingDef[defName="BOR_Orientis_Arquebus"]</xpath>
+		<value>
+			<weaponTags><li>BOR_Kind_Orientis_Gunner</li></weaponTags>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/ThingDef[defName="BOR_Orientis_Blunderbuss"]</xpath>
+		<value>
+			<weaponTags><li>BOR_Kind_Orientis_Gunner</li></weaponTags>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/ThingDef[defName="BOR_Orientis_Pistol"]</xpath>
+		<value>
+			<weaponTags><li>BOR_Kind_Orientis_Gunner</li></weaponTags>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/ThingDef[defName="BOR_Orientis_PowerPoleHammer"]</xpath>
+		<value>
+			<weaponTags><li>BOR_Kind_Orientis_Domitor</li><li>BOR_Kind_Orientis_Champion</li></weaponTags>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/ThingDef[defName="BOR_Orientis_Cannon"]</xpath>
+		<value>
+			<weaponTags><li>BOR_Kind_Orientis_Domitor</li></weaponTags>
+		</value>
+	</Operation>
+</Patch>

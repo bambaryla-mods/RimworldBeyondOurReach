@@ -1,0 +1,320 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<!-- The war's missions on Expeditions' board, one site for each mission's quest. SiteLinkWorker_War reports how the squad
+	     did: full value on Success, half on Partial, undone on Failure. Allies are won on Success only. The Fight number is
+	     only for the debug evaluator: the real one comes from the site's threat points. -->
+	<Expeditions.ExpeditionSiteDef Name="BOR_War_ExpBase" ParentName="Exp_SiteHarshNoCaptors" Abstract="True">
+		<findChanceBase>1</findChanceBase>
+		<openness>0.8</openness>
+		<squadSize>2~8</squadSize>
+	</Expeditions.ExpeditionSiteDef>
+
+	<Expeditions.ExpeditionSiteDef ParentName="BOR_War_ExpBase">
+		<defName>BOR_War_Exp_DarkSeeding</defName>
+		<label>the seeding</label>
+		<description>A patch of ground the Dark Archotechs have marked. The squad plants a crystal there and guards it for two days.</description>
+		<color>(0.6, 0.05, 0.1)</color>
+		<link>
+			<workerClass>BeyondOurReach.SiteLinkWorker_War</workerClass>
+			<questRoots>
+				<li>BOR_War_DarkSeeding</li>
+			</questRoots>
+		</link>
+		<challenges>
+			<li><challenge>Exp_Endure</challenge><weight>2</weight><requirement>120</requirement></li>
+			<li><challenge>Exp_Fight</challenge><weight>1.5</weight><requirement>300</requirement></li>
+		</challenges>
+		<daysOnSite>2</daysOnSite>
+	</Expeditions.ExpeditionSiteDef>
+
+	<Expeditions.ExpeditionSiteDef ParentName="BOR_War_ExpBase">
+		<defName>BOR_War_Exp_LightSeeding</defName>
+		<label>the seeding</label>
+		<description>A tenebrite crystal has taken root out here, with Umbrals around it. The squad has to destroy it.</description>
+		<color>(0.9, 0.8, 0.45)</color>
+		<link>
+			<workerClass>BeyondOurReach.SiteLinkWorker_War</workerClass>
+			<questRoots>
+				<li>BOR_War_LightSeeding</li>
+			</questRoots>
+		</link>
+		<challenges>
+			<li><challenge>Exp_Fight</challenge><weight>2</weight><requirement>300</requirement></li>
+			<li><challenge>Exp_Stealth</challenge><weight>1</weight><requirement>110</requirement></li>
+		</challenges>
+		<daysOnSite>0.5</daysOnSite>
+	</Expeditions.ExpeditionSiteDef>
+
+	<Expeditions.ExpeditionSiteDef ParentName="BOR_War_ExpBase">
+		<defName>BOR_War_Exp_DarkCalling</defName>
+		<label>the calling</label>
+		<description>Someone lies here in a trance, and the crusade is looking for them. The squad sends them on to another mirror, so nobody joins the colony.</description>
+		<color>(0.6, 0.05, 0.1)</color>
+		<link>
+			<workerClass>BeyondOurReach.SiteLinkWorker_War</workerClass>
+			<questRoots>
+				<li>BOR_War_DarkCalling</li>
+			</questRoots>
+		</link>
+		<challenges>
+			<li><challenge>Exp_Stealth</challenge><weight>1.5</weight><requirement>120</requirement></li>
+			<li><challenge>Exp_Fight</challenge><weight>1.5</weight><requirement>300</requirement></li>
+		</challenges>
+		<daysOnSite>0.5</daysOnSite>
+	</Expeditions.ExpeditionSiteDef>
+
+	<Expeditions.ExpeditionSiteDef ParentName="BOR_War_ExpBase">
+		<defName>BOR_War_Exp_LightCalling</defName>
+		<label>the calling</label>
+		<description>Someone lies here in a trance, and the Umbrals are coming for them. The squad sees them to safety, so nobody joins the colony.</description>
+		<color>(0.9, 0.8, 0.45)</color>
+		<link>
+			<workerClass>BeyondOurReach.SiteLinkWorker_War</workerClass>
+			<questRoots>
+				<li>BOR_War_LightCalling</li>
+			</questRoots>
+		</link>
+		<challenges>
+			<li><challenge>Exp_Stealth</challenge><weight>1.5</weight><requirement>120</requirement></li>
+			<li><challenge>Exp_Fight</challenge><weight>1.5</weight><requirement>300</requirement></li>
+		</challenges>
+		<daysOnSite>0.5</daysOnSite>
+	</Expeditions.ExpeditionSiteDef>
+
+	<Expeditions.ExpeditionSiteDef ParentName="BOR_War_ExpBase">
+		<defName>BOR_War_Exp_DarkHarvest</defName>
+		<label>the harvest</label>
+		<description>Pilgrims under crusader escort. The squad leaves the captives where the Dark Archotechs want them, and brings none of them home.</description>
+		<color>(0.6, 0.05, 0.1)</color>
+		<link>
+			<workerClass>BeyondOurReach.SiteLinkWorker_War</workerClass>
+			<questRoots>
+				<li>BOR_War_DarkHarvest</li>
+			</questRoots>
+		</link>
+		<challenges>
+			<li><challenge>Exp_Fight</challenge><weight>2</weight><requirement>300</requirement></li>
+			<li><challenge>Exp_Haul</challenge><weight>1</weight><requirement>180</requirement></li>
+		</challenges>
+		<daysOnSite>0.5</daysOnSite>
+	</Expeditions.ExpeditionSiteDef>
+
+	<Expeditions.ExpeditionSiteDef ParentName="BOR_War_ExpBase">
+		<defName>BOR_War_Exp_LightHarvest</defName>
+		<label>the harvest</label>
+		<description>An Umbral camp with captives in it. The squad breaks in and frees them.</description>
+		<color>(0.9, 0.8, 0.45)</color>
+		<link>
+			<workerClass>BeyondOurReach.SiteLinkWorker_War</workerClass>
+			<questRoots>
+				<li>BOR_War_LightHarvest</li>
+			</questRoots>
+		</link>
+		<challenges>
+			<li><challenge>Exp_Fight</challenge><weight>2</weight><requirement>300</requirement></li>
+			<li><challenge>Exp_Stealth</challenge><weight>1</weight><requirement>130</requirement></li>
+		</challenges>
+		<daysOnSite>0.5</daysOnSite>
+	</Expeditions.ExpeditionSiteDef>
+
+	<Expeditions.ExpeditionSiteDef ParentName="BOR_War_ExpBase">
+		<defName>BOR_War_Exp_DarkLesserSpire</defName>
+		<label>a lesser spire</label>
+		<description>A place marked for a spire. The squad raises it and holds it for two days against the crusade.</description>
+		<color>(0.6, 0.05, 0.1)</color>
+		<link>
+			<workerClass>BeyondOurReach.SiteLinkWorker_War</workerClass>
+			<questRoots>
+				<li>BOR_War_DarkLesserSpire</li>
+			</questRoots>
+		</link>
+		<challenges>
+			<li><challenge>Exp_Endure</challenge><weight>2</weight><requirement>170</requirement></li>
+			<li><challenge>Exp_Fight</challenge><weight>1.5</weight><requirement>300</requirement></li>
+			<li><challenge>Exp_Build</challenge><weight>1</weight><requirement>120</requirement></li>
+		</challenges>
+		<daysOnSite>2</daysOnSite>
+	</Expeditions.ExpeditionSiteDef>
+
+	<Expeditions.ExpeditionSiteDef ParentName="BOR_War_ExpBase">
+		<defName>BOR_War_Exp_LightLesserSpire</defName>
+		<label>a lesser spire</label>
+		<description>One of the spires, with Umbrals around it. The squad has to tear it down.</description>
+		<color>(0.9, 0.8, 0.45)</color>
+		<link>
+			<workerClass>BeyondOurReach.SiteLinkWorker_War</workerClass>
+			<questRoots>
+				<li>BOR_War_LightLesserSpire</li>
+			</questRoots>
+		</link>
+		<challenges>
+			<li><challenge>Exp_Fight</challenge><weight>2</weight><requirement>300</requirement></li>
+		</challenges>
+		<daysOnSite>1</daysOnSite>
+	</Expeditions.ExpeditionSiteDef>
+
+	<Expeditions.ExpeditionSiteDef ParentName="BOR_War_ExpBase">
+		<defName>BOR_War_Exp_TakeAlive</defName>
+		<label>take one alive</label>
+		<description>A party of Vanquishers. The squad has to take one alive and question them on the spot.</description>
+		<color>(0.9, 0.8, 0.45)</color>
+		<link>
+			<workerClass>BeyondOurReach.SiteLinkWorker_War</workerClass>
+			<questRoots>
+				<li>BOR_War_TakeAlive</li>
+			</questRoots>
+		</link>
+		<challenges>
+			<li><challenge>Exp_Fight</challenge><weight>2</weight><requirement>300</requirement></li>
+			<li><challenge>Exp_Stealth</challenge><weight>1</weight><requirement>130</requirement></li>
+		</challenges>
+		<daysOnSite>1</daysOnSite>
+	</Expeditions.ExpeditionSiteDef>
+
+	<Expeditions.ExpeditionSiteDef ParentName="BOR_War_ExpBase">
+		<defName>BOR_War_Exp_BrokenMirror</defName>
+		<label>the broken mirror</label>
+		<description>A Vanquisher stronghold with a cracked mirror in it. The squad reads what it can from the glass and leaves nothing behind.</description>
+		<color>(0.9, 0.8, 0.45)</color>
+		<link>
+			<workerClass>BeyondOurReach.SiteLinkWorker_War</workerClass>
+			<questRoots>
+				<li>BOR_War_BrokenMirror</li>
+			</questRoots>
+		</link>
+		<challenges>
+			<li><challenge>Exp_Fight</challenge><weight>2</weight><requirement>300</requirement></li>
+			<li><challenge>Exp_Stealth</challenge><weight>1</weight><requirement>140</requirement></li>
+			<li><challenge>Exp_Haul</challenge><weight>0.5</weight><requirement>120</requirement></li>
+		</challenges>
+		<daysOnSite>1</daysOnSite>
+	</Expeditions.ExpeditionSiteDef>
+
+	<Expeditions.ExpeditionSiteDef ParentName="BOR_War_ExpBase">
+		<defName>BOR_War_Exp_FollowHarbinger</defName>
+		<label>follow the harbinger</label>
+		<description>The place where an Umbral ship landed. The squad follows its trail to the end, however far it leads.</description>
+		<color>(0.9, 0.8, 0.45)</color>
+		<link>
+			<workerClass>BeyondOurReach.SiteLinkWorker_War</workerClass>
+			<questRoots>
+				<li>BOR_War_FollowHarbinger</li>
+			</questRoots>
+		</link>
+		<challenges>
+			<li><challenge>Exp_SearchSalvage</challenge><weight>1.5</weight><requirement>140</requirement></li>
+			<li><challenge>Exp_Fight</challenge><weight>1.5</weight><requirement>300</requirement></li>
+			<li><challenge>Exp_Stealth</challenge><weight>1</weight><requirement>150</requirement></li>
+		</challenges>
+		<daysOnSite>2</daysOnSite>
+	</Expeditions.ExpeditionSiteDef>
+
+	<Expeditions.ExpeditionSiteDef ParentName="BOR_War_ExpBase">
+		<defName>BOR_War_Exp_AllyOutlanders</defName>
+		<label>a town under threat</label>
+		<description>A settlement the Umbrals are about to attack. Its people are only won over if the squad fully succeeds.</description>
+		<color>(0.9, 0.8, 0.45)</color>
+		<link>
+			<workerClass>BeyondOurReach.SiteLinkWorker_War</workerClass>
+			<questRoots>
+				<li>BOR_War_AllyOutlanders</li>
+			</questRoots>
+		</link>
+		<challenges>
+			<li><challenge>Exp_Endure</challenge><weight>2</weight><requirement>150</requirement></li>
+			<li><challenge>Exp_Fight</challenge><weight>1.5</weight><requirement>300</requirement></li>
+		</challenges>
+		<daysOnSite>0.5</daysOnSite>
+	</Expeditions.ExpeditionSiteDef>
+
+	<Expeditions.ExpeditionSiteDef ParentName="BOR_War_ExpBase">
+		<defName>BOR_War_Exp_AllySolar</defName>
+		<label>a fallen harbinger</label>
+		<description>The wreck of an Umbral ship, with its crew around it. Those who want it are only won over if the squad fully succeeds.</description>
+		<color>(0.9, 0.8, 0.45)</color>
+		<link>
+			<workerClass>BeyondOurReach.SiteLinkWorker_War</workerClass>
+			<questRoots>
+				<li>BOR_War_AllySolar</li>
+			</questRoots>
+		</link>
+		<challenges>
+			<li><challenge>Exp_Fight</challenge><weight>1.5</weight><requirement>300</requirement></li>
+			<li><challenge>Exp_SearchSalvage</challenge><weight>1</weight><requirement>130</requirement></li>
+		</challenges>
+		<daysOnSite>0.5</daysOnSite>
+	</Expeditions.ExpeditionSiteDef>
+
+	<Expeditions.ExpeditionSiteDef ParentName="BOR_War_ExpBase">
+		<defName>BOR_War_Exp_AllyKwazaari</defName>
+		<label>the stolen core</label>
+		<description>A camp with a stolen Kwazaari data core in it. The Kwazaari are only won over if the squad fully succeeds.</description>
+		<color>(0.9, 0.8, 0.45)</color>
+		<link>
+			<workerClass>BeyondOurReach.SiteLinkWorker_War</workerClass>
+			<questRoots>
+				<li>BOR_War_AllyKwazaari</li>
+			</questRoots>
+		</link>
+		<challenges>
+			<li><challenge>Exp_Fight</challenge><weight>1.5</weight><requirement>300</requirement></li>
+			<li><challenge>Exp_Stealth</challenge><weight>1.5</weight><requirement>130</requirement></li>
+			<li><challenge>Exp_Hack</challenge><weight>1</weight><requirement>130</requirement></li>
+		</challenges>
+		<daysOnSite>0.5</daysOnSite>
+	</Expeditions.ExpeditionSiteDef>
+
+	<Expeditions.ExpeditionSiteDef ParentName="BOR_War_ExpBase">
+		<defName>BOR_War_Exp_AllyEmpire</defName>
+		<label>a noble's retinue</label>
+		<description>A retinue making a stand against the Umbrals in the open. The Empire is only won over if the squad fully succeeds.</description>
+		<color>(0.9, 0.8, 0.45)</color>
+		<link>
+			<workerClass>BeyondOurReach.SiteLinkWorker_War</workerClass>
+			<questRoots>
+				<li>BOR_War_AllyEmpire</li>
+			</questRoots>
+		</link>
+		<challenges>
+			<li><challenge>Exp_Endure</challenge><weight>2</weight><requirement>150</requirement></li>
+			<li><challenge>Exp_Fight</challenge><weight>1.5</weight><requirement>300</requirement></li>
+		</challenges>
+		<daysOnSite>0.5</daysOnSite>
+	</Expeditions.ExpeditionSiteDef>
+
+	<Expeditions.ExpeditionSiteDef ParentName="BOR_War_ExpBase">
+		<defName>BOR_War_Exp_AllyPirates</defName>
+		<label>a raid together</label>
+		<description>A camp to take together with a pirate band, who keep the loot. They are only won over if the squad fully succeeds.</description>
+		<color>(0.6, 0.05, 0.1)</color>
+		<link>
+			<workerClass>BeyondOurReach.SiteLinkWorker_War</workerClass>
+			<questRoots>
+				<li>BOR_War_AllyPirates</li>
+			</questRoots>
+		</link>
+		<challenges>
+			<li><challenge>Exp_Fight</challenge><weight>2</weight><requirement>300</requirement></li>
+			<li><challenge>Exp_Stealth</challenge><weight>0.5</weight><requirement>130</requirement></li>
+		</challenges>
+		<daysOnSite>0.5</daysOnSite>
+	</Expeditions.ExpeditionSiteDef>
+
+	<Expeditions.ExpeditionSiteDef ParentName="BOR_War_ExpBase">
+		<defName>BOR_War_Exp_AllyTribals</defName>
+		<label>the beast</label>
+		<description>The ground of a beast that hunts a tribe. There has to be an Umbral in the squad, and the tribe is only won over if it fully succeeds.</description>
+		<color>(0.6, 0.05, 0.1)</color>
+		<link>
+			<workerClass>BeyondOurReach.SiteLinkWorker_War</workerClass>
+			<questRoots>
+				<li>BOR_War_AllyTribals</li>
+			</questRoots>
+		</link>
+		<challenges>
+			<li><challenge>Exp_Fight</challenge><weight>2</weight><requirement>300</requirement></li>
+			<li><challenge>Exp_SearchGame</challenge><weight>1</weight><requirement>120</requirement></li>
+		</challenges>
+		<daysOnSite>0.5</daysOnSite>
+	</Expeditions.ExpeditionSiteDef>
+</Defs>

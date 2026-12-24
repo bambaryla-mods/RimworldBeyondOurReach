@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<RulePackDef>
+		<defName>BOR_War_NamerIdeoCrusade</defName>
+		<rulePack>
+			<rulesStrings>
+				<li>r_ideoName->Creed of the Golden Light</li>
+				<li>r_ideoAdjective->Golden</li>
+				<li>r_memberName->Crusader</li>
+			</rulesStrings>
+		</rulePack>
+	</RulePackDef>
+	<RulePackDef>
+		<defName>BOR_War_NamerLeaderCrusade</defName>
+		<rulePack>
+			<rulesStrings>
+				<li>r_leaderTitle(p=6)->Grand Master</li>
+			</rulesStrings>
+		</rulePack>
+	</RulePackDef>
+	<RulePackDef>
+		<defName>BOR_War_NamerPersonCrusade</defName>
+		<rulePack>
+			<rulesStrings>
+				<li>r_name->[crusadeFirst] [crusadeLast]</li>
+				<li>crusadeFirst->Aurelan</li>
+				<li>crusadeFirst->Baldwyn</li>
+				<li>crusadeFirst->Cassian</li>
+				<li>crusadeFirst->Edessa</li>
+				<li>crusadeFirst->Godric</li>
+				<li>crusadeFirst->Ilaria</li>
+				<li>crusadeFirst->Joscelin</li>
+				<li>crusadeFirst->Lucan</li>
+				<li>crusadeFirst->Melisend</li>
+				<li>crusadeFirst->Orsola</li>
+				<li>crusadeFirst->Raynald</li>
+				<li>crusadeFirst->Sabine</li>
+				<li>crusadeFirst->Tancred</li>
+				<li>crusadeFirst->Yvain</li>
+				<li>crusadeLast->Aurefort</li>
+				<li>crusadeLast->Clairveil</li>
+				<li>crusadeLast->Dawnmere</li>
+				<li>crusadeLast->Goldenmantle</li>
+				<li>crusadeLast->Hautlume</li>
+				<li>crusadeLast->Lanthorn</li>
+				<li>crusadeLast->Luxmoor</li>
+				<li>crusadeLast->Montclar</li>
+				<li>crusadeLast->Sancrest</li>
+				<li>crusadeLast->Sunward</li>
+				<li>crusadeLast->Valoret</li>
+				<li>crusadeLast->Whitbright</li>
+			</rulesStrings>
+		</rulePack>
+	</RulePackDef>
+	<!-- The creed always has one to four deities, each with a name no other ideoligion uses. Without these two packs the
+	     game crashes when it makes the faction. -->
+	<RulePackDef>
+		<defName>BOR_War_NamerDeityCrusade</defName>
+		<rulePack>
+			<rulesStrings>
+				<li>r_deityName->The First Dawn</li>
+				<li>r_deityName->The Golden Flame</li>
+				<li>r_deityName->The Unsetting Sun</li>
+				<li>r_deityName->The Morning Star</li>
+				<li>r_deityName->The Open Eye</li>
+				<li>r_deityName->The White Fire</li>
+				<li>r_deityName->The Lamp at the Gate</li>
+				<li>r_deityName->The Last Ember</li>
+				<li>r_deityName->The Noon Without Shadow</li>
+				<li>r_deityName->The Hand That Burns</li>
+			</rulesStrings>
+		</rulePack>
+	</RulePackDef>
+	<RulePackDef>
+		<defName>BOR_War_NamerDeityTypeCrusade</defName>
+		<rulePack>
+			<rulesStrings>
+				<li>r_deityType->Face of the Light</li>
+				<li>r_deityType->Voice of the Light</li>
+				<li>r_deityType->Judge of the Dark</li>
+				<li>r_deityType->Keeper of the Oath</li>
+			</rulesStrings>
+		</rulePack>
+	</RulePackDef>
+	<!-- Every culture needs this: a festival under a culture without it logs a grammar error when named. -->
+	<RulePackDef>
+		<defName>BOR_War_NamerFestivalCrusade</defName>
+		<rulePack>
+			<rulesStrings>
+				<li>festivalName->Vigil of the First Light</li>
+				<li>festivalName->Feast of Golden Scars</li>
+				<li>festivalName->Day of the Oath</li>
+				<li>festivalName->The Long Dawn</li>
+			</rulesStrings>
+		</rulePack>
+	</RulePackDef>
+
+	<!-- Used only by BOR_OrientisCrusade. Names and hair come from here even without Ideology. -->
+	<CultureDef>
+		<defName>BOR_War_CrusadeCulture</defName>
+		<label>crusader</label>
+		<description>Orientis who left their homes to hunt the dark wherever it takes root. They come from many worlds and answer to one oath.</description>
+		<pawnNameMaker>BOR_War_NamerPersonCrusade</pawnNameMaker>
+		<ideoNameMaker>BOR_War_NamerIdeoCrusade</ideoNameMaker>
+		<deityNameMaker>BOR_War_NamerDeityCrusade</deityNameMaker>
+		<deityTypeMaker>BOR_War_NamerDeityTypeCrusade</deityTypeMaker>
+		<festivalNameMaker>BOR_War_NamerFestivalCrusade</festivalNameMaker>
+		<leaderTitleMaker>BOR_War_NamerLeaderCrusade</leaderTitleMaker>
+		<allowedPlaceTags>
+			<li MayRequire="Ludeon.RimWorld.Ideology">OriginSpacer</li>
+		</allowedPlaceTags>
+		<iconPath>BOR/Things/Factions/OrientisIcon</iconPath>
+		<thingStyleCategories />
+		<styleItemTags>
+			<li>
+				<tag>Urban</tag>
+				<baseWeight>1</baseWeight>
+				<weightFactor>1</weightFactor>
+			</li>
+			<li>
+				<tag>Soldier</tag>
+				<baseWeight>2</baseWeight>
+				<weightFactor>1</weightFactor>
+			</li>
+			<li>
+				<tag>NoTattoo</tag>
+				<baseWeight>10</baseWeight>
+				<weightFactor>1</weightFactor>
+			</li>
+		</styleItemTags>
+	</CultureDef>
+
+	<!-- The enemy of a Dark colony at war. Built like BOR_Umbrals: hidden, no settlements, never picked for a random raid.
+	     It isn't made with the world, only when a colony accepts the war (GameComponent_War.Begin). -->
+	<FactionDef ParentName="FactionBase">
+		<defName>BOR_OrientisCrusade</defName>
+		<label>orientis crusade</label>
+		<description>Orientis sworn to burn out the dark wherever it takes root. They hold no land and make no peace.</description>
+		<fixedName>Orientis Crusade</fixedName>
+		<pawnSingular>crusader</pawnSingular>
+		<pawnsPlural>crusaders</pawnsPlural>
+		<hidden>true</hidden>
+		<displayInFactionSelection>false</displayInFactionSelection>
+		<requiredCountAtGameStart>0</requiredCountAtGameStart>
+		<!-- Sworn to the end, like BOR's other zealots: they don't run when an attack goes badly. -->
+		<autoFlee>false</autoFlee>
+		<maxConfigurableAtWorldCreation>0</maxConfigurableAtWorldCreation>
+		<configurationListOrderPriority>2001</configurationListOrderPriority>
+		<canGenerateQuestSites>false</canGenerateQuestSites>
+		<permanentEnemy>true</permanentEnemy>
+		<techLevel>Archotech</techLevel>
+		<factionIconPath>BOR/Things/Factions/OrientisIcon</factionIconPath>
+		<colorSpectrum>
+			<li>(0.95, 0.80, 0.35)</li>
+			<li>(1.00, 0.90, 0.60)</li>
+		</colorSpectrum>
+		<backstoryFilters>
+			<li>
+				<categories>
+					<li>Offworld</li>
+				</categories>
+			</li>
+		</backstoryFilters>
+		<allowedCultures>
+			<li>BOR_War_CrusadeCulture</li>
+		</allowedCultures>
+		<!-- hiddenIdeo only works with fixedIdeo. The ideoligion stays out of the tab until the first pawn holding it spawns. -->
+		<fixedIdeo>true</fixedIdeo>
+		<ideoName>Creed of the Golden Light</ideoName>
+		<ideoDescription>The dark once spoke to everyone, and most people answered. We are the ones who were burned clean. Nobody gives a fire thanks, but nobody forgets what the night was like before it. We carry it to wherever the dark still has a voice.</ideoDescription>
+		<hiddenIdeo>true</hiddenIdeo>
+		<forcedMemes>
+			<li MayRequire="Ludeon.RimWorld.Ideology">Structure_TheistAbstract</li>
+			<li MayRequire="Ludeon.RimWorld.Ideology">Loyalist</li>
+		</forcedMemes>
+		<requiredPreceptsOnly>true</requiredPreceptsOnly>
+		<modExtensions>
+			<li Class="BeyondOurReach.DefModExtension_BorTier"><tier>4</tier></li>
+		</modExtensions>
+		<raidsForbidden>true</raidsForbidden>
+		<raidCommonalityFromPointsCurve>
+			<points>
+				<li>(0, 0)</li>
+			</points>
+		</raidCommonalityFromPointsCurve>
+		<allowedArrivalTemperatureRange>
+			<min>-150</min>
+			<max>150</max>
+		</allowedArrivalTemperatureRange>
+		<maxPawnCostPerTotalPointsCurve>
+			<points>
+				<li>(0, 400)</li>
+				<li>(3000, 600)</li>
+				<li>(100000, 100000)</li>
+			</points>
+		</maxPawnCostPerTotalPointsCurve>
+		<pawnGroupMakers>
+			<li>
+				<kindDef>Combat</kindDef>
+				<commonality>100</commonality>
+				<options>
+					<BOR_Orientis_Crusader>4</BOR_Orientis_Crusader>
+					<BOR_Orientis_Marksman>3</BOR_Orientis_Marksman>
+					<BOR_Orientis_Gunner>3</BOR_Orientis_Gunner>
+					<BOR_Orientis_Domitor>1.5</BOR_Orientis_Domitor>
+				</options>
+			</li>
+		</pawnGroupMakers>
+	</FactionDef>
+</Defs>

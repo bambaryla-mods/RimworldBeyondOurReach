@@ -1,0 +1,294 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<!-- The last chapter: the dark spire, the place where the enemy lights theirs, and who and what comes to it. Most of it
+	     uses textures from elsewhere in Beyond Our Reach or the game until it gets its own. -->
+
+	<!-- Placed only from the war screen. The game makes a blueprint and a frame for nothing without a designation category,
+	     so it has one, and no button of its own in it.
+	     The numbers follow the steps already there. Hit points: the planted crystal has 3000 and the lesser spire 8000, so
+	     this has 21333. Work is the research benches' step of 1.5 over the umbral spire, and it costs twice as much. -->
+	<ThingDef ParentName="BuildingBase">
+		<defName>BOR_War_DarkSpire</defName>
+		<label>dark spire</label>
+		<description>All the wrath the Dark Archotechs have gathered needs one place to stand. Once an Umbral lights it, it draws them into this world, and nothing but its fall can stop it.</description>
+		<thingClass>BeyondOurReach.Building_WarSpire</thingClass>
+		<tickerType>Normal</tickerType>
+		<graphicData>
+			<texPath>BOR/Things/Building/tier4/spire</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<drawSize>(6.7,13)</drawSize>
+			<drawOffset>(0,4,4.6)</drawOffset>
+			<drawRotated>false</drawRotated>
+		</graphicData>
+		<uiIconScale>0.85</uiIconScale>
+		<size>(5,3)</size>
+		<rotatable>false</rotatable>
+		<altitudeLayer>Building</altitudeLayer>
+		<passability>PassThroughOnly</passability>
+		<pathCost>50</pathCost>
+		<castEdgeShadows>true</castEdgeShadows>
+		<fillPercent>0.5</fillPercent>
+		<scatterableOnMapGen>false</scatterableOnMapGen>
+		<designationCategory>BOR</designationCategory>
+		<canGenerateDefaultDesignator>false</canGenerateDefaultDesignator>
+		<canOverlapZones>false</canOverlapZones>
+		<terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
+		<constructionSkillPrerequisite>20</constructionSkillPrerequisite>
+		<statBases>
+			<MaxHitPoints>21333</MaxHitPoints>
+			<WorkToBuild>75938</WorkToBuild>
+			<Mass>12000</Mass>
+			<Flammability>0</Flammability>
+			<Beauty>-60</Beauty>
+		</statBases>
+		<costList>
+			<BOR_Tenebrite>400</BOR_Tenebrite>
+			<BOR_ComponentIII>20</BOR_ComponentIII>
+		</costList>
+		<building>
+			<claimable>false</claimable>
+			<destroySound>BuildingDestroyed_Metal_Big</destroySound>
+		</building>
+		<placeWorkers>
+			<li>BeyondOurReach.PlaceWorker_WarSpire</li>
+			<li>PlaceWorker_InvalidOverSubstructure</li>
+		</placeWorkers>
+		<comps>
+			<li Class="CompProperties_Glower">
+				<glowRadius>14</glowRadius>
+				<glowColor>(210,30,40,0)</glowColor>
+			</li>
+		</comps>
+		<modExtensions>
+			<li Class="BeyondOurReach.DefModExtension_TenebralBuilding" />
+			<li Class="BeyondOurReach.BorUIScheme"><scheme>BOR_UIScheme_Tenebral</scheme></li>
+		</modExtensions>
+	</ThingDef>
+
+	<!-- ==== Where the enemy's spire stands ==== -->
+	<SitePartDef>
+		<defName>BOR_War_UploadSite</defName>
+		<label>upload site</label>
+		<description>The place all the lesser spires answer to. The dark spire stands here.</description>
+		<workerClass>BeyondOurReach.SitePartWorker_WarUpload</workerClass>
+		<siteTexture>World/WorldObjects/Sites/Outpost</siteTexture>
+		<expandingIconTexture>World/WorldObjects/Expanding/Sites/Outpost</expandingIconTexture>
+		<applyFactionColorToSiteTexture>true</applyFactionColorToSiteTexture>
+		<showFactionInInspectString>true</showFactionInInspectString>
+		<wantsThreatPoints>true</wantsThreatPoints>
+		<considerEnteringAsAttack>false</considerEnteringAsAttack>
+		<gravShipsCanLandOn>true</gravShipsCanLandOn>
+		<disallowsAutomaticDetectionTimerStart>true</disallowsAutomaticDetectionTimerStart>
+		<tags>
+			<li>BOR_War_UploadSite</li>
+		</tags>
+	</SitePartDef>
+
+	<GenStepDef>
+		<defName>BOR_War_UploadCamp</defName>
+		<linkWithSite>BOR_War_UploadSite</linkWithSite>
+		<order>400</order>
+		<genStep Class="BeyondOurReach.GenStep_WarUpload" />
+	</GenStepDef>
+
+	<GenStepDef>
+		<defName>BOR_War_UploadPower</defName>
+		<linkWithSite>BOR_War_UploadSite</linkWithSite>
+		<order>401</order>
+		<genStep Class="GenStep_Power" />
+	</GenStepDef>
+
+	<!-- ==== The champions ==== -->
+	<!-- As BOR_Umbral, worth three of them, like the crusade's champion. -->
+	<PawnKindDef>
+		<defName>BOR_War_UmbralChampion</defName>
+		<label>umbral champion</label>
+		<labelPlural>umbral champions</labelPlural>
+		<race>Human</race>
+		<defaultFactionType>BOR_Umbrals</defaultFactionType>
+		<combatPower>1200</combatPower>
+		<minGenerationAge>40</minGenerationAge>
+		<maxGenerationAge>60</maxGenerationAge>
+		<itemQuality>Legendary</itemQuality>
+		<backstoryCryptosleepCommonality>0</backstoryCryptosleepCommonality>
+		<chemicalAddictionChance>0</chemicalAddictionChance>
+		<combatEnhancingDrugsChance>0</combatEnhancingDrugsChance>
+		<techHediffsChance>0</techHediffsChance>
+		<weaponMoney>0~0</weaponMoney>
+		<apparelMoney>0~0</apparelMoney>
+		<apparelRequired />
+		<initialWillRange>90~100</initialWillRange>
+		<initialResistanceRange>90~100</initialResistanceRange>
+		<skills>
+			<li>
+				<skill>Melee</skill>
+				<range>20~20</range>
+			</li>
+		</skills>
+		<modExtensions>
+			<li Class="BeyondOurReach.DefModExtension_UmbralFullyGrown" />
+		</modExtensions>
+	</PawnKindDef>
+
+	<HediffDef>
+		<defName>BOR_War_Champion</defName>
+		<label>champion</label>
+		<description>The best one their side has. Wounds that would stop anyone else only slow them down.</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.95,0.75,0.35)</defaultLabelColor>
+		<isBad>false</isBad>
+		<everCurableByItem>false</everCurableByItem>
+		<scenarioCanAdd>false</scenarioCanAdd>
+		<stages>
+			<li>
+				<painFactor>0.5</painFactor>
+				<statFactors>
+					<IncomingDamageFactor>0.5</IncomingDamageFactor>
+					<MeleeDamageFactor>1.3</MeleeDamageFactor>
+				</statFactors>
+			</li>
+		</stages>
+	</HediffDef>
+
+	<!-- ==== Ships that bring fighters and go ==== -->
+	<ThingDef Name="BOR_War_CarrierBase" ParentName="BuildingBase" Abstract="True">
+		<thingClass>BeyondOurReach.Building_WarCarrier</thingClass>
+		<tickerType>Normal</tickerType>
+		<rotatable>false</rotatable>
+		<passability>Impassable</passability>
+		<fillPercent>1.0</fillPercent>
+		<blockWind>true</blockWind>
+		<preventDroppingThingsOn>true</preventDroppingThingsOn>
+		<scatterableOnMapGen>false</scatterableOnMapGen>
+		<useHitPoints>false</useHitPoints>
+		<building>
+			<claimable>false</claimable>
+			<deconstructible>false</deconstructible>
+			<isInert>true</isInert>
+		</building>
+	</ThingDef>
+
+	<ThingDef ParentName="BOR_War_CarrierBase">
+		<defName>BOR_War_Harbinger</defName>
+		<label>umbral harbinger</label>
+		<description>A crescent-winged Umbral craft. It sets down only long enough to let its fighters out.</description>
+		<size>(5,5)</size>
+		<graphicData>
+			<texPath>BOR/MechsAndVehicles/Ship/Ship</texPath>
+			<graphicClass>Graphic_Multi</graphicClass>
+			<drawSize>(6,6)</drawSize>
+		</graphicData>
+		<modExtensions>
+			<li Class="BeyondOurReach.DefModExtension_WarCarrier">
+				<incoming>BOR_HeraldHarbingerIncoming</incoming>
+				<leaving>BOR_HeraldHarbingerLeaving</leaving>
+			</li>
+		</modExtensions>
+	</ThingDef>
+
+	<ThingDef ParentName="BOR_War_CarrierBase">
+		<defName>BOR_War_KwazaariShuttle</defName>
+		<label>kwazaari shuttle</label>
+		<description>A sleek blue Kwazaari shuttle.</description>
+		<size>(5,3)</size>
+		<graphicData>
+			<texPath>Things/Building/Misc/Shuttle</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<drawSize>(6,3)</drawSize>
+			<color>(90,140,215)</color>
+		</graphicData>
+		<modExtensions>
+			<li Class="BeyondOurReach.DefModExtension_WarCarrier">
+				<incoming>BOR_KwazaariShuttleIncoming</incoming>
+				<leaving>BOR_KwazaariShuttleLeaving</leaving>
+			</li>
+		</modExtensions>
+	</ThingDef>
+
+	<ThingDef ParentName="BOR_War_CarrierBase">
+		<defName>BOR_War_ImperialShuttle</defName>
+		<label>imperial shuttle</label>
+		<description>One of the Empire's shuttles, here for the battle and no longer.</description>
+		<size>(5,3)</size>
+		<graphicData>
+			<texPath>Things/Building/Misc/Shuttle</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<drawSize>(6,3)</drawSize>
+			<color>(162,164,149)</color>
+		</graphicData>
+		<modExtensions>
+			<li Class="BeyondOurReach.DefModExtension_WarCarrier">
+				<incoming>BOR_War_ImperialShuttleIncoming</incoming>
+				<leaving>BOR_War_ImperialShuttleLeaving</leaving>
+			</li>
+		</modExtensions>
+	</ThingDef>
+
+	<!-- The game's own shuttle colour. -->
+	<ThingDef ParentName="BOR_RaidShuttleIncomingBase">
+		<defName>BOR_War_ImperialShuttleIncoming</defName>
+		<label>imperial shuttle (incoming)</label>
+		<graphicData>
+			<color>(162,164,149)</color>
+		</graphicData>
+		<modExtensions>
+			<li Class="BeyondOurReach.DefModExtension_NoAntiAir" />
+		</modExtensions>
+	</ThingDef>
+
+	<!-- As BOR_KwazaariShuttleLeaving. -->
+	<ThingDef ParentName="ShuttleSkyfallerBase">
+		<defName>BOR_War_ImperialShuttleLeaving</defName>
+		<label>imperial shuttle (leaving)</label>
+		<skyfaller>
+			<reversed>true</reversed>
+			<ticksToImpactRange>-40~-15</ticksToImpactRange>
+			<moteSpawnTime>0.05</moteSpawnTime>
+			<angleCurve>
+				<points>
+					<li>(0,90)</li>
+					<li>(1,70)</li>
+				</points>
+			</angleCurve>
+			<rotationCurve>
+				<points>
+					<li>(0,0)</li>
+					<li>(0.15,10)</li>
+					<li>(0.5,-5)</li>
+				</points>
+			</rotationCurve>
+			<zPositionCurve>
+				<points>
+					<li>(0,0)</li>
+					<li>(0.05,2.5)</li>
+				</points>
+			</zPositionCurve>
+			<speedCurve>
+				<points>
+					<li>(0,0.1)</li>
+					<li>(0.4,0.6)</li>
+				</points>
+			</speedCurve>
+		</skyfaller>
+	</ThingDef>
+
+	<!-- ==== Behind the scenes ==== -->
+	<JobDef>
+		<defName>BOR_War_LightSpire</defName>
+		<driverClass>BeyondOurReach.JobDriver_WarLightSpire</driverClass>
+		<reportString>lighting TargetA.</reportString>
+		<casualInterruptible>false</casualInterruptible>
+	</JobDef>
+
+	<!-- Never seen by the player: the game's own rules for lent fighters hang on a quest. WarHelpers puts it together, and it
+	     must not end when the colony moves. -->
+	<QuestScriptDef>
+		<defName>BOR_War_Helpers</defName>
+		<rootSelectionWeight>0</rootSelectionWeight>
+		<autoAccept>true</autoAccept>
+		<defaultHidden>true</defaultHidden>
+		<sendAvailableLetter>false</sendAvailableLetter>
+		<endOnColonyMove>false</endOnColonyMove>
+		<root Class="BeyondOurReach.QuestNode_Root_WarHelpers" />
+	</QuestScriptDef>
+</Defs>

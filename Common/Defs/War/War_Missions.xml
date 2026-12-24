@@ -1,0 +1,568 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<!-- The missions of the war, each with the quest that carries it. How often they come and how strong their enemies are in
+	     general is in War_Settings.xml.
+	     chapter: the first one it can come in. wrath, intel: what it is worth when done.
+	     foe: who stands against the colony. Town is the nearest hostile town's people, or the crusade if none is in reach.
+	     strength: times the points every mission gets. waves, waveHours: that many waves, in the middle of equal parts of
+	     this time. waveStrength: the points of one wave, or of an ally's own fighters, as a part of the mission's.
+	     actHours: how long the mission's own action takes.
+	     In the texts {0} is the ally and {1} the foe; in action, {0} is who it is done to. -->
+
+	<!-- The same idea from both sides: plant a crystal, or destroy it. -->
+	<BeyondOurReach.WarMissionDef>
+		<defName>BOR_War_DarkSeeding</defName>
+		<label>the seeding</label>
+		<description>The Dark Archotechs want roots in this world. They have marked a patch of ground out in the wilds.\n\nPlant a tenebrite crystal there and guard it for two days. It won't go unnoticed: {1} will come for it in three waves.</description>
+		<quest>BOR_War_DarkSeeding</quest>
+		<side>Dark</side>
+		<chapter>1</chapter>
+		<partClass>BeyondOurReach.QuestPart_WarMission_Hold</partClass>
+		<wrath>3</wrath>
+		<foe>Town</foe>
+		<nearSettlement>true</nearSettlement>
+		<waves>3</waves>
+		<waveStrength>0.5</waveStrength>
+		<waveHours>48</waveHours>
+		<thing>BOR_War_SeedSpot</thing>
+		<nextThing>BOR_War_SeedCrystal</nextThing>
+		<actHours>2</actHours>
+		<siteLabel>marked ground</siteLabel>
+		<arrived>Your people have reached the place. The marked ground is somewhere near the middle of the area. The two days begin once the crystal is planted, so there is time to prepare first.</arrived>
+		<action>Plant the crystal</action>
+		<done>The crystal has taken root. What it does from here, it does without help.</done>
+		<undone>The seeding has come to nothing. The Dark Archotechs will find other ground.</undone>
+	</BeyondOurReach.WarMissionDef>
+
+	<QuestScriptDef>
+		<defName>BOR_War_DarkSeeding</defName>
+		<autoAccept>true</autoAccept>
+		<questAvailableLetterDef>BOR_War_News</questAvailableLetterDef>
+		<questAvailableLetterTextIsDescription>true</questAvailableLetterTextIsDescription>
+		<root Class="BeyondOurReach.QuestNode_Root_WarMission">
+			<mission>BOR_War_DarkSeeding</mission>
+		</root>
+	</QuestScriptDef>
+
+	<BeyondOurReach.WarMissionDef>
+		<defName>BOR_War_LightSeeding</defName>
+		<label>the seeding</label>
+		<description>Someone has planted a tenebrite crystal out in the wilds. It has taken root, and Umbrals stand guard over it.\n\nDestroy the crystal before it grows any deeper.</description>
+		<quest>BOR_War_LightSeeding</quest>
+		<side>Light</side>
+		<chapter>1</chapter>
+		<partClass>BeyondOurReach.QuestPart_WarMission_Destroy</partClass>
+		<wrath>-6</wrath>
+		<intel>3</intel>
+		<foe>Umbrals</foe>
+		<thing>BOR_War_SeedCrystal</thing>
+		<siteLabel>planted crystal</siteLabel>
+		<arrived>Your people have reached the crystal, and its guards are close by. Once the crystal is destroyed the work is done, whether its guards still stand or not.</arrived>
+		<done>The crystal is gone, and the ground around it is only ground again.</done>
+		<undone>The crystal has grown too deep to pull out. The wrath feeds on it now.</undone>
+	</BeyondOurReach.WarMissionDef>
+
+	<QuestScriptDef>
+		<defName>BOR_War_LightSeeding</defName>
+		<autoAccept>true</autoAccept>
+		<questAvailableLetterDef>BOR_War_News</questAvailableLetterDef>
+		<questAvailableLetterTextIsDescription>true</questAvailableLetterTextIsDescription>
+		<root Class="BeyondOurReach.QuestNode_Root_WarMission">
+			<mission>BOR_War_LightSeeding</mission>
+		</root>
+	</QuestScriptDef>
+
+
+	<!-- Wake the one who has been called and bring them home. The other side's party comes halfway through waveHours. -->
+	<BeyondOurReach.WarMissionDef>
+		<defName>BOR_War_DarkCalling</defName>
+		<label>the calling</label>
+		<description>Somewhere out there, someone has heard the Dark Archotechs and couldn't bear it. They lie in a trance, and nobody knows who they are.\n\nReach them, wake them and bring them home alive. They will arrive half crystal already, ready for the mirror. {1} is looking for them too.</description>
+		<quest>BOR_War_DarkCalling</quest>
+		<side>Dark</side>
+		<chapter>2</chapter>
+		<partClass>BeyondOurReach.QuestPart_WarMission_Person</partClass>
+		<wrath>3</wrath>
+		<foe>Crusade</foe>
+		<waves>1</waves>
+		<waveStrength>0.7</waveStrength>
+		<waveHours>6</waveHours>
+		<kinds>
+			<li>Villager</li>
+			<li>Drifter</li>
+			<li>Slave</li>
+		</kinds>
+		<actHours>1</actHours>
+		<siteLabel>the called one</siteLabel>
+		<arrived>Someone lies here in a trance. Wake them, and they will come with you. Others are looking for them as well, and won't be far behind.</arrived>
+		<action>Wake {0}</action>
+		<done>The called one made it home. The crystal has gone halfway through them, and they look into the mirror as if it were a window.</done>
+		<undone>The called one is lost. There will be others.</undone>
+	</BeyondOurReach.WarMissionDef>
+
+	<QuestScriptDef>
+		<defName>BOR_War_DarkCalling</defName>
+		<autoAccept>true</autoAccept>
+		<questAvailableLetterDef>BOR_War_News</questAvailableLetterDef>
+		<questAvailableLetterTextIsDescription>true</questAvailableLetterTextIsDescription>
+		<root Class="BeyondOurReach.QuestNode_Root_WarMission">
+			<mission>BOR_War_DarkCalling</mission>
+		</root>
+	</QuestScriptDef>
+
+	<BeyondOurReach.WarMissionDef>
+		<defName>BOR_War_LightCalling</defName>
+		<label>the calling</label>
+		<description>Someone has heard the Dark Archotechs and is losing their mind to it. They lie in a trance out in the wilds, and there are Umbrals nearby who won't let anyone else have them.\n\nReach them first, wake them and bring them home. Among your people the voices will leave them.</description>
+		<quest>BOR_War_LightCalling</quest>
+		<side>Light</side>
+		<chapter>2</chapter>
+		<partClass>BeyondOurReach.QuestPart_WarMission_Person</partClass>
+		<wrath>-6</wrath>
+		<intel>3</intel>
+		<foe>Umbrals</foe>
+		<waves>1</waves>
+		<waveStrength>0.7</waveStrength>
+		<waveHours>6</waveHours>
+		<kinds>
+			<li>Villager</li>
+			<li>Drifter</li>
+			<li>Slave</li>
+		</kinds>
+		<actHours>1</actHours>
+		<siteLabel>the called one</siteLabel>
+		<arrived>Someone lies here in a trance. Wake them, and they will come with you. The Umbrals are on their way, and won't be far behind.</arrived>
+		<action>Wake {0}</action>
+		<done>The called one made it home. One morning the voices were simply gone.</done>
+		<undone>The called one never came back from it. One more voice for the Dark.</undone>
+	</BeyondOurReach.WarMissionDef>
+
+	<QuestScriptDef>
+		<defName>BOR_War_LightCalling</defName>
+		<autoAccept>true</autoAccept>
+		<questAvailableLetterDef>BOR_War_News</questAvailableLetterDef>
+		<questAvailableLetterTextIsDescription>true</questAvailableLetterTextIsDescription>
+		<root Class="BeyondOurReach.QuestNode_Root_WarMission">
+			<mission>BOR_War_LightCalling</mission>
+		</root>
+	</QuestScriptDef>
+
+
+	<!-- Captives: goal of people have to be brought home (Dark) or set free (Light). The texts name both numbers. -->
+	<BeyondOurReach.WarMissionDef>
+		<defName>BOR_War_DarkHarvest</defName>
+		<label>the harvest</label>
+		<description>A column of five pilgrims is crossing the region under crusader escort. The Dark Archotechs have asked for them.\n\nBreak the escort, bind the pilgrims and bring at least three of them home alive. They travel as prisoners, and what becomes of them afterwards is up to you.</description>
+		<quest>BOR_War_DarkHarvest</quest>
+		<side>Dark</side>
+		<chapter>3</chapter>
+		<partClass>BeyondOurReach.QuestPart_WarMission_Captives</partClass>
+		<wrath>4</wrath>
+		<foe>Crusade</foe>
+		<kinds>
+			<li>Villager</li>
+			<li>Drifter</li>
+		</kinds>
+		<people>5</people>
+		<goal>3</goal>
+		<actHours>0.3</actHours>
+		<siteLabel>pilgrim column</siteLabel>
+		<arrived>The column has stopped to rest. Its escort stands guard over the pilgrims, who are too frightened to run. Bind the ones you want to take once the way is clear.</arrived>
+		<action>Bind {0}</action>
+		<done>Enough of the pilgrims are home. The Dark Archotechs don't say what they wanted them for, only that they are pleased.</done>
+		<undone>Too few of the pilgrims can still be brought home. The Dark Archotechs had counted on them.</undone>
+	</BeyondOurReach.WarMissionDef>
+
+	<QuestScriptDef>
+		<defName>BOR_War_DarkHarvest</defName>
+		<autoAccept>true</autoAccept>
+		<questAvailableLetterDef>BOR_War_News</questAvailableLetterDef>
+		<questAvailableLetterTextIsDescription>true</questAvailableLetterTextIsDescription>
+		<root Class="BeyondOurReach.QuestNode_Root_WarMission">
+			<mission>BOR_War_DarkHarvest</mission>
+		</root>
+	</QuestScriptDef>
+
+	<BeyondOurReach.WarMissionDef>
+		<defName>BOR_War_LightHarvest</defName>
+		<label>the harvest</label>
+		<description>The Umbrals have been taking people: from farms, from roads, from anywhere no one would miss them soon. One of their camps has been found, with four captives still alive in it.\n\nBreak in and free at least three of them. Once free, they will find their own way home.</description>
+		<quest>BOR_War_LightHarvest</quest>
+		<side>Light</side>
+		<chapter>3</chapter>
+		<partClass>BeyondOurReach.QuestPart_WarMission_Captives</partClass>
+		<wrath>-9</wrath>
+		<intel>3</intel>
+		<foe>Umbrals</foe>
+		<camp>true</camp>
+		<kinds>
+			<li>Villager</li>
+			<li>Drifter</li>
+		</kinds>
+		<people>4</people>
+		<goal>3</goal>
+		<actHours>0.3</actHours>
+		<siteLabel>harvest camp</siteLabel>
+		<arrived>The captives are held in the middle of the camp. Free them one by one, and they will make their own way out.</arrived>
+		<action>Free {0}</action>
+		<done>The captives are on their way home. Someone will be waiting for each of them.</done>
+		<undone>The harvest has been taken in. Too few from that camp will ever come home.</undone>
+	</BeyondOurReach.WarMissionDef>
+
+	<QuestScriptDef>
+		<defName>BOR_War_LightHarvest</defName>
+		<autoAccept>true</autoAccept>
+		<questAvailableLetterDef>BOR_War_News</questAvailableLetterDef>
+		<questAvailableLetterTextIsDescription>true</questAvailableLetterTextIsDescription>
+		<root Class="BeyondOurReach.QuestNode_Root_WarMission">
+			<mission>BOR_War_LightHarvest</mission>
+		</root>
+	</QuestScriptDef>
+
+	<BeyondOurReach.WarMissionDef>
+		<defName>BOR_War_DarkLesserSpire</defName>
+		<label>a lesser spire</label>
+		<description>The wrath can hold a shape now, and the Dark Archotechs want to see it. They have marked a place for a spire.\n\nRaise it there and guard it for two days. {1} can feel it from anywhere, and will come to tear it down in three waves.</description>
+		<quest>BOR_War_DarkLesserSpire</quest>
+		<side>Dark</side>
+		<chapter>4</chapter>
+		<partClass>BeyondOurReach.QuestPart_WarMission_Hold</partClass>
+		<wrath>5</wrath>
+		<foe>Crusade</foe>
+		<strength>1.2</strength>
+		<waves>3</waves>
+		<waveStrength>0.5</waveStrength>
+		<waveHours>48</waveHours>
+		<thing>BOR_War_SpireSpot</thing>
+		<nextThing>BOR_War_LesserSpire</nextThing>
+		<actHours>6</actHours>
+		<siteLabel>spire ground</siteLabel>
+		<arrived>The place for the spire is marked. Raising it takes one person a few hours, and costs nothing but that. From then on it has to stand for two days.</arrived>
+		<action>Raise the spire</action>
+		<done>The spire stands, and the air around it hums. From here on it needs nobody to guard it.</done>
+		<undone>There is no spire. The wrath that would have held it up has gone back into the ground.</undone>
+	</BeyondOurReach.WarMissionDef>
+
+	<QuestScriptDef>
+		<defName>BOR_War_DarkLesserSpire</defName>
+		<autoAccept>true</autoAccept>
+		<questAvailableLetterDef>BOR_War_News</questAvailableLetterDef>
+		<questAvailableLetterTextIsDescription>true</questAvailableLetterTextIsDescription>
+		<root Class="BeyondOurReach.QuestNode_Root_WarMission">
+			<mission>BOR_War_DarkLesserSpire</mission>
+		</root>
+	</QuestScriptDef>
+
+	<BeyondOurReach.WarMissionDef>
+		<defName>BOR_War_LightLesserSpire</defName>
+		<label>a lesser spire</label>
+		<description>One of the spires is close enough to reach. Umbrals guard it, and more will come as soon as they know it is under attack.\n\nFight your way in and tear it down.</description>
+		<quest>BOR_War_LightLesserSpire</quest>
+		<side>Light</side>
+		<chapter>4</chapter>
+		<partClass>BeyondOurReach.QuestPart_WarMission_Destroy</partClass>
+		<wrath>-12</wrath>
+		<intel>3</intel>
+		<foe>Umbrals</foe>
+		<strength>1.2</strength>
+		<waves>2</waves>
+		<waveStrength>0.4</waveStrength>
+		<waveHours>10</waveHours>
+		<creatures>true</creatures>
+		<thing>BOR_War_LesserSpire</thing>
+		<siteLabel>lesser spire</siteLabel>
+		<arrived>The spire is in sight, and so are its guards. Others are on their way. Tear the spire down and they won't matter.</arrived>
+		<done>The spire came down all at once, without a sound. Whatever it was saying, it has stopped.</done>
+		<undone>The spire still stands, and the wrath gathers around it like weather.</undone>
+	</BeyondOurReach.WarMissionDef>
+
+	<QuestScriptDef>
+		<defName>BOR_War_LightLesserSpire</defName>
+		<autoAccept>true</autoAccept>
+		<questAvailableLetterDef>BOR_War_News</questAvailableLetterDef>
+		<questAvailableLetterTextIsDescription>true</questAvailableLetterTextIsDescription>
+		<root Class="BeyondOurReach.QuestNode_Root_WarMission">
+			<mission>BOR_War_LightLesserSpire</mission>
+		</root>
+	</QuestScriptDef>
+
+
+	<!-- Light only: what the enemy knows. -->
+	<BeyondOurReach.WarMissionDef>
+		<defName>BOR_War_TakeAlive</defName>
+		<label>take one alive</label>
+		<description>The Tenebral Vanquishers know where their orders come from. None of them has ever said.\n\nA party of them has been seen in the region. Beat them, take one alive, bring them home and question them there. A Vanquisher your colony already holds will do as well.</description>
+		<quest>BOR_War_TakeAlive</quest>
+		<side>Light</side>
+		<chapter>2</chapter>
+		<partClass>BeyondOurReach.QuestPart_WarMission_Question</partClass>
+		<intel>8</intel>
+		<foe>Vanquishers</foe>
+		<actHours>3</actHours>
+		<siteLabel>Vanquisher party</siteLabel>
+		<arrived>The Vanquishers are here. They are hard to kill: going down won't be the end of one, though bleeding out still can be. Capture one, tend the wounds and bring them home.</arrived>
+		<action>Question {0}</action>
+		<done>It took a whole night. In the end they talked, mostly to hear a voice other than the one in their head.</done>
+		<undone>The trail has gone cold. There will be other Vanquishers.</undone>
+	</BeyondOurReach.WarMissionDef>
+
+	<QuestScriptDef>
+		<defName>BOR_War_TakeAlive</defName>
+		<autoAccept>true</autoAccept>
+		<questAvailableLetterDef>BOR_War_News</questAvailableLetterDef>
+		<questAvailableLetterTextIsDescription>true</questAvailableLetterTextIsDescription>
+		<root Class="BeyondOurReach.QuestNode_Root_WarMission">
+			<mission>BOR_War_TakeAlive</mission>
+		</root>
+	</QuestScriptDef>
+
+	<BeyondOurReach.WarMissionDef>
+		<defName>BOR_War_BrokenMirror</defName>
+		<label>the broken mirror</label>
+		<description>The Vanquishers keep a dark mirror that cracked while someone was looking into it. What they saw is still in the glass.\n\nRaid the stronghold, find the mirror and bring it home. Your people will get out of it what they can.</description>
+		<quest>BOR_War_BrokenMirror</quest>
+		<side>Light</side>
+		<chapter>3</chapter>
+		<partClass>BeyondOurReach.QuestPart_WarMission_Item</partClass>
+		<intel>10</intel>
+		<foe>Vanquishers</foe>
+		<camp>true</camp>
+		<thing>BOR_War_CrackedMirror</thing>
+		<siteLabel>Vanquisher stronghold</siteLabel>
+		<arrived>The stronghold lies ahead, and the mirror is somewhere inside it. It is heavy, but one person can carry it.</arrived>
+		<done>Your people covered the mirror, turned it to the wall, and only then began to read it. By the next evening they knew more than they wanted to, and there was nothing left of the glass but sand.</done>
+		<undone>The mirror is lost, and what was in it is lost too.</undone>
+	</BeyondOurReach.WarMissionDef>
+
+	<QuestScriptDef>
+		<defName>BOR_War_BrokenMirror</defName>
+		<autoAccept>true</autoAccept>
+		<questAvailableLetterDef>BOR_War_News</questAvailableLetterDef>
+		<questAvailableLetterTextIsDescription>true</questAvailableLetterTextIsDescription>
+		<root Class="BeyondOurReach.QuestNode_Root_WarMission">
+			<mission>BOR_War_BrokenMirror</mission>
+		</root>
+	</QuestScriptDef>
+
+
+	<!-- Two sites: thing is searched at the first, nextThing at the second, which is the camp. -->
+	<BeyondOurReach.WarMissionDef>
+		<defName>BOR_War_FollowHarbinger</defName>
+		<label>follow the harbinger</label>
+		<description>An Umbral ship has landed and gone again. It left something behind, and whatever it left can say where it came from.\n\nSearch the landing site. If it leads anywhere, follow it there and search that place too.</description>
+		<quest>BOR_War_FollowHarbinger</quest>
+		<side>Light</side>
+		<chapter>4</chapter>
+		<partClass>BeyondOurReach.QuestPart_WarMission_Search</partClass>
+		<intel>12</intel>
+		<foe>Umbrals</foe>
+		<camp>true</camp>
+		<thing>BOR_War_SpentEngine</thing>
+		<nextThing>BOR_War_FlightArchive</nextThing>
+		<actHours>2</actHours>
+		<siteLabel>landing site</siteLabel>
+		<nextSiteLabel>the harbinger's berth</nextSiteLabel>
+		<arrived>There are Umbrals here. What you are looking for is somewhere in their midst.</arrived>
+		<found>The engine remembers its course. It leads back to a berth where the ship is refitted between flights, and that place will be guarded too. Search it before they clear it out.</found>
+		<action>Search it</action>
+		<done>The archive goes back years. Every flight in it is one more line on your people's map.</done>
+		<undone>The ship is gone, and its trail with it.</undone>
+	</BeyondOurReach.WarMissionDef>
+
+	<QuestScriptDef>
+		<defName>BOR_War_FollowHarbinger</defName>
+		<autoAccept>true</autoAccept>
+		<questAvailableLetterDef>BOR_War_News</questAvailableLetterDef>
+		<questAvailableLetterTextIsDescription>true</questAvailableLetterTextIsDescription>
+		<root Class="BeyondOurReach.QuestNode_Root_WarMission">
+			<mission>BOR_War_FollowHarbinger</mission>
+		</root>
+	</QuestScriptDef>
+
+
+	<!-- Allies, one mission each. They give no wrath or intel, stay open until done, and come again after a failure. -->
+	<BeyondOurReach.WarMissionDef>
+		<defName>BOR_War_AllyOutlanders</defName>
+		<label>a town under threat</label>
+		<description>{0} has asked for help. Umbrals are on their way to one of its settlements, and the people there can't hold them off alone.\n\nGet there, and stand with the defenders until three waves are broken. At least one of them has to be on their feet at the end.</description>
+		<quest>BOR_War_AllyOutlanders</quest>
+		<side>Light</side>
+		<chapter>3</chapter>
+		<ally>Outlanders</ally>
+		<partClass>BeyondOurReach.QuestPart_WarMission_Defend</partClass>
+		<foe>Umbrals</foe>
+		<strength>1.3</strength>
+		<camp>true</camp>
+		<nearSettlement>true</nearSettlement>
+		<waves>3</waves>
+		<waveStrength>0.5</waveStrength>
+		<waveHours>12</waveHours>
+		<siteLabel>settlement under threat</siteLabel>
+		<arrived>You have got here before the Umbrals. The defenders hold the middle of the settlement. The first wave can come at any moment, the last within half a day.</arrived>
+		<done>The settlement stands. {0} is on your colony's side from now on, and asked for nothing in return.</done>
+		<undone>The defenders are gone. {0} is burying its people, and isn't ready to talk for now.</undone>
+	</BeyondOurReach.WarMissionDef>
+
+	<QuestScriptDef>
+		<defName>BOR_War_AllyOutlanders</defName>
+		<autoAccept>true</autoAccept>
+		<questAvailableLetterDef>BOR_War_News</questAvailableLetterDef>
+		<questAvailableLetterTextIsDescription>true</questAvailableLetterTextIsDescription>
+		<root Class="BeyondOurReach.QuestNode_Root_WarMission">
+			<mission>BOR_War_AllyOutlanders</mission>
+		</root>
+	</QuestScriptDef>
+
+	<BeyondOurReach.WarMissionDef>
+		<defName>BOR_War_AllySolar</defName>
+		<label>a fallen harbinger</label>
+		<description>One of the Umbrals' ships has come down, and {0} wants the wreck. Its engineers have never had one in their hands, and would give a great deal to look inside.\n\nUmbrals are still standing around it. Reach the wreck and secure it, and {0} will send someone to collect it.</description>
+		<quest>BOR_War_AllySolar</quest>
+		<side>Light</side>
+		<chapter>3</chapter>
+		<ally>Solar</ally>
+		<partClass>BeyondOurReach.QuestPart_WarMission_Search</partClass>
+		<foe>Umbrals</foe>
+		<strength>1.2</strength>
+		<thing>BOR_War_HarbingerWreck</thing>
+		<actHours>3</actHours>
+		<siteLabel>harbinger wreck</siteLabel>
+		<arrived>The wreck lies ahead, still smoking, and its crew hasn't left it.</arrived>
+		<action>Secure the wreck</action>
+		<done>{0} has the wreck. Its engineers have stopped sleeping, its envoys have stopped bargaining, and it is on your colony's side from now on.</done>
+		<undone>There is nothing left of the wreck worth having. {0} will look out for another.</undone>
+	</BeyondOurReach.WarMissionDef>
+
+	<QuestScriptDef>
+		<defName>BOR_War_AllySolar</defName>
+		<autoAccept>true</autoAccept>
+		<questAvailableLetterDef>BOR_War_News</questAvailableLetterDef>
+		<questAvailableLetterTextIsDescription>true</questAvailableLetterTextIsDescription>
+		<root Class="BeyondOurReach.QuestNode_Root_WarMission">
+			<mission>BOR_War_AllySolar</mission>
+		</root>
+	</QuestScriptDef>
+
+	<BeyondOurReach.WarMissionDef>
+		<defName>BOR_War_AllyKwazaari</defName>
+		<label>the stolen core</label>
+		<description>A message has come in over the uplink. {0} has lost a data core, and for once it isn't offering a price. It is asking.\n\nThe core is in the hands of {1}. Get it back and bring it home, where the uplink can send what is on it.</description>
+		<quest>BOR_War_AllyKwazaari</quest>
+		<side>Light</side>
+		<chapter>3</chapter>
+		<ally>Kwazaari</ally>
+		<partClass>BeyondOurReach.QuestPart_WarMission_Item</partClass>
+		<foe>Pirates</foe>
+		<strength>1.2</strength>
+		<camp>true</camp>
+		<thing>BOR_War_DataCore</thing>
+		<siteLabel>thieves' camp</siteLabel>
+		<arrived>The core is somewhere in the camp. Whoever took it doesn't seem to know what they have.</arrived>
+		<done>The uplink took an hour to send it all. The answer came back within seconds. {0} is on your colony's side from now on, and won't say what frightened it.</done>
+		<undone>The core is lost. {0} has asked for time to think of something else.</undone>
+	</BeyondOurReach.WarMissionDef>
+
+	<QuestScriptDef>
+		<defName>BOR_War_AllyKwazaari</defName>
+		<autoAccept>true</autoAccept>
+		<questAvailableLetterDef>BOR_War_News</questAvailableLetterDef>
+		<questAvailableLetterTextIsDescription>true</questAvailableLetterTextIsDescription>
+		<root Class="BeyondOurReach.QuestNode_Root_WarMission">
+			<mission>BOR_War_AllyKwazaari</mission>
+		</root>
+	</QuestScriptDef>
+
+	<BeyondOurReach.WarMissionDef>
+		<defName>BOR_War_AllyEmpire</defName>
+		<label>a noble's retinue</label>
+		<description>A noble of {0} was crossing the region when the Umbrals found them. The retinue has stopped to make a stand in the open, and it won't last long.\n\nReach them, and fight beside them until three waves are broken. At least one of them has to be on their feet at the end.</description>
+		<quest>BOR_War_AllyEmpire</quest>
+		<side>Light</side>
+		<chapter>3</chapter>
+		<ally>Empire</ally>
+		<partClass>BeyondOurReach.QuestPart_WarMission_Defend</partClass>
+		<foe>Umbrals</foe>
+		<strength>1.3</strength>
+		<waves>3</waves>
+		<waveStrength>0.5</waveStrength>
+		<waveHours>12</waveHours>
+		<siteLabel>stranded retinue</siteLabel>
+		<arrived>The retinue is still standing. The first wave can come at any moment, the last within half a day.</arrived>
+		<done>Those who lived have told the story at court. {0} is on your colony's side from now on, and nobody spoke of favors.</done>
+		<undone>The retinue is dead. {0} is looking for someone to blame, and hasn't settled on you yet.</undone>
+	</BeyondOurReach.WarMissionDef>
+
+	<QuestScriptDef>
+		<defName>BOR_War_AllyEmpire</defName>
+		<autoAccept>true</autoAccept>
+		<questAvailableLetterDef>BOR_War_News</questAvailableLetterDef>
+		<questAvailableLetterTextIsDescription>true</questAvailableLetterTextIsDescription>
+		<root Class="BeyondOurReach.QuestNode_Root_WarMission">
+			<mission>BOR_War_AllyEmpire</mission>
+		</root>
+	</QuestScriptDef>
+
+	<BeyondOurReach.WarMissionDef>
+		<defName>BOR_War_AllyPirates</defName>
+		<label>a raid together</label>
+		<description>{0} has heard whose voice your colony listens to, and would rather stand beside it than in its way. First they want to see how you fight.\n\nTake a camp together with them. It belongs to {1}. Their fighters will follow your orders while it lasts, and whatever is worth keeping is theirs.</description>
+		<quest>BOR_War_AllyPirates</quest>
+		<side>Dark</side>
+		<chapter>3</chapter>
+		<ally>Pirates</ally>
+		<partClass>BeyondOurReach.QuestPart_WarMission_Raid</partClass>
+		<foe>Town</foe>
+		<strength>1.5</strength>
+		<camp>true</camp>
+		<waveStrength>0.5</waveStrength>
+		<siteLabel>camp to raid</siteLabel>
+		<arrived>{0} has sent fighters here as well. They will follow your orders until the camp is taken.</arrived>
+		<done>The camp is taken. {0} has loaded up what it liked and left in a good mood. It is on your colony's side from now on, and won't raid it while the war lasts.</done>
+		<undone>The raid has failed. {0} has gone home to laugh about it.</undone>
+	</BeyondOurReach.WarMissionDef>
+
+	<QuestScriptDef>
+		<defName>BOR_War_AllyPirates</defName>
+		<autoAccept>true</autoAccept>
+		<questAvailableLetterDef>BOR_War_News</questAvailableLetterDef>
+		<questAvailableLetterTextIsDescription>true</questAvailableLetterTextIsDescription>
+		<root Class="BeyondOurReach.QuestNode_Root_WarMission">
+			<mission>BOR_War_AllyPirates</mission>
+		</root>
+	</QuestScriptDef>
+
+
+	<!-- foe is never met here. It only has to exist. -->
+	<BeyondOurReach.WarMissionDef>
+		<defName>BOR_War_AllyTribals</defName>
+		<label>the beast</label>
+		<description>Something has been hunting the people of {0}: an animal too large for its kind, one that doesn't bleed and doesn't tire. They have stopped sending hunters after it.\n\nLet them watch an Umbral of your colony kill it. The last blow has to be the Umbral's, or it will mean nothing to them.</description>
+		<quest>BOR_War_AllyTribals</quest>
+		<side>Dark</side>
+		<chapter>3</chapter>
+		<ally>Tribals</ally>
+		<partClass>BeyondOurReach.QuestPart_WarMission_Beast</partClass>
+		<foe>Crusade</foe>
+		<kinds>
+			<li>Megasloth</li>
+			<li>Thrumbo</li>
+			<li>Rhinoceros</li>
+			<li>Elephant</li>
+		</kinds>
+		<siteLabel>the beast's ground</siteLabel>
+		<arrived>The beast has caught your scent. Somewhere on the ridges, {0} is watching. The last blow has to be an Umbral's.</arrived>
+		<done>Nobody cheered. They came down from the ridges one by one and laid their weapons on the ground. {0} is on your colony's side from now on, and won't raid it while the war lasts.</done>
+		<undone>The beast is gone, or dead by the wrong hand. {0} has seen nothing worth following. There will be another beast: there always is.</undone>
+	</BeyondOurReach.WarMissionDef>
+
+	<QuestScriptDef>
+		<defName>BOR_War_AllyTribals</defName>
+		<autoAccept>true</autoAccept>
+		<questAvailableLetterDef>BOR_War_News</questAvailableLetterDef>
+		<questAvailableLetterTextIsDescription>true</questAvailableLetterTextIsDescription>
+		<root Class="BeyondOurReach.QuestNode_Root_WarMission">
+			<mission>BOR_War_AllyTribals</mission>
+		</root>
+	</QuestScriptDef>
+
+</Defs>

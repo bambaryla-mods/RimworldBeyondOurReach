@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <BOR_Orientis_Crusader.label>krzyżowiec</BOR_Orientis_Crusader.label>
+  <BOR_Orientis_Crusader.labelPlural>krzyżowcy</BOR_Orientis_Crusader.labelPlural>
+  <BOR_Orientis_Marksman.label>strzelec wyborowy krucjaty</BOR_Orientis_Marksman.label>
+  <BOR_Orientis_Marksman.labelPlural>strzelcy wyborowi krucjaty</BOR_Orientis_Marksman.labelPlural>
+  <BOR_Orientis_Gunner.label>strzelec krucjaty</BOR_Orientis_Gunner.label>
+  <BOR_Orientis_Gunner.labelPlural>strzelcy krucjaty</BOR_Orientis_Gunner.labelPlural>
+  <BOR_Orientis_Domitor.label>domitor</BOR_Orientis_Domitor.label>
+  <BOR_Orientis_Domitor.labelPlural>domitorzy</BOR_Orientis_Domitor.labelPlural>
+  <BOR_Orientis_Champion.label>czempion krucjaty</BOR_Orientis_Champion.label>
+  <BOR_Orientis_Champion.labelPlural>czempioni krucjaty</BOR_Orientis_Champion.labelPlural>
+  <BOR_War_UmbralChampion.label>czempion Umbrali</BOR_War_UmbralChampion.label>
+  <BOR_War_UmbralChampion.labelPlural>czempioni Umbrali</BOR_War_UmbralChampion.labelPlural>
+</LanguageData>

@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <BOR_War_DarkSeeding.label>siew</BOR_War_DarkSeeding.label>
+  <BOR_War_DarkSeeding.description>Mroczne Archotechy chcą zapuścić korzenie w tym świecie. Naznaczyły skrawek ziemi na odludziu.\n\nZasadź tam kryształ tenebrytu i strzeż go przez dwa dni. Nie przejdzie to niezauważone: {1} – to oni przyjdą po niego w trzech falach.</BOR_War_DarkSeeding.description>
+  <BOR_War_DarkSeeding.siteLabel>naznaczona ziemia</BOR_War_DarkSeeding.siteLabel>
+  <BOR_War_DarkSeeding.arrived>Twoi ludzie dotarli na miejsce. Naznaczona ziemia leży gdzieś pośrodku okolicy. Dwa dni zaczną się liczyć dopiero po zasadzeniu kryształu, więc jest czas na przygotowania.</BOR_War_DarkSeeding.arrived>
+  <BOR_War_DarkSeeding.action>Zasadź kryształ</BOR_War_DarkSeeding.action>
+  <BOR_War_DarkSeeding.done>Kryształ się przyjął. To, co robi odtąd, robi już bez pomocy.</BOR_War_DarkSeeding.done>
+  <BOR_War_DarkSeeding.undone>Z siewu nic nie wyszło. Mroczne Archotechy znajdą inną ziemię.</BOR_War_DarkSeeding.undone>
+
+  <BOR_War_LightSeeding.label>siew</BOR_War_LightSeeding.label>
+  <BOR_War_LightSeeding.description>Ktoś zasadził na odludziu kryształ tenebrytu. Kryształ się przyjął, a Umbrale stoją przy nim na straży.\n\nZniszcz go, zanim wrośnie jeszcze głębiej.</BOR_War_LightSeeding.description>
+  <BOR_War_LightSeeding.siteLabel>zasadzony kryształ</BOR_War_LightSeeding.siteLabel>
+  <BOR_War_LightSeeding.arrived>Twoi ludzie dotarli do kryształu, a jego strażnicy są tuż obok. Po zniszczeniu kryształu robota jest skończona, nawet jeśli strażnicy wciąż stoją.</BOR_War_LightSeeding.arrived>
+  <BOR_War_LightSeeding.done>Kryształu już nie ma, a ziemia wokół niego znów jest tylko ziemią.</BOR_War_LightSeeding.done>
+  <BOR_War_LightSeeding.undone>Kryształ wrósł zbyt głęboko, by go wyrwać. Teraz karmi się nim gniew.</BOR_War_LightSeeding.undone>
+
+  <BOR_War_DarkCalling.label>wezwanie</BOR_War_DarkCalling.label>
+  <BOR_War_DarkCalling.description>Gdzieś tam ktoś usłyszał Mroczne Archotechy i tego nie udźwignął. Leży w transie i nikt nie wie, kim jest.\n\nDotrzyj tam, obudź tę osobę i sprowadź ją żywą do domu. Dotrze już w połowie skrystalizowana, gotowa na lustro. Szuka jej też {1}.</BOR_War_DarkCalling.description>
+  <BOR_War_DarkCalling.siteLabel>wezwana osoba</BOR_War_DarkCalling.siteLabel>
+  <BOR_War_DarkCalling.arrived>Ktoś leży tu w transie. Po obudzeniu pójdzie z wami. Szukają jej też inni i są już niedaleko.</BOR_War_DarkCalling.arrived>
+  <BOR_War_DarkCalling.action>Obudź: {0}</BOR_War_DarkCalling.action>
+  <BOR_War_DarkCalling.done>Wezwana osoba dotarła do domu. Kryształ przeszedł ją do połowy, a w lustro patrzy jak w okno.</BOR_War_DarkCalling.done>
+  <BOR_War_DarkCalling.undone>Wezwana osoba przepadła. Będą następne.</BOR_War_DarkCalling.undone>
+
+  <BOR_War_LightCalling.label>wezwanie</BOR_War_LightCalling.label>
+  <BOR_War_LightCalling.description>Ktoś usłyszał Mroczne Archotechy i traci przez to rozum. Leży w transie na odludziu, a w pobliżu są Umbrale, które nikomu tej osoby nie oddadzą.\n\nDotrzyj tam pierwszy, obudź tę osobę i sprowadź ją do domu. Wśród twoich ludzi głosy ją opuszczą.</BOR_War_LightCalling.description>
+  <BOR_War_LightCalling.siteLabel>wezwana osoba</BOR_War_LightCalling.siteLabel>
+  <BOR_War_LightCalling.arrived>Ktoś leży tu w transie. Po obudzeniu pójdzie z wami. Umbrale są w drodze i będą tu niedługo.</BOR_War_LightCalling.arrived>
+  <BOR_War_LightCalling.action>Obudź: {0}</BOR_War_LightCalling.action>
+  <BOR_War_LightCalling.done>Wezwana osoba dotarła do domu. Pewnego ranka głosów po prostu już nie było.</BOR_War_LightCalling.done>
+  <BOR_War_LightCalling.undone>Wezwana osoba nigdy z tego nie wróciła. Jeden głos więcej dla Mroku.</BOR_War_LightCalling.undone>
+
+  <BOR_War_DarkHarvest.label>żniwa</BOR_War_DarkHarvest.label>
+  <BOR_War_DarkHarvest.description>Pięcioro pielgrzymów przemierza okolicę pod eskortą krzyżowców. Mroczne Archotechy o nich poprosiły.\n\nRozbij eskortę, zwiąż pielgrzymów i sprowadź do domu żywych co najmniej troje z nich. Podróżują jako więźniowie, a co stanie się z nimi potem, zależy od ciebie.</BOR_War_DarkHarvest.description>
+  <BOR_War_DarkHarvest.siteLabel>kolumna pielgrzymów</BOR_War_DarkHarvest.siteLabel>
+  <BOR_War_DarkHarvest.arrived>Kolumna zatrzymała się na odpoczynek. Eskorta pilnuje pielgrzymów, którzy boją się uciekać. Gdy droga będzie wolna, zwiąż tych, których chcesz zabrać.</BOR_War_DarkHarvest.arrived>
+  <BOR_War_DarkHarvest.action>Zwiąż: {0}</BOR_War_DarkHarvest.action>
+  <BOR_War_DarkHarvest.done>Dość pielgrzymów dotarło do domu. Mroczne Archotechy nie mówią, do czego ich chciały, tylko że są zadowolone.</BOR_War_DarkHarvest.done>
+  <BOR_War_DarkHarvest.undone>Zbyt mało pielgrzymów da się jeszcze sprowadzić do domu. Mroczne Archotechy na nich liczyły.</BOR_War_DarkHarvest.undone>
+
+  <BOR_War_LightHarvest.label>żniwa</BOR_War_LightHarvest.label>
+  <BOR_War_LightHarvest.description>Umbrale porywają ludzi: z farm, z dróg, zewsząd, gdzie nikt prędko nie zauważy ich braku. Odnaleziono jeden z ich obozów, a w nim czworo wciąż żywych jeńców.\n\nWedrzyj się tam i uwolnij co najmniej troje z nich. Wolni sami trafią do domu.</BOR_War_LightHarvest.description>
+  <BOR_War_LightHarvest.siteLabel>obóz żniwiarzy</BOR_War_LightHarvest.siteLabel>
+  <BOR_War_LightHarvest.arrived>Jeńcy są pośrodku obozu. Uwalniaj ich po kolei, a sami się stamtąd wydostaną.</BOR_War_LightHarvest.arrived>
+  <BOR_War_LightHarvest.action>Uwolnij: {0}</BOR_War_LightHarvest.action>
+  <BOR_War_LightHarvest.done>Jeńcy są w drodze do domu. Na każdego z nich ktoś będzie czekał.</BOR_War_LightHarvest.done>
+  <BOR_War_LightHarvest.undone>Żniwa zostały zebrane. Zbyt mało osób z tego obozu wróci kiedykolwiek do domu.</BOR_War_LightHarvest.undone>
+
+  <BOR_War_DarkLesserSpire.label>mniejsza iglica</BOR_War_DarkLesserSpire.label>
+  <BOR_War_DarkLesserSpire.description>Gniew potrafi już utrzymać kształt, a Mroczne Archotechy chcą go zobaczyć. Naznaczyły miejsce pod iglicę.\n\nWznieś ją tam i strzeż przez dwa dni. {1} czuje ją z każdej odległości i nadejdzie w trzech falach, by ją zburzyć.</BOR_War_DarkLesserSpire.description>
+  <BOR_War_DarkLesserSpire.siteLabel>miejsce pod iglicę</BOR_War_DarkLesserSpire.siteLabel>
+  <BOR_War_DarkLesserSpire.arrived>Miejsce pod iglicę jest naznaczone. Wzniesienie jej zajmie jednej osobie kilka godzin i nic więcej nie kosztuje. Potem musi stać przez dwa dni.</BOR_War_DarkLesserSpire.arrived>
+  <BOR_War_DarkLesserSpire.action>Wznieś iglicę</BOR_War_DarkLesserSpire.action>
+  <BOR_War_DarkLesserSpire.done>Iglica stoi, a powietrze wokół niej buczy. Odtąd nikt nie musi jej pilnować.</BOR_War_DarkLesserSpire.done>
+  <BOR_War_DarkLesserSpire.undone>Iglicy nie ma. Gniew, który by ją podtrzymał, wrócił w ziemię.</BOR_War_DarkLesserSpire.undone>
+
+  <BOR_War_LightLesserSpire.label>mniejsza iglica</BOR_War_LightLesserSpire.label>
+  <BOR_War_LightLesserSpire.description>Jedna z iglic jest w twoim zasięgu. Strzegą jej Umbrale, a kolejne nadejdą, gdy tylko się dowiedzą, że ktoś ją atakuje.\n\nPrzebij się do niej i ją zburz.</BOR_War_LightLesserSpire.description>
+  <BOR_War_LightLesserSpire.siteLabel>mniejsza iglica</BOR_War_LightLesserSpire.siteLabel>
+  <BOR_War_LightLesserSpire.arrived>Iglica jest w zasięgu wzroku, jej strażnicy też. Następni są w drodze. Zburz iglicę, a przestaną się liczyć.</BOR_War_LightLesserSpire.arrived>
+  <BOR_War_LightLesserSpire.done>Iglica runęła naraz, bez jednego dźwięku. Cokolwiek mówiła, już zamilkła.</BOR_War_LightLesserSpire.done>
+  <BOR_War_LightLesserSpire.undone>Iglica wciąż stoi, a gniew zbiera się wokół niej jak burza.</BOR_War_LightLesserSpire.undone>
+
+  <BOR_War_TakeAlive.label>wziąć żywcem</BOR_War_TakeAlive.label>
+  <BOR_War_TakeAlive.description>Tenebralni Pogromcy wiedzą, skąd płyną ich rozkazy. Żaden nigdy tego nie zdradził.\n\nW okolicy widziano ich oddział. Pokonaj ich, weź jednego żywcem, sprowadź do domu i tam przesłuchaj. Pogromca, którego kolonia już więzi, też się nada.</BOR_War_TakeAlive.description>
+  <BOR_War_TakeAlive.siteLabel>oddział Pogromców</BOR_War_TakeAlive.siteLabel>
+  <BOR_War_TakeAlive.arrived>Pogromcy tu są. Trudno ich zabić: powalenie to dla nich nie koniec, ale mogą się wykrwawić. Pojmij jednego, opatrz mu rany i sprowadź go do domu.</BOR_War_TakeAlive.arrived>
+  <BOR_War_TakeAlive.action>Przesłuchaj: {0}</BOR_War_TakeAlive.action>
+  <BOR_War_TakeAlive.done>Trwało to całą noc. W końcu zaczęli mówić, głównie po to, by usłyszeć głos inny niż ten we własnej głowie.</BOR_War_TakeAlive.done>
+  <BOR_War_TakeAlive.undone>Ślad ostygł. Trafią się inni Pogromcy.</BOR_War_TakeAlive.undone>
+
+  <BOR_War_BrokenMirror.label>pęknięte lustro</BOR_War_BrokenMirror.label>
+  <BOR_War_BrokenMirror.description>Pogromcy trzymają mroczne lustro, które pękło, gdy ktoś w nie patrzył. To, co zobaczył, wciąż jest w szkle.\n\nZdobądź twierdzę, znajdź lustro i przywieź je do domu. Twoi ludzie wydobędą z niego, ile się da.</BOR_War_BrokenMirror.description>
+  <BOR_War_BrokenMirror.siteLabel>twierdza Pogromców</BOR_War_BrokenMirror.siteLabel>
+  <BOR_War_BrokenMirror.arrived>Twierdza jest przed wami, a lustro gdzieś w środku. Jest ciężkie, ale jedna osoba da radę je unieść.</BOR_War_BrokenMirror.arrived>
+  <BOR_War_BrokenMirror.done>Twoi ludzie zakryli lustro, obrócili je do ściany i dopiero wtedy zaczęli je czytać. Do następnego wieczora wiedzieli więcej, niż chcieli, a ze szkła został tylko piasek.</BOR_War_BrokenMirror.done>
+  <BOR_War_BrokenMirror.undone>Lustro przepadło, a z nim wszystko, co w nim było.</BOR_War_BrokenMirror.undone>
+
+  <BOR_War_FollowHarbinger.label>śladem zwiastuna</BOR_War_FollowHarbinger.label>
+  <BOR_War_FollowHarbinger.description>Umbralski statek wylądował i odleciał. Coś po sobie zostawił, a to, co zostawił, może zdradzić, skąd przyleciał.\n\nPrzeszukaj lądowisko. Jeśli ślad dokądś prowadzi, ruszaj za nim i przeszukaj też tamto miejsce.</BOR_War_FollowHarbinger.description>
+  <BOR_War_FollowHarbinger.siteLabel>lądowisko</BOR_War_FollowHarbinger.siteLabel>
+  <BOR_War_FollowHarbinger.nextSiteLabel>dok zwiastuna</BOR_War_FollowHarbinger.nextSiteLabel>
+  <BOR_War_FollowHarbinger.arrived>Są tu Umbrale. To, czego szukasz, jest gdzieś wśród nich.</BOR_War_FollowHarbinger.arrived>
+  <BOR_War_FollowHarbinger.found>Silnik pamięta swój kurs. Prowadzi on do doku, w którym statek jest naprawiany między lotami, i to miejsce też będzie strzeżone. Przeszukaj je, zanim je opróżnią.</BOR_War_FollowHarbinger.found>
+  <BOR_War_FollowHarbinger.action>Przeszukaj</BOR_War_FollowHarbinger.action>
+  <BOR_War_FollowHarbinger.done>Archiwum sięga lata wstecz. Każdy zapisany lot to jedna linia więcej na mapie twoich ludzi.</BOR_War_FollowHarbinger.done>
+  <BOR_War_FollowHarbinger.undone>Statek zniknął, a z nim jego ślad.</BOR_War_FollowHarbinger.undone>
+
+  <BOR_War_AllyOutlanders.label>zagrożona osada</BOR_War_AllyOutlanders.label>
+  <BOR_War_AllyOutlanders.description>{0} prosi o pomoc. Umbrale zmierzają do jednej z osad, a jej mieszkańcy sami ich nie powstrzymają.\n\nDotrzyj tam i stań u boku obrońców, dopóki trzy fale nie zostaną rozbite. Na koniec co najmniej jeden z obrońców musi stać na nogach.</BOR_War_AllyOutlanders.description>
+  <BOR_War_AllyOutlanders.siteLabel>zagrożona osada</BOR_War_AllyOutlanders.siteLabel>
+  <BOR_War_AllyOutlanders.arrived>Jesteście tu przed Umbralami. Obrońcy trzymają środek osady. Pierwsza fala może nadejść w każdej chwili, ostatnia w ciągu pół dnia.</BOR_War_AllyOutlanders.arrived>
+  <BOR_War_AllyOutlanders.done>Osada stoi. {0} jest odtąd po stronie twojej kolonii i nie żąda niczego w zamian.</BOR_War_AllyOutlanders.done>
+  <BOR_War_AllyOutlanders.undone>Obrońców już nie ma. {0} grzebie swoich ludzi i na razie nie chce rozmawiać.</BOR_War_AllyOutlanders.undone>
+
+  <BOR_War_AllySolar.label>strącony zwiastun</BOR_War_AllySolar.label>
+  <BOR_War_AllySolar.description>Jeden ze statków Umbrali spadł, a {0} chce jego wrak. Tamtejsi inżynierowie nigdy nie mieli żadnego w rękach i wiele by dali, żeby zajrzeć do środka.\n\nWokół wraku wciąż stoją Umbrale. Dotrzyj do niego i go zabezpiecz, a {0} przyśle kogoś, by go zabrać.</BOR_War_AllySolar.description>
+  <BOR_War_AllySolar.siteLabel>wrak zwiastuna</BOR_War_AllySolar.siteLabel>
+  <BOR_War_AllySolar.arrived>Wrak leży przed wami i wciąż dymi, a załoga go nie opuściła.</BOR_War_AllySolar.arrived>
+  <BOR_War_AllySolar.action>Zabezpiecz wrak</BOR_War_AllySolar.action>
+  <BOR_War_AllySolar.done>{0} ma wrak. Inżynierowie przestali sypiać, posłowie przestali się targować, a cała frakcja jest odtąd po stronie twojej kolonii.</BOR_War_AllySolar.done>
+  <BOR_War_AllySolar.undone>Z wraku nie zostało nic wartego zachodu. {0} będzie wypatrywać następnego.</BOR_War_AllySolar.undone>
+
+  <BOR_War_AllyKwazaari.label>skradziony rdzeń</BOR_War_AllyKwazaari.label>
+  <BOR_War_AllyKwazaari.description>Przez łącze przyszła wiadomość. {0} szuka skradzionego rdzenia danych i tym razem nie proponuje ceny. Prosi.\n\nRdzeń jest w rękach wroga, a ten wróg to {1}. Odzyskaj go i przywieź do domu, skąd łącze prześle to, co na nim jest.</BOR_War_AllyKwazaari.description>
+  <BOR_War_AllyKwazaari.siteLabel>obóz złodziei</BOR_War_AllyKwazaari.siteLabel>
+  <BOR_War_AllyKwazaari.arrived>Rdzeń jest gdzieś w obozie. Złodzieje chyba nie wiedzą, co wpadło im w ręce.</BOR_War_AllyKwazaari.arrived>
+  <BOR_War_AllyKwazaari.done>Łącze wysyłało dane przez godzinę. Odpowiedź przyszła w kilka sekund. {0} jest odtąd po stronie twojej kolonii i nie chce powiedzieć, co było tam tak strasznego.</BOR_War_AllyKwazaari.done>
+  <BOR_War_AllyKwazaari.undone>Rdzeń przepadł. {0} prosi o czas, by wymyślić coś innego.</BOR_War_AllyKwazaari.undone>
+
+  <BOR_War_AllyEmpire.label>szlachecki orszak</BOR_War_AllyEmpire.label>
+  <BOR_War_AllyEmpire.description>{0}: szlachcic stamtąd przemierzał okolicę, gdy znalazły go Umbrale. Orszak zatrzymał się, by stawić im czoła na otwartym polu, i długo nie wytrzyma.\n\nDotrzyj do nich i walcz u ich boku, dopóki trzy fale nie zostaną rozbite. Na koniec co najmniej jedno z nich musi stać na nogach.</BOR_War_AllyEmpire.description>
+  <BOR_War_AllyEmpire.siteLabel>odcięty orszak</BOR_War_AllyEmpire.siteLabel>
+  <BOR_War_AllyEmpire.arrived>Orszak wciąż się trzyma. Pierwsza fala może nadejść w każdej chwili, ostatnia w ciągu pół dnia.</BOR_War_AllyEmpire.arrived>
+  <BOR_War_AllyEmpire.done>Ci, którzy przeżyli, opowiedzieli o wszystkim na dworze. {0} jest odtąd po stronie twojej kolonii i nikt nie wspomniał o przysługach.</BOR_War_AllyEmpire.done>
+  <BOR_War_AllyEmpire.undone>Orszak nie żyje. {0} szuka winnego i jeszcze nie wie, czy to ty.</BOR_War_AllyEmpire.undone>
+
+  <BOR_War_AllyPirates.label>wspólny najazd</BOR_War_AllyPirates.label>
+  <BOR_War_AllyPirates.description>{0} już wie, czyjego głosu słucha twoja kolonia, i woli stać obok niej niż na jej drodze. Najpierw chce zobaczyć, jak walczysz.\n\nZdobądźcie razem obóz. Jego właściciel to {1}. Sojuszniczy wojownicy będą słuchać twoich rozkazów, dopóki walka trwa, a wszystko, co cenne, należy do nich.</BOR_War_AllyPirates.description>
+  <BOR_War_AllyPirates.siteLabel>obóz do zdobycia</BOR_War_AllyPirates.siteLabel>
+  <BOR_War_AllyPirates.arrived>{0} też przysyła tu swoich wojowników. Będą słuchać twoich rozkazów, dopóki obóz nie padnie.</BOR_War_AllyPirates.arrived>
+  <BOR_War_AllyPirates.done>Obóz zdobyty. {0} zabiera, co się spodobało, i odchodzi w dobrym humorze. Jest odtąd po stronie twojej kolonii i nie najedzie jej, dopóki trwa wojna.</BOR_War_AllyPirates.done>
+  <BOR_War_AllyPirates.undone>Najazd się nie udał. {0} wraca do siebie, by się z tego pośmiać.</BOR_War_AllyPirates.undone>
+
+  <BOR_War_AllyTribals.label>bestia</BOR_War_AllyTribals.label>
+  <BOR_War_AllyTribals.description>{0} ma kłopot: coś poluje na tamtejszych ludzi. To zwierzę zbyt wielkie jak na swój gatunek, które nie krwawi i się nie męczy. Przestali już wysyłać za nim łowców.\n\nNiech zobaczą, jak zabija je Umbral z twojej kolonii. Ostatni cios musi należeć do Umbrala, inaczej nic to dla nich nie znaczy.</BOR_War_AllyTribals.description>
+  <BOR_War_AllyTribals.siteLabel>tereny bestii</BOR_War_AllyTribals.siteLabel>
+  <BOR_War_AllyTribals.arrived>Bestia zwietrzyła wasz zapach. Gdzieś z grani patrzy {0}. Ostatni cios musi należeć do Umbrala.</BOR_War_AllyTribals.arrived>
+  <BOR_War_AllyTribals.done>Nikt nie wiwatował. Schodzili z grani jeden po drugim i kładli broń na ziemi. {0} jest odtąd po stronie twojej kolonii i nie najedzie jej, dopóki trwa wojna.</BOR_War_AllyTribals.done>
+  <BOR_War_AllyTribals.undone>Bestia zniknęła albo zginęła z niewłaściwej ręki. {0} nie widzi tu nikogo, za kim warto by pójść. Będzie następna bestia: zawsze jakaś jest.</BOR_War_AllyTribals.undone>
+</LanguageData>

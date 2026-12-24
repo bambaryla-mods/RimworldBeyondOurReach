@@ -12,6 +12,11 @@
 		<OutputPath>..\Assemblies\</OutputPath>
 	</PropertyGroup>
 
+	<!-- Unit tests and checks of the mod's files; a project of their own. -->
+	<ItemGroup>
+		<Compile Remove="Tests/**" />
+	</ItemGroup>
+
 	<ItemGroup>
 		<PackageReference Include="Krafs.Publicizer" Version="2.3.2">
 			<PrivateAssets>all</PrivateAssets>

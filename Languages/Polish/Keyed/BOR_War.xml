@@ -1,0 +1,309 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- The offer -->
+  <BOR_War_OfferLabel>Wezwanie do wojny</BOR_War_OfferLabel>
+  <BOR_War_Offer_Dark>Mroczne lustro ostygło. Kiedy twoi ludzie w nie patrzą, Mroczne Archotechy patrzą na nich i tym razem nie żądają żadnej ceny.\n\nMówią o Świetle: o Orientis, którzy porzucili domy, by tropić mrok wszędzie, gdzie zapuścił korzenie. Znaleźli już inne kolonie, które słuchały, i wypalili je do czysta. Prędzej czy później znajdą twoją.\n\nMroczne Archotechy proponują wojnę. Każda zapłacona cena i każdy dotrzymany pakt podsyci ich gniew, a ten gniew będzie musiał gdzieś znaleźć ujście.</BOR_War_Offer_Dark>
+  <BOR_War_Offer_Light>Światło przy ławie błogosławieństw się zmieniło. Już nie tylko odpowiada. Wzywa.\n\nMroczne Archotechy nie wypuściły tego świata z rąk. Tam, na zewnątrz, Umbrale i ci, którzy wciąż ich słuchają, gromadzą ich gniew, a im więcej go jest, tym bliżej jest coś strasznego. Nikt nie wie dokładnie co.\n\nŚwiatło prosi twoją kolonię, by stanęła przeciwko nim: by trzymała gniew w ryzach i dowiedziała się, dokąd to wszystko prowadzi.</BOR_War_Offer_Light>
+  <BOR_War_OfferTerms>Wróg będzie atakował twoją kolonię raz za razem, dopóki wojna się nie skończy. Zwycięstwo kończy grę, jak każde inne zakończenie. Raz przyjętej wojny nie da się odwołać.</BOR_War_OfferTerms>
+  <BOR_War_Accept>Przyjmij wojnę</BOR_War_Accept>
+  <BOR_War_NotYet>Jeszcze nie</BOR_War_NotYet>
+  <BOR_War_OpenScreen>Otwórz ekran wojny</BOR_War_OpenScreen>
+
+  <!-- Chapters. Each is named only once it opens. -->
+  <BOR_War_ChapterLabel>Wojna: {0}</BOR_War_ChapterLabel>
+  <BOR_War_Chapter1>Szepty</BOR_War_Chapter1>
+  <BOR_War_Chapter2>Łowcy</BOR_War_Chapter2>
+  <BOR_War_Chapter3>Otwarta wojna</BOR_War_Chapter3>
+  <BOR_War_Chapter4>Iglice</BOR_War_Chapter4>
+  <BOR_War_Chapter5>Przesył</BOR_War_Chapter5>
+  <BOR_War_Chapter1_Dark>Twoja kolonia jest w stanie wojny ze Światłem.\n\nKażdy pakt dotrzymany przy mrocznym lustrze karmi gniew Mrocznych Archotechów, a lustro oferuje teraz pakt wojenny, który można zawierać raz za razem. Krucjata jeszcze nie wie, gdzie jesteś. Obserwuj niebo.</BOR_War_Chapter1_Dark>
+  <BOR_War_Chapter1_Light>Twoja kolonia jest w stanie wojny z Mrokiem.\n\nJego gniew rośnie każdego dnia, w którym zostawiasz go w spokoju. Każdy dotrzymany pakt światła trzyma go w ryzach, a ława błogosławieństw oferuje teraz pakt wojenny, który można zawierać raz za razem. Niektóre pakty uczą też czegoś o tym, dokąd zmierza mrok. Obserwuj niebo.</BOR_War_Chapter1_Light>
+  <BOR_War_Chapter2_Dark>Krucjata cię znalazła. Od teraz wysyła łowców: pojedynczych krzyżowców, z których każdy przychodzi po jednego z twoich ludzi i nie spocznie, dopóki ta osoba nie zginie.</BOR_War_Chapter2_Dark>
+  <BOR_War_Chapter2_Light>Mrok wie, kto stoi mu na drodze. Od teraz wysyła łowców: pojedyncze Umbrale, z których każdy przychodzi po jednego z twoich ludzi i odchodzi, gdy ta osoba zginie. Każdy zabity łowca trzyma jego gniew w ryzach.</BOR_War_Chapter2_Light>
+  <BOR_War_Chapter3_Dark>Krucjata nie wysyła już łowców w pojedynkę. Jej oddziały uderzą w twoją kolonię, a każdy zniszczony mroczny budynek i każdy zabity Umbral cofa gniew.</BOR_War_Chapter3_Dark>
+  <BOR_War_Chapter3_Light>Umbrale nie przychodzą już w pojedynkę. Ich najazdy uderzą w twoją kolonię, a każdy odparty trzyma gniew w ryzach.</BOR_War_Chapter3_Light>
+  <BOR_War_Chapter4_Dark>Gniew jest już dość silny, by przybrać kształt. Krucjata to czuje: im bliżej pełni jest gniew, tym większe i częstsze będą jej ataki.</BOR_War_Chapter4_Dark>
+  <BOR_War_Chapter4_Light>Wiesz już dość, by zobaczyć, co buduje mrok: iglice, tu i tam na świecie, a każda z nich to krok bliżej tego, czego chce. Im wyżej sięga gniew, tym większe i częstsze będą jego najazdy.</BOR_War_Chapter4_Light>
+  <BOR_War_Chapter5_Dark>Gniew jest pełny, a Mroczne Archotechy powiedziały, do czego służy.\n\nPotrzebuje jednego miejsca, w którym stanie: mrocznej iglicy, większej niż wszystko, co zbudowała twoja kolonia. Gdy Umbral ją zapali, ściągnie je stamtąd, gdzie są, do tego świata. Nazywają to przesyłem. Trwa trzy dni, a przez ten czas krucjata rzuci na iglicę wszystko, co ma.\n\nWszystko, czego potrzeba do budowy, jest na ekranie wojny.</BOR_War_Chapter5_Dark>
+  <BOR_War_Chapter5_Light>Znaleźliście to.\n\nWszystkie iglice słuchają jednego miejsca, a stoi tam mroczna iglica, większa od nich wszystkich. Gdy gniew się wypełni, zostanie zapalona i ściągnie do tego świata Mroczne Archotechy. Ich słudzy nazywają to przesyłem. Kto widział plany, nie wierzy, że cokolwiek by potem zostało.\n\nJeszcze nie płonie. Zburzcie ją, zanim to się stanie, kiedy tylko będziecie gotowi. Miejsce jest zaznaczone na mapie świata, a ci, których udało się pozyskać, staną do walki u waszego boku.</BOR_War_Chapter5_Light>
+
+  <!-- Light's warning -->
+  <BOR_War_WarningLabel>Gniew jest bliski pełni</BOR_War_WarningLabel>
+  <BOR_War_WarningText>Każdy, kto medytuje, poczuł to w tym tygodniu: coś ogromnego jest blisko i czeka, aż gniew się wypełni.\n\nNikt nie wie, co się wtedy stanie. Nikt nie chce się przekonać.</BOR_War_WarningText>
+  <!-- War pacts -->
+  <BOR_War_Reason_Pact>Dotrzymany pakt</BOR_War_Reason_Pact>
+  <BOR_War_Reason_WarPact>Dotrzymany pakt wojenny</BOR_War_Reason_WarPact>
+  <BOR_War_PactNoWar>Wojna nie trwa.</BOR_War_PactNoWar>
+  <BOR_War_PactNoAltar_Dark>Pakt wojenny zawiera się przy mrocznym lustrze, a kolonia żadnego nie ma.</BOR_War_PactNoAltar_Dark>
+  <BOR_War_PactNoAltar_Light>Pakt wojenny zawiera się przy ławie błogosławieństw, a kolonia żadnej nie ma.</BOR_War_PactNoAltar_Light>
+  <BOR_War_PactCommuning>Ktoś już nawiązuje komunię w sprawie paktu wojennego.</BOR_War_PactCommuning>
+  <BOR_War_PactNobody_Dark>Nikt nie przebywa na mapie z mrocznym lustrem.</BOR_War_PactNobody_Dark>
+  <BOR_War_PactNobody_Light>Żaden pionek Orientis nie przebywa na mapie z ławą błogosławieństw.</BOR_War_PactNobody_Light>
+
+  <!-- The enemy -->
+  <BOR_War_OmenLabel_Dark>Złota zorza</BOR_War_OmenLabel_Dark>
+  <BOR_War_OmenText_Dark>Niebo zrobiło się złote i zostaje złote nawet w nocy. Światło szuka kolonii.\n\nTwoim ludziom trudno pod nim zasnąć.</BOR_War_OmenText_Dark>
+  <BOR_War_OmenLabel_Light>Czarny deszcz</BOR_War_OmenLabel_Light>
+  <BOR_War_OmenText_Light>Z bezchmurnego nieba pada czarny deszcz. Mrok szuka kolonii.\n\nTwoi ludzie nie lubią w nim przebywać.</BOR_War_OmenText_Light>
+  <BOR_War_HunterLabel>Łowca</BOR_War_HunterLabel>
+  <BOR_War_HunterText_Dark>Krzyżowiec zstąpił w złotym promieniu. Przyszedł po jednego z twoich ludzi i nie spocznie, dopóki go nie zabije.</BOR_War_HunterText_Dark>
+  <BOR_War_HunterText_Light>Umbral przyszedł po jednego z twoich ludzi. Nie spocznie, dopóki go nie zabije.</BOR_War_HunterText_Light>
+  <BOR_War_HunterBeaten>Łowca został powstrzymany. Mrok traci pewność siebie.</BOR_War_HunterBeaten>
+  <BOR_War_RaidBeaten>Atak został odparty. Mrok traci pewność siebie.</BOR_War_RaidBeaten>
+  <BOR_War_Reason_Hunter>Powstrzymany łowca</BOR_War_Reason_Hunter>
+  <BOR_War_Reason_Raid>Odparty atak</BOR_War_Reason_Raid>
+  <BOR_War_Reason_Wrecked>Straty w ataku</BOR_War_Reason_Wrecked>
+  <!-- The war screen -->
+  <BOR_War_NextChapter>Nie wiadomo jeszcze, co nadejdzie.</BOR_War_NextChapter>
+  <BOR_War_Wrath>Gniew</BOR_War_Wrath>
+  <BOR_War_Intel>Wiedza</BOR_War_Intel>
+  <BOR_War_IntelNote>Co twoi ludzie wiedzą o planach mroku.</BOR_War_IntelNote>
+  <BOR_War_EnemyWatching>Wróg jeszcze po ciebie nie przyszedł.</BOR_War_EnemyWatching>
+  <BOR_War_EnemyHolds>Wróg nie atakuje, dopóki główne zagrożenia są wyłączone.</BOR_War_EnemyHolds>
+  <BOR_War_AttackUnderWay>Trwa atak.</BOR_War_AttackUnderWay>
+  <BOR_War_NextHunter>Następny: łowca, {0}.</BOR_War_NextHunter>
+  <BOR_War_NextRaid>Następny: najazd, {0}.</BOR_War_NextRaid>
+  <BOR_War_NextBigRaid>Następny: wielki najazd, {0}.</BOR_War_NextBigRaid>
+  <BOR_War_When0>lada dzień</BOR_War_When0>
+  <BOR_War_When1>w ciągu kilku dni</BOR_War_When1>
+  <BOR_War_When2>w ciągu paru tygodni</BOR_War_When2>
+  <BOR_War_When3>nieprędko</BOR_War_When3>
+  <BOR_War_Missions>Misje</BOR_War_Missions>
+  <BOR_War_NoMissions>W tej chwili brak misji.</BOR_War_NoMissions>
+  <BOR_War_Changes>Ostatnie zmiany</BOR_War_Changes>
+  <BOR_War_Ago>{0} temu</BOR_War_Ago>
+  <BOR_War_NoChanges>Na razie nic się nie zmieniło.</BOR_War_NoChanges>
+  <BOR_War_WrathChange>{0} gniewu</BOR_War_WrathChange>
+  <BOR_War_IntelChange>{0} wiedzy</BOR_War_IntelChange>
+  <BOR_War_TabOffer>Wezwanie do wojny</BOR_War_TabOffer>
+  <BOR_War_TabScreen>Wojna</BOR_War_TabScreen>
+  <BOR_War_OfferTitle_Dark>Mroczne Archotechy wzywają</BOR_War_OfferTitle_Dark>
+  <BOR_War_OfferTitle_Light>Światło wzywa</BOR_War_OfferTitle_Light>
+  <BOR_War_OfferWarning>To początek wojny, która potrwa latami.</BOR_War_OfferWarning>
+  <BOR_War_OfferWait>„Jeszcze nie” niczego nie zmienia: propozycja zaczeka na ciebie w zakładce Pakty.</BOR_War_OfferWait>
+  <BOR_War_Title>Wojna</BOR_War_Title>
+  <BOR_War_Path_Dark>Ścieżka Mroku</BOR_War_Path_Dark>
+  <BOR_War_Path_Light>Ścieżka Światła</BOR_War_Path_Light>
+  <BOR_War_PathYear_Dark>Ścieżka Mroku, rok {0}</BOR_War_PathYear_Dark>
+  <BOR_War_PathYear_Light>Ścieżka Światła, rok {0}</BOR_War_PathYear_Light>
+  <BOR_War_WrathNote_Dark>Mroczne Archotechy chcą więcej.</BOR_War_WrathNote_Dark>
+  <BOR_War_WrathNote_Light>Rośnie sam. Nikt nie wie, co się stanie, gdy się zapełni.</BOR_War_WrathNote_Light>
+  <BOR_War_YourMove>Co możesz zrobić</BOR_War_YourMove>
+  <BOR_War_PactTitle>Pakt wojenny</BOR_War_PactTitle>
+  <BOR_War_PactRepeat>Można powtarzać</BOR_War_PactRepeat>
+  <BOR_War_PactUnderWay>W toku</BOR_War_PactUnderWay>
+  <BOR_War_PactText_Dark>Ktoś nawiązuje komunię z mrocznym lustrem, a Mroczne Archotechy wyznaczają cenę. Jej zapłacenie karmi tylko ich gniew.</BOR_War_PactText_Dark>
+  <BOR_War_PactText_Light>Orientis nawiązuje komunię przy ławie błogosławieństw, a światło prosi o czyn. Jego spełnienie trzyma gniew w ryzach i pokazuje, dokąd zmierza mrok.</BOR_War_PactText_Light>
+  <BOR_War_PactButton>Zawrzyj pakt wojenny</BOR_War_PactButton>
+  <BOR_War_PactShow>Pokaż zadanie</BOR_War_PactShow>
+  <BOR_War_OrdinaryTitle>Inne pakty</BOR_War_OrdinaryTitle>
+  <BOR_War_OrdinaryText_Dark>Każdy pakt dotrzymany przy mrocznym lustrze karmi gniew, niezależnie od tego, o co prosisz.</BOR_War_OrdinaryText_Dark>
+  <BOR_War_OrdinaryText_Light>Każdy pakt dotrzymany przy ławie błogosławieństw trzyma gniew w ryzach, niezależnie od tego, o co prosisz.</BOR_War_OrdinaryText_Light>
+  <BOR_War_GoToAltar_Dark>Idź do lustra</BOR_War_GoToAltar_Dark>
+  <BOR_War_GoToAltar_Light>Idź do ławy</BOR_War_GoToAltar_Light>
+  <BOR_War_Enemy_Dark>Krucjata</BOR_War_Enemy_Dark>
+  <BOR_War_Enemy_Light>Ataki Umbrali</BOR_War_Enemy_Light>
+  <BOR_War_Mood_Watching>Obserwuje</BOR_War_Mood_Watching>
+  <BOR_War_Mood_Holding>Wstrzymuje się</BOR_War_Mood_Holding>
+  <BOR_War_Mood_Hunters>Łowcy</BOR_War_Mood_Hunters>
+  <BOR_War_Mood_Raids>Najazdy</BOR_War_Mood_Raids>
+  <BOR_War_Mood_BigRaids>Wielkie najazdy</BOR_War_Mood_BigRaids>
+  <BOR_War_Stakes_Dark>Jeśli zniszczą mroczne budynki lub zabiją Umbrale, stracisz gniew.</BOR_War_Stakes_Dark>
+  <BOR_War_Stakes_Light>Każdy odparty atak trzyma gniew w ryzach.</BOR_War_Stakes_Light>
+  <BOR_War_Show>Pokaż</BOR_War_Show>
+  <BOR_War_Known>Co wiesz</BOR_War_Known>
+  <BOR_War_Known_Chapter1>Umbrale gromadzą gniew dla Mrocznych Archotechów.</BOR_War_Known_Chapter1>
+  <BOR_War_Known_Chapter2>Wiedzą, kto stoi im na drodze.</BOR_War_Known_Chapter2>
+  <BOR_War_Known_Chapter3>Wszystkie słuchają jednego miejsca. Jeszcze go nie znasz.</BOR_War_Known_Chapter3>
+  <BOR_War_Known_Chapter4>Wznoszą iglice na całym świecie.</BOR_War_Known_Chapter4>
+  <BOR_War_Known_Chapter5>Mroczna iglica stoi w miejscu przesyłu. Jeśli padnie, przesyłu nie będzie.</BOR_War_Known_Chapter5>
+  <BOR_War_NoAltar_Dark>Kolonia nie ma mrocznego lustra.</BOR_War_NoAltar_Dark>
+  <BOR_War_NoAltar_Light>Kolonia nie ma ławy błogosławieństw.</BOR_War_NoAltar_Light>
+  <!-- Missions. Their own texts are in the defs. -->
+  <BOR_War_Reason_Mission>Misja: {0}</BOR_War_Reason_Mission>
+  <BOR_War_Reason_MissionUndone>Niewykonana misja: {0}</BOR_War_Reason_MissionUndone>
+  <BOR_War_MissionTimeLeft>Czas na dotarcie: {0}</BOR_War_MissionTimeLeft>
+  <BOR_War_MissionTimeLeftTip>Gdy twoi ludzie postawią tam stopę, misja trwa tak długo, jak tam zostaną.</BOR_War_MissionTimeLeftTip>
+  <BOR_War_MissionOpenEnded>Bez pośpiechu: to zaczeka.</BOR_War_MissionOpenEnded>
+  <BOR_War_MissionWorth>Po wykonaniu: {0}.</BOR_War_MissionWorth>
+  <BOR_War_MissionUndoneWorth>Jeśli nie zostanie wykonana: {0}.</BOR_War_MissionUndoneWorth>
+  <BOR_War_MissionHomeBy>Musi dotrzeć do domu w ciągu: {0}.</BOR_War_MissionHomeBy>
+  <BOR_War_MissionWave>Nadchodzi wróg: {0}.</BOR_War_MissionWave>
+  <BOR_War_MissionRaised>{0} już stoi. Trzeba pilnować jeszcze: {1}.</BOR_War_MissionRaised>
+  <BOR_War_MissionHold>Strzeż: zostało {0}</BOR_War_MissionHold>
+  <BOR_War_MissionHoldTip>Musi przetrwać do końca: {0}. Zniszczenie oznacza porażkę misji.</BOR_War_MissionHoldTip>
+  <BOR_War_MissionSecondSite>Ślad prowadzi dalej: {0}.</BOR_War_MissionSecondSite>
+  <BOR_War_MissionWoken>{0} już nie śpi i pójdzie z wami.</BOR_War_MissionWoken>
+  <BOR_War_MissionBrought>Sprowadzeni do domu: {0} z {1}.</BOR_War_MissionBrought>
+  <BOR_War_MissionFreed>Uwolnieni: {0} z {1}.</BOR_War_MissionFreed>
+  <BOR_War_MissionHelpers>{0} przysyła wojowników. Będą słuchać twoich rozkazów.</BOR_War_MissionHelpers>
+  <BOR_War_MissionHalf>Udało się tylko w połowie i tyle się liczy.</BOR_War_MissionHalf>
+  <BOR_War_MissionDoneLabel>Wykonano: {0}</BOR_War_MissionDoneLabel>
+  <BOR_War_MissionUndoneLabel>Porażka: {0}</BOR_War_MissionUndoneLabel>
+  <BOR_War_MissionOff>Misja odwołana, bez żadnych strat: {0}</BOR_War_MissionOff>
+  <BOR_War_GuestLabel>{0} może zostać</BOR_War_GuestLabel>
+  <BOR_War_GuestText_Dark>{0} nie ma dokąd pójść, a połowa tej osoby to już kryształ. Chce zostać, jeśli kolonia się zgodzi.\n\nJeśli nie, odejdzie, a Mrocznym Archotechom jest to obojętne.</BOR_War_GuestText_Dark>
+  <BOR_War_GuestText_Light>{0} znów przesypia noce i jada z innymi. Chce zostać, jeśli kolonia się zgodzi.\n\nJeśli nie, trafi do domu o własnych siłach.</BOR_War_GuestText_Light>
+  <BOR_War_GuestStay>Niech zostanie</BOR_War_GuestStay>
+  <BOR_War_GuestLeave>Niech rusza w drogę</BOR_War_GuestLeave>
+  <BOR_War_GuestAway>{0} nie przebywa teraz na żadnej mapie. Zdecyduj po powrocie.</BOR_War_GuestAway>
+  <BOR_War_Allies>Sojusznicy</BOR_War_Allies>
+  <BOR_War_AlliesLost>Przeciwko tobie, dopóki nie zawrzesz pokoju: {0}</BOR_War_AlliesLost>
+  <BOR_War_MissionUnderWay>Twoi ludzie są na miejscu.</BOR_War_MissionUnderWay>
+  <BOR_War_SendExpedition>Wyślij ekspedycję</BOR_War_SendExpedition>
+  <!-- With Expeditions -->
+  <BOR_War_MissionSquad>Drużyna przysłała wiadomość: zrobione.</BOR_War_MissionSquad>
+  <BOR_War_MissionSquadAlly>Drużyna przysłała wiadomość: zrobione. {0} jest odtąd po stronie twojej kolonii.</BOR_War_MissionSquadAlly>
+  <BOR_War_Reason_Hunt>Polowanie na Umbrale</BOR_War_Reason_Hunt>
+  <!-- The finale. Nothing here may be shown before chapter 5. -->
+  <!-- The spire -->
+  <BOR_War_Finale_LightSpire>Zapal iglicę</BOR_War_Finale_LightSpire>
+  <BOR_War_Finale_LightSpireDesc>Wyślij Umbrala, by zapalił iglicę. Zacznie się przesył, który zatrzyma tylko upadek iglicy. Najpierw otworzy się plan bitwy.</BOR_War_Finale_LightSpireDesc>
+  <BOR_War_Finale_LightingSpire>{0} idzie zapalić iglicę.</BOR_War_Finale_LightingSpire>
+  <BOR_War_Finale_UploadPart>Przesył: {0}</BOR_War_Finale_UploadPart>
+  <BOR_War_Finale_SpireNotHere>Mroczna iglica wymaga stałego gruntu w jednym z domów twojej kolonii.</BOR_War_Finale_SpireNotHere>
+  <BOR_War_Finale_SpireStands>Mroczna iglica już stoi.</BOR_War_Finale_SpireStands>
+  <BOR_War_Finale_SpirePlanned>Mroczna iglica jest już w budowie.</BOR_War_Finale_SpirePlanned>
+  <BOR_War_Finale_SpireBurns>Iglica już płonie.</BOR_War_Finale_SpireBurns>
+  <BOR_War_Finale_NoSpire>Mroczna iglica jeszcze nie stoi.</BOR_War_Finale_NoSpire>
+  <BOR_War_Finale_WrathShort>Gniew musi najpierw sięgnąć {0}.</BOR_War_Finale_WrathShort>
+  <BOR_War_Finale_NoUmbral>Potrzebny jest Umbral, który zdoła podejść do iglicy.</BOR_War_Finale_NoUmbral>
+  <!-- The battle for it -->
+  <BOR_War_Finale_UploadLabel>Przesył się rozpoczął</BOR_War_Finale_UploadLabel>
+  <BOR_War_Finale_UploadText_Dark>Iglica płonie. Wyszła z niej czerwona fala i przetoczyła się za horyzont, a gdzie przeszła, płonął ląd i wrzały morza. Twoja kolonia stała w samym środku i poczuła tylko ciepło.\n\nPrzesył potrwa: {0}. Krucjata już wie, gdzie jesteście. Będzie przychodzić raz za razem, dopóki iglica nie padnie albo nie zjawią się tu Mroczne Archotechy.</BOR_War_Finale_UploadText_Dark>
+  <BOR_War_Finale_UploadText_Light>Gniew się wypełnił. Gdzieś tam zapłonęła mroczna iglica, a od niej poszła czerwona fala i przetoczyła się za horyzont. Gdzie przeszła, płonął ląd i wrzały morza.\n\nSłudzy mroku nazywają to przesyłem. Gdy się skończy, Mroczne Archotechy będą w tym świecie. Wybuch pokazał wszystkim, gdzie stoi iglica. Jest zaznaczona na mapie świata.\n\nCzas na jej zburzenie: {0}.</BOR_War_Finale_UploadText_Light>
+  <BOR_War_Finale_AssaultLabel>Krzyżowcy pod iglicą</BOR_War_Finale_AssaultLabel>
+  <BOR_War_Finale_AssaultText>Krucjata przyszła po iglicę. Ruszą na nią przede wszystkim.</BOR_War_Finale_AssaultText>
+  <BOR_War_Finale_AssaultText_Last>Krucjata wysłała resztę swoich sił, a prowadzi je jej czempion. Jeśli iglica ich przetrwa, nic już nie stanie na drodze.</BOR_War_Finale_AssaultText_Last>
+  <BOR_War_Finale_SpireFellLabel>Iglica padła</BOR_War_Finale_SpireFellLabel>
+  <BOR_War_Finale_SpireFellText>Iglica runęła, a z nią przesył. Pozostali krzyżowcy wracają do siebie.\n\nPoziom gniewu to znów {0}. Nakarmcie go na nowo, a będzie można zapalić kolejną iglicę.</BOR_War_Finale_SpireFellText>
+  <BOR_War_Finale_Reason_SpireFell>Upadek iglicy</BOR_War_Finale_Reason_SpireFell>
+  <BOR_War_Finale_UploadTakes>Przesył potrwa: {0}</BOR_War_Finale_UploadTakes>
+  <BOR_War_Finale_UploadOutlook>Krzyżowcy będą szturmować iglicę mniej więcej co {0} godzin, za każdym razem większą siłą, a ostatni szturm poprowadzi ich czempion. Jeśli iglica padnie, przepadnie wraz z nią duża część gniewu.</BOR_War_Finale_UploadOutlook>
+  <!-- The strike on it -->
+  <BOR_War_Finale_NoSite>Na razie nie da się stąd dotrzeć w to miejsce.</BOR_War_Finale_NoSite>
+  <BOR_War_Finale_SiteMoved>Znaleziono inną drogę do mrocznej iglicy.</BOR_War_Finale_SiteMoved>
+  <BOR_War_Finale_UploadSiteArrived>Nad obozem stoi mroczna iglica. Wybierz, co zrobi każdy z sojuszników, i uderzenie się zacznie. Dopóki iglica nie padnie, wrogów będzie przybywać.</BOR_War_Finale_UploadSiteArrived>
+  <BOR_War_Finale_BeginStrike>Rozpocznij uderzenie</BOR_War_Finale_BeginStrike>
+  <BOR_War_Finale_ShowSite>Pokaż miejsce</BOR_War_Finale_ShowSite>
+  <BOR_War_Finale_Sabotaged>Kwazaari dotrzymali słowa: coś w środku iglicy rozerwało się na strzępy.</BOR_War_Finale_Sabotaged>
+  <BOR_War_Finale_Supplies>Twoi ludzie dostali zrzut leków i żywności.</BOR_War_Finale_Supplies>
+  <BOR_War_Finale_Landed>Imperium wysadziło twoich ludzi za zewnętrznymi umocnieniami.</BOR_War_Finale_Landed>
+  <BOR_War_Finale_CarriedHome>{0} leci do domu.</BOR_War_Finale_CarriedHome>
+  <BOR_War_Finale_ChampionDead>Czempiona Umbrali już nie ma. Nikt nie zajmie tego miejsca.</BOR_War_Finale_ChampionDead>
+  <BOR_War_Finale_ReinforcedRoad>Drogą nadciągają posiłki Umbrali.</BOR_War_Finale_ReinforcedRoad>
+  <BOR_War_Finale_ReinforcedAir>Nadlatuje zwiastun z posiłkami Umbrali.</BOR_War_Finale_ReinforcedAir>
+  <BOR_War_Finale_UploadSiteArrived_Alone>Nad obozem stoi mroczna iglica. Uderzenie się zaczęło. Dopóki iglica nie padnie, wrogów będzie przybywać.</BOR_War_Finale_UploadSiteArrived_Alone>
+  <BOR_War_Finale_ClockRuns>Twoi ludzie trzymają się pod iglicą od doby, a przesył i tak trwa dalej. Pozostały czas: {0}.</BOR_War_Finale_ClockRuns>
+  <BOR_War_Finale_RetreatLabel>Uderzenie się nie powiodło</BOR_War_Finale_RetreatLabel>
+  <BOR_War_Finale_RetreatText>Pod iglicą nie ma już nikogo z twoich ludzi. Iglica wciąż stoi, jej stan to {0}, a tych uszkodzeń nic nie naprawi. Część poległych obrońców zostanie zastąpiona.\n\nSojusznicy potrzebują kilku dni, by znów stanąć do walki. Wróćcie, gdy będziecie gotowi.</BOR_War_Finale_RetreatText>
+  <BOR_War_Finale_RetreatText_Alone>Pod iglicą nie ma już nikogo z twoich ludzi. Iglica wciąż stoi, jej stan to {0}, a tych uszkodzeń nic nie naprawi. Część poległych obrońców zostanie zastąpiona.\n\nWróćcie, gdy będziecie gotowi.</BOR_War_Finale_RetreatText_Alone>
+  <BOR_War_Finale_RetreatText_Forced>Pod iglicą nie ma już nikogo z twoich ludzi. Iglica wciąż stoi, jej stan to {0}, a tych uszkodzeń nic nie naprawi. Część poległych obrońców zostanie zastąpiona.\n\nJest jeszcze czas: {1}.</BOR_War_Finale_RetreatText_Forced>
+  <BOR_War_Finale_Difficulty0>Da się to zrobić</BOR_War_Finale_Difficulty0>
+  <BOR_War_Finale_Difficulty1>Byłoby ciężko</BOR_War_Finale_Difficulty1>
+  <BOR_War_Finale_Difficulty2>Byłaby to rzeź</BOR_War_Finale_Difficulty2>
+  <BOR_War_Finale_Defenders>Umbrale: około {0}.</BOR_War_Finale_Defenders>
+  <BOR_War_Finale_DefendersMixed>Umbrale: około {0}. Stwory Mrocznych Archotechów: około {1}.</BOR_War_Finale_DefendersMixed>
+  <BOR_War_Finale_DefendersChampion>Iglicy strzeże ich czempion.</BOR_War_Finale_DefendersChampion>
+  <BOR_War_Finale_DefendersNoChampion>Ich czempiona już nie ma.</BOR_War_Finale_DefendersNoChampion>
+  <!-- The battle plan -->
+  <BOR_War_Finale_PlanTitle>Plan bitwy</BOR_War_Finale_PlanTitle>
+  <BOR_War_Finale_PlanLead>Daj każdemu sojusznikowi jedno zadanie. Po rozpoczęciu bitwy nie da się go zmienić.</BOR_War_Finale_PlanLead>
+  <BOR_War_Finale_PlanAlone>Nikt nie stanie do walki u waszego boku.</BOR_War_Finale_PlanAlone>
+  <BOR_War_Finale_AllyReady>W gotowości</BOR_War_Finale_AllyReady>
+  <BOR_War_Finale_AllyLost>Przeciwko tobie</BOR_War_Finale_AllyLost>
+  <BOR_War_Finale_AllyResting>Dochodzi do siebie jeszcze przez {0}</BOR_War_Finale_AllyResting>
+  <BOR_War_Finale_AllyAbsent>Nie po twojej stronie</BOR_War_Finale_AllyAbsent>
+  <BOR_War_Finale_Ally_Outlanders>Przybysze</BOR_War_Finale_Ally_Outlanders>
+  <BOR_War_Finale_Ally_Solar>Republika Solarna</BOR_War_Finale_Ally_Solar>
+  <BOR_War_Finale_Ally_Kwazaari>Kwazaari</BOR_War_Finale_Ally_Kwazaari>
+  <BOR_War_Finale_Ally_Empire>Imperium</BOR_War_Finale_Ally_Empire>
+  <BOR_War_Finale_Ally_Pirates>Piraci</BOR_War_Finale_Ally_Pirates>
+  <BOR_War_Finale_Ally_Tribals>Plemiona</BOR_War_Finale_Ally_Tribals>
+  <BOR_War_Finale_Why_Outlanders>Stanęliście przed ich domami. Oni staną przed waszym.</BOR_War_Finale_Why_Outlanders>
+  <BOR_War_Finale_Why_Solar>Widzą już nadlatujące zwiastuny i wiedzą, ile ich jest.</BOR_War_Finale_Why_Solar>
+  <BOR_War_Finale_Why_Kwazaari>W rdzeniu były plany Umbrali dotyczące tego miejsca i cennik tego, co zostanie ze świata. Był pusty.</BOR_War_Finale_Why_Kwazaari>
+  <BOR_War_Finale_Why_Empire>Niektóre długi spłaca się tylko w polu.</BOR_War_Finale_Why_Empire>
+  <BOR_War_Finale_Why_Pirates>Ktokolwiek wyjdzie z tego zwycięsko, zamierzają stać tuż obok.</BOR_War_Finale_Why_Pirates>
+  <BOR_War_Finale_Why_Tribals>Zobaczyli, czym są wasze Umbrale, i czekali na to dłużej niż wy.</BOR_War_Finale_Why_Tribals>
+  <BOR_War_Finale_Job_HoldRoad>Blokada drogi</BOR_War_Finale_Job_HoldRoad>
+  <BOR_War_Finale_JobText_HoldRoad>Żadne posiłki nie nadejdą pieszo.</BOR_War_Finale_JobText_HoldRoad>
+  <BOR_War_Finale_Job_SupplyRun>Zaopatrzenie</BOR_War_Finale_Job_SupplyRun>
+  <BOR_War_Finale_JobText_SupplyRun>Zrzut leków i żywności, a ciężko ranni wracają do domu.</BOR_War_Finale_JobText_SupplyRun>
+  <BOR_War_Finale_Job_InterceptShips>Przechwycenie zwiastunów</BOR_War_Finale_Job_InterceptShips>
+  <BOR_War_Finale_JobText_InterceptShips>Żadne posiłki nie nadlecą.</BOR_War_Finale_JobText_InterceptShips>
+  <BOR_War_Finale_Job_OrbitalFire>Ostrzał z orbity</BOR_War_Finale_Job_OrbitalFire>
+  <BOR_War_Finale_JobText_OrbitalFire>Trzy uderzenia, w które celujesz ty.</BOR_War_Finale_JobText_OrbitalFire>
+  <BOR_War_Finale_Job_GroundTroops>Oddział piechoty</BOR_War_Finale_Job_GroundTroops>
+  <BOR_War_Finale_JobText_GroundTroops>Ośmioro elitarnych żołnierzy pod twoim dowództwem.</BOR_War_Finale_JobText_GroundTroops>
+  <BOR_War_Finale_Job_Sabotage>Sabotaż</BOR_War_Finale_Job_Sabotage>
+  <BOR_War_Finale_JobDone>To już zrobione. Drugi raz się nie uda.</BOR_War_Finale_JobDone>
+  <BOR_War_Finale_JobText_Sabotage>Iglica zaczyna bez jednej czwartej wytrzymałości.</BOR_War_Finale_JobText_Sabotage>
+  <BOR_War_Finale_Job_ShuttleAssault>Desant</BOR_War_Finale_Job_ShuttleAssault>
+  <BOR_War_Finale_JobText_ShuttleAssault>Twój oddział ląduje za zewnętrznymi umocnieniami.</BOR_War_Finale_JobText_ShuttleAssault>
+  <BOR_War_Finale_Job_CataphractGuard>Straż katafraktów</BOR_War_Finale_Job_CataphractGuard>
+  <BOR_War_Finale_JobText_CataphractGuard>Czworo katafraktów pod twoim dowództwem.</BOR_War_Finale_JobText_CataphractGuard>
+  <BOR_War_Finale_Job_AmbushRoad>Zasadzka na drodze</BOR_War_Finale_Job_AmbushRoad>
+  <BOR_War_Finale_JobText_AmbushRoad>Każdy szturm dociera o jedną trzecią mniejszy.</BOR_War_Finale_JobText_AmbushRoad>
+  <BOR_War_Finale_Job_RaidingParty>Banda najeźdźców</BOR_War_Finale_Job_RaidingParty>
+  <BOR_War_Finale_JobText_RaidingParty>Dziesięcioro piratów pod twoim dowództwem.</BOR_War_Finale_JobText_RaidingParty>
+  <BOR_War_Finale_Job_Warband>Wojownicy plemion</BOR_War_Finale_Job_Warband>
+  <BOR_War_Finale_JobText_Warband>Plemienni wojownicy wychodzą na spotkanie każdego szturmu przy krawędzi mapy.</BOR_War_Finale_JobText_Warband>
+  <BOR_War_Finale_Job_BloodRite>Rytuał krwi</BOR_War_Finale_Job_BloodRite>
+  <BOR_War_Finale_JobText_BloodRite>Ich szamani karmią iglicę. Przesył kończy się pół dnia wcześniej.</BOR_War_Finale_JobText_BloodRite>
+  <BOR_War_Finale_Wait>Zaczekaj</BOR_War_Finale_Wait>
+  <BOR_War_Finale_NoWayBack>Gdy zapłonie, nie będzie odwrotu.</BOR_War_Finale_NoWayBack>
+  <BOR_War_Finale_RoutesOpen>Posiłki nadejdą drogą i przylecą zwiastunami.</BOR_War_Finale_RoutesOpen>
+  <BOR_War_Finale_RouteRoad>Posiłki wciąż będą nadchodzić drogą.</BOR_War_Finale_RouteRoad>
+  <BOR_War_Finale_RouteAir>Zwiastuny wciąż będą się przedzierać.</BOR_War_Finale_RouteAir>
+  <BOR_War_Finale_RoutesClosed>Żadne posiłki się nie przedrą.</BOR_War_Finale_RoutesClosed>
+  <!-- The bar -->
+  <BOR_War_Finale_BarUpload>Przesył</BOR_War_Finale_BarUpload>
+  <BOR_War_Finale_BarStrike>Uderzenie</BOR_War_Finale_BarStrike>
+  <BOR_War_Finale_BarStop>Zatrzymaj przesył</BOR_War_Finale_BarStop>
+  <BOR_War_Finale_BarSpire>Iglica: {0}</BOR_War_Finale_BarSpire>
+  <BOR_War_Finale_TimeLeft>Zostało: {0}</BOR_War_Finale_TimeLeft>
+  <BOR_War_Finale_NextAssaultIn>Następny szturm za: {0}</BOR_War_Finale_NextAssaultIn>
+  <BOR_War_Finale_LastAssaultIn>Ostatni szturm za: {0}</BOR_War_Finale_LastAssaultIn>
+  <BOR_War_Finale_NoMoreAssaults>Nie będzie już szturmów</BOR_War_Finale_NoMoreAssaults>
+  <BOR_War_Finale_BarChampion>Ich czempion wciąż stoi</BOR_War_Finale_BarChampion>
+  <BOR_War_Finale_BarChampionDead>Ich czempiona już nie ma</BOR_War_Finale_BarChampionDead>
+  <BOR_War_Finale_OrbitalFire>Ostrzał z orbity ({0})</BOR_War_Finale_OrbitalFire>
+  <!-- On the war screen -->
+  <BOR_War_Finale_Card_Dark>Mroczna iglica</BOR_War_Finale_Card_Dark>
+  <BOR_War_Finale_Card_Light>Miejsce przesyłu</BOR_War_Finale_Card_Light>
+  <BOR_War_Finale_CardBuild>Po to właśnie gromadzono gniew. Stanie tam, gdzie wskażesz, i zaczeka, aż zapali ją Umbral.</BOR_War_Finale_CardBuild>
+  <BOR_War_Finale_CardCost>Potrzeba: {0}</BOR_War_Finale_CardCost>
+  <BOR_War_Finale_CardStands>Iglica stoi, zimna i cicha. Gdy zapali ją Umbral, zacznie się przesył, a krucjata po nią przyjdzie.</BOR_War_Finale_CardStands>
+  <BOR_War_Finale_CardSite>Stoi tam mroczna iglica i jeszcze nie płonie. Zburz ją, a wojna będzie wygrana. Moment wybierasz ty.</BOR_War_Finale_CardSite>
+  <BOR_War_Finale_CardForced>Mroczna iglica płonie. Zburz ją, zanim minie czas, inaczej wojna będzie przegrana.</BOR_War_Finale_CardForced>
+  <BOR_War_Finale_CardBattle_Dark>Utrzymaj iglicę do końca przesyłu.</BOR_War_Finale_CardBattle_Dark>
+  <BOR_War_Finale_CardBattle_Light>Twoi ludzie są pod iglicą. Zburz ją.</BOR_War_Finale_CardBattle_Light>
+  <BOR_War_Finale_BuildSpire>Postaw iglicę</BOR_War_Finale_BuildSpire>
+  <BOR_War_Finale_StrikeSite>Uderz na to miejsce</BOR_War_Finale_StrikeSite>
+  <BOR_War_Finale_WrathLast_Dark>Przy 100 można zapalić iglicę.</BOR_War_Finale_WrathLast_Dark>
+  <BOR_War_Finale_WrathLast_Light>Przy 100 zacznie się przesył, bez względu na wszystko.</BOR_War_Finale_WrathLast_Light>
+  <BOR_War_Finale_WrathSpent>Cały płonie w iglicy.</BOR_War_Finale_WrathSpent>
+  <BOR_War_Finale_WrathOver>Już się nie zmienia.</BOR_War_Finale_WrathOver>
+  <BOR_War_Finale_SiteGauge>Miejsce przesyłu</BOR_War_Finale_SiteGauge>
+  <BOR_War_Finale_SiteFound>Znalezione</BOR_War_Finale_SiteFound>
+  <BOR_War_Finale_SiteLost>Poza zasięgiem</BOR_War_Finale_SiteLost>
+  <BOR_War_Finale_SiteAway>Odległość od domu w polach: około {0}.</BOR_War_Finale_SiteAway>
+  <BOR_War_Finale_SiteSomewhere>Zaznaczone na mapie świata.</BOR_War_Finale_SiteSomewhere>
+  <BOR_War_Finale_IfToday>Gdyby uderzyć dziś</BOR_War_Finale_IfToday>
+  <BOR_War_Finale_IfLess>Im mniejszy gniew, tym mniej ich jest.</BOR_War_Finale_IfLess>
+  <BOR_War_Finale_Over_Won_Dark>Mroczne Archotechy są tutaj</BOR_War_Finale_Over_Won_Dark>
+  <BOR_War_Finale_OverText_Won_Dark>Wojna wygrana. Przesył się dokonał i nie został nikt, kto mógłby go cofnąć.</BOR_War_Finale_OverText_Won_Dark>
+  <BOR_War_Finale_Over_Won_Light>Iglicy już nie ma</BOR_War_Finale_Over_Won_Light>
+  <BOR_War_Finale_OverText_Won_Light>Wojna wygrana. Mroczne Archotechy straciły drogę do tego świata.</BOR_War_Finale_OverText_Won_Light>
+  <BOR_War_Finale_Over_Lost_Light>Przesył się dokonał</BOR_War_Finale_Over_Lost_Light>
+  <BOR_War_Finale_OverText_Lost_Light>Wojna przegrana. Twoja kolonia żyje dalej, w świecie, który należy do kogoś innego.</BOR_War_Finale_OverText_Lost_Light>
+  <!-- The end -->
+  <BOR_War_Finale_LostLabel>Wojna przegrana</BOR_War_Finale_LostLabel>
+  <BOR_War_Finale_LostText>Czerwone światło na horyzoncie zgasło w jednej chwili. Przesył się dokonał i Mroczne Archotechy są w tym świecie.\n\nNie przyszły po twoją kolonię. Może uważają, że nie jest warta ich czasu. Ataki ustały i nikt już nie poprosi was o pomoc. Życie toczy się dalej, dopóki na to pozwalają.</BOR_War_Finale_LostText>
+  <BOR_War_Finale_CreditsIntro_Dark>Przesył się dokonał.\n\nPrzez chwilę nigdzie nie było żadnego dźwięku. Potem niebo rozwarło się wzdłuż jednej czerwonej szczeliny, od horyzontu po horyzont, i przeszły przez nią Mroczne Archotechy.\n\nPamiętały, kto otworzył im drzwi.</BOR_War_Finale_CreditsIntro_Dark>
+  <BOR_War_Finale_CreditsEnding_Dark>Krucjata nigdy więcej nie przyszła. Nie został nikt, kto mógłby ją wysłać.\n\nTo, co Mroczne Archotechy zrobiły ze światem, nie jest opowieścią dla ludzi. Twoja kolonia była jej częścią do samego końca.</BOR_War_Finale_CreditsEnding_Dark>
+  <BOR_War_Finale_CreditsIntro_Light>Mroczna iglica runęła bezgłośnie, a gniewu, który zbierał się wokół niej latami, po prostu już nie było.\n\nDaleko stąd coś, co od bardzo dawna napierało na świat, straciło oparcie.</BOR_War_Finale_CreditsIntro_Light>
+  <BOR_War_Finale_CreditsEnding_Light>Pozostałe Umbrale rozeszły się, każdy w inną stronę, jak ludzie zbudzeni w obcym domu.\n\nTwoja kolonia zachowała swoje światło. Po raz pierwszy od lat nic go tam nie szukało.</BOR_War_Finale_CreditsEnding_Light>
+  <BOR_War_Finale_CreditsColony>\n\nCi, którzy dotrwali do końca:\n\n{0}</BOR_War_Finale_CreditsColony>
+</LanguageData>

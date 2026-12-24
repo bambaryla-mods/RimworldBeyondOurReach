@@ -406,6 +406,7 @@ public class QuestPart_DarkPact : QuestPartActivable
         Find.LetterStack.ReceiveLetter("BOR_DarkPact_SuccessLabel".Translate(), "BOR_DarkPact_SuccessText".Translate(research?.LabelCap ?? ""),
             LetterDefOf.PositiveEvent, mirror is { Spawned: true } ? mirror : LookTargets.Invalid, null, quest);
         quest.End(QuestEndOutcome.Success, sendLetter: false);
+        WarPact.Kept(this);
     }
 
     // Every broken pact is punished, abandoned ones too: the pulse starts at the mirror the pact was made at, or any other.

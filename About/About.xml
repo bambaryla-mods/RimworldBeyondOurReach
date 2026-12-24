@@ -27,6 +27,7 @@
   </modDependencies>
   <incompatibleWith>
     <li>bambaryla.bor</li>
+    <li>bambaryla.bor.war</li>
     <li>explodoboy.snsambitioncosmic</li>
     <li>explodoboy.SNSAmbitionCosmic.RoyaltyAddon</li>
     <li>explodoboy.SNSAmbitionCosmic.TimelessSpeciesMod</li>

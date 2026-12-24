@@ -1,0 +1,247 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<!-- Every number of the war. Wars already running follow changes made here. -->
+	<BeyondOurReach.WarSettingsDef>
+		<defName>BOR_WarSettings</defName>
+
+		<!-- Joining -->
+		<darkResearch>BOR_Research_Gate_IV</darkResearch>
+		<lightPactsNeeded>3</lightPactsNeeded>
+
+		<!-- Wrath and intel run from 0 to 100. Chapters open at these values: wrath for Dark, intel for Light. -->
+		<darkStartWrath>0</darkStartWrath>
+		<lightStartWrath>10</lightStartWrath>
+		<lightWrathPerDay>0.8</lightWrathPerDay>
+		<lightWarningWrath>80</lightWarningWrath>
+		<darkChapters>
+			<li>0</li>
+			<li>15</li>
+			<li>35</li>
+			<li>60</li>
+			<li>100</li>
+		</darkChapters>
+		<lightChapters>
+			<li>0</li>
+			<li>12</li>
+			<li>35</li>
+			<li>65</li>
+			<li>100</li>
+		</lightChapters>
+		<!-- No chapter past this one opens. -->
+		<lastBuiltChapter>5</lastBuiltChapter>
+
+		<!-- What things are worth -->
+		<darkPactWrath>1</darkPactWrath>
+		<darkWarPactWrath>2</darkWarPactWrath>
+		<lightPactWrath>-2</lightPactWrath>
+		<lightWarPactWrath>-4</lightWarPactWrath>
+		<lightWarPactIntel>1</lightWarPactIntel>
+		<lightHunterWrath>-2</lightHunterWrath>
+		<lightRaidWrath>-4</lightRaidWrath>
+		<darkWreckedWrath>-1</darkWreckedWrath>
+		<darkWreckedPerAttack>5</darkWreckedPerAttack>
+
+		<!-- The enemy. Days run from calm (no wrath) to furious (full wrath), give or take attackJitterDays. -->
+		<omenDays>25~35</omenDays>
+		<omenLastsDays>1~2</omenLastsDays>
+		<hunterDaysCalm>25</hunterDaysCalm>
+		<hunterDaysFurious>20</hunterDaysFurious>
+		<raidDaysCalm>20</raidDaysCalm>
+		<raidDaysFurious>15</raidDaysFurious>
+		<bigRaidDaysCalm>15</bigRaidDaysCalm>
+		<bigRaidDaysFurious>10</bigRaidDaysFurious>
+		<attackJitterDays>1</attackJitterDays>
+		<!-- From chapter 3 on, how many attacks are still a lone hunter. -->
+		<hunterChance>0.25</hunterChance>
+		<!-- From chapter 4 on, raids get up to this much more than storyteller points, at full wrath. -->
+		<bigRaidExtra>0.6</bigRaidExtra>
+		<!-- Attacks keep this far from any other big threat, but are put off for it at most this many times, a day each. -->
+		<threatGapDays>2</threatGapDays>
+		<maxWaits>3</maxWaits>
+		<!-- An attack that still can't happen after this many days is given up for the next one. -->
+		<giveUpAfterDays>8</giveUpAfterDays>
+
+		<!-- Missions. A new one comes every missionDays while fewer than missionsAtOnce are open (allies' missions don't
+		     count), and waits missionLastsDays for someone to come. What has to be carried home has missionHomeDays more. -->
+		<firstMissionDays>2~4</firstMissionDays>
+		<missionDays>9~11</missionDays>
+		<missionsAtOnce>2</missionsAtOnce>
+		<missionLastsDays>15</missionLastsDays>
+		<missionHomeDays>15</missionHomeDays>
+		<!-- How far from home, in tiles, and the furthest it may ever be in a straight line. -->
+		<missionTiles>5~20</missionTiles>
+		<missionMaxTiles>25</missionMaxTiles>
+		<!-- The game's own site points are multiplied by the chapter's number, by up to 1 + missionExtra at full wrath, and
+		     by the mission's own strength. -->
+		<missionStrength>
+			<li>0.6</li>
+			<li>0.75</li>
+			<li>0.9</li>
+			<li>1.1</li>
+		</missionStrength>
+		<missionExtra>0.5</missionExtra>
+
+		<!-- Allies: from which chapter they can be won, the days between asking two of them, and after a failure. -->
+		<allyChapter>3</allyChapter>
+		<allyGapDays>5</allyGapDays>
+		<allyRetryDays>10</allyRetryDays>
+		<!-- Every faction that counts as a pirate band, those of the DLCs included. The game has no category for them. -->
+		<pirates>
+			<li>Pirate</li>
+			<li>PirateYttakin</li>
+			<li>PirateWaster</li>
+			<li>CannibalPirate</li>
+		</pirates>
+
+		<!-- The finale: the Dark. The spire can be lit at lightingWrath, by an Umbral. The upload takes uploadHours, less
+		     bloodRiteHours with the tribes' blood rite. An assault comes every assaultHours, but none in the last
+		     assaultFreeHours. Assaults grow from assaultFirst to assaultLast of the storyteller's points, and the champion
+		     comes on top of the last. The tribes' warband is worth warbandStrength of each. If the spire falls, wrath drops
+		     to fallenWrath. -->
+		<lightingWrath>100</lightingWrath>
+		<uploadHours>72</uploadHours>
+		<bloodRiteHours>12</bloodRiteHours>
+		<assaultHours>10</assaultHours>
+		<assaultFreeHours>2</assaultFreeHours>
+		<assaultFirst>0.6</assaultFirst>
+		<assaultLast>1</assaultLast>
+		<warbandStrength>0.4</warbandStrength>
+		<fallenWrath>60</fallenWrath>
+
+		<!-- The finale: the Light. Once the upload has begun by itself there are strikeDays to stop it.
+		     That time waits for a strike under way, but no longer than strikePauseHours. The site's garrison is
+		     worth garrisonStrength of the storyteller's points, up to garrisonExtra more at full wrath; garrisonReturns of
+		     those who fell are back for the next strike. Creatures are creatureShare of it, from no wrath to full. -->
+		<strikeDays>10</strikeDays>
+		<strikePauseHours>24</strikePauseHours>
+		<uploadCampSize>26</uploadCampSize>
+		<garrisonStrength>0.5</garrisonStrength>
+		<garrisonExtra>0.6</garrisonExtra>
+		<garrisonReturns>0.5</garrisonReturns>
+		<creatureShare>0.33~0.5</creatureShare>
+		<!-- The Dark Archotechs' creatures, with Anomaly. Only kinds that take sides by faction and need no story of their own. -->
+		<creatures>
+			<li>
+				<kind>ShamblerSwarmer</kind>
+				<weight>8</weight>
+			</li>
+			<li>
+				<kind>ShamblerSoldier</kind>
+				<weight>6</weight>
+			</li>
+			<li>
+				<kind>ShamblerGorehulk</kind>
+				<weight>2</weight>
+			</li>
+			<li>
+				<kind>Gorehulk</kind>
+				<weight>5</weight>
+			</li>
+			<li>
+				<kind>Fingerspike</kind>
+				<weight>6</weight>
+			</li>
+			<li>
+				<kind>Toughspike</kind>
+				<weight>4</weight>
+			</li>
+			<li>
+				<kind>Trispike</kind>
+				<weight>4</weight>
+			</li>
+			<li>
+				<kind>Bulbfreak</kind>
+				<weight>1</weight>
+			</li>
+			<li>
+				<kind>Devourer</kind>
+				<weight>2</weight>
+			</li>
+			<li>
+				<kind>Noctol</kind>
+				<weight>1</weight>
+			</li>
+			<li>
+				<kind>Chimera</kind>
+				<weight>3</weight>
+			</li>
+		</creatures>
+		<!-- More come every reinforceHours while the strike lasts, worth reinforceStrength of the storyteller's points,
+		     up to reinforceExtra more at full wrath, and never fewer than one Umbral. -->
+		<reinforceHours>2</reinforceHours>
+		<reinforceStrength>0.1</reinforceStrength>
+		<reinforceExtra>1</reinforceExtra>
+
+		<!-- What the allies do. Sabotage takes that part of the spire's full health, but never the last sabotageLeast. -->
+		<allyRestDays>5</allyRestDays>
+		<sabotage>0.25</sabotage>
+		<sabotageLeast>0.1</sabotageLeast>
+		<orbitalStrikes>3</orbitalStrikes>
+		<carryHomeHours>1</carryHomeHours>
+		<supplies>
+			<MedicineIndustrial>20</MedicineIndustrial>
+			<MealSurvivalPack>30</MealSurvivalPack>
+		</supplies>
+		<troops>
+			<li>
+				<job>GroundTroops</job>
+				<kinds>
+					<li>
+						<kind>BOR_Kwazaari_Marine</kind>
+						<count>4</count>
+					</li>
+					<li>
+						<kind>BOR_Kwazaari_Marksman</kind>
+						<count>2</count>
+					</li>
+					<li>
+						<kind>BOR_Kwazaari_EliteHeavy</kind>
+						<count>1</count>
+					</li>
+					<li>
+						<kind>BOR_Kwazaari_Officer</kind>
+						<count>1</count>
+					</li>
+				</kinds>
+			</li>
+			<li>
+				<job>CataphractGuard</job>
+				<kinds>
+					<li>
+						<kind>Empire_Fighter_Cataphract</kind>
+						<count>4</count>
+					</li>
+				</kinds>
+			</li>
+			<li>
+				<job>RaidingParty</job>
+				<kinds>
+					<li>
+						<kind>PirateBoss</kind>
+						<count>1</count>
+					</li>
+					<li>
+						<kind>Mercenary_Gunner</kind>
+						<count>3</count>
+					</li>
+					<li>
+						<kind>Mercenary_Slasher</kind>
+						<count>2</count>
+					</li>
+					<li>
+						<kind>Mercenary_Heavy</kind>
+						<count>2</count>
+					</li>
+					<li>
+						<kind>Mercenary_Sniper</kind>
+						<count>1</count>
+					</li>
+					<li>
+						<kind>Grenadier_Destructive</kind>
+						<count>1</count>
+					</li>
+				</kinds>
+			</li>
+		</troops>
+	</BeyondOurReach.WarSettingsDef>
+</Defs>

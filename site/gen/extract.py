@@ -896,6 +896,9 @@ class Extractor:
         def is_building(d: Def) -> bool:
             if not d.text("designationCategory") or d.text("building/turretGunDef"):
                 return False
+            # Kept out of the Architect menu on purpose, so kept out of here too: the war's dark spire is a late surprise.
+            if d.text("canGenerateDefaultDesignator") == "false":
+                return False
             return all(d.node(x) is None for x in ("race", "apparel", "projectile"))
         return self._gallery([d for d in self.all.all("ThingDef") if is_building(d)])
 
@@ -1032,6 +1035,9 @@ class Extractor:
         vanilla_names = {d.def_name for d in self.v.all("ResearchProjectDef")}
         ce_only = [d for d in self.ce.all("ResearchProjectDef") if d.def_name not in vanilla_names]
         for d in self.v.all("ResearchProjectDef") + ce_only:
+            # The war pacts' rewards are bookkeeping, hidden from the game's research screen as well.
+            if d.node("modExtensions/li[@Class='BeyondOurReach.DefModExtension_WarPactReward']") is not None:
+                continue
             db = self.v if d.def_name in vanilla_names else self.ce
             cost = d.num("baseCost")
             prereq = [self._research_label(db, x) for x in d.items("prerequisites") + d.items("hiddenPrerequisites")]

@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<!-- The Orientis crusade, enemy of a Dark colony at war. Their gear has generateCommonality 0, which the game's own gear
+	     generator never picks, so DefModExtension_Crusader dresses and arms them: the armour in apparelRequired, and a
+	     random weapon carrying weaponTag (added to the weapons in Patches/War/War_Weapons.xml). They are made Orientis
+	     the same way the Path of Light makes them. Their gear burns away when they are downed or die.
+	     combatPower: 400 is BOR_Umbral's, the same tier on the other side. The domitor is that times 1.5, the champion
+	     times 3; the champion is never part of a raid. -->
+	<PawnKindDef Name="BOR_War_CrusaderBase" Abstract="True">
+		<race>Human</race>
+		<defaultFactionType>BOR_OrientisCrusade</defaultFactionType>
+		<isFighter>true</isFighter>
+		<canBeSapper>false</canBeSapper>
+		<minGenerationAge>20</minGenerationAge>
+		<maxGenerationAge>55</maxGenerationAge>
+		<backstoryCryptosleepCommonality>0</backstoryCryptosleepCommonality>
+		<chemicalAddictionChance>0</chemicalAddictionChance>
+		<combatEnhancingDrugsChance>0</combatEnhancingDrugsChance>
+		<techHediffsChance>0</techHediffsChance>
+		<apparelIgnoreSeasons>true</apparelIgnoreSeasons>
+		<apparelMoney>0~0</apparelMoney>
+		<apparelTags />
+		<useFactionXenotypes>false</useFactionXenotypes>
+		<destroyGearOnDrop>true</destroyGearOnDrop>
+		<canStrip>false</canStrip>
+		<initialWillRange>60~80</initialWillRange>
+		<initialResistanceRange>40~60</initialResistanceRange>
+	</PawnKindDef>
+
+	<PawnKindDef ParentName="BOR_War_CrusaderBase">
+		<defName>BOR_Orientis_Crusader</defName>
+		<label>crusader</label>
+		<labelPlural>crusaders</labelPlural>
+		<combatPower>400</combatPower>
+		<itemQuality>Excellent</itemQuality>
+		<apparelRequired>
+			<li>BOR_Orientis_TemplarArmor</li>
+			<li>BOR_Orientis_TemplarHelmet</li>
+		</apparelRequired>
+		<skills>
+			<li>
+				<skill>Melee</skill>
+				<range>12~16</range>
+			</li>
+			<li>
+				<skill>Shooting</skill>
+				<range>4~8</range>
+			</li>
+		</skills>
+		<modExtensions>
+			<li Class="BeyondOurReach.DefModExtension_Crusader">
+				<weaponTag>BOR_Kind_Orientis_Crusader</weaponTag>
+			</li>
+		</modExtensions>
+	</PawnKindDef>
+
+	<PawnKindDef ParentName="BOR_War_CrusaderBase">
+		<defName>BOR_Orientis_Marksman</defName>
+		<label>crusader marksman</label>
+		<labelPlural>crusader marksmen</labelPlural>
+		<combatPower>400</combatPower>
+		<itemQuality>Excellent</itemQuality>
+		<apparelRequired>
+			<li>BOR_Orientis_SaladinArmor</li>
+			<li>BOR_Orientis_SaladinHelmet</li>
+		</apparelRequired>
+		<skills>
+			<li>
+				<skill>Shooting</skill>
+				<range>12~16</range>
+			</li>
+			<li>
+				<skill>Melee</skill>
+				<range>4~8</range>
+			</li>
+		</skills>
+		<modExtensions>
+			<li Class="BeyondOurReach.DefModExtension_Crusader">
+				<weaponTag>BOR_Kind_Orientis_Marksman</weaponTag>
+			</li>
+		</modExtensions>
+	</PawnKindDef>
+
+	<PawnKindDef ParentName="BOR_War_CrusaderBase">
+		<defName>BOR_Orientis_Gunner</defName>
+		<label>crusader gunner</label>
+		<labelPlural>crusader gunners</labelPlural>
+		<combatPower>400</combatPower>
+		<itemQuality>Excellent</itemQuality>
+		<apparelRequired>
+			<li>BOR_Orientis_SaladinArmor</li>
+			<li>BOR_Orientis_SaladinHelmet</li>
+		</apparelRequired>
+		<skills>
+			<li>
+				<skill>Shooting</skill>
+				<range>10~14</range>
+			</li>
+			<li>
+				<skill>Melee</skill>
+				<range>6~10</range>
+			</li>
+		</skills>
+		<modExtensions>
+			<li Class="BeyondOurReach.DefModExtension_Crusader">
+				<weaponTag>BOR_Kind_Orientis_Gunner</weaponTag>
+			</li>
+		</modExtensions>
+	</PawnKindDef>
+
+	<PawnKindDef ParentName="BOR_War_CrusaderBase">
+		<defName>BOR_Orientis_Domitor</defName>
+		<label>domitor</label>
+		<labelPlural>domitors</labelPlural>
+		<combatPower>600</combatPower>
+		<itemQuality>Masterwork</itemQuality>
+		<!-- The game caps gear at Excellent unless the kind says otherwise. -->
+		<maxApparelQuality>Masterwork</maxApparelQuality>
+		<apparelRequired>
+			<li>BOR_Orientis_BlackTemplarArmor</li>
+			<li>BOR_Orientis_BlackTemplarHelmet</li>
+		</apparelRequired>
+		<skills>
+			<li>
+				<skill>Melee</skill>
+				<range>14~17</range>
+			</li>
+			<li>
+				<skill>Shooting</skill>
+				<range>12~15</range>
+			</li>
+		</skills>
+		<modExtensions>
+			<li Class="BeyondOurReach.DefModExtension_Crusader">
+				<weaponTag>BOR_Kind_Orientis_Domitor</weaponTag>
+			</li>
+		</modExtensions>
+	</PawnKindDef>
+
+	<PawnKindDef ParentName="BOR_War_CrusaderBase">
+		<defName>BOR_Orientis_Champion</defName>
+		<label>crusade champion</label>
+		<labelPlural>crusade champions</labelPlural>
+		<combatPower>1200</combatPower>
+		<itemQuality>Legendary</itemQuality>
+		<maxApparelQuality>Legendary</maxApparelQuality>
+		<apparelRequired>
+			<li>BOR_Orientis_BlackTemplarArmor</li>
+			<li>BOR_Orientis_BlackTemplarHelmet</li>
+		</apparelRequired>
+		<skills>
+			<li>
+				<skill>Melee</skill>
+				<range>20~20</range>
+			</li>
+			<li>
+				<skill>Shooting</skill>
+				<range>16~18</range>
+			</li>
+		</skills>
+		<modExtensions>
+			<li Class="BeyondOurReach.DefModExtension_Crusader">
+				<weaponTag>BOR_Kind_Orientis_Champion</weaponTag>
+			</li>
+		</modExtensions>
+	</PawnKindDef>
+</Defs>

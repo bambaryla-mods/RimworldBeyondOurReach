@@ -59,10 +59,12 @@ public class ITab_DarkPacts : BorTab
         float height = Mathf.Min(540f + TitleHeight + umbralHeight, Mathf.Max(540f + TitleHeight, UI.screenHeight - ScreenReserve));
         size = new Vector2(480f, height);
         base.UpdateSize();
+        WarTabs.Grow(ref size, WarSide.Dark);
     }
 
     protected override void Contents(Rect rect)
     {
+        WarTabs.Strip(ref rect, WarSide.Dark);
         CompDarkPact? mirror = Mirror;
         if (mirror == null)
         {

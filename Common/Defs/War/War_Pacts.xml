@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<!-- War pacts: an ordinary pact's price for nothing but wrath. Started only from the war screen (rootSelectionWeight 0).
+	     The roots take every count from BOR_DarkPact and BOR_LightPact, so they are tuned there. -->
+	<QuestScriptDef>
+		<defName>BOR_War_DarkPact</defName>
+		<autoAccept>true</autoAccept>
+		<questAvailableLetterDef>NegativeEvent</questAvailableLetterDef>
+		<questAvailableLetterTextIsDescription>true</questAvailableLetterTextIsDescription>
+		<root Class="BeyondOurReach.QuestNode_Root_WarPactDark" />
+	</QuestScriptDef>
+
+	<QuestScriptDef>
+		<defName>BOR_War_LightPact</defName>
+		<autoAccept>true</autoAccept>
+		<questAvailableLetterDef>PositiveEvent</questAvailableLetterDef>
+		<questAvailableLetterTextIsDescription>true</questAvailableLetterTextIsDescription>
+		<root Class="BeyondOurReach.QuestNode_Root_WarPactLight" />
+	</QuestScriptDef>
+
+	<JobDef>
+		<defName>BOR_War_DarkMirrorPact</defName>
+		<driverClass>BeyondOurReach.JobDriver_DarkMirrorWarPact</driverClass>
+		<reportString>communing with the dark mirror.</reportString>
+		<casualInterruptible>false</casualInterruptible>
+	</JobDef>
+
+	<JobDef>
+		<defName>BOR_War_LightPactCommune</defName>
+		<driverClass>BeyondOurReach.JobDriver_LightWarPact</driverClass>
+		<reportString>communing with the light at TargetA.</reportString>
+		<casualInterruptible>false</casualInterruptible>
+	</JobDef>
+</Defs>

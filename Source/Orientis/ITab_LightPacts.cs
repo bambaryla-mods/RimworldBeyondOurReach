@@ -49,10 +49,12 @@ public class ITab_LightPacts : BorTab
     {
         size = new Vector2(480f, 540f + TitleHeight);
         base.UpdateSize();
+        WarTabs.Grow(ref size, WarSide.Light);
     }
 
     protected override void Contents(Rect rect)
     {
+        WarTabs.Strip(ref rect, WarSide.Light);
         CompLightPact? bench = Bench;
         if (bench == null)
         {

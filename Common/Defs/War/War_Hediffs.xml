@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<!-- Hidden: keeps a crusader hunter after its target. -->
+	<HediffDef>
+		<defName>BOR_War_Hunter</defName>
+		<label>hunting</label>
+		<description>Sent by the crusade after one person.</description>
+		<hediffClass>BeyondOurReach.Hediff_War_Hunter</hediffClass>
+		<isBad>false</isBad>
+		<everCurableByItem>false</everCurableByItem>
+		<scenarioCanAdd>false</scenarioCanAdd>
+	</HediffDef>
+</Defs>

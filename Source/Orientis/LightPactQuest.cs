@@ -357,6 +357,7 @@ public class QuestPart_LightPact : QuestPartActivable
         Find.LetterStack.ReceiveLetter("BOR_LightPact_SuccessLabel".Translate(), "BOR_LightPact_SuccessText".Translate(reward),
             LetterDefOf.PositiveEvent, isTouch ? pactMaker : bench is { Spawned: true } ? bench : LookTargets.Invalid, null, quest);
         quest.End(QuestEndOutcome.Success, sendLetter: false);
+        WarPact.Kept(this);
     }
 
     // Every broken pact is answered, abandoned ones too: a golden beam strikes the meditation caches and empties them.

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <BOR_War_Hunter.label>polowanie</BOR_War_Hunter.label>
+  <BOR_War_Hunter.description>Wysłany przez krucjatę po jedną osobę.</BOR_War_Hunter.description>
+  <BOR_War_Trance.label>trans</BOR_War_Trance.label>
+  <BOR_War_Trance.description>Słyszy tylko Mroczne Archotechy i nie wstanie, dopóki ktoś jej lub jego nie obudzi.</BOR_War_Trance.description>
+  <BOR_War_Bound.label>bezradność</BOR_War_Bound.label>
+  <BOR_War_Bound.description>Zbyt mocno przestraszona lub związana osoba, by uciec.</BOR_War_Bound.description>
+  <BOR_War_GreatBeast.label>wielka bestia</BOR_War_GreatBeast.label>
+  <BOR_War_GreatBeast.description>Większa, twardsza i bardziej wściekła niż inne zwierzęta tego gatunku. Nie krwawi.</BOR_War_GreatBeast.description>
+  <BOR_War_Champion.label>czempion</BOR_War_Champion.label>
+  <BOR_War_Champion.description>Nikt po tej stronie nie walczy lepiej. Rany, które powstrzymałyby każdego innego, tutaj tylko spowalniają.</BOR_War_Champion.description>
+</LanguageData>

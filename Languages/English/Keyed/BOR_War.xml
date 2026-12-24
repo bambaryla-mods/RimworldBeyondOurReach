@@ -1,0 +1,309 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- The offer -->
+  <BOR_War_OfferLabel>A call to war</BOR_War_OfferLabel>
+  <BOR_War_Offer_Dark>The dark mirror has gone cold. When your people look into it, the Dark Archotechs look back, and for once they ask for no price.\n\nThey speak of the Light: Orientis who left their homes to hunt the dark wherever it takes root. They have found other colonies that listened, and burned them clean. Sooner or later they will find yours.\n\nThe Dark Archotechs offer a war. Every price paid, every pact kept, will feed their wrath, and their wrath will need somewhere to go.</BOR_War_Offer_Dark>
+  <BOR_War_Offer_Light>The light at the blessing bench has changed. It no longer only answers. It calls.\n\nThe Dark Archotechs have not let go of this world. Out there, Umbrals and those who still listen to them are gathering their wrath, and the more of it there is, the closer something terrible comes. Nobody knows quite what.\n\nThe light asks your colony to stand against them: to hold the wrath down, and to find out where it is all leading.</BOR_War_Offer_Light>
+  <BOR_War_OfferTerms>The enemy will attack your colony again and again until it is over. Winning ends the game, like any other ending. Once accepted, the war can't be called off.</BOR_War_OfferTerms>
+  <BOR_War_Accept>Accept the war</BOR_War_Accept>
+  <BOR_War_NotYet>Not yet</BOR_War_NotYet>
+  <BOR_War_OpenScreen>Open the war screen</BOR_War_OpenScreen>
+
+  <!-- Chapters. Each is named only once it opens. -->
+  <BOR_War_ChapterLabel>The war: {0}</BOR_War_ChapterLabel>
+  <BOR_War_Chapter1>Whispers</BOR_War_Chapter1>
+  <BOR_War_Chapter2>Hunters</BOR_War_Chapter2>
+  <BOR_War_Chapter3>Open war</BOR_War_Chapter3>
+  <BOR_War_Chapter4>Spires</BOR_War_Chapter4>
+  <BOR_War_Chapter5>The upload</BOR_War_Chapter5>
+  <BOR_War_Chapter1_Dark>Your colony is at war with the Light.\n\nEvery pact kept at the dark mirror feeds the Dark Archotechs' wrath, and the mirror now offers a war pact that can be made again and again. The crusade doesn't know where you are yet. Watch the sky.</BOR_War_Chapter1_Dark>
+  <BOR_War_Chapter1_Light>Your colony is at war with the Dark.\n\nIts wrath grows every day you leave it alone. Every pact of the light you keep holds it down, and the blessing bench now offers a war pact that can be made again and again. Some pacts also teach you something about where the dark is heading. Watch the sky.</BOR_War_Chapter1_Light>
+  <BOR_War_Chapter2_Dark>The crusade has found you. From now on it sends hunters: a single crusader at a time, who comes for one of your people and won't stop until they are dead.</BOR_War_Chapter2_Dark>
+  <BOR_War_Chapter2_Light>The dark knows who is standing in its way. From now on it sends hunters: a single Umbral at a time, who comes for one of your people and leaves once they are dead. Each one you kill holds its wrath down.</BOR_War_Chapter2_Light>
+  <BOR_War_Chapter3_Dark>The crusade no longer sends hunters alone. Its warbands will come for your colony, and every dark building they wreck, every Umbral of yours they kill, sets the wrath back.</BOR_War_Chapter3_Dark>
+  <BOR_War_Chapter3_Light>The Umbrals no longer come alone. Their raids will come for your colony, and every one you beat holds the wrath down.</BOR_War_Chapter3_Light>
+  <BOR_War_Chapter4_Dark>The wrath is strong enough to take shape. The crusade can feel it: its attacks will come larger and more often the closer the wrath comes to full.</BOR_War_Chapter4_Dark>
+  <BOR_War_Chapter4_Light>You have learned enough to see what the dark is building: spires, here and there across the world, each one a step closer to whatever it wants. Its raids will come larger and more often the higher the wrath climbs.</BOR_War_Chapter4_Light>
+  <BOR_War_Chapter5_Dark>The wrath is full, and the Dark Archotechs have said what it is for.\n\nIt needs one place to stand: a dark spire, larger than anything your colony has built. Once an Umbral lights it, it draws them out of wherever they are and into this world. They call it the upload. It takes three days, and the crusade will throw everything it has at the spire before they are over.\n\nThe war screen has what you need to build it.</BOR_War_Chapter5_Dark>
+  <BOR_War_Chapter5_Light>You have found it.\n\nAll the spires answer to one place, and a dark spire stands there, larger than any of them. When the wrath is full it will be lit, and it will draw the Dark Archotechs into this world. Their people call it the upload. Whoever has seen the plans doesn't believe anything would be left afterwards.\n\nIt isn't lit yet. Tear it down before it is, whenever you are ready. The place is marked on the world map, and those you have won over will fight beside you.</BOR_War_Chapter5_Light>
+
+  <!-- Light's warning -->
+  <BOR_War_WarningLabel>The wrath is close to full</BOR_War_WarningLabel>
+  <BOR_War_WarningText>Everyone who meditates has felt it this week: something huge is close, and it is waiting for the wrath to fill.\n\nNobody knows what happens when it does. Nobody wants to find out.</BOR_War_WarningText>
+  <!-- War pacts -->
+  <BOR_War_Reason_Pact>Pact kept</BOR_War_Reason_Pact>
+  <BOR_War_Reason_WarPact>War pact kept</BOR_War_Reason_WarPact>
+  <BOR_War_PactNoWar>The war isn't running.</BOR_War_PactNoWar>
+  <BOR_War_PactNoAltar_Dark>A war pact is made at a dark mirror, and the colony has none.</BOR_War_PactNoAltar_Dark>
+  <BOR_War_PactNoAltar_Light>A war pact is made at a blessing bench, and the colony has none.</BOR_War_PactNoAltar_Light>
+  <BOR_War_PactCommuning>Someone is already communing for a war pact.</BOR_War_PactCommuning>
+  <BOR_War_PactNobody_Dark>Nobody is on a map with a dark mirror.</BOR_War_PactNobody_Dark>
+  <BOR_War_PactNobody_Light>No Orientis pawn is on a map with a blessing bench.</BOR_War_PactNobody_Light>
+
+  <!-- The enemy -->
+  <BOR_War_OmenLabel_Dark>Golden aurora</BOR_War_OmenLabel_Dark>
+  <BOR_War_OmenText_Dark>The sky has turned gold, and it stays gold at night. The Light is looking for the colony.\n\nYour people find it hard to sleep under it.</BOR_War_OmenText_Dark>
+  <BOR_War_OmenLabel_Light>Black rain</BOR_War_OmenLabel_Light>
+  <BOR_War_OmenText_Light>Black rain is falling from a sky with no clouds. The Dark is looking for the colony.\n\nYour people don't like being out in it.</BOR_War_OmenText_Light>
+  <BOR_War_HunterLabel>A hunter</BOR_War_HunterLabel>
+  <BOR_War_HunterText_Dark>A crusader has come down in a beam of gold. It has come for one of your people, and it won't stop until they are dead.</BOR_War_HunterText_Dark>
+  <BOR_War_HunterText_Light>An Umbral has come for one of your people. It won't stop until they are dead.</BOR_War_HunterText_Light>
+  <BOR_War_HunterBeaten>The hunter has been stopped. The Dark grows less sure of itself.</BOR_War_HunterBeaten>
+  <BOR_War_RaidBeaten>The attack has been beaten off. The Dark grows less sure of itself.</BOR_War_RaidBeaten>
+  <BOR_War_Reason_Hunter>Hunter stopped</BOR_War_Reason_Hunter>
+  <BOR_War_Reason_Raid>Attack beaten off</BOR_War_Reason_Raid>
+  <BOR_War_Reason_Wrecked>Losses in an attack</BOR_War_Reason_Wrecked>
+  <!-- The war screen -->
+  <BOR_War_NextChapter>What comes next isn't known yet.</BOR_War_NextChapter>
+  <BOR_War_Wrath>Wrath</BOR_War_Wrath>
+  <BOR_War_Intel>Intel</BOR_War_Intel>
+  <BOR_War_IntelNote>What your people know about the dark's plans.</BOR_War_IntelNote>
+  <BOR_War_EnemyWatching>The enemy hasn't come for you yet.</BOR_War_EnemyWatching>
+  <BOR_War_EnemyHolds>The enemy sends no attacks while major threats are switched off.</BOR_War_EnemyHolds>
+  <BOR_War_AttackUnderWay>An attack is under way.</BOR_War_AttackUnderWay>
+  <BOR_War_NextHunter>Next: a hunter, {0}.</BOR_War_NextHunter>
+  <BOR_War_NextRaid>Next: a raid, {0}.</BOR_War_NextRaid>
+  <BOR_War_NextBigRaid>Next: a large raid, {0}.</BOR_War_NextBigRaid>
+  <BOR_War_When0>any day now</BOR_War_When0>
+  <BOR_War_When1>within days</BOR_War_When1>
+  <BOR_War_When2>within a couple of weeks</BOR_War_When2>
+  <BOR_War_When3>not for a while</BOR_War_When3>
+  <BOR_War_Missions>Missions</BOR_War_Missions>
+  <BOR_War_NoMissions>No missions right now.</BOR_War_NoMissions>
+  <BOR_War_Changes>Recent changes</BOR_War_Changes>
+  <BOR_War_Ago>{0} ago</BOR_War_Ago>
+  <BOR_War_NoChanges>Nothing has changed yet.</BOR_War_NoChanges>
+  <BOR_War_WrathChange>{0} wrath</BOR_War_WrathChange>
+  <BOR_War_IntelChange>{0} intel</BOR_War_IntelChange>
+  <BOR_War_TabOffer>The call to war</BOR_War_TabOffer>
+  <BOR_War_TabScreen>The war</BOR_War_TabScreen>
+  <BOR_War_OfferTitle_Dark>The Dark Archotechs call</BOR_War_OfferTitle_Dark>
+  <BOR_War_OfferTitle_Light>The light calls</BOR_War_OfferTitle_Light>
+  <BOR_War_OfferWarning>This starts a war that lasts for years.</BOR_War_OfferWarning>
+  <BOR_War_OfferWait>"Not yet" changes nothing: the offer waits for you in the Pacts tab.</BOR_War_OfferWait>
+  <BOR_War_Title>The war</BOR_War_Title>
+  <BOR_War_Path_Dark>Path of Dark</BOR_War_Path_Dark>
+  <BOR_War_Path_Light>Path of Light</BOR_War_Path_Light>
+  <BOR_War_PathYear_Dark>Path of Dark, year {0}</BOR_War_PathYear_Dark>
+  <BOR_War_PathYear_Light>Path of Light, year {0}</BOR_War_PathYear_Light>
+  <BOR_War_WrathNote_Dark>The Dark Archotechs want more.</BOR_War_WrathNote_Dark>
+  <BOR_War_WrathNote_Light>Rises by itself. Nobody knows what happens when it fills.</BOR_War_WrathNote_Light>
+  <BOR_War_YourMove>What you can do</BOR_War_YourMove>
+  <BOR_War_PactTitle>War pact</BOR_War_PactTitle>
+  <BOR_War_PactRepeat>Can be repeated</BOR_War_PactRepeat>
+  <BOR_War_PactUnderWay>Under way</BOR_War_PactUnderWay>
+  <BOR_War_PactText_Dark>Someone communes with a dark mirror, and the Dark Archotechs name a price. Paying it feeds nothing but their wrath.</BOR_War_PactText_Dark>
+  <BOR_War_PactText_Light>An Orientis communes at a blessing bench, and the light asks for a deed. Doing it holds the wrath down and shows you where the dark is heading.</BOR_War_PactText_Light>
+  <BOR_War_PactButton>Make a war pact</BOR_War_PactButton>
+  <BOR_War_PactShow>Show the quest</BOR_War_PactShow>
+  <BOR_War_OrdinaryTitle>Other pacts</BOR_War_OrdinaryTitle>
+  <BOR_War_OrdinaryText_Dark>Every pact you keep at a dark mirror feeds the wrath, whatever you asked for.</BOR_War_OrdinaryText_Dark>
+  <BOR_War_OrdinaryText_Light>Every pact you keep at a blessing bench holds the wrath down, whatever you asked for.</BOR_War_OrdinaryText_Light>
+  <BOR_War_GoToAltar_Dark>Go to the mirror</BOR_War_GoToAltar_Dark>
+  <BOR_War_GoToAltar_Light>Go to the bench</BOR_War_GoToAltar_Light>
+  <BOR_War_Enemy_Dark>The crusade</BOR_War_Enemy_Dark>
+  <BOR_War_Enemy_Light>Umbral attacks</BOR_War_Enemy_Light>
+  <BOR_War_Mood_Watching>Watching</BOR_War_Mood_Watching>
+  <BOR_War_Mood_Holding>Holding back</BOR_War_Mood_Holding>
+  <BOR_War_Mood_Hunters>Hunters</BOR_War_Mood_Hunters>
+  <BOR_War_Mood_Raids>Raids</BOR_War_Mood_Raids>
+  <BOR_War_Mood_BigRaids>Large raids</BOR_War_Mood_BigRaids>
+  <BOR_War_Stakes_Dark>If they wreck dark buildings or kill Umbrals, you lose wrath.</BOR_War_Stakes_Dark>
+  <BOR_War_Stakes_Light>Every attack you beat holds the wrath down.</BOR_War_Stakes_Light>
+  <BOR_War_Show>Show</BOR_War_Show>
+  <BOR_War_Known>What you know</BOR_War_Known>
+  <BOR_War_Known_Chapter1>Umbrals are gathering wrath for the Dark Archotechs.</BOR_War_Known_Chapter1>
+  <BOR_War_Known_Chapter2>They know who stands in their way.</BOR_War_Known_Chapter2>
+  <BOR_War_Known_Chapter3>They all answer to one place. You haven't found it.</BOR_War_Known_Chapter3>
+  <BOR_War_Known_Chapter4>They are raising spires across the world.</BOR_War_Known_Chapter4>
+  <BOR_War_Known_Chapter5>The dark spire stands at the upload site. If it falls, there is no upload.</BOR_War_Known_Chapter5>
+  <BOR_War_NoAltar_Dark>The colony has no dark mirror.</BOR_War_NoAltar_Dark>
+  <BOR_War_NoAltar_Light>The colony has no blessing bench.</BOR_War_NoAltar_Light>
+  <!-- Missions. Their own texts are in the defs. -->
+  <BOR_War_Reason_Mission>Mission: {0}</BOR_War_Reason_Mission>
+  <BOR_War_Reason_MissionUndone>Left undone: {0}</BOR_War_Reason_MissionUndone>
+  <BOR_War_MissionTimeLeft>Time left to reach it: {0}</BOR_War_MissionTimeLeft>
+  <BOR_War_MissionTimeLeftTip>Once your people set foot there, the mission lasts as long as they stay.</BOR_War_MissionTimeLeftTip>
+  <BOR_War_MissionOpenEnded>No hurry: this will wait.</BOR_War_MissionOpenEnded>
+  <BOR_War_MissionWorth>If it is done: {0}.</BOR_War_MissionWorth>
+  <BOR_War_MissionUndoneWorth>If it is left undone: {0}.</BOR_War_MissionUndoneWorth>
+  <BOR_War_MissionHomeBy>It has to be home within {0}.</BOR_War_MissionHomeBy>
+  <BOR_War_MissionWave>The enemy is here: {0}.</BOR_War_MissionWave>
+  <BOR_War_MissionRaised>{0} stands. It has to be guarded for {1}.</BOR_War_MissionRaised>
+  <BOR_War_MissionHold>Guard it: {0} left</BOR_War_MissionHold>
+  <BOR_War_MissionHoldTip>The {0} has to stand until the time is up. If it is destroyed, the mission is lost.</BOR_War_MissionHoldTip>
+  <BOR_War_MissionSecondSite>The trail leads on: {0}.</BOR_War_MissionSecondSite>
+  <BOR_War_MissionWoken>{0} is awake, and will come with you.</BOR_War_MissionWoken>
+  <BOR_War_MissionBrought>Brought home: {0} of {1}.</BOR_War_MissionBrought>
+  <BOR_War_MissionFreed>Freed: {0} of {1}.</BOR_War_MissionFreed>
+  <BOR_War_MissionHelpers>{0} has sent fighters. They will follow your orders.</BOR_War_MissionHelpers>
+  <BOR_War_MissionHalf>It was only half done, and it counts for half.</BOR_War_MissionHalf>
+  <BOR_War_MissionDoneLabel>Done: {0}</BOR_War_MissionDoneLabel>
+  <BOR_War_MissionUndoneLabel>Failed: {0}</BOR_War_MissionUndoneLabel>
+  <BOR_War_MissionOff>The mission is off, and it costs you nothing: {0}</BOR_War_MissionOff>
+  <BOR_War_GuestLabel>{0} can stay</BOR_War_GuestLabel>
+  <BOR_War_GuestText_Dark>{0} has nowhere else to go, and half of them is crystal already. They would stay, if the colony wants them.\n\nIf not, they will walk away, and the Dark Archotechs will not mind either way.</BOR_War_GuestText_Dark>
+  <BOR_War_GuestText_Light>{0} sleeps through the night again, and eats with the others. They would stay, if the colony wants them.\n\nIf not, they will find their own way home.</BOR_War_GuestText_Light>
+  <BOR_War_GuestStay>Let them stay</BOR_War_GuestStay>
+  <BOR_War_GuestLeave>Send them on their way</BOR_War_GuestLeave>
+  <BOR_War_GuestAway>{0} isn't on any map just now. Decide once they are back.</BOR_War_GuestAway>
+  <BOR_War_Allies>Allies</BOR_War_Allies>
+  <BOR_War_AlliesLost>Turned against you, until you make peace: {0}</BOR_War_AlliesLost>
+  <BOR_War_MissionUnderWay>Your people are there.</BOR_War_MissionUnderWay>
+  <BOR_War_SendExpedition>Send expedition</BOR_War_SendExpedition>
+  <!-- With Expeditions -->
+  <BOR_War_MissionSquad>Word has come back from the squad: it is done.</BOR_War_MissionSquad>
+  <BOR_War_MissionSquadAlly>Word has come back from the squad: it is done. {0} is on your colony's side from now on.</BOR_War_MissionSquadAlly>
+  <BOR_War_Reason_Hunt>Umbral hunt</BOR_War_Reason_Hunt>
+  <!-- The finale. Nothing here may be shown before chapter 5. -->
+  <!-- The spire -->
+  <BOR_War_Finale_LightSpire>Light the spire</BOR_War_Finale_LightSpire>
+  <BOR_War_Finale_LightSpireDesc>Send an Umbral to light the spire. The upload begins, and only the spire's fall can stop it. The battle plan opens first.</BOR_War_Finale_LightSpireDesc>
+  <BOR_War_Finale_LightingSpire>{0} is on the way to light the spire.</BOR_War_Finale_LightingSpire>
+  <BOR_War_Finale_UploadPart>Upload: {0}</BOR_War_Finale_UploadPart>
+  <BOR_War_Finale_SpireNotHere>The dark spire needs solid ground at one of your colony's homes.</BOR_War_Finale_SpireNotHere>
+  <BOR_War_Finale_SpireStands>A dark spire already stands.</BOR_War_Finale_SpireStands>
+  <BOR_War_Finale_SpirePlanned>A dark spire is already being built.</BOR_War_Finale_SpirePlanned>
+  <BOR_War_Finale_SpireBurns>The spire is already lit.</BOR_War_Finale_SpireBurns>
+  <BOR_War_Finale_NoSpire>No dark spire stands yet.</BOR_War_Finale_NoSpire>
+  <BOR_War_Finale_WrathShort>The wrath has to reach {0} first.</BOR_War_Finale_WrathShort>
+  <BOR_War_Finale_NoUmbral>It takes an Umbral who can walk up to the spire.</BOR_War_Finale_NoUmbral>
+  <!-- The battle for it -->
+  <BOR_War_Finale_UploadLabel>The upload has begun</BOR_War_Finale_UploadLabel>
+  <BOR_War_Finale_UploadText_Dark>The spire is lit. A red wave went out from it and over the horizon, and wherever it passed, the land burned and the seas boiled. Your colony stood at its center and felt only warmth.\n\nThe upload will take {0}. The crusade knows where you are now. It will come again and again until the spire has fallen or the Dark Archotechs are here.</BOR_War_Finale_UploadText_Dark>
+  <BOR_War_Finale_UploadText_Light>The wrath is full. Somewhere out there a dark spire has been lit, and a red wave has gone out from it and over the horizon. Wherever it passed, the land burned and the seas boiled.\n\nIts people call it the upload. When it is done, the Dark Archotechs will be in this world. The blast has shown everyone where the spire stands. It is marked on the world map.\n\nTime left to tear it down: {0}.</BOR_War_Finale_UploadText_Light>
+  <BOR_War_Finale_AssaultLabel>Crusaders at the spire</BOR_War_Finale_AssaultLabel>
+  <BOR_War_Finale_AssaultText>The crusade is here for the spire. They will go for it before anything else.</BOR_War_Finale_AssaultText>
+  <BOR_War_Finale_AssaultText_Last>The crusade has sent the last of its strength, and its champion leads it. If the spire outlives them, nothing else stands in the way.</BOR_War_Finale_AssaultText_Last>
+  <BOR_War_Finale_SpireFellLabel>The spire has fallen</BOR_War_Finale_SpireFellLabel>
+  <BOR_War_Finale_SpireFellText>The spire has come down, and the upload with it. The crusaders who are left have turned for home.\n\nThe wrath is back to {0}. Feed it again, and another spire can be lit.</BOR_War_Finale_SpireFellText>
+  <BOR_War_Finale_Reason_SpireFell>The spire fell</BOR_War_Finale_Reason_SpireFell>
+  <BOR_War_Finale_UploadTakes>The upload will take {0}</BOR_War_Finale_UploadTakes>
+  <BOR_War_Finale_UploadOutlook>Crusaders will assault the spire about every {0} hours, each time in greater strength, and their champion will lead the last of them. If the spire falls, much of the wrath goes with it.</BOR_War_Finale_UploadOutlook>
+  <!-- The strike on it -->
+  <BOR_War_Finale_NoSite>There is no way to reach the place from here for now.</BOR_War_Finale_NoSite>
+  <BOR_War_Finale_SiteMoved>Another way to the dark spire has been found.</BOR_War_Finale_SiteMoved>
+  <BOR_War_Finale_UploadSiteArrived>The dark spire stands over the camp. Choose what each ally does, and the strike begins. More of the enemy will come until the spire falls.</BOR_War_Finale_UploadSiteArrived>
+  <BOR_War_Finale_BeginStrike>Begin the strike</BOR_War_Finale_BeginStrike>
+  <BOR_War_Finale_ShowSite>Show the site</BOR_War_Finale_ShowSite>
+  <BOR_War_Finale_Sabotaged>The Kwazaari kept their word: something inside the spire has torn itself apart.</BOR_War_Finale_Sabotaged>
+  <BOR_War_Finale_Supplies>Medicine and food have been dropped for your people.</BOR_War_Finale_Supplies>
+  <BOR_War_Finale_Landed>The Empire has set your people down inside the outer defenses.</BOR_War_Finale_Landed>
+  <BOR_War_Finale_CarriedHome>{0} has been flown home.</BOR_War_Finale_CarriedHome>
+  <BOR_War_Finale_ChampionDead>The Umbral champion is gone. Nobody will take their place.</BOR_War_Finale_ChampionDead>
+  <BOR_War_Finale_ReinforcedRoad>Umbral reinforcements are coming up the road.</BOR_War_Finale_ReinforcedRoad>
+  <BOR_War_Finale_ReinforcedAir>A harbinger is coming in with Umbral reinforcements.</BOR_War_Finale_ReinforcedAir>
+  <BOR_War_Finale_UploadSiteArrived_Alone>The dark spire stands over the camp, and the strike has begun. More of the enemy will come until the spire falls.</BOR_War_Finale_UploadSiteArrived_Alone>
+  <BOR_War_Finale_ClockRuns>Your people have held out at the spire for a day, and the upload goes on all the same. Time left: {0}.</BOR_War_Finale_ClockRuns>
+  <BOR_War_Finale_RetreatLabel>The strike has failed</BOR_War_Finale_RetreatLabel>
+  <BOR_War_Finale_RetreatText>None of your people are left at the spire. It is still standing, at {0}, and that damage will not mend. Some of the defenders who fell will be replaced.\n\nYour allies need a few days before they can fight again. Come back when you are ready.</BOR_War_Finale_RetreatText>
+  <BOR_War_Finale_RetreatText_Alone>None of your people are left at the spire. It is still standing, at {0}, and that damage will not mend. Some of the defenders who fell will be replaced.\n\nCome back when you are ready.</BOR_War_Finale_RetreatText_Alone>
+  <BOR_War_Finale_RetreatText_Forced>None of your people are left at the spire. It is still standing, at {0}, and that damage will not mend. Some of the defenders who fell will be replaced.\n\nThere is still time: {1}.</BOR_War_Finale_RetreatText_Forced>
+  <BOR_War_Finale_Difficulty0>It could be done</BOR_War_Finale_Difficulty0>
+  <BOR_War_Finale_Difficulty1>It would be hard</BOR_War_Finale_Difficulty1>
+  <BOR_War_Finale_Difficulty2>It would be brutal</BOR_War_Finale_Difficulty2>
+  <BOR_War_Finale_Defenders>Umbrals: about {0}.</BOR_War_Finale_Defenders>
+  <BOR_War_Finale_DefendersMixed>Umbrals: about {0}. Creatures of the Dark Archotechs: about {1}.</BOR_War_Finale_DefendersMixed>
+  <BOR_War_Finale_DefendersChampion>Their champion guards the spire.</BOR_War_Finale_DefendersChampion>
+  <BOR_War_Finale_DefendersNoChampion>Their champion is gone.</BOR_War_Finale_DefendersNoChampion>
+  <!-- The battle plan -->
+  <BOR_War_Finale_PlanTitle>Battle plan</BOR_War_Finale_PlanTitle>
+  <BOR_War_Finale_PlanLead>Give each ally one job. It can't be changed once the battle has begun.</BOR_War_Finale_PlanLead>
+  <BOR_War_Finale_PlanAlone>Nobody has come to fight beside you.</BOR_War_Finale_PlanAlone>
+  <BOR_War_Finale_AllyReady>Ready</BOR_War_Finale_AllyReady>
+  <BOR_War_Finale_AllyLost>Turned against you</BOR_War_Finale_AllyLost>
+  <BOR_War_Finale_AllyResting>Needs {0} more to recover</BOR_War_Finale_AllyResting>
+  <BOR_War_Finale_AllyAbsent>Not on your side</BOR_War_Finale_AllyAbsent>
+  <BOR_War_Finale_Ally_Outlanders>Outlanders</BOR_War_Finale_Ally_Outlanders>
+  <BOR_War_Finale_Ally_Solar>Solar republic</BOR_War_Finale_Ally_Solar>
+  <BOR_War_Finale_Ally_Kwazaari>Kwazaari</BOR_War_Finale_Ally_Kwazaari>
+  <BOR_War_Finale_Ally_Empire>Empire</BOR_War_Finale_Ally_Empire>
+  <BOR_War_Finale_Ally_Pirates>Pirates</BOR_War_Finale_Ally_Pirates>
+  <BOR_War_Finale_Ally_Tribals>Tribes</BOR_War_Finale_Ally_Tribals>
+  <BOR_War_Finale_Why_Outlanders>You stood in front of their homes. They will stand in front of yours.</BOR_War_Finale_Why_Outlanders>
+  <BOR_War_Finale_Why_Solar>They can see the harbingers coming now, and they know how many there are.</BOR_War_Finale_Why_Solar>
+  <BOR_War_Finale_Why_Kwazaari>The core held the Umbrals' plans for this place, and a price list for what would be left of the world. It was empty.</BOR_War_Finale_Why_Kwazaari>
+  <BOR_War_Finale_Why_Empire>Some debts are only paid in the field.</BOR_War_Finale_Why_Empire>
+  <BOR_War_Finale_Why_Pirates>Whoever comes out on top, they mean to be standing next to them.</BOR_War_Finale_Why_Pirates>
+  <BOR_War_Finale_Why_Tribals>They have seen what your Umbrals are, and have waited for this longer than you have.</BOR_War_Finale_Why_Tribals>
+  <BOR_War_Finale_Job_HoldRoad>Hold the road</BOR_War_Finale_Job_HoldRoad>
+  <BOR_War_Finale_JobText_HoldRoad>No reinforcements come on foot.</BOR_War_Finale_JobText_HoldRoad>
+  <BOR_War_Finale_Job_SupplyRun>Supply run</BOR_War_Finale_Job_SupplyRun>
+  <BOR_War_Finale_JobText_SupplyRun>Drops medicine and food, and takes the badly wounded home.</BOR_War_Finale_JobText_SupplyRun>
+  <BOR_War_Finale_Job_InterceptShips>Intercept harbingers</BOR_War_Finale_Job_InterceptShips>
+  <BOR_War_Finale_JobText_InterceptShips>No reinforcements come by air.</BOR_War_Finale_JobText_InterceptShips>
+  <BOR_War_Finale_Job_OrbitalFire>Orbital fire</BOR_War_Finale_Job_OrbitalFire>
+  <BOR_War_Finale_JobText_OrbitalFire>Three strikes, aimed by you.</BOR_War_Finale_JobText_OrbitalFire>
+  <BOR_War_Finale_Job_GroundTroops>Ground troops</BOR_War_Finale_Job_GroundTroops>
+  <BOR_War_Finale_JobText_GroundTroops>Eight elite soldiers under your command.</BOR_War_Finale_JobText_GroundTroops>
+  <BOR_War_Finale_Job_Sabotage>Sabotage</BOR_War_Finale_Job_Sabotage>
+  <BOR_War_Finale_JobDone>Already done. It won't work a second time.</BOR_War_Finale_JobDone>
+  <BOR_War_Finale_JobText_Sabotage>The spire starts with a quarter of its health gone.</BOR_War_Finale_JobText_Sabotage>
+  <BOR_War_Finale_Job_ShuttleAssault>Shuttle assault</BOR_War_Finale_Job_ShuttleAssault>
+  <BOR_War_Finale_JobText_ShuttleAssault>Your squad lands inside the outer defenses.</BOR_War_Finale_JobText_ShuttleAssault>
+  <BOR_War_Finale_Job_CataphractGuard>Cataphract guard</BOR_War_Finale_Job_CataphractGuard>
+  <BOR_War_Finale_JobText_CataphractGuard>Four cataphracts under your command.</BOR_War_Finale_JobText_CataphractGuard>
+  <BOR_War_Finale_Job_AmbushRoad>Ambush the road</BOR_War_Finale_Job_AmbushRoad>
+  <BOR_War_Finale_JobText_AmbushRoad>Every assault arrives a third smaller.</BOR_War_Finale_JobText_AmbushRoad>
+  <BOR_War_Finale_Job_RaidingParty>Raiding party</BOR_War_Finale_Job_RaidingParty>
+  <BOR_War_Finale_JobText_RaidingParty>Ten pirates under your command.</BOR_War_Finale_JobText_RaidingParty>
+  <BOR_War_Finale_Job_Warband>Warband</BOR_War_Finale_Job_Warband>
+  <BOR_War_Finale_JobText_Warband>Tribal warriors meet every assault at the edge of the map.</BOR_War_Finale_JobText_Warband>
+  <BOR_War_Finale_Job_BloodRite>Blood rite</BOR_War_Finale_Job_BloodRite>
+  <BOR_War_Finale_JobText_BloodRite>Their shamans feed the spire. The upload ends half a day sooner.</BOR_War_Finale_JobText_BloodRite>
+  <BOR_War_Finale_Wait>Wait</BOR_War_Finale_Wait>
+  <BOR_War_Finale_NoWayBack>There is no turning back once it is lit.</BOR_War_Finale_NoWayBack>
+  <BOR_War_Finale_RoutesOpen>Reinforcements will come by road and by harbinger.</BOR_War_Finale_RoutesOpen>
+  <BOR_War_Finale_RouteRoad>Reinforcements will still come by road.</BOR_War_Finale_RouteRoad>
+  <BOR_War_Finale_RouteAir>Harbingers will still get through.</BOR_War_Finale_RouteAir>
+  <BOR_War_Finale_RoutesClosed>No reinforcements will get through.</BOR_War_Finale_RoutesClosed>
+  <!-- The bar -->
+  <BOR_War_Finale_BarUpload>The upload</BOR_War_Finale_BarUpload>
+  <BOR_War_Finale_BarStrike>The strike</BOR_War_Finale_BarStrike>
+  <BOR_War_Finale_BarStop>Stop the upload</BOR_War_Finale_BarStop>
+  <BOR_War_Finale_BarSpire>Spire: {0}</BOR_War_Finale_BarSpire>
+  <BOR_War_Finale_TimeLeft>{0} left</BOR_War_Finale_TimeLeft>
+  <BOR_War_Finale_NextAssaultIn>Next assault in {0}</BOR_War_Finale_NextAssaultIn>
+  <BOR_War_Finale_LastAssaultIn>Last assault in {0}</BOR_War_Finale_LastAssaultIn>
+  <BOR_War_Finale_NoMoreAssaults>No more assaults</BOR_War_Finale_NoMoreAssaults>
+  <BOR_War_Finale_BarChampion>Their champion still stands</BOR_War_Finale_BarChampion>
+  <BOR_War_Finale_BarChampionDead>Their champion is gone</BOR_War_Finale_BarChampionDead>
+  <BOR_War_Finale_OrbitalFire>Orbital fire ({0})</BOR_War_Finale_OrbitalFire>
+  <!-- On the war screen -->
+  <BOR_War_Finale_Card_Dark>The dark spire</BOR_War_Finale_Card_Dark>
+  <BOR_War_Finale_Card_Light>The upload site</BOR_War_Finale_Card_Light>
+  <BOR_War_Finale_CardBuild>Everything the wrath has been gathered for. It stands wherever you put it, and waits for an Umbral to light it.</BOR_War_Finale_CardBuild>
+  <BOR_War_Finale_CardCost>Takes {0}</BOR_War_Finale_CardCost>
+  <BOR_War_Finale_CardStands>The spire stands, cold and quiet. Once an Umbral lights it, the upload begins and the crusade comes for it.</BOR_War_Finale_CardStands>
+  <BOR_War_Finale_CardSite>The dark spire stands there, and isn't lit yet. Tear it down and the war is won. When is up to you.</BOR_War_Finale_CardSite>
+  <BOR_War_Finale_CardForced>The dark spire is lit. Tear it down before the time is up, or the war is lost.</BOR_War_Finale_CardForced>
+  <BOR_War_Finale_CardBattle_Dark>Keep the spire standing until the upload is done.</BOR_War_Finale_CardBattle_Dark>
+  <BOR_War_Finale_CardBattle_Light>Your people are at the spire. Tear it down.</BOR_War_Finale_CardBattle_Light>
+  <BOR_War_Finale_BuildSpire>Place the spire</BOR_War_Finale_BuildSpire>
+  <BOR_War_Finale_StrikeSite>Strike the site</BOR_War_Finale_StrikeSite>
+  <BOR_War_Finale_WrathLast_Dark>At 100 the spire can be lit.</BOR_War_Finale_WrathLast_Dark>
+  <BOR_War_Finale_WrathLast_Light>At 100 the upload begins, ready or not.</BOR_War_Finale_WrathLast_Light>
+  <BOR_War_Finale_WrathSpent>All of it is burning in the spire.</BOR_War_Finale_WrathSpent>
+  <BOR_War_Finale_WrathOver>It no longer moves.</BOR_War_Finale_WrathOver>
+  <BOR_War_Finale_SiteGauge>Upload site</BOR_War_Finale_SiteGauge>
+  <BOR_War_Finale_SiteFound>Found</BOR_War_Finale_SiteFound>
+  <BOR_War_Finale_SiteLost>Out of reach</BOR_War_Finale_SiteLost>
+  <BOR_War_Finale_SiteAway>About {0} tiles from home.</BOR_War_Finale_SiteAway>
+  <BOR_War_Finale_SiteSomewhere>Marked on the world map.</BOR_War_Finale_SiteSomewhere>
+  <BOR_War_Finale_IfToday>If you struck today</BOR_War_Finale_IfToday>
+  <BOR_War_Finale_IfLess>The lower the wrath, the fewer of them there are.</BOR_War_Finale_IfLess>
+  <BOR_War_Finale_Over_Won_Dark>The Dark Archotechs are here</BOR_War_Finale_Over_Won_Dark>
+  <BOR_War_Finale_OverText_Won_Dark>The war is won. The upload is done, and nobody is left to undo it.</BOR_War_Finale_OverText_Won_Dark>
+  <BOR_War_Finale_Over_Won_Light>The spire is gone</BOR_War_Finale_Over_Won_Light>
+  <BOR_War_Finale_OverText_Won_Light>The war is won. The Dark Archotechs have lost their way into this world.</BOR_War_Finale_OverText_Won_Light>
+  <BOR_War_Finale_Over_Lost_Light>The upload is done</BOR_War_Finale_Over_Lost_Light>
+  <BOR_War_Finale_OverText_Lost_Light>The war is lost. Your colony lives on, in a world that belongs to someone else.</BOR_War_Finale_OverText_Lost_Light>
+  <!-- The end -->
+  <BOR_War_Finale_LostLabel>The war is lost</BOR_War_Finale_LostLabel>
+  <BOR_War_Finale_LostText>The red light on the horizon went out all at once. The upload is done, and the Dark Archotechs are in this world.\n\nThey haven't come for your colony. Perhaps they don't think it is worth the time. The attacks have stopped, and nobody will ask for your help again. Life goes on, for as long as they let it.</BOR_War_Finale_LostText>
+  <BOR_War_Finale_CreditsIntro_Dark>The upload is done.\n\nFor a moment there was no sound anywhere. Then the sky opened along one red seam, from one horizon to the other, and the Dark Archotechs stepped through.\n\nThey remembered who had opened the door.</BOR_War_Finale_CreditsIntro_Dark>
+  <BOR_War_Finale_CreditsEnding_Dark>The crusade never came again. There was no one left to send it.\n\nWhat the Dark Archotechs made of the world is not a story for people. Your colony was part of it to the end.</BOR_War_Finale_CreditsEnding_Dark>
+  <BOR_War_Finale_CreditsIntro_Light>The dark spire came down without a sound, and the wrath that had gathered around it for years simply wasn't there any more.\n\nFar away, something that had been leaning against the world for a very long time lost its footing.</BOR_War_Finale_CreditsIntro_Light>
+  <BOR_War_Finale_CreditsEnding_Light>The Umbrals who were left walked away, each in a different direction, like people woken in a strange house.\n\nYour colony kept its light. For the first time in years, nothing out there was looking for it.</BOR_War_Finale_CreditsEnding_Light>
+  <BOR_War_Finale_CreditsColony>\n\nThose who saw it through:\n\n{0}</BOR_War_Finale_CreditsColony>
+</LanguageData>

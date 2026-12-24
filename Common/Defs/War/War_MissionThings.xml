@@ -1,0 +1,357 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<!-- What the war's missions put on the world map and on their own maps. Most of it uses textures from elsewhere in
+	     Beyond Our Reach or the game until it gets its own. -->
+
+	<!-- The one kind of site every mission uses. Its name and arrival text come from the mission. -->
+	<SitePartDef>
+		<defName>BOR_War_MissionSite</defName>
+		<label>war mission</label>
+		<description>A place that matters to the war.</description>
+		<workerClass>BeyondOurReach.SitePartWorker_WarMission</workerClass>
+		<siteTexture>World/WorldObjects/Sites/Outpost</siteTexture>
+		<expandingIconTexture>World/WorldObjects/Expanding/Sites/Outpost</expandingIconTexture>
+		<applyFactionColorToSiteTexture>true</applyFactionColorToSiteTexture>
+		<showFactionInInspectString>true</showFactionInInspectString>
+		<displayOnInspectPane>false</displayOnInspectPane>
+		<wantsThreatPoints>true</wantsThreatPoints>
+		<considerEnteringAsAttack>false</considerEnteringAsAttack>
+		<gravShipsCanLandOn>true</gravShipsCanLandOn>
+		<!-- A mission can take days. The game would send raids of its own after people who stay. -->
+		<disallowsAutomaticDetectionTimerStart>true</disallowsAutomaticDetectionTimerStart>
+		<tags>
+			<li>BOR_War_MissionSite</li>
+		</tags>
+	</SitePartDef>
+
+	<GenStepDef>
+		<defName>BOR_War_MissionCamp</defName>
+		<linkWithSite>BOR_War_MissionSite</linkWithSite>
+		<order>400</order>
+		<genStep Class="BeyondOurReach.GenStep_WarMission" />
+	</GenStepDef>
+
+	<GenStepDef>
+		<defName>BOR_War_MissionPower</defName>
+		<linkWithSite>BOR_War_MissionSite</linkWithSite>
+		<order>401</order>
+		<genStep Class="GenStep_Power" />
+	</GenStepDef>
+
+	<!-- ==== Marked ground ==== -->
+	<ThingDef Name="BOR_War_SpotBase" ParentName="BuildingBase" Abstract="True">
+		<graphicData>
+			<graphicClass>Graphic_Single</graphicClass>
+			<color>(150,35,45)</color>
+		</graphicData>
+		<altitudeLayer>FloorEmplacement</altitudeLayer>
+		<passability>Standable</passability>
+		<useHitPoints>false</useHitPoints>
+		<scatterableOnMapGen>false</scatterableOnMapGen>
+		<rotatable>false</rotatable>
+		<building>
+			<deconstructible>false</deconstructible>
+			<claimable>false</claimable>
+			<isInert>true</isInert>
+			<sowTag>SupportPlantsOnly</sowTag>
+			<canPlaceOverImpassablePlant>false</canPlaceOverImpassablePlant>
+			<ai_chillDestination>false</ai_chillDestination>
+			<artificialForMeditationPurposes>false</artificialForMeditationPurposes>
+		</building>
+		<statBases>
+			<WorkToBuild>0</WorkToBuild>
+		</statBases>
+		<comps>
+			<li Class="CompProperties_Glower">
+				<glowRadius>4</glowRadius>
+				<glowColor>(150,30,40,0)</glowColor>
+			</li>
+		</comps>
+	</ThingDef>
+
+	<ThingDef ParentName="BOR_War_SpotBase">
+		<defName>BOR_War_SeedSpot</defName>
+		<label>marked ground</label>
+		<description>A patch of ground the Dark Archotechs have chosen. It is cold to the touch, and no insect crosses it. A tenebrite crystal can be planted here.</description>
+		<graphicData>
+			<texPath>Things/Building/Misc/PartySpot</texPath>
+			<drawSize>(2,2)</drawSize>
+		</graphicData>
+		<size>(1,1)</size>
+	</ThingDef>
+
+	<ThingDef ParentName="BOR_War_SpotBase">
+		<defName>BOR_War_SpireSpot</defName>
+		<label>marked spire ground</label>
+		<description>A patch of ground the Dark Archotechs have chosen. The wrath is close enough to the surface here to be given a shape. A spire can be raised here.</description>
+		<graphicData>
+			<texPath>Things/Building/Misc/PartySpot</texPath>
+			<drawSize>(4,4)</drawSize>
+		</graphicData>
+		<size>(3,3)</size>
+	</ThingDef>
+
+	<!-- ==== What grows there. The Dark raises and guards these, the Light tears them down. ==== -->
+	<ThingDef Name="BOR_War_GrownBase" ParentName="BuildingBase" Abstract="True">
+		<passability>PassThroughOnly</passability>
+		<pathCost>50</pathCost>
+		<fillPercent>0.5</fillPercent>
+		<rotatable>false</rotatable>
+		<scatterableOnMapGen>false</scatterableOnMapGen>
+		<leaveResourcesWhenKilled>false</leaveResourcesWhenKilled>
+		<tradeability>None</tradeability>
+		<building>
+			<deconstructible>false</deconstructible>
+			<claimable>false</claimable>
+			<destroySound>BuildingDestroyed_Metal_Big</destroySound>
+		</building>
+	</ThingDef>
+
+	<ThingDef ParentName="BOR_War_GrownBase">
+		<defName>BOR_War_SeedCrystal</defName>
+		<label>planted tenebrite crystal</label>
+		<description>A tenebrite crystal driven into the ground and left to take root. Dark veins are already spreading from it through the soil.</description>
+		<graphicData>
+			<texPath>BOR/Things/Item/Resource/tenebrite/tenebrite_c</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<drawSize>(3,3)</drawSize>
+		</graphicData>
+		<size>(2,2)</size>
+		<statBases>
+			<MaxHitPoints>3000</MaxHitPoints>
+			<Flammability>0</Flammability>
+			<Mass>400</Mass>
+			<Beauty>-10</Beauty>
+		</statBases>
+		<comps>
+			<li Class="CompProperties_Glower">
+				<glowRadius>7</glowRadius>
+				<glowColor>(190,30,40,0)</glowColor>
+			</li>
+		</comps>
+	</ThingDef>
+
+	<ThingDef ParentName="BOR_War_GrownBase">
+		<defName>BOR_War_LesserSpire</defName>
+		<label>lesser spire</label>
+		<description>Wrath given a shape. It was not built so much as let out of the ground, and it hums a note that can be felt in the teeth.</description>
+		<graphicData>
+			<texPath>BOR/Things/Building/tier4/spire</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<drawSize>(4,8)</drawSize>
+			<drawOffset>(0,4,2.5)</drawOffset>
+		</graphicData>
+		<size>(3,3)</size>
+		<statBases>
+			<MaxHitPoints>8000</MaxHitPoints>
+			<Flammability>0</Flammability>
+			<Mass>4000</Mass>
+			<Beauty>-40</Beauty>
+		</statBases>
+		<comps>
+			<li Class="CompProperties_Glower">
+				<glowRadius>12</glowRadius>
+				<glowColor>(190,30,40,0)</glowColor>
+			</li>
+		</comps>
+	</ThingDef>
+
+	<!-- ==== What is there to be searched. It can't be destroyed, so a stray shot never ends a mission. ==== -->
+	<ThingDef Name="BOR_War_SearchedBase" ParentName="BuildingBase" Abstract="True">
+		<passability>PassThroughOnly</passability>
+		<pathCost>50</pathCost>
+		<fillPercent>0.4</fillPercent>
+		<rotatable>false</rotatable>
+		<useHitPoints>false</useHitPoints>
+		<scatterableOnMapGen>false</scatterableOnMapGen>
+		<tradeability>None</tradeability>
+		<building>
+			<deconstructible>false</deconstructible>
+			<claimable>false</claimable>
+			<isInert>true</isInert>
+		</building>
+		<statBases>
+			<Flammability>0</Flammability>
+			<Beauty>-10</Beauty>
+		</statBases>
+	</ThingDef>
+
+	<ThingDef ParentName="BOR_War_SearchedBase">
+		<defName>BOR_War_SpentEngine</defName>
+		<label>spent Umbral engine</label>
+		<description>An engine from an Umbral ship, burnt through and dropped where it was changed. It still remembers the last course it flew.</description>
+		<graphicData>
+			<texPath>BOR/Things/Item/Artifacts/component3_tenebritemotor</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<drawSize>(2.6,2.6)</drawSize>
+		</graphicData>
+		<size>(2,2)</size>
+	</ThingDef>
+
+	<ThingDef ParentName="BOR_War_SearchedBase">
+		<defName>BOR_War_FlightArchive</defName>
+		<label>flight archive</label>
+		<description>It holds the course of every ship that has ever been refitted at this berth.</description>
+		<graphicData>
+			<texPath>BOR/Things/Building/tier4/soul_anchor</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<drawSize>(2.6,2.6)</drawSize>
+		</graphicData>
+		<size>(1,1)</size>
+		<comps>
+			<li Class="CompProperties_Glower">
+				<glowRadius>4</glowRadius>
+				<glowColor>(190,30,40,0)</glowColor>
+			</li>
+		</comps>
+	</ThingDef>
+
+	<ThingDef ParentName="BOR_War_SearchedBase">
+		<defName>BOR_War_HarbingerWreck</defName>
+		<label>wrecked Umbral harbinger</label>
+		<description>An Umbral ship that came down hard. The hull is torn open, and something in it is still warm.</description>
+		<graphicData>
+			<texPath>BOR/MechsAndVehicles/Ship/Ship_south</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<color>(130,120,120)</color>
+			<drawSize>(6,6)</drawSize>
+		</graphicData>
+		<size>(5,5)</size>
+		<passability>Impassable</passability>
+		<fillPercent>0.8</fillPercent>
+	</ThingDef>
+
+	<!-- ==== What is carried home. It is used up there. ==== -->
+	<ThingDef Name="BOR_War_CarriedBase" ParentName="ResourceBase" Abstract="True">
+		<stackLimit>1</stackLimit>
+		<drawGUIOverlay>false</drawGUIOverlay>
+		<useHitPoints>false</useHitPoints>
+		<resourceReadoutPriority>Uncounted</resourceReadoutPriority>
+		<tradeability>None</tradeability>
+		<thingCategories>
+			<li>Artifacts</li>
+		</thingCategories>
+		<statBases>
+			<MarketValue>1000</MarketValue>
+			<Flammability>0</Flammability>
+			<DeteriorationRate>0</DeteriorationRate>
+		</statBases>
+	</ThingDef>
+
+	<ThingDef ParentName="BOR_War_CarriedBase">
+		<defName>BOR_War_CrackedMirror</defName>
+		<label>cracked dark mirror</label>
+		<description>A dark mirror, broken while someone was looking into it. Nobody who carries it looks at the glass for long.</description>
+		<graphicData>
+			<texPath>BOR/Things/Building/tier3/mirror/dark_mirror_icon</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<drawSize>(0.8,1.6)</drawSize>
+		</graphicData>
+		<statBases>
+			<Mass>25</Mass>
+		</statBases>
+	</ThingDef>
+
+	<ThingDef ParentName="BOR_War_CarriedBase">
+		<defName>BOR_War_DataCore</defName>
+		<label>Kwazaari data core</label>
+		<description>A Kwazaari data core. It can only be read through their own uplink.</description>
+		<graphicData>
+			<texPath>BOR/Things/Item/Artifacts/component2_datadrive</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<drawSize>(1,1)</drawSize>
+		</graphicData>
+		<statBases>
+			<Mass>3</Mass>
+		</statBases>
+	</ThingDef>
+
+	<!-- ==== People and the beast ==== -->
+	<HediffDef>
+		<defName>BOR_War_Trance</defName>
+		<label>trance</label>
+		<description>They hear only the Dark Archotechs, and can't get up until someone wakes them.</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.75,0.3,0.35)</defaultLabelColor>
+		<isBad>false</isBad>
+		<everCurableByItem>false</everCurableByItem>
+		<scenarioCanAdd>false</scenarioCanAdd>
+		<stages>
+			<li>
+				<!-- They can lie there for as long as it takes someone to come. -->
+				<hungerRateFactor>0</hungerRateFactor>
+				<capMods>
+					<li>
+						<capacity>Consciousness</capacity>
+						<setMax>0.1</setMax>
+					</li>
+				</capMods>
+			</li>
+		</stages>
+	</HediffDef>
+
+	<!-- On the captives of both sides, until they are freed or away from the site. -->
+	<HediffDef>
+		<defName>BOR_War_Bound</defName>
+		<label>helpless</label>
+		<description>Too frightened or too tightly bound to get away.</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.8,0.8,0.8)</defaultLabelColor>
+		<isBad>false</isBad>
+		<everCurableByItem>false</everCurableByItem>
+		<scenarioCanAdd>false</scenarioCanAdd>
+		<stages>
+			<li>
+				<hungerRateFactor>0</hungerRateFactor>
+				<capMods>
+					<li>
+						<capacity>Moving</capacity>
+						<setMax>0</setMax>
+					</li>
+					<li>
+						<capacity>Manipulation</capacity>
+						<setMax>0</setMax>
+					</li>
+				</capMods>
+			</li>
+		</stages>
+	</HediffDef>
+
+	<!-- It never bleeds and feels no pain, so someone always lands the last blow. -->
+	<HediffDef>
+		<defName>BOR_War_GreatBeast</defName>
+		<label>great beast</label>
+		<description>Larger, tougher and angrier than any other of its kind. It doesn't bleed.</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.9,0.5,0.3)</defaultLabelColor>
+		<isBad>false</isBad>
+		<everCurableByItem>false</everCurableByItem>
+		<scenarioCanAdd>false</scenarioCanAdd>
+		<stages>
+			<li>
+				<painFactor>0</painFactor>
+				<totalBleedFactor>0</totalBleedFactor>
+				<statFactors>
+					<IncomingDamageFactor>0.4</IncomingDamageFactor>
+					<MeleeDamageFactor>1.5</MeleeDamageFactor>
+				</statFactors>
+			</li>
+		</stages>
+	</HediffDef>
+
+	<JobDef>
+		<defName>BOR_War_MissionJob</defName>
+		<driverClass>BeyondOurReach.JobDriver_WarMission</driverClass>
+		<reportString>attending to TargetA.</reportString>
+		<casualInterruptible>false</casualInterruptible>
+	</JobDef>
+
+	<LetterDef>
+		<defName>BOR_War_Guest</defName>
+		<letterClass>BeyondOurReach.ChoiceLetter_WarGuest</letterClass>
+		<color>(120, 176, 216)</color>
+		<flashColor>(120, 176, 216)</flashColor>
+		<flashInterval>90</flashInterval>
+		<arriveSound>LetterArrive</arriveSound>
+	</LetterDef>
+</Defs>

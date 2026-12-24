@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<LetterDef>
+		<defName>BOR_War_Offer</defName>
+		<letterClass>BeyondOurReach.ChoiceLetter_WarOffer</letterClass>
+		<color>(200, 160, 120)</color>
+		<flashColor>(200, 160, 120)</flashColor>
+		<flashInterval>90</flashInterval>
+		<bounce>true</bounce>
+		<arriveSound>LetterArrive_BadUrgent</arriveSound>
+	</LetterDef>
+
+	<!-- Both can open the war screen. -->
+	<LetterDef>
+		<defName>BOR_War_News</defName>
+		<letterClass>BeyondOurReach.ChoiceLetter_War</letterClass>
+		<color>(180, 180, 180)</color>
+		<flashColor>(160, 160, 160)</flashColor>
+		<flashInterval>60</flashInterval>
+		<arriveSound>LetterArrive</arriveSound>
+	</LetterDef>
+
+	<LetterDef>
+		<defName>BOR_War_Threat</defName>
+		<letterClass>BeyondOurReach.ChoiceLetter_War</letterClass>
+		<color>(200, 81, 85)</color>
+		<flashColor>(204, 50, 50)</flashColor>
+		<flashInterval>60</flashInterval>
+		<bounce>true</bounce>
+		<arriveSound>LetterArrive_BadUrgentBig</arriveSound>
+		<pauseMode>MajorThreat</pauseMode>
+	</LetterDef>
+</Defs>

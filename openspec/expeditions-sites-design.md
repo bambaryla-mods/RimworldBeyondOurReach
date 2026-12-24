@@ -17,7 +17,7 @@ Expeditions lets a colony send a squad off-map and read a report when it comes b
 - BOR still loads and plays the same without Expeditions.
 
 ## Non-goals
-- Schism sites (nemesis camp, champion's stronghold). They are noted in `openspec/specs/schism/spec.md` and wait for the Schism.
+- Sites for the war of light and dark. Its missions have their own site defs (`docs/superpowers/specs/2026-12-15-light-dark-war-design.md`).
 - A Kwazaari escort bought with scrip, forge-hunting runs, a debt contract, and raids for ignoring a staging camp. All considered and dropped.
 - Changes to Strange Signals or to dark pacts themselves.
 - Separate BOR copies of sites that Expeditions already has. The Solar contract, the Badzaari den and the staging camp became faction overrides on `Exp_FriendlyJob` and `Exp_HostileOutpost`.
@@ -109,7 +109,7 @@ The Kwazaari are hidden, so they're never a patron in Expeditions' sense. Scrip 
 | --- | --- | --- | --- | --- |
 | Crusade | Path `Light`; `settlementLink`: hostile, `factionDefs` BOR_Tenebrites, Destroy on Success, Nothing on Partial, retaliation from the site's faction on Partial | Fight (2.5, from the settlement, `fightMin` 400), Endure (1, 150) | No loot. Joiners (chance 0.5, 1~3, Colonist, `partialFactor` 0.5) as freed captives. `OutcomeEffect_GoodwillAll` 8, `includeHostile`, except BOR_Tenebrites and BOR_Umbrals, Success only. Touch, chance 0.25 | harsh (the Vanquishers take prisoners) |
 | Holy retreat | Path `Light` | Teach (2, 100), Debate contest (1, 100) | `OutcomeEffect_MeditationPower` 600. Touch, chance 0.05 | gentle |
-| Umbral hunt | Path `Light`; commonness 0.3 | Fight (2, 350), Endure (1.5, 150) | Touch, chance 0.15. A commented-out effect that lowers the Schism's Hunger meter, with the note "Umbrals don't raid outside named events; enable once the Schism exists" | harsh, no captors |
+| Umbral hunt | Path `Light`; commonness 0.3 | Fight (2, 350), Endure (1.5, 150) | Touch, chance 0.15. `OutcomeEffect_WarWrath` -3, only while a war runs | harsh, no captors |
 
 A crusade win razes the settlement, and if it was the Vanquishers' last, the faction is defeated. The user wanted this. The Vanquishers' goods are all tenebral, and crusaders can't touch them, so the crusade has no loot table. A Partial leaves the settlement standing and the Vanquishers raid back.
 

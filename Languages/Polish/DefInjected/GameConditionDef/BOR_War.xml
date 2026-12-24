@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <BOR_War_GoldenAurora.label>złota zorza</BOR_War_GoldenAurora.label>
+  <BOR_War_GoldenAurora.description>Niebo płonie złotem w dzień i w nocy. Gdzieś tam Światło wie, gdzie jesteście.</BOR_War_GoldenAurora.description>
+  <BOR_War_GoldenAurora.endMessage>Złota zorza gaśnie.</BOR_War_GoldenAurora.endMessage>
+  <BOR_War_BlackRain.label>czarny deszcz</BOR_War_BlackRain.label>
+  <BOR_War_BlackRain.description>Z bezchmurnego nieba pada deszcz czarny jak atrament. Gdzieś tam Mrok wie, gdzie jesteście.</BOR_War_BlackRain.description>
+  <BOR_War_BlackRain.endMessage>Czarny deszcz ustaje.</BOR_War_BlackRain.endMessage>
+</LanguageData>

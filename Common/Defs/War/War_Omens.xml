@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<!-- Omens: the enemy's first sign, from chapter 1 on. The letter comes from GameComponent_War, not from here. -->
+	<GameConditionDef>
+		<defName>BOR_War_GoldenAurora</defName>
+		<conditionClass>BeyondOurReach.GameCondition_War_GoldenAurora</conditionClass>
+		<label>golden aurora</label>
+		<description>The sky is burning gold, day and night. Somewhere out there, the Light knows where you are.</description>
+		<endMessage>The golden aurora fades.</endMessage>
+		<canBePermanent>false</canBePermanent>
+		<allowUnderground>false</allowUnderground>
+	</GameConditionDef>
+
+	<GameConditionDef>
+		<defName>BOR_War_BlackRain</defName>
+		<conditionClass>GameCondition_ForceWeather</conditionClass>
+		<label>black rain</label>
+		<description>Rain as dark as ink is falling from a sky with no clouds. Somewhere out there, the Dark knows where you are.</description>
+		<endMessage>The black rain stops.</endMessage>
+		<weatherDef>BOR_War_BlackRain</weatherDef>
+		<canBePermanent>false</canBePermanent>
+		<allowUnderground>false</allowUnderground>
+	</GameConditionDef>
+
+	<!-- Only ever forced by the omen: no biome lists it, so it never comes as ordinary weather. -->
+	<WeatherDef>
+		<defName>BOR_War_BlackRain</defName>
+		<label>black rain</label>
+		<description>Rain as dark as ink, from a sky with no clouds. It soaks anyone out in it.</description>
+		<isBad>true</isBad>
+		<canOccurAsRandomForcedEvent>false</canOccurAsRandomForcedEvent>
+		<temperatureRange>-999~999</temperatureRange>
+		<windSpeedFactor>1.2</windSpeedFactor>
+		<favorability>Bad</favorability>
+		<perceivePriority>2</perceivePriority>
+		<weatherThought>SoakingWet</weatherThought>
+		<rainRate>1</rainRate>
+		<ambientSounds>
+			<li>Ambient_Rain</li>
+		</ambientSounds>
+		<overlayClasses>
+			<li>WeatherOverlay_Rain</li>
+		</overlayClasses>
+		<skyColorsDay>
+			<sky>(0.35,0.30,0.38)</sky>
+			<shadow>(0.85,0.85,0.85)</shadow>
+			<overlay>(0.40,0.36,0.42)</overlay>
+			<saturation>0.6</saturation>
+		</skyColorsDay>
+		<skyColorsDusk>
+			<sky>(0.35,0.28,0.36)</sky>
+			<shadow>(0.85,0.85,0.85)</shadow>
+			<overlay>(0.35,0.30,0.38)</overlay>
+			<saturation>0.6</saturation>
+		</skyColorsDusk>
+		<skyColorsNightEdge>
+			<sky>(0.20,0.16,0.22)</sky>
+			<shadow>(0.85,0.85,0.85)</shadow>
+			<overlay>(0.25,0.22,0.28)</overlay>
+			<saturation>0.6</saturation>
+		</skyColorsNightEdge>
+		<skyColorsNightMid>
+			<sky>(0.20,0.16,0.22)</sky>
+			<shadow>(0.85,0.85,0.85)</shadow>
+			<overlay>(0.25,0.22,0.28)</overlay>
+			<saturation>0.6</saturation>
+		</skyColorsNightMid>
+	</WeatherDef>
+
+	<ThoughtDef>
+		<defName>BOR_War_GoldenAuroraThought</defName>
+		<workerClass>ThoughtWorker_GameCondition</workerClass>
+		<gameCondition>BOR_War_GoldenAurora</gameCondition>
+		<stages>
+			<li>
+				<label>golden aurora</label>
+				<description>The whole sky is burning gold. The Light is looking for us.</description>
+				<baseMoodEffect>-4</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<ThoughtDef>
+		<defName>BOR_War_BlackRainThought</defName>
+		<workerClass>ThoughtWorker_GameCondition</workerClass>
+		<gameCondition>BOR_War_BlackRain</gameCondition>
+		<stages>
+			<li>
+				<label>black rain</label>
+				<description>Black rain, from a clear sky. The Dark is looking for us.</description>
+				<baseMoodEffect>-4</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+</Defs>

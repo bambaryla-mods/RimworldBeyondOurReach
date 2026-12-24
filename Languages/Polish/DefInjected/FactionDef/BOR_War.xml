@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <BOR_OrientisCrusade.label>krucjata Orientis</BOR_OrientisCrusade.label>
+  <BOR_OrientisCrusade.description>Orientis zaprzysiężeni, by wypalać mrok wszędzie, gdzie zapuści korzenie. Nie mają ziemi i nie zawierają pokoju.</BOR_OrientisCrusade.description>
+  <BOR_OrientisCrusade.fixedName>Krucjata Orientis</BOR_OrientisCrusade.fixedName>
+  <BOR_OrientisCrusade.pawnSingular>krzyżowiec</BOR_OrientisCrusade.pawnSingular>
+  <BOR_OrientisCrusade.pawnsPlural>krzyżowcy</BOR_OrientisCrusade.pawnsPlural>
+</LanguageData>

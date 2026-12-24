@@ -423,6 +423,7 @@ public class QuestPart_UmbralPact : QuestPartActivable
             "BOR_UmbralPact_SuccessText".Translate(umbral?.LabelShortCap ?? "?", granted),
             LetterDefOf.PositiveEvent, umbral is { Spawned: true } ? umbral : LookTargets.Invalid, null, quest);
         quest.End(QuestEndOutcome.Success, sendLetter: false);
+        WarPact.Kept(this);
     }
 
     // Every broken pact is punished, abandoned ones too, just like the research pacts.

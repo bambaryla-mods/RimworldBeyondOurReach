@@ -590,3 +590,185 @@ Screenshots from the automated run: `shutdown`, `credits`.
 - [ ] Win the war ending in the same save, before or after. Neither gets in the other's way.
 - [ ] Load a stage 2 save with a team at the mothership and win it.
 - [ ] Remove Ideology or Biotech from a save that was won. It loads without red errors from this mod.
+
+# Test plan: the war of light and dark
+
+What the automated tests (`dotnet test Source/Tests/BeyondOurReach.Tests.csproj`) can't reach. None of it has been played by hand yet. Turn dev mode on. The dev actions are under
+**BOR War** in the debug menu; **Log the war** prints the state, the clocks and the attacks under way.
+
+## 1. The offer
+
+1. Old save, path chosen long ago (Dark with an Umbral and the ultimate pact done, or Light with three kept pacts).
+   Load it: within an hour of game time the offer letter arrives. It can't be right-clicked away. Opened, it is a window
+   in the game's own look, or with UI Rethemed in the side's scheme (Tenebral or Orientis).
+2. Old save where no path was ever chosen: nothing arrives, and **Log the war** says `NotOffered`.
+3. Pick **Not yet**. The Pacts tab of the mirror (or bench) shows **The call to war**; it opens the same letter.
+   Once the offer is accepted the button also shows the chapter.
+4. Pick **Accept the war**. A chapter 1 letter arrives with **Open the war screen**, and the tab button becomes **The war**.
+   Accepting is final: there is no way to leave the war, and the offer is never sent again.
+
+## 2. War pacts
+
+1. From the war screen, **Make a war pact**. Pick a pawn; they walk to the nearest mirror or bench and commune.
+2. The quest that follows is an ordinary pact quest with the war's reward. Keeping it raises wrath (Dark +2) or lowers it
+   (Light -4, +1 intel), and the change is listed on the screen.
+3. Let one fail, abandon one, and end one some other way: none of them changes wrath or intel.
+4. An ordinary pact kept during the war changes wrath too (Dark +1, Light -2).
+5. The reward research never appears in the research tab.
+
+## 3. Crusaders
+
+1. Dark war, **Send a hunter**: a golden beam, one crusader in gold gear with an Orientis weapon, going for one person.
+2. Down them: their weapon and armour are destroyed as they fall. Kill one: a golden beam, and 3 to 8 gold. Nothing of
+   theirs can be worn or sold.
+3. When their target dies they leave in a beam. Capture one: they stop hunting.
+
+## 4. Attacks
+
+1. **Jump to chapter…** 1: an omen comes with **Omen now** (golden aurora for Dark, black rain for Light) on home maps
+   only, never on a space map, with a -4 mood thought and a letter. No attacks are announced on the screen.
+2. Chapter 2: **Next attack now** sends a hunter (Light: an Umbral by Harbinger, or a red bolt where it can't land).
+   Stopping it lowers Light's wrath by 2.
+3. Chapter 3: raids. Beat one (half the raiders killed, downed or caught) and Light's wrath drops by 4. As Dark, every
+   dark building wrecked and every Umbral of yours killed during a raid costs 1 wrath, at most 5 a raid.
+4. Nobody at home: send every colonist away in a caravan, then **Next attack now**. Nothing happens and nothing errors;
+   **Log the war** shows the attack moved a day. Bring them back and it comes.
+5. Save in the middle of an attack (a hunter still in its Harbinger, a raid half dead) and load. The attack still ends
+   once and counts once.
+6. Switch major threats off in the storyteller settings: omens keep coming, the screen says the enemy holds back, and
+   no attack comes. Switch them on again and the overdue attack follows. A scenario without raids gets hunters only.
+7. Chapter 4: raids come larger, and more often as the wrath climbs.
+
+## 5. The screen
+
+1. Only the chapters reached are named, then one "?" while more are to come. The bar that opens chapters (wrath for the
+   Dark, intel for the Light) has a mark for each chapter passed and none for the ones to come. Recent changes list the
+   newest first.
+2. The next attack is given roughly ("within days"), never as an exact time.
+3. The war pact button is greyed out with its reason while someone is communing, or with no mirror or bench. While a war
+   pact is under way it becomes **Show the quest**. **Go to the mirror** (or bench) selects it.
+4. Both languages: switch to Polish and look over every letter and the screen.
+5. Start a new colony without the war: the research screen looks exactly as without the war, nodes in the same places,
+   and no "need a research project" alert once everything else is researched.
+6. During an attack a pulsing alarm stands above the enemy's panel, and its **Show** button jumps to an attacker.
+7. For the Light, **What you know** shows the last two things learned, and nothing about chapters that haven't opened.
+8. Turn the UI scale up until the window no longer fits: it scrolls and nothing is cut off.
+9. Check the screen, the offer and the tab button both without UI Rethemed and with it.
+10. Letters about attacks open in the same style, with **Jump to location** and **Open the war screen**.
+
+## 6. Missions
+
+**Force a mission…** starts one at once, **Next missions now** rolls the next ones, **Finish open missions…** ends them.
+Each is a quest with a site on the world map, at most 25 tiles from home. In every one, check that the arrival letter says
+what to do, that the war screen shows how it stands, and that the end comes once, with one letter and one line of change.
+
+1. **The seeding** (chapter 1). Dark: right-click the marked ground, plant, hold two days through three waves. The attackers
+   go for the crystal. Light: destroy the crystal; its guards are Umbrals.
+2. **The calling** (2). Wake the person in a trance; they join and can be taken along. The other side's party comes about
+   three hours after arrival. At home the mission ends and a letter asks whether they stay. Dark: they arrive half crystal.
+   Light: their psychosis is gone. Try both answers.
+3. **The harvest** (3). Dark: bind pilgrims, then reform the caravan; once off the site they can walk, and three have to
+   reach home. Light: free three of four in a walled camp; they leave by themselves.
+4. **A lesser spire** (4). Dark: six hours to raise, then as the seeding, against crusaders. Light: tear it down while two
+   more groups come.
+5. **Take one alive** (Light, 2). Vanquishers who go down don't die of it. Capture one, bring them home, right-click them
+   there. A Vanquisher caught in a raid counts too.
+6. **The broken mirror** (Light, 3). Carry the mirror out of the camp. It is used up on reaching home.
+7. **Follow the harbinger** (Light, 4). Searching the engine makes a second site with its own 15 days. The quest goes on.
+8. **Allies** (from 3, one asked every five days or so): outlanders and the Empire are defended through three waves; the
+   Solar Republic wants a wreck searched; the Kwazaari (only with a powered comm console with the uplink) want a data core
+   brought home; pirates send fighters who obey you and leave afterwards; tribals want the beast killed by an Umbral. Won
+   allies are listed on the war screen, and nothing says what for. Pirates and tribals won over send no more raids.
+9. Not reaching a site in 15 days: Dark loses nothing, Light gains half the mission's worth in wrath. Allies wait.
+
+In the middle of each:
+
+10. Leave by caravan before it is done. Undone, once. Nothing of the mission is left in the colony, and no borrowed
+    fighter either. Nobody stays bound or in a trance once the mission is over.
+11. Save and load on the site, on the way home, and with the second site open.
+12. End the quest from its own tab or with the dev tools: the war goes on and the next mission still comes.
+13. An ally's mission open when they turn hostile: it goes away without a word and is offered again once you are at peace.
+    An ally already won is shown as turned against you until then.
+14. A world without Vanquishers, pirates, tribes or the Empire: missions that need them never come, and nothing errors.
+15. A war started with stage 1 gets its first mission within a few days of loading.
+
+## 7. Missions with Expeditions
+
+1. Every open mission is on the board while it is within the range set there, and the war screen has **Send expedition**.
+2. Success is worth all of it, Partial half, Failure nothing (for the Light, half its worth in wrath). Allies need a Success.
+   The site goes and one letter comes.
+3. The beast needs an Umbral in the squad.
+4. Go there in person while a squad is on its way: the squad turns back, and the mission is yours.
+5. The umbral hunt gives -3 wrath while a Light war runs, and works as before without a war.
+6. Without Expeditions: no errors, and no such button.
+
+## 8. The finale, Dark
+
+**Start the finale** opens chapter 5 with the wrath full. **Win an ally…** adds pirates and tribals. **Log the war** has a
+line about the last battle.
+
+1. Before chapter 5: nothing on the war screen, in the Architect menu or in any letter speaks of an upload, a dark spire or
+   what allies are for (the dev menu does). The dark spire isn't listed under Beyond Our Reach's buildings.
+2. Chapter 5 opens with its letter. The war screen shows what to do and a button that puts the spire under the cursor. It
+   can't be placed twice, in space, on a gravship, or on ground too soft for it, and no deck can be laid under it later.
+   While it is being built the button leads to it.
+3. Take the unlit spire down, and burn its frame: nothing is lost but the work, and it can be placed again.
+4. Selected, the spire has **Light the spire**. Try it with the wrath under 100, with no Umbral, and with the only Umbral
+   downed: greyed out with its reason. Otherwise the battle plan opens. Choose the jobs; an Umbral walks over and lights
+   it. Draft them away on the way there: nothing begins, and it can be asked for again.
+5. Lit: the sky flares red on every map, a letter, and the bar at the top of the screen. Drag the bar, close it, and bring
+   it back from the war screen. Esc and Enter do nothing to it. The spire can't be taken apart any more.
+6. An assault comes every 10 hours, seven in all (five with the blood rite), each larger, and none in the last two hours.
+   The last brings a champion who takes half the damage others would. Ordinary attacks and omens stay away meanwhile.
+7. **Ambush the road**: assaults a third smaller. **Raiding party**: ten pirates who obey you. **Warband**: tribal
+   warriors near the edge fight the crusaders and leave your people alone, also while the tribe is hostile to you; they
+   leave when the assault is beaten. **Blood rite**: 60 hours in place of 72.
+8. Let the spire fall: one letter, wrath down to 60, the allies' fighters walk home, and ordinary attacks come back. Build
+   another and light it once the wrath is full again.
+9. Hold it to the end (**Skip to the last hour**): the screen goes white, the credits name the colonists, and the game can
+   be played on. The war screen says the war is won, no more attacks or missions come, and borrowed fighters go home.
+
+## 9. The finale, Light
+
+1. **Start the finale**: the letter, and a site on the world map. The war screen shows how hard a strike would be today
+   and who holds the place. Raise and lower the wrath with **Set wrath…**: the number of defenders follows, and it stays
+   still while nothing changes.
+2. With Anomaly, part of the defenders are its creatures, on the Umbrals' side. They must not fight each other. Without
+   Anomaly there are only Umbrals.
+3. Travel there. With allies won over, the battle plan opens by itself and the game waits for it; with none, the strike
+   begins at once.
+4. Each job once. **Hold the road** and **Intercept harbingers**: that half of the reinforcements never comes; with both,
+   none do. **Orbital fire**: three strikes from the bar, aimed at a place you can see. **Supply run**: medicine and
+   meals, and anyone downed for an hour is taken home. **Ground troops** and **Cataphract guard**: a shuttle lands, they
+   get out and obey you. **Sabotage**: the spire starts with a quarter less health, once in a war; the plan says so the
+   next time. **Shuttle assault**: the whole squad stands near the spire at once.
+5. Reinforcements come every two hours, by road and by air in turn, about twice as many at full wrath as at none. A
+   harbinger lands, lets its Umbrals out and leaves.
+6. Leave before the spire falls: one letter with the spire's health. Go back: the spire is as damaged as you left it, half
+   of the fallen defenders are back, a dead champion stays dead, and the allies who fought are resting for five days.
+7. Lose everyone there: the same as leaving. Leave only people downed or in a shelter on the map: the strike goes on.
+8. Destroy the spire: white screen, credits, the creatures fall apart (also those that came out of others) and the Umbrals
+   scatter. Prisoners stay yours. The people there can go home by caravan as from any other site.
+9. **Set wrath…** 100 in any chapter from 1 to 5 (or **Start the upload now**): the upload starts by itself, with 10 days
+   to stop it. The clock waits for a strike under way, but only for its first day; then a message says it runs again. If
+   it runs out, the war is lost: one letter, no credits, and the colony lives on without further attacks. **Skip to the
+   last hour** shortens it.
+10. Move the colony far away (gravship, or a new settlement): the site is found again within reach, with a message.
+
+Both sides:
+
+11. Save and load: in the middle of an assault, while a shuttle is landing, with borrowed fighters on the map, between two
+    strikes, and during the white screen. The battle goes on and everything above still counts once.
+12. Take a borrowed fighter away in a caravan or a shuttle: they go home to their own people.
+13. Close the bar with its X, then load a save with a battle in it: the bar is back.
+14. Change the battle plan during a battle: not possible. Make an ally hostile during one: their help stops, nothing
+    errors.
+15. A save from stage 2 whose war stands at chapter 4: chapter 5 opens when its bar is full.
+16. The scenario editor's list of buildings to forbid doesn't name the dark spire.
+
+## 10. The merge
+
+1. With the test mod on, and a Beyond Our Reach from before the merge, save a game with a war running and an attack under way.
+2. Update Beyond Our Reach and turn the test mod off.
+3. Load the save: no errors apart from the missing mod's warning, and the war is where it was.
+4. Turn the test mod on as well: the mod list says the two are incompatible.

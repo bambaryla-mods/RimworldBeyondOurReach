@@ -62,7 +62,7 @@ NAV = [
               ("apparel", "Apparel"), ("mechs", "Mechs & vehicles")]),
     ("Bionics & medicine", [("bionics", "Bionics"), ("medicine", "Medicine & drugs")]),
     ("Tenebral road", [("tenebral-road", "The Tenebral road"), ("orientis", "Orientis"),
-                       ("path-of-dark", "Path of Dark")]),
+                       ("path-of-dark", "Path of Dark"), ("war", "The war")]),
     ("Integrations", [("integrations", "DLCs & mods")]),
     ("Recommended Bamba Integrations", [("bamba-integrations", "Recommended Bamba Integrations")]),
     ("Sneaky mechanics", [("sneaky-mechanics", "Sneaky mechanics")]),

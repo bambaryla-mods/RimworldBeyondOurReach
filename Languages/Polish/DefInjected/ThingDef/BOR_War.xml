@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <BOR_War_SeedSpot.label>naznaczona ziemia</BOR_War_SeedSpot.label>
+  <BOR_War_SeedSpot.description>Skrawek ziemi wybrany przez Mroczne Archotechy. Jest zimny w dotyku i nie wchodzi na niego żaden owad. Można tu zasadzić kryształ tenebrytu.</BOR_War_SeedSpot.description>
+  <BOR_War_SpireSpot.label>miejsce pod iglicę</BOR_War_SpireSpot.label>
+  <BOR_War_SpireSpot.description>Skrawek ziemi wybrany przez Mroczne Archotechy. Gniew jest tu tak blisko powierzchni, że można nadać mu kształt. Można tu wznieść iglicę.</BOR_War_SpireSpot.description>
+  <BOR_War_SeedCrystal.label>zasadzony kryształ tenebrytu</BOR_War_SeedCrystal.label>
+  <BOR_War_SeedCrystal.description>Kryształ tenebrytu wbity w ziemię i zostawiony, by się przyjął. W glebie rozchodzą się już od niego ciemne żyły.</BOR_War_SeedCrystal.description>
+  <BOR_War_LesserSpire.label>mniejsza iglica</BOR_War_LesserSpire.label>
+  <BOR_War_LesserSpire.description>Gniew, któremu nadano kształt. Nie tyle ją zbudowano, co wypuszczono z ziemi, a ton, który wydaje, czuć w zębach.</BOR_War_LesserSpire.description>
+  <BOR_War_SpentEngine.label>zużyty silnik Umbrali</BOR_War_SpentEngine.label>
+  <BOR_War_SpentEngine.description>Przepalony silnik umbralskiego statku, porzucony tam, gdzie go wymieniono. Wciąż pamięta swój ostatni kurs.</BOR_War_SpentEngine.description>
+  <BOR_War_FlightArchive.label>archiwum lotów</BOR_War_FlightArchive.label>
+  <BOR_War_FlightArchive.description>Przechowuje kurs każdego statku, który kiedykolwiek naprawiano w tym doku.</BOR_War_FlightArchive.description>
+  <BOR_War_HarbingerWreck.label>wrak umbralskiego zwiastuna</BOR_War_HarbingerWreck.label>
+  <BOR_War_HarbingerWreck.description>Umbralski statek, który twardo spadł na ziemię. Kadłub jest rozdarty, a coś w środku wciąż jest ciepłe.</BOR_War_HarbingerWreck.description>
+  <BOR_War_CrackedMirror.label>pęknięte mroczne lustro</BOR_War_CrackedMirror.label>
+  <BOR_War_CrackedMirror.description>Mroczne lustro, które pękło, gdy ktoś w nie patrzył. Nikt, kto je niesie, nie zagląda w szkło na długo.</BOR_War_CrackedMirror.description>
+  <BOR_War_DataCore.label>rdzeń danych Kwazaari</BOR_War_DataCore.label>
+  <BOR_War_DataCore.description>Rdzeń danych Kwazaari. Można go odczytać tylko przez ich własne łącze.</BOR_War_DataCore.description>
+  <BOR_War_DarkSpire.label>mroczna iglica</BOR_War_DarkSpire.label>
+  <BOR_War_DarkSpire.description>Cały gniew, który zebrały Mroczne Archotechy, potrzebuje jednego miejsca, w którym stanie. Gdy Umbral ją zapali, ściąga je do tego świata i nic poza jej upadkiem tego nie zatrzyma.</BOR_War_DarkSpire.description>
+  <BOR_War_Harbinger.label>umbralski zwiastun</BOR_War_Harbinger.label>
+  <BOR_War_Harbinger.description>Umbralski statek o skrzydłach w kształcie półksiężyca. Ląduje tylko na tyle długo, by wypuścić wojowników.</BOR_War_Harbinger.description>
+  <BOR_War_KwazaariShuttle.label>wahadłowiec Kwazaari</BOR_War_KwazaariShuttle.label>
+  <BOR_War_KwazaariShuttle.description>Smukły, niebieski wahadłowiec Kwazaari.</BOR_War_KwazaariShuttle.description>
+  <BOR_War_ImperialShuttle.label>imperialny wahadłowiec</BOR_War_ImperialShuttle.label>
+  <BOR_War_ImperialShuttle.description>Jeden z wahadłowców Imperium, tutaj tylko na czas bitwy.</BOR_War_ImperialShuttle.description>
+  <BOR_War_ImperialShuttleIncoming.label>imperialny wahadłowiec (nadlatuje)</BOR_War_ImperialShuttleIncoming.label>
+  <BOR_War_ImperialShuttleLeaving.label>imperialny wahadłowiec (odlatuje)</BOR_War_ImperialShuttleLeaving.label>
+</LanguageData>

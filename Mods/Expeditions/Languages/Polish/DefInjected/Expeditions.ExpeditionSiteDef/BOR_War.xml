@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <BOR_War_Exp_DarkSeeding.label>siew</BOR_War_Exp_DarkSeeding.label>
+  <BOR_War_Exp_DarkSeeding.description>Skrawek ziemi naznaczony przez Mroczne Archotechy. Drużyna sadzi tam kryształ i strzeże go przez dwa dni.</BOR_War_Exp_DarkSeeding.description>
+  <BOR_War_Exp_LightSeeding.label>siew</BOR_War_Exp_LightSeeding.label>
+  <BOR_War_Exp_LightSeeding.description>Na odludziu przyjął się kryształ tenebrytu, a wokół niego stoją Umbrale. Drużyna musi go zniszczyć.</BOR_War_Exp_LightSeeding.description>
+  <BOR_War_Exp_DarkCalling.label>wezwanie</BOR_War_Exp_DarkCalling.label>
+  <BOR_War_Exp_DarkCalling.description>Ktoś leży tu w transie, a krucjata go szuka. Drużyna odsyła tę osobę do innego lustra, więc nikt nie dołączy do kolonii.</BOR_War_Exp_DarkCalling.description>
+  <BOR_War_Exp_LightCalling.label>wezwanie</BOR_War_Exp_LightCalling.label>
+  <BOR_War_Exp_LightCalling.description>Ktoś leży tu w transie, a Umbrale po niego idą. Drużyna odprowadza tę osobę w bezpieczne miejsce, więc nikt nie dołączy do kolonii.</BOR_War_Exp_LightCalling.description>
+  <BOR_War_Exp_DarkHarvest.label>żniwa</BOR_War_Exp_DarkHarvest.label>
+  <BOR_War_Exp_DarkHarvest.description>Pielgrzymi pod eskortą krzyżowców. Drużyna zostawia jeńców tam, gdzie chcą Mroczne Archotechy, i nikogo nie sprowadza do domu.</BOR_War_Exp_DarkHarvest.description>
+  <BOR_War_Exp_LightHarvest.label>żniwa</BOR_War_Exp_LightHarvest.label>
+  <BOR_War_Exp_LightHarvest.description>Obóz Umbrali, a w nim jeńcy. Drużyna ma się wedrzeć do środka i ich uwolnić.</BOR_War_Exp_LightHarvest.description>
+  <BOR_War_Exp_DarkLesserSpire.label>mniejsza iglica</BOR_War_Exp_DarkLesserSpire.label>
+  <BOR_War_Exp_DarkLesserSpire.description>Miejsce naznaczone pod iglicę. Drużyna ją wznosi i przez dwa dni broni przed krucjatą.</BOR_War_Exp_DarkLesserSpire.description>
+  <BOR_War_Exp_LightLesserSpire.label>mniejsza iglica</BOR_War_Exp_LightLesserSpire.label>
+  <BOR_War_Exp_LightLesserSpire.description>Jedna z iglic, a wokół niej Umbrale. Drużyna musi ją zburzyć.</BOR_War_Exp_LightLesserSpire.description>
+  <BOR_War_Exp_TakeAlive.label>wziąć żywcem</BOR_War_Exp_TakeAlive.label>
+  <BOR_War_Exp_TakeAlive.description>Oddział Pogromców. Drużyna musi wziąć jednego żywcem i przesłuchać na miejscu.</BOR_War_Exp_TakeAlive.description>
+  <BOR_War_Exp_BrokenMirror.label>pęknięte lustro</BOR_War_Exp_BrokenMirror.label>
+  <BOR_War_Exp_BrokenMirror.description>Twierdza Pogromców, a w niej pęknięte lustro. Drużyna odczyta ze szkła, ile się da, i nic po nim nie zostawi.</BOR_War_Exp_BrokenMirror.description>
+  <BOR_War_Exp_FollowHarbinger.label>śladem zwiastuna</BOR_War_Exp_FollowHarbinger.label>
+  <BOR_War_Exp_FollowHarbinger.description>Miejsce, w którym wylądował umbralski statek. Drużyna pójdzie jego śladem do samego końca.</BOR_War_Exp_FollowHarbinger.description>
+  <BOR_War_Exp_AllyOutlanders.label>zagrożona osada</BOR_War_Exp_AllyOutlanders.label>
+  <BOR_War_Exp_AllyOutlanders.description>Osada, którą zaraz zaatakują Umbrale. Jej ludzi przekona tylko pełny sukces drużyny.</BOR_War_Exp_AllyOutlanders.description>
+  <BOR_War_Exp_AllySolar.label>strącony zwiastun</BOR_War_Exp_AllySolar.label>
+  <BOR_War_Exp_AllySolar.description>Wrak umbralskiego statku, a wokół niego załoga. Tych, którzy go chcą, przekona tylko pełny sukces drużyny.</BOR_War_Exp_AllySolar.description>
+  <BOR_War_Exp_AllyKwazaari.label>skradziony rdzeń</BOR_War_Exp_AllyKwazaari.label>
+  <BOR_War_Exp_AllyKwazaari.description>Obóz, a w nim skradziony rdzeń danych Kwazaari. Przekona ich tylko pełny sukces drużyny.</BOR_War_Exp_AllyKwazaari.description>
+  <BOR_War_Exp_AllyEmpire.label>szlachecki orszak</BOR_War_Exp_AllyEmpire.label>
+  <BOR_War_Exp_AllyEmpire.description>Orszak, który na otwartym polu stawia czoła Umbralom. Cesarstwo przekona tylko pełny sukces drużyny.</BOR_War_Exp_AllyEmpire.description>
+  <BOR_War_Exp_AllyPirates.label>wspólny najazd</BOR_War_Exp_AllyPirates.label>
+  <BOR_War_Exp_AllyPirates.description>Obóz do zdobycia razem z bandą piratów, do których należy łup. Przekona ich tylko pełny sukces drużyny.</BOR_War_Exp_AllyPirates.description>
+  <BOR_War_Exp_AllyTribals.label>bestia</BOR_War_Exp_AllyTribals.label>
+  <BOR_War_Exp_AllyTribals.description>Tereny bestii, która poluje na plemię. W drużynie musi być Umbral, a plemię przekona tylko pełny sukces.</BOR_War_Exp_AllyTribals.description>
+</LanguageData>

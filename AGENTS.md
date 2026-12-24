@@ -15,5 +15,5 @@
 
 ## Source Layout
 
-- `Source/` is organized into feature folders (`Core`, `Buildings`, `Ending`, `Forge`, `Harvest`, `Kwazaari`, `Orientis`, `Signals`, `Tenebral`, `Umbral`).
+- `Source/` is organized into feature folders (`Core`, `Buildings`, `Ending`, `Forge`, `Harvest`, `Kwazaari`, `Orientis`, `Signals`, `Tenebral`, `Umbral`, `War`). `Source/Tests` is a test project of its own, kept out of the mod's assembly: `dotnet test Source/Tests/BeyondOurReach.Tests.csproj`.
 - Everything stays in the single `BeyondOurReach` namespace; XML references classes as `BeyondOurReach.<Class>`, so do not introduce sub-namespaces.
