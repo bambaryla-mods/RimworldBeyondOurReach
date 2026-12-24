@@ -459,6 +459,12 @@ Screenshots from the automated run: `mothership-map`, `flyover`, `garrison`, `ma
 - [ ] About 30% of those points stand outside: turrets in the open two or three cells from the hull, spread round it, none in front of a door. They are visible from the landing. *(auto)*
 - [ ] Walk the team towards the complex. The outside turrets open fire when it comes into their range, not before.
 - [ ] Four auto mortars stand inside the complex, one in each quarter, each under a hole in the roof and none in a console's room. *(auto)*
+- [ ] Mech cluster buildings are scattered through the rooms, none in a corridor, in a console's room or against a wall. At threat scale 1: two birthers, two capsules, two drop beacons, three low-shields, two high-shields, eight unstable power cells, eight mini-slugger turrets and 24 mech nodes. *(auto)*
+- [ ] Without Royalty only the mini-slugger turrets and the mech nodes are there, and nothing about the rest shows in the log. *(auto)*
+- [ ] Each capsule and beacon has a proximity alarm in its room. Walk a colonist up to one: the capsules and beacons within 40 cells wake, and their mechanoids hold posts like the garrison. *(auto)* Killing one takes an hour off the countdown. *(auto)*
+- [ ] A birther's mechanoid joins the garrison. *(auto)* Capsules, beacons and birthers still work when Odyssey's cerebrex core was destroyed before the mission. *(auto)*
+- [ ] Once the countdown has run out, set off a capsule. Its mechanoids attack at once.
+- [ ] Shoot an unstable power cell beside mechanoids. The blast hurts them, and the way to the consoles stays open.
 - [ ] The mortars are silent for the first hour after the landing. Then they shell the team, wherever it is. *(auto)*
 - [ ] With Odyssey, destroy the cerebrex core so the mechanoids shut down, then fly a mission. At the mothership the garrison, the turrets and every later drop are awake, while mechanoids at the colony stay shut down. *(auto, by switching the faction off during the mission)*
 - [ ] In that same game, let the war queen see a colonist. She releases war urchins, and no red error appears. *(auto: the release itself)*

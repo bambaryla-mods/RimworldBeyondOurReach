@@ -61,6 +61,46 @@
 		<mortarDef>Turret_AutoMortar</mortarDef>
 		<mortarCount>4</mortarCount>
 		<mortarDelayHours>1</mortarDelayHours>
+		<!-- The buildings of the game's mech clusters, scattered over the rooms in this order, so the large ones come
+		     first. Capsules, birthers, beacons and mini-slugger turrets are multiplied by the threat scale, the rest are
+		     not. Most of them come with Royalty. The clusters' weather and psychic machines are left out: they work on
+		     the world tile they stand on, and the mothership is on none. -->
+		<clusterBuildings>
+			<li MayRequire="ludeon.rimworld.royalty">
+				<def>MechAssembler</def>
+				<count>2</count>
+			</li>
+			<li MayRequire="ludeon.rimworld.royalty">
+				<def>MechCapsule</def>
+				<count>2</count>
+			</li>
+			<li MayRequire="ludeon.rimworld.royalty">
+				<def>MechDropBeacon</def>
+				<count>2</count>
+			</li>
+			<li MayRequire="ludeon.rimworld.royalty">
+				<def>ShieldGeneratorBullets</def>
+				<count>3</count>
+			</li>
+			<li MayRequire="ludeon.rimworld.royalty">
+				<def>ShieldGeneratorMortar</def>
+				<count>2</count>
+			</li>
+			<li MayRequire="ludeon.rimworld.royalty">
+				<def>UnstablePowerCell</def>
+				<count>8</count>
+			</li>
+			<li>
+				<def>Turret_AutoMiniTurret</def>
+				<count>8</count>
+			</li>
+			<li>
+				<def>Gloomlight</def>
+				<count>24</count>
+			</li>
+		</clusterBuildings>
+		<!-- One in the room of each capsule and beacon, which sleep until someone comes near or attacks them. -->
+		<clusterAlarmDef MayRequire="ludeon.rimworld.royalty">ActivatorProximity</clusterAlarmDef>
 
 		<countdownHours>24</countdownHours>
 		<hoursPerKill>1</hoursPerKill>

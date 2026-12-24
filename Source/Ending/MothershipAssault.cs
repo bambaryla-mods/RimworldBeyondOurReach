@@ -123,12 +123,18 @@ public static class MothershipAssault
         }
         if (garrison.Count > 0)
         {
-            LordMaker.MakeNewLord(faction, new LordJob_MothershipGarrison(false), map, garrison);
+            Lord lord = LordMaker.MakeNewLord(faction, new LordJob_MothershipGarrison(false), map, garrison);
+            // What comes out of these joins the lord that owns them: it holds a post, attacks in the frenzy and counts
+            // when it dies, like the rest of the garrison.
+            foreach (Building sleeper in ClusterBuildings(map).Where(HoldsMechanoids).OfType<Building>())
+            {
+                lord.AddBuilding(sleeper);
+            }
         }
         return garrison;
     }
 
-    private static Thing? PlaceTurret(ThingDef def, Map map, LayoutRoom room, Faction faction, Func<IntVec3, bool>? validator = null,
+    private static Thing? PlaceBuilding(ThingDef def, Map map, LayoutRoom room, Faction faction, Func<IntVec3, bool>? validator = null,
         bool mayHugWall = false)
     {
         // One clear cell all round: the turret touches no wall or door and blocks no way through the room. A small room
@@ -143,6 +149,12 @@ public static class MothershipAssault
         }
         Thing turret = ThingMaker.MakeThing(def);
         turret.SetFaction(faction);
+        if (turret.TryGetComp<CompPawnSpawnOnWakeup>() != null)
+        {
+            // A capsule or a beacon is made awake and would let its mechanoids out at the landing.
+            turret.TryGetComp<CompCanBeDormant>()?.ToSleep();
+            return GenSpawn.Spawn(turret, cell, map, Rot4.North);
+        }
         GenSpawn.Spawn(turret, cell, map, Rot4.North);
         Activate(turret);
         return turret;
@@ -219,7 +231,7 @@ public static class MothershipAssault
                 foreach (LayoutRoom room in halls.Where(r => !consoleRooms.Contains(r) && !mortarRooms.Contains(r))
                     .OrderBy(r => r.Boundary.CenterCell.DistanceToSquared(quarter)).Take(12))
                 {
-                    Thing? mortar = PlaceTurret(settings.mortarDef, map, room, faction, InQuarter);
+                    Thing? mortar = PlaceBuilding(settings.mortarDef, map, room, faction, InQuarter);
                     if (mortar == null)
                     {
                         continue;
@@ -286,7 +298,7 @@ public static class MothershipAssault
             {
                 break;
             }
-            Thing? turret = PlaceTurret(def, map, room, faction, null, consoleRoom);
+            Thing? turret = PlaceBuilding(def, map, room, faction, null, consoleRoom);
             if (turret == null)
             {
                 failures++;
@@ -296,6 +308,59 @@ public static class MothershipAssault
             left -= def.building.combatPower;
             next++;
             placed.Add(turret);
+        }
+        return placed;
+    }
+
+    // Those that make or call mechanoids once they wake.
+    public static bool HoldsMechanoids(Thing thing) => thing.TryGetComp<CompPawnSpawnOnWakeup>() != null || thing.TryGetComp<CompSpawnerPawn>() != null;
+
+    // A capsule or a beacon that nobody has set off yet.
+    public static bool Asleep(Thing thing) => thing.TryGetComp<CompCanBeDormant>()?.Awake == false;
+
+    // How many of a cluster building there should be at this game's difficulty.
+    public static int ClusterCount(ClusterBuildingEntry entry) => entry.def?.building is { combatPower: > 0f }
+        ? Mathf.RoundToInt(entry.count * ThreatScale) : entry.count;
+
+    // The buildings of the game's mech clusters, one after another into whichever rooms hold the fewest of them so far.
+    // The consoles' rooms are left alone: they have a boss, a turret and the reinforcements to come. Called before the
+    // garrison, which takes in the ones with mechanoids inside.
+    public static List<Thing> SpawnClusterBuildings(Map map)
+    {
+        List<Thing> placed = new();
+        SkipGateSettingsDef? settings = SkipGateSettings.Def;
+        Faction? faction = Faction.OfMechanoids;
+        if (settings == null || faction == null)
+        {
+            return placed;
+        }
+        HashSet<LayoutRoom> consoleRooms = SkipGateMothership.Consoles(map).Select(c => SkipGateMothership.RoomAt(map, c.Position))
+            .OfType<LayoutRoom>().ToHashSet();
+        Dictionary<LayoutRoom, int> perRoom = SkipGateMothership.Rooms(map)
+            .Where(r => !SkipGateMothership.IsCorridor(r) && !consoleRooms.Contains(r)).ToDictionary(r => r, _ => 0);
+        foreach (ClusterBuildingEntry entry in settings.clusterBuildings)
+        {
+            for (int i = entry.def == null ? 0 : ClusterCount(entry); i > 0; i--)
+            {
+                foreach (LayoutRoom room in perRoom.Keys.InRandomOrder().OrderBy(r => perRoom[r]).ToList())
+                {
+                    if (PlaceBuilding(entry.def!, map, room, faction) is not { } thing)
+                    {
+                        continue;
+                    }
+                    perRoom[room]++;
+                    placed.Add(thing);
+                    // A birther takes a day over each mechanoid. It is awake, like the turrets, and was already at work
+                    // before the team came.
+                    thing.TryGetComp<CompSpawnerPawn>()?.CalculateNextPawnSpawnTick(Rand.Range(0.1f, 1f) * GenDate.TicksPerDay);
+                    if (settings.clusterAlarmDef != null && Asleep(thing)
+                        && PlaceBuilding(settings.clusterAlarmDef, map, room, faction) is { } alarm)
+                    {
+                        placed.Add(alarm);
+                    }
+                    break;
+                }
+            }
         }
         return placed;
     }
@@ -385,6 +450,10 @@ public static class MothershipAssault
     // The mechanoids' close-range turrets still standing.
     public static List<Thing> Turrets(Map map) => SkipGateSettings.Def is { } s ? Standing(map, s.turretDefs) : new List<Thing>();
 
+    // The mech cluster buildings still standing, alarms included.
+    public static List<Thing> ClusterBuildings(Map map) => SkipGateSettings.Def is { } s
+        ? Standing(map, s.clusterBuildings.Select(e => e.def).Append(s.clusterAlarmDef)) : new List<Thing>();
+
     public static List<Thing> Mortars(Map map) => SkipGateSettings.Def is { } s ? Standing(map, new[] { s.mortarDef }) : new List<Thing>();
 }
 
@@ -430,6 +499,13 @@ public class LordJob_MothershipGarrison : LordJob
         return graph;
     }
 
+    // One that a cluster building has just made comes out asleep if the mechanoid faction was switched off before.
+    public override void Notify_PawnAdded(Pawn p)
+    {
+        base.Notify_PawnAdded(p);
+        MothershipAssault.Activate(p);
+    }
+
     public override void Notify_PawnLost(Pawn p, PawnLostCondition condition)
     {
         if (condition == PawnLostCondition.Killed)
@@ -455,13 +531,14 @@ public class LordToil_HoldPosts : LordToil
         float radius = SkipGateSettings.Def?.garrisonPostRadius ?? 9f;
         foreach (Pawn pawn in lord.ownedPawns)
         {
-            if (pawn.mindState == null || !pawn.Spawned || pawn.mindState.duty?.def == DutyDefOf.Defend)
+            // One a drop beacon has called is still in its pod: its post is where the pod comes down.
+            if (pawn.mindState == null || !pawn.SpawnedOrAnyParentSpawned || pawn.mindState.duty?.def == DutyDefOf.Defend)
             {
                 continue;
             }
-            pawn.mindState.duty = new PawnDuty(DutyDefOf.Defend, pawn.Position)
+            pawn.mindState.duty = new PawnDuty(DutyDefOf.Defend, pawn.PositionHeld)
             {
-                focusSecond = pawn.Position,
+                focusSecond = pawn.PositionHeld,
                 radius = radius,
                 wanderRadius = Mathf.Min(radius, WanderRadius),
             };
@@ -517,6 +594,22 @@ public static class Patch_MothershipNeverDeactivated
         if (__result && !__instance.deactivated && SkipGateSettings.Def != null && SkipGateMothership.IsMothership(__instance.parent.MapHeld))
         {
             __result = false;
+        }
+    }
+}
+
+// With the mechanoid faction switched off, every new mechanoid counts as downed, and the generator refuses the ones that
+// capsules, birthers and beacons ask for, with an error each tick. During a mission it lets them through; they wake up
+// as they join the garrison.
+[HarmonyPatch(typeof(PawnGenerator), nameof(PawnGenerator.GeneratePawn), typeof(PawnGenerationRequest))]
+public static class Patch_MothershipMakesMechanoids
+{
+    public static void Prefix(ref PawnGenerationRequest request)
+    {
+        if (request.Faction is { deactivated: true } faction && faction == Faction.OfMechanoids && SkipGateSettings.Def != null
+            && GameComponent_SkipGateMission.Instance?.MothershipMap != null)
+        {
+            request.AllowDowned = true;
         }
     }
 }

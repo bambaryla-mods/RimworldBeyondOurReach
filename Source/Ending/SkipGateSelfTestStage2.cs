@@ -495,6 +495,7 @@ public static partial class SkipGateSelfTestSteps
         });
         t.StopPoint("arrival");
         GarrisonAtLanding(t);
+        ClusterBuildingsAtLanding(t);
         t.Step("the crew is still counted while the pods are aboard", () =>
         {
             WorldObject_SkipGateFlight? flight = Flight();
@@ -1685,6 +1686,175 @@ public static partial class SkipGateSelfTestSteps
         });
     }
 
+    private static void ClusterBuildingsAtLanding(GameComponent_SkipGateSelfTest t)
+    {
+        SkipGateSettingsDef settings = SkipGateSettings.Def!;
+        t.Step("the mech cluster buildings are scattered through the rooms, each one's full number, out of the way", () =>
+        {
+            Map m = MotherMap!;
+            List<Thing> all = MothershipAssault.ClusterBuildings(m);
+            foreach (ClusterBuildingEntry entry in settings.clusterBuildings)
+            {
+                int count = all.Count(x => x.def == entry.def);
+                if (entry.def == null || count != MothershipAssault.ClusterCount(entry))
+                {
+                    return $"{count} of {entry.def?.defName ?? "a missing def"}, wanted {MothershipAssault.ClusterCount(entry)}";
+                }
+            }
+            if (ModsConfig.RoyaltyActive != all.Any(MothershipAssault.HoldsMechanoids) || settings.clusterBuildings.Count != (ModsConfig.RoyaltyActive ? 8 : 2))
+            {
+                return $"kinds: {settings.clusterBuildings.Count}, Royalty {ModsConfig.RoyaltyActive}";
+            }
+            List<LayoutRoom> halls = SkipGateMothership.Rooms(m).Where(r => !SkipGateMothership.IsCorridor(r)).ToList();
+            foreach (Thing thing in all)
+            {
+                LayoutRoom? room = RoomOf(m, thing.Position);
+                if (room == null || SkipGateMothership.IsCorridor(room) || (thing.def.CanHaveFaction && thing.Faction != Faction.OfMechanoids)
+                    || SkipGateMothership.Consoles(m).Any(c => RoomOf(m, c.Position) == room)
+                    || thing.OccupiedRect().ExpandedBy(1).Cells.Any(c => c.GetEdifice(m) is { } e && e != thing))
+                {
+                    return $"{thing} at {thing.Position} is in a corridor, a console's room or against something";
+                }
+                if (MothershipAssault.HoldsMechanoids(thing) && (thing as Building)?.GetLord()?.LordJob is not LordJob_MothershipGarrison)
+                {
+                    return thing + " does not belong to the garrison";
+                }
+                if (MothershipAssault.Asleep(thing) != (thing.TryGetComp<CompPawnSpawnOnWakeup>() != null))
+                {
+                    return thing + " asleep: " + MothershipAssault.Asleep(thing);
+                }
+                if (MothershipAssault.Asleep(thing) && !all.Any(x => x.def == settings.clusterAlarmDef && RoomOf(m, x.Position) == room))
+                {
+                    return thing + " has no alarm in its room";
+                }
+            }
+            int used = all.Select(x => RoomOf(m, x.Position)).Distinct().Count();
+            Log.Message($"[BOR self-test] {all.Count} cluster buildings in {used} of {halls.Count} rooms");
+            return used >= Mathf.Min(all.Count, halls.Count) / 2 ? null : $"{all.Count} buildings in only {used} of {halls.Count} rooms";
+        });
+    }
+
+    // Late in the countdown. Leaves no cluster building that could add mechanoids to the counts of later steps.
+    private static void ClusterBuildingsWake(GameComponent_SkipGateSelfTest t)
+    {
+        SkipGateSettingsDef settings = SkipGateSettings.Def!;
+        List<Thing> Holding() => MothershipAssault.ClusterBuildings(MotherMap!).Where(MothershipAssault.HoldsMechanoids).ToList();
+        HashSet<int> known = new();
+        List<Pawn> Released() => Mechs().Where(m => !known.Contains(m.thingIDNumber)).ToList();
+        Pawn? visitor = null;
+        t.Step("a birther's mechanoid joins the garrison", () =>
+        {
+            foreach (CompSpawnerPawn birther in Holding().Select(x => x.TryGetComp<CompSpawnerPawn>()).Where(x => x != null))
+            {
+                if (birther.nextPawnSpawnTick <= Find.TickManager.TicksGame - 60 || birther.nextPawnSpawnTick > savedArrivalTick + 60000 * 3)
+                {
+                    return "the next one is due at " + birther.nextPawnSpawnTick + ", landed at " + savedArrivalTick;
+                }
+                birther.nextPawnSpawnTick = Find.TickManager.TicksGame;
+            }
+            return null;
+        });
+        t.Wait(120);
+        t.Step("", () =>
+        {
+            foreach (Thing birther in Holding().Where(x => x.TryGetComp<CompSpawnerPawn>() != null))
+            {
+                Pawn? made = birther.TryGetComp<CompSpawnerPawn>().spawnedPawns.FirstOrDefault();
+                if (made == null || !AwakeAndUp(made) || made.GetLord() != (birther as Building)?.GetLord() || made.mindState.duty?.def != DutyDefOf.Defend)
+                {
+                    return $"made {made}, lord {made?.GetLord()?.LordJob}, duty {made?.mindState.duty?.def}";
+                }
+            }
+            Map m = MotherMap!;
+            Thing? alarm = m.listerThings.AllThings.FirstOrDefault(x => settings.clusterAlarmDef != null && x.def == settings.clusterAlarmDef);
+            if (alarm == null)
+            {
+                return ModsConfig.RoyaltyActive ? "no alarm" : null;
+            }
+            known = Mechs().Select(x => x.thingIDNumber).ToHashSet();
+            // Beacons only drop where the map has been seen, as it would be with the team walking through.
+            m.fogGrid.ClearAllFog();
+            // Someone nobody there wants to shoot.
+            visitor = PawnGenerator.GeneratePawn(PawnKindDefOf.Colonist);
+            GenSpawn.Spawn(visitor, GenAdj.CellsAdjacent8Way(alarm).First(c => c.Standable(m)), m);
+            LookAt(m, alarm.Position, 24f);
+            return null;
+        });
+        t.Frames(20);
+        t.Shot("cluster-buildings");
+        t.Until("someone near an alarm sets off the capsules and beacons around it", 1500,
+            () => !ModsConfig.RoyaltyActive || Holding().Any(x => !MothershipAssault.Asleep(x) && x.TryGetComp<CompPawnSpawnOnWakeup>() != null),
+            () => Holding().Count + " still asleep");
+        t.Step("", () =>
+        {
+            if (visitor is { Destroyed: false })
+            {
+                visitor.Destroy();
+            }
+            // The rest, so that both kinds are seen at work.
+            foreach (Thing sleeper in Holding())
+            {
+                sleeper.TryGetComp<CompCanBeDormant>()?.WakeUp();
+            }
+            return null;
+        });
+        t.Wait(900);
+        string? CheckReleased()
+        {
+            Thing? still = Holding().FirstOrDefault(x => MothershipAssault.Asleep(x) || x.TryGetComp<CompPawnSpawnOnWakeup>() is { CanSpawn: true });
+            if (still != null || (ModsConfig.RoyaltyActive && Released().Sum(p => p.kindDef.combatPower) < 1000f))
+            {
+                return $"unopened: {still}; released: {Released().ToStringSafeEnumerable()}";
+            }
+            Pawn? wrong = Released().FirstOrDefault(p => !AwakeAndUp(p) || p.GetLord()?.LordJob is not LordJob_MothershipGarrison || p.mindState.duty?.def != DutyDefOf.Defend
+                || !p.Position.InHorDistOf(p.mindState.duty.focus.Cell, settings.garrisonPostRadius + 2f));
+            if (wrong != null)
+            {
+                return $"{wrong} at {wrong.Position}: awake {AwakeAndUp(wrong)}, lord {wrong.GetLord()?.LordJob}, duty {wrong.mindState.duty?.def} at {wrong.mindState.duty?.focus}";
+            }
+            if (Released().FirstOrDefault() is { } victim)
+            {
+                int before = Mission.CountdownTicksLeft;
+                victim.Kill(null);
+                if (Mathf.Abs(before - Mission.CountdownTicksLeft - Mathf.RoundToInt(settings.hoursPerKill * 2500f)) > 5)
+                {
+                    return "its death did not shorten the countdown";
+                }
+            }
+            return null;
+        }
+        t.Step("what comes out of capsules and beacons is awake, holds a post and counts as the garrison", CheckReleased);
+        t.Step("", () =>
+        {
+            // Once more, as after Odyssey's cerebrex core was destroyed.
+            Faction.OfMechanoids.deactivated = true;
+            known = Mechs().Select(x => x.thingIDNumber).ToHashSet();
+            foreach (Thing holder in Holding())
+            {
+                if (holder.TryGetComp<CompPawnSpawnOnWakeup>() is { } opened)
+                {
+                    opened.points = 410f;
+                }
+                if (holder.TryGetComp<CompSpawnerPawn>() is { } birther)
+                {
+                    birther.nextPawnSpawnTick = Find.TickManager.TicksGame;
+                }
+            }
+            return null;
+        });
+        t.Wait(900);
+        t.Step("capsules, beacons and birthers work even after the mechanoid faction was switched off", () =>
+        {
+            string? result = CheckReleased() ?? (Holding().Select(x => x.TryGetComp<CompSpawnerPawn>()).Any(x => x != null && x.pawnsLeftToSpawn != 2) ? "a birther made nothing" : null);
+            Faction.OfMechanoids.deactivated = false;
+            foreach (Thing done in Holding())
+            {
+                done.Destroy();
+            }
+            return result;
+        });
+    }
+
     // With Odyssey the mothership is in vacuum. The test's crew did not pack for it; a player's would.
     private static void SuitUp()
     {
@@ -1884,6 +2054,7 @@ public static partial class SkipGateSelfTestSteps
                 Faction.OfMechanoids.deactivated = wasOff;
             }
         });
+        ClusterBuildingsWake(t);
         t.Step("", () =>
         {
             savedCountdown = Mission.CountdownTicksLeft;

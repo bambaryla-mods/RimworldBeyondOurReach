@@ -20,6 +20,13 @@ public class SkipGateFindingEntry
     public int analysisID;
 }
 
+// So many of one mech cluster building.
+public class ClusterBuildingEntry
+{
+    public ThingDef? def;
+    public int count = 1;
+}
+
 // Numbers of the Skip Gate mission. The one def lives in Mods/SkipGate, which loads only with Ideology and Biotech.
 public class SkipGateSettingsDef : Def
 {
@@ -54,6 +61,11 @@ public class SkipGateSettingsDef : Def
     public ThingDef? mortarDef;
     public int mortarCount = 4;
     public float mortarDelayHours = 1f;
+    // The buildings of the game's mech clusters, scattered over the rooms in this order. The count of those with a
+    // combat power is multiplied by the difficulty's threat scale.
+    public List<ClusterBuildingEntry> clusterBuildings = new();
+    // Stands in the room of each cluster building that is asleep, and wakes it when someone comes near.
+    public ThingDef? clusterAlarmDef;
 
     public float countdownHours = 24f;
     public float hoursPerKill = 1f;

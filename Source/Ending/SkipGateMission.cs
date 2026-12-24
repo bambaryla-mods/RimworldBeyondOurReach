@@ -248,8 +248,9 @@ public class GameComponent_SkipGateMission : GameComponent
         }
         try
         {
-            // The turrets first: the garrison then takes the room that is left.
+            // The buildings first: the garrison then takes the room that is left.
             MothershipAssault.SpawnTurrets(map);
+            MothershipAssault.SpawnClusterBuildings(map);
             MothershipAssault.SpawnGarrison(map);
         }
         catch

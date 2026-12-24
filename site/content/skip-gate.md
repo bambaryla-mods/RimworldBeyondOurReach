@@ -60,6 +60,8 @@ Inside are three consoles, far apart, each guarded by one of the three bosses, a
 
 There are mechanoid turrets as well, in the rooms and outside against the hull, and {{ value(s, d, "mortarCount") }} auto mortars deep inside that open fire {{ value(s, d, "mortarDelayHours") }} hour after you land.
 
+Mech cluster buildings are scattered through the rooms on top of that. With Royalty there are capsules and drop beacons full of more mechanoids, each with a proximity alarm in the same room, birthers that keep making new ones, shield generators, and unstable power cells that are worth shooting while mechanoids stand beside them. Without Royalty you meet only mini-slugger turrets and mech nodes.
+
 **The countdown.** For {{ value(s, d, "countdownHours") }} hours the mechanoids hold their rooms and fight only what comes to them. Every mechanoid that dies takes {{ value(s, d, "hoursPerKill") }} hour off that time, so you can't shell the place for a day at no cost. When the time runs out, everything aboard comes for the team and does not stop.
 
 **The consoles.** A colonist hacks a console by standing at it, and it takes about twice as long as an ancient terminal. The consoles can't be destroyed. The first one hacked brings drop pods down beside it with {{ value(s, d, "dropShares/li[1]", "pct") }} of the garrison's strength again, and the second brings {{ value(s, d, "dropShares/li[2]", "pct") }}. The third is the last.
