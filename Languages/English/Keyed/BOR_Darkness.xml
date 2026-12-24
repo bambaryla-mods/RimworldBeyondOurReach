@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <BOR_DarknessDays>Days since the last tenebral part: {0}</BOR_DarknessDays>
+  <BOR_WarnPacifist>{0} is incapable of violence and can never sate bloodlust with a kill. Once it runs out it stays empty: {1} mood for good.</BOR_WarnPacifist>
+  <BOR_WarnWimp>{0} collapses at {1} pain. After {2} days without a new tenebral part, the pain of rejecting the darkness is enough to down them.</BOR_WarnWimp>
+  <BOR_WarnFirstPart>{0}\n\nTenebral parts cannot be removed by surgery. Install the first one anyway?</BOR_WarnFirstPart>
+</LanguageData>

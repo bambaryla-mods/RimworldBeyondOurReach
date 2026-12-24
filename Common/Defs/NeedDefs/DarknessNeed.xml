@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<NeedDef>
+		<defName>BOR_Darkness</defName>
+		<needClass>BeyondOurReach.Need_Darkness</needClass>
+		<label>darkness</label>
+		<description>I want more darkness. A body that has taken one tenebral part hungers for the next. Go too long without a new one and the old psyche surfaces and rejects the archotech, with pain and despair that grow until another part goes in or the brain crystallizes.</description>
+		<listPriority>149</listPriority>
+		<minIntelligence>Humanlike</minIntelligence>
+		<colonistsOnly>true</colonistsOnly>
+		<developmentalStageFilter>Adult</developmentalStageFilter>
+		<modExtensions>
+			<li Class="BeyondOurReach.DefModExtension_Darkness">
+				<!-- One entry for each stage of BOR_DarknessRejection (pain) and BOR_DarknessUnfulfilled (mood). -->
+				<stageDays>
+					<li>15</li>
+					<li>30</li>
+					<li>45</li>
+					<li>60</li>
+				</stageDays>
+			</li>
+		</modExtensions>
+	</NeedDef>
+</Defs>

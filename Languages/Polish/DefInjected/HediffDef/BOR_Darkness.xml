@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <BOR_DarknessRejection.label>odrzucanie mroku</BOR_DarknessRejection.label>
+  <BOR_DarknessRejection.description>Od ostatniej tenebralnej części minęło zbyt wiele czasu. Dawna psychika wypływa na wierzch i odrzuca archotech w ciele. Nowa tenebralna część ucisza ją natychmiast.</BOR_DarknessRejection.description>
+  <BOR_DarknessRejection.stages.0.label>pragnienie</BOR_DarknessRejection.stages.0.label>
+  <BOR_DarknessRejection.stages.1.label>głód</BOR_DarknessRejection.stages.1.label>
+  <BOR_DarknessRejection.stages.2.label>odrzucenie</BOR_DarknessRejection.stages.2.label>
+  <BOR_DarknessRejection.stages.3.label>powrót psychiki</BOR_DarknessRejection.stages.3.label>
+</LanguageData>

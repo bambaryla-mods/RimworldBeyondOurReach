@@ -49,7 +49,11 @@ public class GameComponent_SkipGateSelfTest : GameComponent
 
     public GameComponent_SkipGateSelfTest(Game game)
     {
-        if (Requested)
+        if (Requested && GenCommandLine.TryGetCommandLineArg("borselftestonly", out string only) && only == "darkness")
+        {
+            DarknessSelfTest.Add(this, stage);
+        }
+        else if (Requested)
         {
             SkipGateSelfTestSteps.Add(this, ExpectActive, stage);
         }

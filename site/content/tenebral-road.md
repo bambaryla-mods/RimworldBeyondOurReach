@@ -2,7 +2,7 @@
 summary: Tenebral bionics are the strongest parts in the mod, and they come at a price.
 card: icon:BOR_Tenebrite,BOR_ComponentIII,BOR_Femtoclusters
 ---
-Tenebral parts are self-forming organs and appendages, stronger than anything Solar or Kwazaari can build. They also come with a hunger.
+Tenebral parts are self-forming organs and appendages, stronger than anything Solar or Kwazaari can build. They also come with two hungers.
 
 ## Bloodlust
 
@@ -11,6 +11,21 @@ Every tenebral implant feeds a need called bloodlust. It drains faster the more 
 A pawn whose bloodlust runs dry is miserable. When they snap, they go berserk, whatever the break would have been. A berserk colonist with tenebral parts may not come back at all: the more parts they carry, the more likely they are to defect to an enemy faction.
 
 {{ screenshot("tenebral-pawn", "A colonist with tenebral implants") }}
+
+## Darkness
+
+One tenebral part is never enough. Every new part satisfies a second need, called darkness, for {{ value("NeedDef", "BOR_Darkness", "modExtensions/li/stageDays/li[1]") }} days, however many the pawn already has. After that their old psyche starts to surface and reject the archotech, and it gets worse the longer they wait:
+
+| Days since the last part | Stage | Mood | Pain |
+|---|---|---|---|
+| {{ value("NeedDef", "BOR_Darkness", "modExtensions/li/stageDays/li[1]") }} | wanting | {{ value("ThoughtDef", "BOR_DarknessUnfulfilled", "stages/li[1]/baseMoodEffect") }} | +{{ value("HediffDef", "BOR_DarknessRejection", "stages/li[1]/painOffset", "pct") }} |
+| {{ value("NeedDef", "BOR_Darkness", "modExtensions/li/stageDays/li[2]") }} | craving | {{ value("ThoughtDef", "BOR_DarknessUnfulfilled", "stages/li[2]/baseMoodEffect") }} | +{{ value("HediffDef", "BOR_DarknessRejection", "stages/li[2]/painOffset", "pct") }} |
+| {{ value("NeedDef", "BOR_Darkness", "modExtensions/li/stageDays/li[3]") }} | rejecting | {{ value("ThoughtDef", "BOR_DarknessUnfulfilled", "stages/li[3]/baseMoodEffect") }} | +{{ value("HediffDef", "BOR_DarknessRejection", "stages/li[3]/painOffset", "pct") }} |
+| {{ value("NeedDef", "BOR_Darkness", "modExtensions/li/stageDays/li[4]") }} | psyche resurfacing | {{ value("ThoughtDef", "BOR_DarknessUnfulfilled", "stages/li[4]/baseMoodEffect") }} | +{{ value("HediffDef", "BOR_DarknessRejection", "stages/li[4]/painOffset", "pct") }} |
+
+Another tenebral part, anywhere on the body, clears all of it at once and starts the count again. Losing a part changes nothing. The mood loss comes on top of an empty bloodlust, so a colonist who neither kills nor changes is in for a very bad time.
+
+Two kinds of colonist are a poor choice for tenebral parts, and the dark mirror warns you before their first one. Those incapable of violence can never refill bloodlust. Wimps go down from the pain alone at the third stage.
 
 ## Tenebral psychosis
 

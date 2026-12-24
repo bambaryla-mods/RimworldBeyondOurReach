@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<ThoughtDef>
+		<defName>BOR_DarknessUnfulfilled</defName>
+		<workerClass>BeyondOurReach.ThoughtWorker_Darkness</workerClass>
+		<stages>
+			<li>
+				<label>darkness: wanting</label>
+				<description>I want more darkness.</description>
+				<baseMoodEffect>-5</baseMoodEffect>
+			</li>
+			<li>
+				<label>darkness: craving</label>
+				<description>One more part. I can feel the place where it should go.</description>
+				<baseMoodEffect>-15</baseMoodEffect>
+			</li>
+			<li>
+				<label>darkness: rejecting</label>
+				<description>Something in me is waking up, and it hates what I have become. More darkness would silence it.</description>
+				<baseMoodEffect>-30</baseMoodEffect>
+			</li>
+			<li>
+				<label>darkness: psyche resurfacing</label>
+				<description>I remember who I was. Every dark part of me burns. Give me more darkness, or get it out of me.</description>
+				<baseMoodEffect>-50</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+</Defs>

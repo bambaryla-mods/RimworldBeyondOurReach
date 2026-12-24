@@ -1,5 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk">
-	<!-- Unit tests for Source/War/Logic, and checks of the mod's files. The Logic files are compiled straight in, and
+	<!-- Unit tests for Source/War/Logic and Source/Tenebral/Logic, and checks of the mod's files. The Logic files are compiled straight in, and
 	     this project has no game
 	     references, so anything in Logic that reaches for Verse, RimWorld or UnityEngine fails to build here. -->
 	<PropertyGroup>
@@ -12,6 +12,7 @@
 	</PropertyGroup>
 	<ItemGroup>
 		<Compile Include="..\War\Logic\**\*.cs" LinkBase="Logic" />
+		<Compile Include="..\Tenebral\Logic\**\*.cs" LinkBase="Logic" />
 	</ItemGroup>
 	<ItemGroup>
 		<PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.12.0" />

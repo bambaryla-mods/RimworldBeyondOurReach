@@ -123,6 +123,11 @@ public static class TenebralPodPawnCard
             y = Line(x, y, width, "BOR_PodCard_Psychosis".Translate(psychosis.Severity.ToStringPercent()), skin.TextBad, measure);
         }
 
+        foreach (string warning in TenebralWarnings.For(pawn))
+        {
+            y = Line(x, y, width, warning, skin.TextBad, measure);
+        }
+
         // Tenebral implants already in place, then everything else that is wrong with them.
         List<Hediff> hediffs = pawn.health.hediffSet.hediffs;
         List<string> implants = hediffs.Where(h => ImplantDefs.Contains(h.def)).Select(Describe).ToList();

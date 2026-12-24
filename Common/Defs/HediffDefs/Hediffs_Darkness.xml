@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<!-- The pain of the darkness need. Need_Darkness adds it, removes it and sets its severity to the stage's number. -->
+	<HediffDef>
+		<defName>BOR_DarknessRejection</defName>
+		<label>rejecting the darkness</label>
+		<description>It has been too long since the last tenebral part. The old psyche is surfacing and rejects the archotech in the body. A new tenebral part silences it at once.</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.6, 0.1, 0.1)</defaultLabelColor>
+		<isBad>true</isBad>
+		<tendable>false</tendable>
+		<initialSeverity>1</initialSeverity>
+		<maxSeverity>4</maxSeverity>
+		<everCurableByItem>false</everCurableByItem>
+		<scenarioCanAdd>false</scenarioCanAdd>
+		<stages>
+			<li>
+				<minSeverity>1</minSeverity>
+				<label>wanting</label>
+				<painOffset>0.05</painOffset>
+			</li>
+			<li>
+				<minSeverity>2</minSeverity>
+				<label>craving</label>
+				<painOffset>0.15</painOffset>
+			</li>
+			<li>
+				<minSeverity>3</minSeverity>
+				<label>rejecting</label>
+				<painOffset>0.35</painOffset>
+			</li>
+			<li>
+				<minSeverity>4</minSeverity>
+				<label>psyche resurfacing</label>
+				<painOffset>0.5</painOffset>
+			</li>
+		</stages>
+	</HediffDef>
+</Defs>

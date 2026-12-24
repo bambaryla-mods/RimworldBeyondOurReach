@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <BOR_DarknessDays>Dni od ostatniej tenebralnej części: {0}</BOR_DarknessDays>
+  <BOR_WarnPacifist>{0}: niezdolność do przemocy. Żądzy krwi nie da się tu nigdy zaspokoić zabójstwem. Gdy się wyczerpie, pozostanie pusta: {1} do nastroju na stałe.</BOR_WarnPacifist>
+  <BOR_WarnWimp>{0}: utrata przytomności z bólu już przy {1}. Po {2} dniach bez nowej tenebralnej części sam ból odrzucania mroku wystarczy, by powalić tę osobę.</BOR_WarnWimp>
+  <BOR_WarnFirstPart>{0}\n\nTenebralnych części nie da się usunąć operacyjnie. Wszczepić pierwszą mimo to?</BOR_WarnFirstPart>
+</LanguageData>

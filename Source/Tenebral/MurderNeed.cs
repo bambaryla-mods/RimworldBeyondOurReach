@@ -92,16 +92,23 @@ public static class TenebralPainStripper
 // Patched via the assembly-wide PatchAll in SettingsWindowPatch.
 public static class MurderPatches
 {
+    // Hediffs that decide whether a pawn has the bloodlust and darkness needs. A destroyed part takes the implants on it
+    // along without RemoveHediff, so only the missing part tells that they are gone.
+    private static bool AffectsNeeds(Hediff hediff) =>
+        hediff is Hediff_MissingPart || hediff.def.HasModExtension<DefModExtension_TenebralImplant>() || hediff.def == BOR_TenebralDefOf.BOR_Crystallized;
+
     [HarmonyPatch(typeof(Pawn_NeedsTracker), "ShouldHaveNeed")]
     public static class Pawn_NeedsTracker_ShouldHaveNeed_Patch
     {
         public static void Postfix(Pawn ___pawn, NeedDef nd, ref bool __result)
         {
-            if (nd != BOR_MurderDefOf.BOR_Murder)
+            bool darkness = nd == BOR_DarknessDefOf.BOR_Darkness;
+            if (!darkness && nd != BOR_MurderDefOf.BOR_Murder)
             {
                 return;
             }
-            if (__result && TenebralMurder.ImplantCount(___pawn) == 0)
+            // A crystallized pawn has no old psyche left to fight back, so it wants no more darkness.
+            if (__result && (TenebralMurder.ImplantCount(___pawn) == 0 || (darkness && Crystallization.ReadyForPod(___pawn))))
             {
                 __result = false;
             }
@@ -113,7 +120,7 @@ public static class MurderPatches
     {
         public static void Postfix(Pawn ___pawn, Hediff? hediff)
         {
-            if (hediff == null || hediff.def.HasModExtension<DefModExtension_TenebralImplant>())
+            if (hediff == null || AffectsNeeds(hediff))
             {
                 ___pawn.needs?.AddOrRemoveNeedsAsAppropriate();
             }
@@ -126,9 +133,13 @@ public static class MurderPatches
     {
         public static void Postfix(Pawn ___pawn, Hediff hediff)
         {
-            if (hediff.def.HasModExtension<DefModExtension_TenebralImplant>())
+            if (AffectsNeeds(hediff))
             {
                 ___pawn.needs?.AddOrRemoveNeedsAsAppropriate();
+            }
+            if (hediff.def.HasModExtension<DefModExtension_TenebralImplant>())
+            {
+                ___pawn.needs?.TryGetNeed<Need_Darkness>()?.Notify_PartInstalled();
             }
         }
     }
@@ -138,7 +149,7 @@ public static class MurderPatches
     {
         public static void Postfix(Pawn ___pawn, Hediff hediff)
         {
-            if (hediff.def.HasModExtension<DefModExtension_TenebralImplant>())
+            if (AffectsNeeds(hediff))
             {
                 ___pawn.needs?.AddOrRemoveNeedsAsAppropriate();
             }
@@ -202,6 +213,7 @@ public static class MurderPatches
 public static class BOR_MurderDefOf
 {
     public static NeedDef BOR_Murder = null!;
+    public static ThoughtDef BOR_MurderUnfulfilled = null!;
 
     static BOR_MurderDefOf()
     {

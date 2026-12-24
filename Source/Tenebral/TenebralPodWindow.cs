@@ -240,15 +240,7 @@ public class Window_TenebralPod : BorWindow
         Rect cancel = new(inRect.xMax - 160f, inRect.yMax - 36f, 160f, 36f);
         if (BorSkin.Current.Button(accept, "AcceptButton".Translate(), active: blocked == null, tone: BorTone.Good))
         {
-            string? failed = pod.Order(pawn!, action, option?.Recipe, part);
-            if (failed != null)
-            {
-                Messages.Message(failed, pod, MessageTypeDefOf.RejectInput, false);
-            }
-            else
-            {
-                Close();
-            }
+            Accept();
         }
         if (blocked != null)
         {
@@ -258,6 +250,34 @@ public class Window_TenebralPod : BorWindow
             Text.Anchor = TextAnchor.UpperLeft;
         }
         if (BorSkin.Current.Button(cancel, "CancelButton".Translate()))
+        {
+            Close();
+        }
+    }
+
+    private void Accept()
+    {
+        // Tenebral parts never come out, so the first one is the last chance to turn back.
+        List<string> warnings = action == TenebralPodMode.Operating && TenebralMurder.ImplantCount(pawn!) == 0 ? TenebralWarnings.For(pawn!) : new List<string>();
+        if (warnings.Count == 0)
+        {
+            Order();
+        }
+        else
+        {
+            Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation(
+                "BOR_WarnFirstPart".Translate(string.Join("\n\n", warnings)), Order, destructive: true));
+        }
+    }
+
+    private void Order()
+    {
+        string? failed = pod.Order(pawn!, action, option?.Recipe, part);
+        if (failed != null)
+        {
+            Messages.Message(failed, pod, MessageTypeDefOf.RejectInput, false);
+        }
+        else
         {
             Close();
         }

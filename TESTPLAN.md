@@ -788,3 +788,25 @@ Both sides:
 2. Update Beyond Our Reach and turn the test mod off.
 3. Load the save: no errors apart from the missing mod's warning, and the war is where it was.
 4. Turn the test mod on as well: the mod list says the two are incompatible.
+
+# Test plan: the need for more darkness
+
+Nobody has gone through this list by hand yet. The automated run covers most of it: start the stage 1 self-test of the Skip Gate mission with `-borselftestonly=darkness` added. It passed on 2026-12-24 with all DLCs but Anomaly in English, and with no DLCs in Polish. It leaves out hovering in the real window, working the mirror to the end of an operation, and prisoners.
+
+The debug action **Pawns > Advance darkness 15 days** moves a pawn's clock.
+
+- Design: `docs/superpowers/specs/2026-12-24-darkness-need-design.md`
+- Plan: `docs/superpowers/plans/2026-12-24-darkness-need.md`
+
+- [ ] Load a save from before this update with tenebral colonists. Each adult one below 50% crystallization has a full darkness bar beside bloodlust, with no pain or mood loss from it.
+- [ ] Give a colonist without tenebral parts their first one. Both needs appear.
+- [ ] Hover over the bar. It gives the days since the last part.
+- [ ] Advance 15 days four times. The bar empties, then the health tab shows **rejecting the darkness** and the mood list a darkness thought: -5 and +5% pain, -15 and +15%, -30 and +35%, -50 and +50%. A fifth time changes nothing. A healthy pawn stays on their feet.
+- [ ] Save and load at the last stage. The stage and the days are the same.
+- [ ] Install another tenebral part in the dark mirror. The pain and the thought go at once and the bar is full.
+- [ ] At a late stage, use **Add tenebral kill** until the brain is 50% crystallized. The need, the pain and the thought all go. Bloodlust stays.
+- [ ] At a late stage, make a pawn Orientis at the offerings bench, and another Umbral. Neither keeps the pain.
+- [ ] At a late stage, destroy a pawn's only tenebral part with damage. Bloodlust, darkness, the pain and the thought all go at once.
+- [ ] A prisoner or a child with a tenebral part doesn't have the need.
+- [ ] In the dark mirror's window, hover over a colonist incapable of violence and over a Wimp. Each card has a red warning, for bloodlust and for pain (30%, 45 days). A pawn who is both has two. An ordinary colonist has none.
+- [ ] Order the first tenebral part for one of them. A confirmation repeats the warning; going back orders nothing, and confirming sends them in. Their second part asks nothing, and neither does healing or stasis.
