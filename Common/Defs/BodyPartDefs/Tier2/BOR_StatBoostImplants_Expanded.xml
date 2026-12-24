@@ -289,7 +289,7 @@
     </incompatibleWithHediffTags>
   </RecipeDef>
 
-  <RecipeDef ParentName="SurgeryRemoveImplantBase">
+  <RecipeDef MayRequire="ludeon.rimworld.biotech" ParentName="SurgeryRemoveImplantBase">
     <defName>BOR_RemoveQuasarSubcoreEncodingCoprocessor</defName>
     <label>remove kwazaari subcore encoding coprocessor</label>
     <description>Remove the kwazaari subcore encoding coprocessor.</description>

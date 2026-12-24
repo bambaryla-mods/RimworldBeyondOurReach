@@ -466,7 +466,7 @@
     </incompatibleWithHediffTags>
   </RecipeDef>
 
-  <RecipeDef ParentName="SurgeryRemoveImplantBase">
+  <RecipeDef MayRequire="ludeon.rimworld.biotech" ParentName="SurgeryRemoveImplantBase">
     <defName>BOR_RemoveSolarSubcoreEncodingCoprocessor</defName>
     <label>remove solar subcore encoding coprocessor</label>
     <description>Remove the solar subcore encoding coprocessor.</description>
