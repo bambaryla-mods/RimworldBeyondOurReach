@@ -441,7 +441,7 @@ Screenshots from the automated run: `mothership-map`, `flyover`, `garrison`, `ma
 - [ ] If the ship overhead is lost before the pods are out (dev: destroy it), another takes its place within a few seconds, lets everyone go, and one letter says the ship is gone. *(auto)*
 - [ ] The pods come down in a line along the south edge, and everyone and everything aboard is out. *(auto)*
 - [ ] Hunger, rest and food freshness are what they were at launch. *(auto)*
-- [ ] The ship flies on past the east edge and is gone with a flash and an explosion, and a letter says there is no way back. *(auto: the letter and that the ship is gone)*
+- [ ] The ship flies on past the east edge and is gone with a flash and a distant explosion that can be heard wherever on that map the camera is, and a letter says there is no way back. *(auto: the letter, the sound and that the ship is gone)*
 - [ ] Save while the ship is crossing and load. It carries on and the rest of the pods come down. *(auto)*
 - [ ] With every colonist aboard, the game does not call the colony lost, in flight or at the mothership. *(auto)*
 - [ ] The mainframe's window says the team is at the mothership and how long the mechanoids will hold. *(auto)*

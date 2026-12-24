@@ -117,8 +117,8 @@ public class SkipGateShipFlyover : Thing
         {
             IntVec3 edge = new(map.Size.x - 1, 0, Mathf.Clamp(DropLineZ(map) + Mathf.RoundToInt(FlyHeight), 0, map.Size.z - 1));
             FleckMaker.Static(edge, map, FleckDefOf.ExplosionFlash, 24f);
-            // Played where the ship went, so it is as faint as the edge is far.
-            DefDatabase<SoundDef>.GetNamedSilentFail("Explosion_Bomb")?.PlayOneShot(new TargetInfo(edge, map));
+            // Not played at the edge: from the landing that is too far to hear anything.
+            DefDatabase<SoundDef>.GetNamedSilentFail("BOR_SkipGate_ShipExplosion")?.PlayOneShotOnCamera(map);
             Find.CameraDriver.shaker.DoShake(1.5f);
         }
         Destroy();

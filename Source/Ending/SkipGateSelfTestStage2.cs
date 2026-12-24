@@ -589,6 +589,11 @@ public static partial class SkipGateSelfTestSteps
         t.Until("the ship is gone: it flies on past the edge, the flight is over and a letter says there is no way back", settings.flyoverTicks + 600,
             () => Flyover() == null && Flight() == null && HasLetter("BOR_SkipGate_ShipLost_Label"),
             () => "ship overhead " + (Flyover() != null) + ", flight " + (Flight() != null));
+        t.Step("a distant explosion is heard as the ship is lost", () =>
+        {
+            List<string> playing = Find.SoundRoot.oneShotManager.PlayingOneShots.Select(x => x.subDef.parentDef.defName).ToList();
+            return playing.Contains("BOR_SkipGate_ShipExplosion") ? null : "playing: " + playing.ToCommaList();
+        });
         t.Step("the mainframe says where the team is", () =>
         {
             string expected = "BOR_SkipGate_AtMothership".Translate(Mission.CountdownTicksLeft.ToStringTicksToPeriod());

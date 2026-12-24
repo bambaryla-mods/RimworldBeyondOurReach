@@ -47,4 +47,22 @@
 		</graphicData>
 	</FleckDef>
 
+	<!-- The ship blows up after it has flown off the mothership's map. Licensed audio from the encrypted pack
+	     (Scripts/PackSounds.cs), recorded from afar, so it plays to the player and not at a place on the map. -->
+	<SoundDef>
+		<defName>BOR_SkipGate_ShipExplosion</defName>
+		<context>MapOnly</context>
+		<maxSimultaneous>1</maxSimultaneous>
+		<subSounds>
+			<li>
+				<onCamera>True</onCamera>
+				<grains>
+					<li Class="BeyondOurReach.AudioGrain_Packed"><clipPath>Explosions/ShipDistant</clipPath></li>
+				</grains>
+				<volumeRange>60~60</volumeRange>
+				<sustainLoop>False</sustainLoop>
+			</li>
+		</subSounds>
+	</SoundDef>
+
 </Defs>
