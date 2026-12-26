@@ -211,7 +211,7 @@ class Helpers:
         return self._macro("things", items=items, costs=False)
 
     def value(self, tag: str, def_name: str, path: str, fmt: str = "num", scale: float = 1) -> Markup:
-        """A number from a def, for use inside a sentence. fmt: num, pct, days (from ticks),
+        """A number from a def, for use inside a sentence. fmt: num, pct, total (an offset as a share of the whole, +220% as 320%), days (from ticks),
         seconds (from ticks), across (a radius as a diameter). scale multiplies it first."""
         d = self.b.ex.all.get(tag, def_name) or self.b.ex.v.get(tag, def_name)
         v = d.num(path) if d is not None else None
@@ -222,6 +222,7 @@ class Helpers:
         out = {
             "num": lambda x: fmt_num(x),
             "pct": lambda x: f"{x * 100:g}%",
+            "total": lambda x: f"{(1 + x) * 100:g}%",
             "days": lambda x: fmt_num(x / 60000, 1),
             "seconds": lambda x: fmt_num(x / 60, 1),
             "across": lambda x: fmt_num(x * 2),

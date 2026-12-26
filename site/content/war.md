@@ -50,7 +50,7 @@ The war has five chapters. They open with wrath for the Dark and with intel for 
 | 4. Spires | {{ value(s, d, "darkChapters/li[4]") }} | {{ value(s, d, "lightChapters/li[4]") }} | larger raids, more often as wrath climbs |
 | 5. The upload | {{ value(s, d, "darkChapters/li[5]") }} | {{ value(s, d, "lightChapters/li[5]") }} | the last battle |
 
-A Dark colony fights Orientis crusaders in golden armor, with body parts touched by the holy: arms and legs on a melee crusader, eyes and arms on those with guns, more on a domitor, and everything that can be blessed on the champion. Their gear burns away when they fall. A Light colony fights Umbrals.
+A Dark colony fights Orientis crusaders in golden armor, with body parts touched by the holy: arms and legs on a melee crusader, eyes and arms on those with guns, more on a domitor, and everything that can be blessed on the champion. Their gear burns away when they fall. A Light colony fights Umbrals. Crusaders come in large numbers. Umbrals come in small ones, but each is far stronger than a crusader.
 
 ### Missions
 

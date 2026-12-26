@@ -98,7 +98,7 @@ It is also where you **make more Orientis**. Press **Make an Orientis** on the b
 
 ## Blessings
 
-Orientis colonists have no bionics. Instead, a colonist meditates at the **blessing bench** and picks body parts to bless. When the meditation ends, each chosen part gets +{{ value("HediffDef", "BOR_Blessing", "stages/li/partEfficiencyOffset", "pct") }} efficiency for {{ value("HediffDef", "BOR_Blessing", "comps/li[@Class='HediffCompProperties_Disappears']/disappearsAfterTicks", "days") }} days, on top of the part's own 100%. It works like a bionic, but the part isn't replaced.
+Orientis colonists have no bionics. Instead, a colonist meditates at the **blessing bench** and picks body parts to bless. When the meditation ends, each chosen part works at {{ value("HediffDef", "BOR_Blessing", "stages/li/partEfficiencyOffset", "total") }} for {{ value("HediffDef", "BOR_Blessing", "comps/li[@Class='HediffCompProperties_Disappears']/disappearsAfterTicks", "days") }} days, against {{ value("HediffDef", "BOR_QuasarBionicHeart", "addedPartProps/partEfficiency", "pct") }} for a Kwazaari heart. It works like a bionic, but the part isn't replaced.
 
 - Eyes, ears, jaw, brain, arms, legs, spine, heart, liver, kidneys and lungs can be blessed.
 - Several parts can be blessed in one meditation.
