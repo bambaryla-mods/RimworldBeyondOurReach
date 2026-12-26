@@ -210,7 +210,7 @@ Rewards:
 
 | Pact | Grants |
 | --- | --- |
-| Touch of the holy | `BOR_TouchOfTheHoly` on a part the communing pawn chooses, from the parts the blessing bench can bless. Repeatable, once per pawn. Not offered to a pawn who already has the touch |
+| Touch of the holy | `BOR_TouchOfTheHoly` on a part the communing pawn chooses, from the parts the blessing bench can bless. Repeatable, once per body part: a pawn can carry any number of touches, and touched parts are not offered |
 | Cache capacity I, II, III (`BOR_Research_LightCache_*`) | +500 to every meditation cache each: 1,500, 2,000, 2,500 |
 | Offering quality: good, excellent, masterwork, legendary (`BOR_Research_LightQuality_*`) | The quality the offerings bench makes its weapons and armor at |
 
@@ -233,14 +233,14 @@ Ending a pact:
 
 - A kept pact SHALL grant its reward with a letter.
 - A failed pact, expired or abandoned, SHALL send a golden beam onto every meditation cache on the blessing bench's map and empty each one. Nothing is damaged. If the bench is gone, the caches of every home map are struck.
-- A pact SHALL end quietly, with no reward and no beam, when its deed can no longer be done through no fault of the colony: a touch pact whose pawn is dead, gone from the colony, already touched elsewhere, or no longer has the chosen part; a free-slave pact whose named slave is dead or no longer the colony's slave. These checks read the pawn itself, so a pawn away in a caravan or on an expedition is not gone.
+- A pact SHALL end quietly, with no reward and no beam, when its deed can no longer be done through no fault of the colony: a touch pact whose pawn is dead, gone from the colony, or whose chosen part is gone or already touched elsewhere; a free-slave pact whose named slave is dead or no longer the colony's slave. These checks read the pawn itself, so a pawn away in a caravan or on an expedition is not gone.
 
 #### Scenario: Pact broken
 - WHEN a pact of the light expires with its deed undone
 - THEN a golden beam strikes every meditation cache on the bench's map, each is emptied, and a letter names the pact and the reason
 
 #### Scenario: Touch already given
-- WHEN the pawn of a touch pact receives the touch of the holy from an expedition before the deed is done
+- WHEN the pawn of a touch pact receives the touch of the holy on the chosen part from an expedition before the deed is done
 - THEN the pact ends quietly: no second touch, and no beam
 
 ### Requirement: Pacts of the light and Expeditions
@@ -295,7 +295,7 @@ Implemented in `Orientis.cs`, `OrientisPath.cs`, `OrientisManifest.cs`, `Meditat
 - Meditation strength is the stat `BOR_MeditationStrength`. The monk bodysuit adds 25%.
 - The holy forge draws 0.05 power per 10 ticks of work, about 300 per day. Its production waits while analysis is pending. Its tab uses smaller cells so the 12x12 grid fits on screen.
 - The offerings bench takes no materials and draws 0.005 power per tick of work, about 300 per day. It only makes Orientis items, and those items are made nowhere else.
-- A blessing takes 1250 ticks per part and adds 220% part efficiency for one quadrum, so a healthy part works at 320%, between kwazaari (234%) and tenebral (422%). Several parts can be blessed in one meditation. Blessing a part again restarts its quadrum and does not stack. Parts with an added part can't be blessed.
+- A blessing takes 1250 ticks per part and adds 220% part efficiency for one quadrum, so a healthy part works at 320% (the figure its tooltip and info card show, like a bionic's), between kwazaari (234%) and tenebral (422%). Several parts can be blessed in one meditation. Blessing a part again restarts its quadrum and does not stack. Parts with an added part can't be blessed. The bench offers eyes, ears, jaw, brain, arms, legs, spine, heart, liver, kidneys and lungs; the touch of the holy uses the same list.
 - "Charge" means the vanilla charge weapon idea, not a new mechanic: guns fire single shots after a long warmup with no ammo, and melee hits add burn damage.
 - Additional weapons are one arquebus each for Industrial, Spacer, Ultra and Archotech. They live in this mod, not in AllBambaGuns or AllBambaMelee.
 - Orientis melee weapons have their own stand-in copies of existing art in `Equipment/orientis/`, each with a `_glow` texture that shows the blade only. `CompWeaponGlow` draws it over the held weapon with an additive shader, including a soft halo past the blade. It does not show on the ground. During Melee Animation's animations, `Mods/MeleeAnimation` draws it through a custom renderer named in each weapon's file in `WeaponTweakData`; the positions in those files are first estimates. Combat Extended is untested. Other gear textures point at existing art instead of copies. Armor is Tier 2 trooper art for light, Tier 2 for medium and Tier 3 for heavy. The monk bodysuit uses the Solar bodysuit art.

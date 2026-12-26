@@ -98,8 +98,9 @@ It is also where you **make more Orientis**. Press **Make an Orientis** on the b
 
 ## Blessings
 
-Orientis colonists have no bionics. Instead, a colonist meditates at the **blessing bench** and picks body parts to bless. When the meditation ends, each chosen part gets +{{ value("HediffDef", "BOR_Blessing", "stages/li/partEfficiencyOffset", "pct") }} efficiency for {{ value("HediffDef", "BOR_Blessing", "comps/li[@Class='HediffCompProperties_Disappears']/disappearsAfterTicks", "days") }} days. It works like a bionic, but the part isn't replaced.
+Orientis colonists have no bionics. Instead, a colonist meditates at the **blessing bench** and picks body parts to bless. When the meditation ends, each chosen part gets +{{ value("HediffDef", "BOR_Blessing", "stages/li/partEfficiencyOffset", "pct") }} efficiency for {{ value("HediffDef", "BOR_Blessing", "comps/li[@Class='HediffCompProperties_Disappears']/disappearsAfterTicks", "days") }} days, on top of the part's own 100%. It works like a bionic, but the part isn't replaced.
 
+- Eyes, ears, jaw, brain, arms, legs, spine, heart, liver, kidneys and lungs can be blessed.
 - Several parts can be blessed in one meditation.
 - Blessing a part again restarts its timer. Blessings don't stack.
 - A part that already has an artificial part can't be blessed.
@@ -113,7 +114,7 @@ The blessing bench has a **Pacts** tab. An Orientis colonist communes there, and
 
 What the light grants:
 
-- **Touch of the holy**: one body part of the colonist who asked, of their choosing, is blessed for good. Each colonist can carry one.
+- **Touch of the holy**: one body part of the colonist who asked, of their choosing, is blessed for good. Each part can be touched once, and a colonist can carry any number of touches.
 - **Cache capacity**, three steps: every meditation cache holds 1,500, then 2,000, then 2,500.
 - **Offering quality**, four steps: the offerings bench makes its weapons and armor at good, then excellent, masterwork and legendary quality.
 

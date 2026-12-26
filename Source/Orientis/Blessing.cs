@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using HarmonyLib;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -161,7 +162,7 @@ public static class Blessings
     public static bool Touched(Pawn pawn, BodyPartRecord part) =>
         Touch != null && pawn.health.hediffSet.hediffs.Any(h => h.def == Touch && h.Part == part);
 
-    public static bool HasTouch(Pawn pawn) => Touch != null && pawn.health.hediffSet.HasHediff(Touch);
+    public static int TouchCount(Pawn pawn) => Touch == null ? 0 : pawn.health.hediffSet.hediffs.Count(h => h.def == Touch);
 
     // Natural, present parts of these kinds that no touch of the holy already holds: a touched part is blessed for good.
     public static IEnumerable<BodyPartRecord> Blessable(Pawn target, List<BodyPartDef> defs)
@@ -169,6 +170,33 @@ public static class Blessings
         HediffSet set = target.health.hediffSet;
         return target.RaceProps.body.AllParts.Where(p => defs.Contains(p.def)
             && !set.PartIsMissing(p) && !set.PartOrAnyAncestorHasDirectlyAddedParts(p) && !Touched(target, p));
+    }
+}
+
+// The game shows a stage's efficiency as an offset (+220%) but a bionic's as a total (234%), so a blessing looked weaker
+// than the bionic it beats. Blessings show their total too: what a healthy part works at.
+[HarmonyPatch(typeof(HediffStatsUtility), nameof(HediffStatsUtility.SpecialDisplayStats))]
+public static class HediffStatsUtility_SpecialDisplayStats_Blessing_Patch
+{
+    private static bool IsBlessing(HediffStage stage) =>
+        BOR_OrientisDefOf.BOR_Blessing.stages.Contains(stage) || Blessings.Touch?.stages.Contains(stage) == true;
+
+    public static void Postfix(HediffStage stage, ref IEnumerable<StatDrawEntry> __result)
+    {
+        if (stage != null && stage.partEfficiencyOffset != 0f && IsBlessing(stage))
+        {
+            __result = WithTotal(stage, __result);
+        }
+    }
+
+    private static IEnumerable<StatDrawEntry> WithTotal(HediffStage stage, IEnumerable<StatDrawEntry> entries)
+    {
+        string label = "PartEfficiency".Translate().CapitalizeFirst();
+        foreach (StatDrawEntry entry in entries)
+        {
+            yield return entry.LabelCap != label ? entry : new StatDrawEntry(StatCategoryDefOf.Basics, "PartEfficiency".Translate(),
+                (1f + stage.partEfficiencyOffset).ToStringByStyle(ToStringStyle.PercentZero), "Stat_Hediff_PartEfficiencyAbsolute_Desc".Translate(), 5000);
+        }
     }
 }
 

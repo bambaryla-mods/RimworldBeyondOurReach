@@ -60,7 +60,7 @@ Tier gates use the analyzer research of each tier:
 
 ## Effects (BOR's workers)
 - **`PawnEffect_TenebriteExposure`** (`emission`, default 3): calls `TenebralPsychosis.UpdatePawn(pawn, site.daysOnSite, emission)` once. Ordinary pawns come back with latent psychosis that fades at home by the usual decay. Pawns with tenebral implants or gear start from their floor and can tip into psychosis. Umbral pawns get the resistance factor. Orientis pawns never reach these sites (gates).
-- **`PawnEffect_TouchOfTheHoly`** (`chance`): Success only, Orientis pawns only (`Orientis.IsOrientis`), and only pawns without a touch already. On the roll, it picks a random body part from those the blessing bench offers. There is no static list: `CompBlessingBench.BlessableParts(Pawn)` is an instance method on a spawned bench. The effect reads `CompProperties_BlessingBench.blessableParts` off the bench's ThingDef instead, and resolves it against the pawn the same way. If that logic is worth sharing, the builder moves it to a static helper in BOR. It removes a `BOR_Blessing` on that part if there is one and adds `BOR_TouchOfTheHoly`. Report line: "{pawn} was touched by the holy ({part})."
+- **`PawnEffect_TouchOfTheHoly`** (`chance`): Success only, Orientis pawns only (`Orientis.IsOrientis`). On the roll, it picks a random body part from those the blessing bench offers, which leaves out parts already touched. There is no static list: `CompBlessingBench.BlessableParts(Pawn)` is an instance method on a spawned bench. The effect reads `CompProperties_BlessingBench.blessableParts` off the bench's ThingDef instead, and resolves it against the pawn the same way. If that logic is worth sharing, the builder moves it to a static helper in BOR. It removes a `BOR_Blessing` on that part if there is one and adds `BOR_TouchOfTheHoly`. Report line: "{pawn} was touched by the holy ({part})."
 - **`PawnEffect_Reaping`** (`kills`, an IntRange, rolled per pawn):
   - Every pawn with the bloodlust need (`Need_Murder`) has the need refilled.
   - Only pawns for whom `TenebralPsychosis.CountsKill` holds also get the rolled kills added to `Hediff_TenebralBreaks.kills` through `TenebralPsychosis.BreakCounter`. That's the same rule a kill at home follows.
@@ -73,7 +73,7 @@ Tier gates use the analyzer research of each tier:
 
 ## Touch of the holy
 - `BOR_TouchOfTheHoly`: the same stages and effects as `BOR_Blessing`, with no `HediffCompProperties_Disappears`. It is visible, and not removable by surgery.
-- One per pawn, ever. The effect checks for any existing touch.
+- One per body part; a pawn can carry any number.
 - The blessing bench (`Blessing.cs`) treats a part with a touch as unavailable: it's shown disabled with the reason "touched by the holy". This is a change in BOR's main assembly, and it reads the hediff by def name so it works without Expeditions too.
 - What happens to a touch if a pawn later stops being Orientis isn't settled. It can't happen today, since the paths are permanent.
 

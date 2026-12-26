@@ -69,17 +69,18 @@ public class WarFinaleRulesTests
         Assert.False(WarFinaleRules.Closed(WarRoute.Road, []));
     }
 
-    // An Umbral is worth 400, and they get a tenth of the storyteller's points.
+    // An Umbral is worth 1000, and they get a tenth of the storyteller's points.
     [Theory]
     [InlineData(1000, 0, 1)]
     [InlineData(1000, 49, 1)]
     [InlineData(1000, 100, 2)]
     [InlineData(5000, 0, 1)]
-    [InlineData(5000, 100, 3)]
-    [InlineData(10000, 0, 3)]
-    [InlineData(10000, 100, 5)]
-    [InlineData(10000, 300, 5)]
-    public void Reinforcements_grow_with_wrath(double threat, double wrath, int count) => Assert.Equal(count, WarFinaleRules.Reinforcements(threat * 0.1, 400, wrath, 1));
+    [InlineData(5000, 100, 2)]
+    [InlineData(10000, 0, 1)]
+    [InlineData(20000, 0, 2)]
+    [InlineData(20000, 100, 4)]
+    [InlineData(20000, 300, 4)]
+    public void Reinforcements_grow_with_wrath(double threat, double wrath, int count) => Assert.Equal(count, WarFinaleRules.Reinforcements(threat * 0.1, 1000, wrath, 1));
 
     [Fact]
     public void Creatures_are_a_third_to_a_half()

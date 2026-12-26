@@ -281,9 +281,9 @@ public class QuestPart_LightPact : QuestPartActivable
         {
             return "BOR_LightPact_Reason_MakerLost".Translate(pactMaker?.LabelShortCap ?? "?");
         }
-        if (Blessings.HasTouch(pactMaker!))
+        if (touchPart != null && Blessings.Touched(pactMaker!, touchPart))
         {
-            return "BOR_LightPact_Reason_AlreadyTouched".Translate(pactMaker!.LabelShortCap);
+            return "BOR_LightPact_Reason_AlreadyTouched".Translate(pactMaker!.LabelShortCap, touchPart.Label);
         }
         if (touchPart == null || !Blessings.Blessable(pactMaker!, Blessings.BenchParts).Contains(touchPart))
         {

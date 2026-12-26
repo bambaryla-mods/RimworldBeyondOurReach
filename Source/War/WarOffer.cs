@@ -30,7 +30,7 @@ public static class WarOffer
     public static int KeptLightPacts()
     {
         int history = Find.QuestManager.QuestsListForReading.Count(q => q.root == BOR_LightPactDefOf.BOR_LightPact && q.State == QuestState.EndedSuccess);
-        int granted = LightPacts.All.Count(r => r.IsFinished) + Orientis.ColonyPawns().Count(Blessings.HasTouch);
+        int granted = LightPacts.All.Count(r => r.IsFinished) + Orientis.ColonyPawns().Sum(Blessings.TouchCount);
         return Mathf.Max(history, granted);
     }
 

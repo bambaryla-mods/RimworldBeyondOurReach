@@ -15,7 +15,7 @@ public class PawnEffect_TenebriteExposure : PawnEffect
         TenebralPsychosis.UpdatePawn(p, e.opp.site.daysOnSite, emission);
 }
 
-// A full blessing that never fades, on one blessable part, for an Orientis pawn that has none yet.
+// A full blessing that never fades, on one random untouched part of an Orientis pawn, who can carry any number.
 public class PawnEffect_TouchOfTheHoly : PawnEffect
 {
     public float chance = 0.1f;
@@ -24,7 +24,7 @@ public class PawnEffect_TouchOfTheHoly : PawnEffect
 
     public override void Apply(Pawn p, Expedition e, Outcome outcome, ExpeditionReport report)
     {
-        if (Blessings.Touch is not { } touch || !Orientis.IsOrientis(p) || Blessings.HasTouch(p) || !Rand.Chance(chance))
+        if (Blessings.Touch is not { } touch || !Orientis.IsOrientis(p) || !Rand.Chance(chance))
         {
             return;
         }

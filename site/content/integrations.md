@@ -60,7 +60,7 @@ With [Expeditions](https://bambaryla-mods.github.io/rimworldExpeditions/) loaded
 | Reaping | Path of Dark | Kills that sate bloodlust and feed crystallization. One trip never crystallizes a brain fully. |
 | Pact: raze, slaughter, great hunt | A dark pact with that price is under way | Pays the pact from the field. The offer appears as soon as the pact starts and goes when it ends. |
 
-**Touch of the holy** is a blessing that never fades: the same strength as the blessing bench's, on one body part, one per pawn. The bench can't bless a touched part again.
+**Touch of the holy** is a blessing that never fades: the same strength as the blessing bench's, on one body part. Each part can be touched once, and a pawn can carry any number. The bench can't bless a touched part again.
 
 BOR also changes some of Expeditions' own sites:
 - The Solar Republic pays its jobs in sunsteel, sunweave and fuel rods.

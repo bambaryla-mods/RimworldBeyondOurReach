@@ -48,6 +48,24 @@ public class CrusaderFilesTests
         }
     }
 
+    // A touch goes only on parts the blessing bench can bless, and the champion has them all.
+    [Fact]
+    public void Every_crusader_kind_is_touched_by_the_holy()
+    {
+        List<string> blessable = XDocument.Load(Path.Combine(Common, "Defs", "ThingDefs_Buildings", "orientis", "Buildings_Orientis.xml"))
+            .Descendants("blessableParts").Single().Elements().Select(e => e.Value).ToList();
+        foreach (XElement kind in Kinds)
+        {
+            List<string> touched = kind.Descendants("touchedParts").Single().Elements().Select(e => e.Value).ToList();
+            Assert.NotEmpty(touched);
+            Assert.Empty(touched.Except(blessable));
+            if ((string)kind.Element("defName")! == "BOR_Orientis_Champion")
+            {
+                Assert.Equal(blessable.Order(), touched.Order());
+            }
+        }
+    }
+
     [Fact]
     public void Player_only_weapons_stay_player_only()
     {

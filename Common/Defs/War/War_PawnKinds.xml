@@ -4,8 +4,10 @@
 	     generator never picks, so DefModExtension_Crusader dresses and arms them: the armour in apparelRequired, and a
 	     random weapon carrying weaponTag (added to the weapons in Patches/War/War_Weapons.xml). They are made Orientis
 	     the same way the Path of Light makes them. Their gear burns away when they are downed or die.
-	     combatPower: 400 is BOR_Umbral's, the same tier on the other side. The domitor is that times 1.5, the champion
-	     times 3; the champion is never part of a raid. -->
+	     touchedParts carry the touch of the holy, a lasting blessing (every part of that kind, so both arms): without it
+	     they would fight in natural bodies against Umbrals grown in full.
+	     combatPower: 400 for a crusader; BOR_Umbral, far stronger in a fight, is 1000. The domitor is a crusader times
+	     1.5, the champion times 3; the champion is never part of a raid. -->
 	<PawnKindDef Name="BOR_War_CrusaderBase" Abstract="True">
 		<race>Human</race>
 		<defaultFactionType>BOR_OrientisCrusade</defaultFactionType>
@@ -50,6 +52,10 @@
 		<modExtensions>
 			<li Class="BeyondOurReach.DefModExtension_Crusader">
 				<weaponTag>BOR_Kind_Orientis_Crusader</weaponTag>
+				<touchedParts>
+					<li>Arm</li>
+					<li>Leg</li>
+				</touchedParts>
 			</li>
 		</modExtensions>
 	</PawnKindDef>
@@ -77,6 +83,10 @@
 		<modExtensions>
 			<li Class="BeyondOurReach.DefModExtension_Crusader">
 				<weaponTag>BOR_Kind_Orientis_Marksman</weaponTag>
+				<touchedParts>
+					<li>Eye</li>
+					<li>Arm</li>
+				</touchedParts>
 			</li>
 		</modExtensions>
 	</PawnKindDef>
@@ -104,6 +114,10 @@
 		<modExtensions>
 			<li Class="BeyondOurReach.DefModExtension_Crusader">
 				<weaponTag>BOR_Kind_Orientis_Gunner</weaponTag>
+				<touchedParts>
+					<li>Eye</li>
+					<li>Arm</li>
+				</touchedParts>
 			</li>
 		</modExtensions>
 	</PawnKindDef>
@@ -133,6 +147,12 @@
 		<modExtensions>
 			<li Class="BeyondOurReach.DefModExtension_Crusader">
 				<weaponTag>BOR_Kind_Orientis_Domitor</weaponTag>
+				<touchedParts>
+					<li>Eye</li>
+					<li>Arm</li>
+					<li>Leg</li>
+					<li>Heart</li>
+				</touchedParts>
 			</li>
 		</modExtensions>
 	</PawnKindDef>
@@ -161,6 +181,19 @@
 		<modExtensions>
 			<li Class="BeyondOurReach.DefModExtension_Crusader">
 				<weaponTag>BOR_Kind_Orientis_Champion</weaponTag>
+				<touchedParts>
+					<li>Eye</li>
+					<li>Ear</li>
+					<li>Jaw</li>
+					<li>Brain</li>
+					<li>Arm</li>
+					<li>Leg</li>
+					<li>Spine</li>
+					<li>Heart</li>
+					<li>Liver</li>
+					<li>Kidney</li>
+					<li>Lung</li>
+				</touchedParts>
 			</li>
 		</modExtensions>
 	</PawnKindDef>

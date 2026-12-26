@@ -52,7 +52,7 @@
 		</allowedArrivalTemperatureRange>
 		<maxPawnCostPerTotalPointsCurve>
 			<points>
-				<li>(0, 400)</li>
+				<li>(0, 1000)</li>
 				<li>(100000, 100000)</li>
 			</points>
 		</maxPawnCostPerTotalPointsCurve>

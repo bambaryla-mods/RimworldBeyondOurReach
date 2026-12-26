@@ -5,10 +5,11 @@ using Verse.AI;
 
 namespace BeyondOurReach;
 
-// On a crusader kind: what it fights with, and the gold left behind when its gear burns away.
+// On a crusader kind: what it fights with, the parts touched by the holy, and the gold left behind when its gear burns away.
 public class DefModExtension_Crusader : DefModExtension
 {
     public string weaponTag = "";
+    public List<BodyPartDef> touchedParts = new();
     public IntRange gold = new(3, 8);
 
     public override IEnumerable<string> ConfigErrors()
@@ -43,12 +44,19 @@ public static class Crusaders
 
     public static bool IsCrusader(Pawn pawn) => pawn.kindDef?.HasModExtension<DefModExtension_Crusader>() == true;
 
-    // Orientis, in their armour, with a weapon of their kind. The game's generator leaves them bare: their gear is never
-    // picked at random.
+    // Orientis, touched by the holy, in their armour, with a weapon of their kind. The game's generator leaves them
+    // bare: their gear is never picked at random.
     public static void Equip(Pawn pawn)
     {
         DefModExtension_Crusader ext = pawn.kindDef.GetModExtension<DefModExtension_Crusader>();
         Orientis.Convert(pawn);
+        if (Blessings.Touch is { } touch)
+        {
+            foreach (BodyPartRecord part in Blessings.Blessable(pawn, ext.touchedParts).ToList())
+            {
+                pawn.health.AddHediff(touch, part);
+            }
+        }
         if (pawn.apparel != null)
         {
             foreach (ThingDef def in pawn.kindDef.apparelRequired ?? new List<ThingDef>())

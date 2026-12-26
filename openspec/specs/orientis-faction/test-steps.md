@@ -206,7 +206,7 @@ Place a bench, a mat and a cache within 12 cells, with no pod. Use an Orientis p
 Place the bench.
 
 1. Right-click it with a non-Orientis pawn. **Expected:** a disabled option saying only Orientis pawns can.
-2. Right-click with an Orientis pawn, and choose the blessing option. **Expected:** a window listing eyes, ears, jaw, brain, arms, legs, heart, liver, kidneys and lungs.
+2. Right-click with an Orientis pawn, and choose the blessing option. **Expected:** a window listing eyes, ears, jaw, brain, arms, legs, spine, heart, liver, kidneys and lungs.
 3. Confirm the Begin button is disabled until a part is checked.
 4. Choose the heart and an arm, then begin. **Expected:** the pawn walks over and meditates for about 40 seconds of game time, with a progress bar.
 5. When done, **expected:** a message, and a "blessed" hediff on each part showing about 15 days left. Blood pumping and manipulation go up.
@@ -215,7 +215,7 @@ Place the bench.
 8. Interrupt the job partway. **Expected:** no blessing is applied.
 9. Let a blessing run out. **Expected:** the hediff disappears and stats return to normal.
 10. Check a pawn with a missing or bionic part. **Expected:** that part isn't listed.
-11. Check a blessed part with no scar in the health tab. **Expected:** it shows 320% efficiency, above a kwazaari part at 234% and below a tenebral part at 422%.
+11. Check a blessed part with no scar in the health tab. **Expected:** the part and the blessing's own tooltip both show 320% efficiency, not +220%, above a kwazaari part at 234% and below a tenebral part at 422%.
 
 ## 12. Symbols
 

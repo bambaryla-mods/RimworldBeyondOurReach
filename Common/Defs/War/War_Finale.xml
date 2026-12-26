@@ -99,14 +99,14 @@
 	</GenStepDef>
 
 	<!-- ==== The champions ==== -->
-	<!-- As BOR_Umbral, worth three of them, like the crusade's champion. -->
+	<!-- As BOR_Umbral, worth three of them, as the crusade's champion is worth three crusaders. -->
 	<PawnKindDef>
 		<defName>BOR_War_UmbralChampion</defName>
 		<label>umbral champion</label>
 		<labelPlural>umbral champions</labelPlural>
 		<race>Human</race>
 		<defaultFactionType>BOR_Umbrals</defaultFactionType>
-		<combatPower>1200</combatPower>
+		<combatPower>3000</combatPower>
 		<minGenerationAge>40</minGenerationAge>
 		<maxGenerationAge>60</maxGenerationAge>
 		<itemQuality>Legendary</itemQuality>

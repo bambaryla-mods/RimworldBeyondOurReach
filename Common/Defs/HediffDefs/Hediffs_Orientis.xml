@@ -40,8 +40,8 @@
 		</stages>
 	</HediffDef>
 
-	<!-- Touch of the holy, from an Orientis expedition: a blessing that never fades. One per pawn; the bench can't
-	     bless a touched part again. Priced like the blessing. -->
+	<!-- Touch of the holy, from a pact of the light or an Orientis expedition: a blessing that never fades. One per
+	     body part; the bench can't bless a touched part again. Priced like the blessing. -->
 	<HediffDef>
 		<defName>BOR_TouchOfTheHoly</defName>
 		<priceOffset>2641</priceOffset>

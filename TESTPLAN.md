@@ -178,7 +178,8 @@ Dev buttons added for these tests:
 - [ ] A dark pact at the mirror can run at the same time.
 - [ ] Press **DEV: complete light pact** on a cache pact. The research finishes and a letter says so.
 - [ ] **Touch of the holy**: pick a pawn, then one of their body parts. Complete the pact. That part has the lasting blessing.
-- [ ] A pawn who already has the touch is greyed out in the list.
+- [ ] Ask for a second touch with the same pawn. The part already touched is not offered, the others are. Complete it: the pawn now has two touches.
+- [ ] A pawn with every part touched is greyed out in the list.
 - [ ] Press **DEV: fail light pact**. A golden beam strikes every cache on the map, each is emptied, nothing is damaged, and a letter names the reason.
 - [ ] Press **DEV: 100 ticks left** and wait. The pact expires the same way.
 - [ ] **Abandon pact** asks to confirm, then fires the beam.
@@ -635,6 +636,7 @@ What the automated tests (`dotnet test Source/Tests/BeyondOurReach.Tests.csproj`
 ## 3. Crusaders
 
 1. Dark war, **Send a hunter**: a golden beam, one crusader in gold gear with an Orientis weapon, going for one person.
+   In their health tab both arms and both legs are touched by the holy.
 2. Down them: their weapon and armour are destroyed as they fall. Kill one: a golden beam, and 3 to 8 gold. Nothing of
    theirs can be worn or sold.
 3. When their target dies they leave in a beam. Capture one: they stop hunting.

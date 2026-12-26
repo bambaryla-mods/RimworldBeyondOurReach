@@ -29,13 +29,12 @@
   <BOR_LightPact_Reason_Abandoned>pakt został porzucony.</BOR_LightPact_Reason_Abandoned>
   <BOR_LightPact_Reason_MakerLost>{0} już nie należy do kolonii, a dotyk był przeznaczony właśnie dla tej osoby.</BOR_LightPact_Reason_MakerLost>
   <BOR_LightPact_Reason_PartLost>{0}: nie ma już części ciała, której światło miało dotknąć.</BOR_LightPact_Reason_PartLost>
-  <BOR_LightPact_Reason_AlreadyTouched>{0}: dotyk świętości przyszedł skądinąd, a pionek może nosić tylko jeden.</BOR_LightPact_Reason_AlreadyTouched>
+  <BOR_LightPact_Reason_AlreadyTouched>{0}: ta część ciała ({1}) ma już dotyk świętości, który przyszedł skądinąd.</BOR_LightPact_Reason_AlreadyTouched>
   <BOR_LightPact_Reason_SlaveLost>{0}: tego niewolnika nie da się już wyzwolić.</BOR_LightPact_Reason_SlaveLost>
   <BOR_LightPact_Active>Pakt światła już trwa: {0}.</BOR_LightPact_Active>
   <BOR_LightPact_Communing>Ktoś już łączy się ze światłem.</BOR_LightPact_Communing>
   <BOR_LightPact_NeedsPact>Najpierw potrzeba: {0}.</BOR_LightPact_NeedsPact>
   <BOR_LightPact_OrientisOnly>ze światłem mogą łączyć się tylko pionki Orientis</BOR_LightPact_OrientisOnly>
-  <BOR_LightPact_AlreadyTouched>nosi już dotyk świętości</BOR_LightPact_AlreadyTouched>
   <BOR_LightPact_NoPart>nie ma części, której światło mogłoby dotknąć</BOR_LightPact_NoPart>
   <BOR_LightPact_AbandonConfirm>Porzucić pakt światła? Złoty promień uderzy w każdy magazyn medytacji i go opróżni.</BOR_LightPact_AbandonConfirm>
   <BOR_LightPact_Inspect>Pakt światła ({0}): {1}\nPozostały czas: {2}</BOR_LightPact_Inspect>
@@ -50,9 +49,9 @@
   <BOR_LightPact_Abandon>Porzuć pakt</BOR_LightPact_Abandon>
   <BOR_LightPact_AbandonDesc>Zrezygnuj z trwającego paktu światła. Liczy się jako złamany: złoty promień opróżni każdy magazyn medytacji.</BOR_LightPact_AbandonDesc>
   <BOR_LightPact_TouchRow>Dotyk świętości</BOR_LightPact_TouchRow>
-  <BOR_LightPact_TouchRowSub>trwałe błogosławieństwo dla proszącego pionka, raz na każdego</BOR_LightPact_TouchRowSub>
+  <BOR_LightPact_TouchRowSub>trwałe błogosławieństwo dla proszącego pionka, raz na każdą część ciała</BOR_LightPact_TouchRowSub>
   <BOR_LightPact_RowTip>{0}\n\n{1}\n\nUczynek trzeba spełnić w ciągu: {2}. Inaczej złoty promień opróżni każdy magazyn medytacji.</BOR_LightPact_RowTip>
-  <BOR_LightPact_TouchTip>Dotyk świętości\n\nPionek, który łączy się ze światłem, wybiera jedną ze swoich części ciała. Gdy uczynek zostanie spełniony, ta część jest pobłogosławiona na zawsze: działa znacznie lepiej, niż stworzyła ją natura, a błogosławieństwo nigdy nie gaśnie. Pionek może nosić tylko jeden dotyk.\n\nUczynek trzeba spełnić w ciągu: {0}. Inaczej złoty promień opróżni każdy magazyn medytacji.</BOR_LightPact_TouchTip>
+  <BOR_LightPact_TouchTip>Dotyk świętości\n\nPionek, który łączy się ze światłem, wybiera jedną ze swoich części ciała. Gdy uczynek zostanie spełniony, ta część jest pobłogosławiona na zawsze: działa znacznie lepiej, niż stworzyła ją natura, a błogosławieństwo nigdy nie gaśnie. Każdej części ciała można dotknąć raz, a pionek może nosić dowolnie wiele dotyków.\n\nUczynek trzeba spełnić w ciągu: {0}. Inaczej złoty promień opróżni każdy magazyn medytacji.</BOR_LightPact_TouchTip>
   <BOR_LightPact_NoOrientis>Na tej mapie nie ma żadnego pionka Orientis z kolonii.</BOR_LightPact_NoOrientis>
   <BOR_LightPact_Confirm>{0} połączy się ze światłem i poprosi o: {1}. Światło wskaże dobry uczynek, który trzeba spełnić w ciągu: {2}. Jeśli nie zostanie spełniony, złoty promień uderzy w każdy magazyn medytacji i go opróżni.\n\nZawrzeć pakt?</BOR_LightPact_Confirm>
   <BOR_LightPact_Reason_NoSlaveToFree>nie ma już nikogo, kogo dałoby się wyzwolić.</BOR_LightPact_Reason_NoSlaveToFree>

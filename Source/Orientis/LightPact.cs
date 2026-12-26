@@ -217,7 +217,7 @@ public class CompLightPact : ThingComp
         return null;
     }
 
-    // Why this pawn cannot make the pact, or null if they can. The touch goes to the pawn who asks, once per pawn.
+    // Why this pawn cannot make the pact, or null if they can. The touch goes to the pawn who asks, once per part.
     public string? PawnBlockReason(Pawn pawn, bool touch)
     {
         if (!Orientis.IsOrientis(pawn))
@@ -231,10 +231,6 @@ public class CompLightPact : ThingComp
         if (!pawn.Spawned || pawn.Map != parent.Map || !pawn.CanReach(parent, PathEndMode.InteractionCell, Danger.Deadly))
         {
             return "NoPath".Translate();
-        }
-        if (touch && Blessings.HasTouch(pawn))
-        {
-            return "BOR_LightPact_AlreadyTouched".Translate();
         }
         if (touch && !TouchParts(pawn).Any())
         {

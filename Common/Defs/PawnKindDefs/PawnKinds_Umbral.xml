@@ -8,7 +8,7 @@
 		<labelPlural>umbrals</labelPlural>
 		<race>Human</race>
 		<defaultFactionType>BOR_Umbrals</defaultFactionType>
-		<combatPower>400</combatPower>
+		<combatPower>1000</combatPower>
 		<minGenerationAge>25</minGenerationAge>
 		<maxGenerationAge>60</maxGenerationAge>
 		<itemQuality>Legendary</itemQuality>

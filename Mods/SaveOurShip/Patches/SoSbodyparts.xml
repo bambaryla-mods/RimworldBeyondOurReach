@@ -28,11 +28,11 @@
 					</stages>
 				</value>
 			</li>
-			<!-- Tier 3 (tenebral) -->
+			<!-- Tier 3 (tenebral). Its base already has a stage; without Inherit="False" the lung would end up with two -->
 			<li Class="PatchOperationAdd">
 				<xpath>Defs/HediffDef[defName="BOR_TenebralBionicLung"]</xpath>
 				<value>
-					<stages>
+					<stages Inherit="False">
 						<li>
 							<statOffsets>
 								<HypoxiaResistance>0.95</HypoxiaResistance>
