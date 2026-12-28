@@ -143,6 +143,10 @@
 	<ThingDef Name="TenebralGunBase" Abstract="True" ParentName="BaseHumanMakeableGun">
 		<generateCommonality>0.02</generateCommonality>
 		<weaponTags Inherit="False"  />
+		<recipeMaker>
+			<!-- drops the vanilla gunsmithing research -->
+			<researchPrerequisite Inherit="False" IsNull="True" />
+		</recipeMaker>
 	</ThingDef>
 
 	<ThingDef ParentName="TenebralGunBase">

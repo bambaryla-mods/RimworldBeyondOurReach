@@ -241,16 +241,16 @@ Tier I = solar, II = quasar/kwazaari, III = tenebral, IV = umbral (moved from te
 | II | sunlight (`BOR_Sunlight`) | BOR_MedicineBench_II | BOR_Research_Drugs_II | Common/Defs/ThingDefs_Items/Tier2/Drugs/Sunlight.xml |
 | III | femtoclusters (`BOR_Femtoclusters`) | BOR_Bench_IV, BasicArchotechWorkbench, Dark Archotech Altar | BOR_Research_Medicine_III | Common/Defs/ThingDefs_Items/resource.xml |
 | III | tenebral appendage template (`BOR_TenebralAppendage`) | BOR_MedicineBench_IV, Dark Archotech Altar | BOR_Research_Bionics_III | Common/Defs/BodyPartDefs/Tier3/Bodyparts.xml |
-| III | tenebral assault rifle (`BOR_Gun_AssaultRifle_TIII`) | BOR_Bench_IV, Dark Archotech Altar | BOR_Research_Weapons_III | Common/Defs/ThingDefs_Items/Tier3/WeaponRanged/RangedArchotech.xml |
+| III | tenebral assault rifle (`BOR_Gun_AssaultRifle_TIII`) | BOR_Bench_IV, Dark Archotech Altar | - | Common/Defs/ThingDefs_Items/Tier3/WeaponRanged/RangedArchotech.xml |
 | III | tenebral backpack (`BOR_Tenebral_Apparel_Backpack`) | BOR_Bench_IV, Dark Archotech Altar | BOR_Research_Armor_III | Common/Defs/ThingDefs_Items/Tier3/Armor/BOR_StatBoostApparel.xml |
 | III | tenebral baton (`Bamba_Melee_Tenebral_Baton`) | BOR_Bench_IV, Dark Archotech Altar | Bamba_Melee_Research_Tenebral | AllBambaMelee/1.7/Defs/ThingDefs_Misc/Bamba_Melee_Weapons_BOR.xml |
 | III | tenebral bio-vaccine (`BOR_TenebralVaccine_Bio`) | BOR_MedicineBench_IV, Dark Archotech Altar | BOR_Research_Vaccines_Combined | Mods/Vaccines/Defs/vacc_combined_vaccines_patch.xml |
 | III | tenebral bodysuit (`BOR_Tenebral_Carbonsuit`) | BOR_Bench_IV, Dark Archotech Altar | BOR_Research_Production_III | Common/Defs/ThingDefs_Items/Tier3/Armor/apparel_bodysuit.xml |
-| III | tenebral chain shotgun (`BOR_Gun_ChainShotgun_TIII`) | BOR_Bench_IV, Dark Archotech Altar | BOR_Research_Weapons_III | Common/Defs/ThingDefs_Items/Tier3/WeaponRanged/RangedArchotech.xml |
+| III | tenebral chain shotgun (`BOR_Gun_ChainShotgun_TIII`) | BOR_Bench_IV, Dark Archotech Altar | - | Common/Defs/ThingDefs_Items/Tier3/WeaponRanged/RangedArchotech.xml |
 | III | tenebral gladius (`Bamba_Melee_Tenebral_Gladius`) | BOR_Bench_IV, Dark Archotech Altar | Bamba_Melee_Research_Tenebral | AllBambaMelee/1.7/Defs/ThingDefs_Misc/Bamba_Melee_Weapons_BOR.xml |
 | III | tenebral hammer (`Bamba_Melee_Tenebral_Hammer`) | BOR_Bench_IV, Dark Archotech Altar | Bamba_Melee_Research_Tenebral | AllBambaMelee/1.7/Defs/ThingDefs_Misc/Bamba_Melee_Weapons_BOR.xml |
 | III | tenebral knife (`Bamba_Melee_Tenebral_Knife`) | BOR_Bench_IV, Dark Archotech Altar | Bamba_Melee_Research_Tenebral | AllBambaMelee/1.7/Defs/ThingDefs_Misc/Bamba_Melee_Weapons_BOR.xml |
-| III | tenebral lmg (`BOR_Gun_LMG_TIII`) | BOR_Bench_IV, Dark Archotech Altar | BOR_Research_Weapons_III | Common/Defs/ThingDefs_Items/Tier3/WeaponRanged/RangedArchotech.xml |
+| III | tenebral lmg (`BOR_Gun_LMG_TIII`) | BOR_Bench_IV, Dark Archotech Altar | - | Common/Defs/ThingDefs_Items/Tier3/WeaponRanged/RangedArchotech.xml |
 | III | tenebral longsword (`Bamba_Melee_Tenebral_Longsword`) | BOR_Bench_IV, Dark Archotech Altar | Bamba_Melee_Research_Tenebral | AllBambaMelee/1.7/Defs/ThingDefs_Misc/Bamba_Melee_Weapons_BOR.xml |
 | III | tenebral mace (`Bamba_Melee_Tenebral_Mace`) | BOR_Bench_IV, Dark Archotech Altar | Bamba_Melee_Research_Tenebral | AllBambaMelee/1.7/Defs/ThingDefs_Misc/Bamba_Melee_Weapons_BOR.xml |
 | III | tenebral marine helmet (`BOR_Tenebral_Apparel_PowerArmorHelmet`) | BOR_Bench_IV, Dark Archotech Altar | BOR_Research_Armor_III | Common/Defs/ThingDefs_Items/Tier3/Armor/apparel_headgear.xml |
@@ -259,12 +259,12 @@ Tier I = solar, II = quasar/kwazaari, III = tenebral, IV = umbral (moved from te
 | III | tenebral mechlord helmet (`BOR_Tenebral_Apparel_ArmorHelmetMechlordHelmet`) | BOR_Bench_IV, Dark Archotech Altar | BOR_Research_Mechtech_III | Mods/Biotech/Defs/tiered_mechanitor_apparel.xml |
 | III | tenebral mechlord suit (`BOR_Tenebral_Apparel_MechlordSuit`) | BOR_Bench_IV, Dark Archotech Altar | BOR_Research_Mechtech_III | Mods/Biotech/Defs/tiered_mechanitor_apparel.xml |
 | III | tenebral organ template (`BOR_TenebralOrgan`) | BOR_MedicineBench_IV, Dark Archotech Altar | BOR_Research_Bionics_III | Common/Defs/BodyPartDefs/Tier3/Bodyparts.xml |
-| III | tenebral pistol (`BOR_Gun_Autopistol_TIII`) | BOR_Bench_IV, Dark Archotech Altar | BOR_Research_Weapons_III | Common/Defs/ThingDefs_Items/Tier3/WeaponRanged/RangedArchotech.xml |
+| III | tenebral pistol (`BOR_Gun_Autopistol_TIII`) | BOR_Bench_IV, Dark Archotech Altar | - | Common/Defs/ThingDefs_Items/Tier3/WeaponRanged/RangedArchotech.xml |
 | III | tenebral polehammer (`Bamba_Melee_Tenebral_Polehammer`) | BOR_Bench_IV, Dark Archotech Altar | Bamba_Melee_Research_Tenebral | AllBambaMelee/1.7/Defs/ThingDefs_Misc/Bamba_Melee_Weapons_BOR.xml |
 | III | tenebral power armor (`BOR_Tenebral_Apparel_PowerArmor`) | BOR_Bench_IV, Dark Archotech Altar | BOR_Research_Armor_III | Common/Defs/ThingDefs_Items/Tier3/Armor/apparel_armor.xml |
 | III | tenebral shield (`Bamba_Melee_Tenebral_Shield`) | BOR_Bench_IV, Dark Archotech Altar | Bamba_Melee_Research_Tenebral | AllBambaMelee/1.7/Defs/ThingDefs_Misc/Bamba_Melee_Shields.xml |
 | III | tenebral shield belt (`BOR_Tenebral_Apparel_ShieldBelt`) | BOR_Bench_IV, Dark Archotech Altar | BOR_Research_Armor_III, ShieldBelt | Common/Defs/ThingDefs_Items/Tier3/Various/Tier3_Apparel_Belts.xml |
-| III | tenebral sniper rifle (`BOR_Gun_SniperRifle_TIII`) | BOR_Bench_IV, Dark Archotech Altar | BOR_Research_Weapons_III | Common/Defs/ThingDefs_Items/Tier3/WeaponRanged/RangedArchotech.xml |
+| III | tenebral sniper rifle (`BOR_Gun_SniperRifle_TIII`) | BOR_Bench_IV, Dark Archotech Altar | - | Common/Defs/ThingDefs_Items/Tier3/WeaponRanged/RangedArchotech.xml |
 | III | tenebral spear (`Bamba_Melee_Tenebral_Spear`) | BOR_Bench_IV, Dark Archotech Altar | Bamba_Melee_Research_Tenebral | AllBambaMelee/1.7/Defs/ThingDefs_Misc/Bamba_Melee_Weapons_BOR.xml |
 | III | tenebrite amplifier (`BOR_TenebriteAmplifier`) | BOR_Bench_II | BOR_Research_Analyzer_III | Common/Defs/ThingDefs_Items/ThingDefs_Artifacts.xml |
 | III | tenebrite crystals (`BOR_Tenebrite`) | BOR_Bench_II, BOR_Bench_IV, Dark Archotech Altar | BOR_Research_Analyzer_III, BOR_Research_Production_III | Common/Defs/ThingDefs_Items/Tier3/Resources/tenebrite.xml |
