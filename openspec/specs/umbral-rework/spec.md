@@ -23,6 +23,11 @@ A hidden `BOR_Umbrals` faction SHALL exist in every new world, permanently hosti
 ### Requirement: Umbral ideoligion
 With Ideology, the `BOR_Umbrals` faction SHALL hold a fixed ideoligion, "Umbrals", loaded as designed from `Mods/Ideology/Ideos/Umbrals.rid`, with one deity, Horax, and no roles. It SHALL stay out of the Ideoligions tab until a pawn holding it spawns. A player pawn that turns Umbral SHALL switch to it, and the rest of the colony SHALL keep theirs. Worlds created without the faction get no support.
 
+### Requirement: Umbral research only
+The Umbral ideoligion SHALL hold the precept `BOR_Research_UmbralOnly` in vanilla's research issue. Its followers SHALL do no research, not even when ordered, unless the project under way is umbral: one whose `requiredResearchBuilding` is the umbral spire (`BOR_Research_Unlocker_IV`), compat projects included. A follower at a bench SHALL stop at once when the project changes to any other. The rule follows the ideoligion, not the xenotype, and covers bench research only: dark pacts and the dark archotech commune stay open to Umbrals. Colonists of other ideoligions MAY still do umbral research. Random ideoligions SHALL never pick the precept; a player can.
+
+When a save loads and the `BOR_Umbrals` faction's ideoligion still holds `Research_None`, that precept SHALL be replaced with this one. No other ideoligion is changed, and nothing happens in classic mode. Implemented in `Source/Umbral/UmbralResearch.cs`.
+
 ### Requirement: Umbrals feel nothing
 Turning Umbral SHALL remove all of a pawn's traits and memories. An Umbral SHALL have one thought, `BOR_UmbralEmpty`, with no mood effect, and SHALL gain no other, social thoughts included. Its mood SHALL stay at 50% whatever the difficulty.
 

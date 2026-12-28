@@ -61,6 +61,10 @@ An Umbral pact lasts {{ value("QuestScriptDef", "BOR_UmbralPact", "root/duration
 
 One deed can pay several Umbrals' pacts at once. A pact fails if time runs out before it's paid (except a vigil, which time pays), or if its Umbral dies or leaves the colony, and a failure brings the same punishment as a failed [dark pact](research.html#dark-pacts).
 
+## Umbral research
+
+With Ideology, a colonist who turns Umbral takes up the Umbral ideoligion, which allows umbral research and no other. While the colony works on anything else, they leave the benches alone, even when ordered. Dark pacts are still open to them, and so is umbral research to everyone else.
+
 ## Righteous Slaughter
 
 Once you have an Umbral, a butcher table offers the Righteous Slaughter. Pick an Umbral and a prisoner: the Umbral pins the prisoner down, carries them to the table and tears them apart alive. Only a skull named after the victim is left, and it counts as an execution. Everyone else is disturbed by it unless their ideoligion exalts it.

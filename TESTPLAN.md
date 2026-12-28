@@ -812,3 +812,20 @@ The debug action **Pawns > Advance darkness 15 days** moves a pawn's clock.
 - [ ] A prisoner or a child with a tenebral part doesn't have the need.
 - [ ] In the dark mirror's window, hover over a colonist incapable of violence and over a Wimp. Each card has a red warning, for bloodlust and for pain (30%, 45 days). A pawn who is both has two. An ordinary colonist has none.
 - [ ] Order the first tenebral part for one of them. A confirmation repeats the warning; going back orders nothing, and confirming sends them in. Their second part asks nothing, and neither does healing or stasis.
+
+# Test plan: Umbral research precept
+
+Nobody has gone through this list by hand yet. Items marked *(auto)* were checked in the running game on 2026-12-28, with and without Ideology: start the stage 1 self-test of the Skip Gate mission with `-borselftestonly=umbralresearch` added. It leaves out how the precept looks in the ideoligion window and a real save from before the change (it puts the old precept back and reloads instead).
+
+- Design: `docs/superpowers/specs/2026-12-28-umbral-research-precept-design.md`
+- Plan: `docs/superpowers/plans/2026-12-28-umbral-research-precept.md`
+
+- [ ] Load a save from before this update with an Umbral. The Umbral ideoligion has the precept **research: umbral only** instead of **research: not allowed**, with no errors. Save and load again: nothing changes. *(auto, except for the real save)*
+- [ ] An ideoligion of your own with **research: not allowed** keeps it. *(auto)*
+- [ ] With an umbral project active, an Umbral researches it at the umbral spire. *(auto)*
+- [ ] With any other project active, an Umbral does no research. Ordering them to a bench by right-click is refused with a reason. *(auto, except for the menu)*
+- [ ] Switch from an umbral project to another while an Umbral is at the spire. They leave at once. *(auto)*
+- [ ] A colonist of another ideoligion keeps researching through a switch. *(auto)*
+- [ ] An Umbral can still make a dark pact at the dark mirror for tenebral research.
+- [ ] Hover over the precept: its card lists research that isn't umbral as forbidden. In Polish it is translated.
+- [ ] In the ideoligion editor the precept can be picked by hand under research.

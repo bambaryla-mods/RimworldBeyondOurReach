@@ -41,7 +41,7 @@
 			</li>
 			<li>
 				<name>research</name>
-				<def>Research_None</def>
+				<def>BOR_Research_UmbralOnly</def>
 				<ID>2310</ID>
 				<randomSeed>-1505365002</randomSeed>
 				<usesDefiniteArticle>True</usesDefiniteArticle>

@@ -3,6 +3,7 @@ using HarmonyLib;
 using RimWorld;
 using UnityEngine;
 using Verse;
+using Verse.AI;
 
 namespace BeyondOurReach;
 
@@ -33,7 +34,8 @@ public static class DarknessSelfTest
         {
             Pawn pawn = PawnGenerator.GeneratePawn(new PawnGenerationRequest(PawnKindDefOf.Colonist, colonist ? Faction.OfPlayer : null,
                 forceGenerateNewPawn: true, canGeneratePawnRelations: false, developmentalStages: age, forcedTraits: trait == null ? null : new[] { trait }));
-            if (!fits(pawn))
+            // Old scars or an illness would add to the pain the test measures and can down a pawn early.
+            if (!fits(pawn) || pawn.health.hediffSet.hediffs.Any(h => h.def.isBad))
             {
                 pawn.Destroy();
                 continue;
@@ -81,7 +83,8 @@ public static class DarknessSelfTest
     }
 
     private static string State(Pawn p) => $"need {Need(p) != null}, days {Need(p)?.Days}, stage {Need(p)?.Stage}, bar {Need(p)?.CurLevel}, "
-        + $"bloodlust {Bloodlust(p)}, pain {Pain(p)?.CurStage?.painOffset}, mood {Mood(p)}, downed {p.Downed}";
+        + $"bloodlust {Bloodlust(p)}, pain {Pain(p)?.CurStage?.painOffset}, mood {Mood(p)}, downed {p.Downed}, "
+        + string.Join("+", p.health.hediffSet.hediffs.Select(h => h.def.defName));
 
     private static string? Expect(Pawn p, bool ok) => ok ? null : State(p);
 
@@ -95,6 +98,7 @@ public static class DarknessSelfTest
     private static void BeforeReload(GameComponent_SkipGateSelfTest t)
     {
         Pawn late = null!, old = null!;
+        t.ClearGround(20);
         t.Step("a pawn without tenebral parts has neither need", () =>
         {
             late = Make(Ordinary, Late);
@@ -281,7 +285,9 @@ public static class DarknessSelfTest
             Dialog_MessageBox dialog = Find.WindowStack.WindowOfType<Dialog_MessageBox>();
             dialog.buttonAAction();
             dialog.Close(false);
-            return mirror.OperationTarget == both && !Find.WindowStack.IsOpen(window) ? null : "target " + mirror.OperationTarget;
+            return mirror.OperationTarget == both && !Find.WindowStack.IsOpen(window) ? null
+                : $"target {mirror.OperationTarget}; refused: {mirror.Order(both, TenebralPodMode.Operating, null, null)}; {both.Position} to {mirror.InteractionCell}, "
+                    + $"downed {both.Downed}, job {both.CurJobDef}, reach {both.CanReach(mirror, PathEndMode.InteractionCell, Danger.Deadly)}, standable {mirror.InteractionCell.Standable(mirror.Map)}";
         });
     }
 }

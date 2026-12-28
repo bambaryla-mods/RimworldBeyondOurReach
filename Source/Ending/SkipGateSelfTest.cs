@@ -53,6 +53,10 @@ public class GameComponent_SkipGateSelfTest : GameComponent
         {
             DarknessSelfTest.Add(this, stage);
         }
+        else if (Requested && GenCommandLine.TryGetCommandLineArg("borselftestonly", out only) && only == "umbralresearch")
+        {
+            UmbralResearchSelfTest.Add(this, ExpectActive, stage);
+        }
         else if (Requested)
         {
             SkipGateSelfTestSteps.Add(this, ExpectActive, stage);
@@ -109,6 +113,23 @@ public class GameComponent_SkipGateSelfTest : GameComponent
         }
         return null;
     } });
+
+    // Open floor around the map's center. The map is random: rock or water there can keep pawns from what a test places.
+    public void ClearGround(int radius) => Step("", () =>
+    {
+        Map map = Find.CurrentMap;
+        foreach (IntVec3 cell in CellRect.CenteredOn(map.Center, radius).ClipInsideMap(map))
+        {
+            foreach (Thing thing in cell.GetThingList(map).Where(t => t is not Pawn && t.def.destroyable).ToList())
+            {
+                thing.Destroy();
+            }
+            map.roofGrid.SetRoof(cell, null);
+            map.terrainGrid.SetTerrain(cell, TerrainDefOf.Concrete);
+            map.fogGrid.Unfog(cell);
+        }
+        return null;
+    });
 
     // Lets the game run for this many ticks before the next step.
     public void Wait(int ticks) => steps.Add(new TestStep { check = () =>

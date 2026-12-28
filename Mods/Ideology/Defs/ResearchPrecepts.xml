@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- Held by the Umbral ideoligion (Ideos/Umbrals.rid) in place of Research_None. Random ideoligions never pick it; a
+       player can. The issue and its icon are vanilla's. -->
+  <PreceptDef>
+    <defName>BOR_Research_UmbralOnly</defName>
+    <issue>Research</issue>
+    <label>umbral only</label>
+    <description>Only what the dark archotechs offer is worth knowing. To study anything lesser is an immoral act, and it is not to be done. Umbral research is allowed.</description>
+    <impact>High</impact>
+    <displayOrderInIssue>55</displayOrderInIssue>
+    <displayOrderInImpact>1000</displayOrderInImpact>
+    <selectionWeight>0</selectionWeight>
+    <comps>
+      <li Class="BeyondOurReach.PreceptComp_UmbralResearchOnly">
+        <eventDef>Researching</eventDef>
+        <description>Research that isn't umbral</description>
+      </li>
+    </comps>
+  </PreceptDef>
+
+</Defs>
