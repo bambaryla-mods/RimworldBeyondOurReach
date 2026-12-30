@@ -21,6 +21,12 @@
 			<Insulation_Cold>40</Insulation_Cold>
 			<Insulation_Heat>20</Insulation_Heat>
 		</statBases>
+		<!-- Every form of the exoskeleton and of the exoskull seals the wearer off from toxins and vacuum. -->
+		<equippedStatOffsets>
+			<ToxicResistance>1</ToxicResistance>
+			<ToxicEnvironmentResistance>1</ToxicEnvironmentResistance>
+			<VacuumResistance MayRequire="Ludeon.RimWorld.Odyssey">1</VacuumResistance>
+		</equippedStatOffsets>
 	</ThingDef>
 
 	<ThingDef Name="BOR_UmbralExoskeletonBase" ParentName="BOR_UmbralExoApparelBase" Abstract="True">
@@ -71,7 +77,7 @@
 	<ThingDef ParentName="BOR_UmbralExoskeletonBase">
 		<defName>BOR_UmbralExoskeleton_Utility</defName>
 		<label>umbral exoskeleton (utility)</label>
-		<equippedStatOffsets Inherit="False">
+		<equippedStatOffsets>
 			<CarryBulk MayRequire="CETeam.CombatExtended">502</CarryBulk>
 			<CarryWeight MayRequire="CETeam.CombatExtended">208</CarryWeight>
 		</equippedStatOffsets>

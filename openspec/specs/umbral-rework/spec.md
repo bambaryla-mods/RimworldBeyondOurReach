@@ -90,6 +90,8 @@ The exoskeleton SHALL prevent the pawn from equipping any apparel and SHALL null
 
 The exoskeleton SHALL remove the food need and the exoskull SHALL remove the rest need.
 
+The exoskeleton and the exoskull SHALL each give 100% toxic resistance, toxic environment resistance and (with Odyssey) vacuum resistance, in every mode and under either balance.
+
 When a player pawn starts a bill, the exoskeleton SHALL switch to utility form if it can start a form (once per bill job, so a form picked mid-bill stays).
 
 ### Requirement: Alternative Umbral balance

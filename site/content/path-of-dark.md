@@ -77,7 +77,7 @@ Late in the change, an Umbral grows an **exoskeleton**, a crystal shell that shi
 
 Camo makes the Umbral invisible and leaves it unable to use its hands. Utility makes it a fast worker, and starting a bill switches to it when it can. Combat is heavy armor and slows work down a lot.
 
-The shell feeds the body, so an Umbral never eats, and once the exoskull grows it never sleeps either. No clothing fits over the shell, though a helmet can be worn until the exoskull grows.
+The shell feeds the body, so an Umbral never eats, and once the exoskull grows it never sleeps either. In every form, and in none, the two make it immune to toxic buildup and, with Odyssey, to vacuum. No clothing fits over the shell, though a helmet can be worn until the exoskull grows.
 
 The **utility pod** grows from the arm as a blade, a tool, a gun or a launcher. It needs no ammo, the hand holds nothing else, and while it changes shape the Umbral is unarmed for a moment.
 
