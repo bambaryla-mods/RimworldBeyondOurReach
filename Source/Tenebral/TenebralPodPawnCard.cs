@@ -146,6 +146,14 @@ public static class TenebralPodPawnCard
               + (conditions.Count > MaxConditions ? " " + "BOR_PodCard_More".Translate(conditions.Count - MaxConditions).Resolve() : "");
         y = Line(x, y, width, conditionText, Color.white, measure);
 
+        // What healing would grow back, and how long that takes. Only an Umbral has any.
+        int lost = Umbral.LostParts(pawn).Count();
+        if (lost > 0)
+        {
+            y = Line(x, y, width, "BOR_PodCard_Regrow".Translate(lost, (lost * Building_TenebralPod.RegrowTicks).ToStringTicksToPeriod()),
+                skin.TextWarn, measure);
+        }
+
         // Whether they can be picked now, and how they would get there.
         if (!arrival.NullOrEmpty() || blocked != null)
         {

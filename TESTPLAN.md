@@ -254,11 +254,9 @@ Load the Expeditions mod for these.
 
 ## 10. One thing to check in the tenebral pod
 
-This is existing behavior, not part of this update, and the code was not changed.
+- [ ] Put a hurt tenebral pawn in the dark mirror's pod in healing mode and wait for the wounds to heal. The pawn should be put out on their own. *(auto)*
 
-- [ ] Put a hurt tenebral pawn in the dark mirror's pod in healing mode and wait for the wounds to heal. The pawn should be put out on their own.
-
-If they stay inside after every wound is healed, the tenebral pod has the bug that was fixed in the Orientis pod: a pawn inside a pod doesn't clear healed wounds on their own, so the pod never sees them as healed. The same small fix applies.
+The tenebral pod did have the bug that was fixed in the Orientis pod: a pawn inside a pod doesn't clear healed wounds on their own, so the pod never saw them as healed and kept them inside. It was fixed on 2026-12-30; see "Test plan: dark mirror healing and Umbral regrowth" at the end.
 
 # Test plan: Skip Gate mission, stage 1 (findings and ship)
 
@@ -829,3 +827,26 @@ Nobody has gone through this list by hand yet. Items marked *(auto)* were checke
 - [ ] An Umbral can still make a dark pact at the dark mirror for tenebral research.
 - [ ] Hover over the precept: its card lists research that isn't umbral as forbidden. In Polish it is translated.
 - [ ] In the ideoligion editor the precept can be picked by hand under research.
+
+# Test plan: dark mirror healing and Umbral regrowth
+
+Nobody has gone through this list by hand yet. Items marked *(auto)* were checked in the running game on 2026-12-30, with all DLCs but Anomaly, in English: start the stage 1 self-test of the Skip Gate mission with `-borselftestonly=mirror` added. The game's window must not be minimized, or the run stands still. A control run with the wound fix taken out failed at the second item, as it should. The run leaves out a real save from before the change, saving in the middle of regrowth, the pawn card and the Polish texts.
+
+- Spec: `openspec/specs/umbral-rework/spec.md` ("Lost parts regrow in the dark mirror") and `openspec/specs/tenebral-rework/spec.md` ("Healing mode")
+
+| Where | Button | What it does |
+|---|---|---|
+| Dark mirror, while a part regrows, god mode on | DEV: finish regrowing part | The part is back on the next healing step, within a second |
+
+- [ ] Load a save from before this update with a pawn stuck in the dark mirror in healing mode. They come out within a second, healed.
+- [ ] Put a hurt tenebral pawn in the mirror in healing mode. They are put out when the wounds have closed, and the mirror has no mode again. *(auto)*
+- [ ] Do the same with a tenebral pawn who also just lost a nose or an ear. They are put out when the wounds have closed, not held for the lost part, and the stump no longer bleeds. The part stays lost. *(auto)*
+- [ ] Take an Umbral arm and the nose off an Umbral (dev mode: **Damage > Destroy part**). In the mirror's window, hover over them: the card says healing grows back 2 lost parts, in about 2 days.
+- [ ] Send them in for healing. The arm grows first. With the mirror selected, a gizmo reads **Regrowing: Left shoulder** with a bar, the percent and the time left; the inspect text has the same and says one more part waits. *(auto, except for the waiting line)*
+- [ ] Half a day later the bar is at half and the arm is still missing. A day after they went in, the arm is back as an Umbral arm, with a message. *(auto)*
+- [ ] The nose is next and the Umbral stays inside. Press **DEV: finish regrowing part**: the nose is back as an ordinary nose, and the mirror puts the Umbral out with nothing missing or bleeding. *(auto)*
+- [ ] Take a natural ear off an Umbral who has not grown Umbral ears yet. In the mirror it comes back as an Umbral ear, and the Pacts tab counts it as grown.
+- [ ] While a part grows, press **Eject sleeper**, then send the Umbral in again. The part starts from 0%.
+- [ ] While a part grows, cut the mirror's power. The Umbral is put out and the part is still missing.
+- [ ] Save and load while a part grows. The same part is still growing, from where it was.
+- [ ] In Polish, the gizmo, its tooltip, the inspect text, the message and the card line are translated.

@@ -8,6 +8,19 @@ Umbral is a xenotype reached at the end of the Tenebral path (see `tenebral-rewo
 ### Requirement: Umbral xenotype
 Umbral SHALL be a xenotype. Pawns with the Umbral xenotype SHALL carry genes that prevent them from receiving any body part through an operation, including artificial parts and replacement of a lost part. A lost body part SHALL NOT be recoverable by surgery.
 
+### Requirement: Lost parts regrow in the dark mirror
+In healing mode the dark mirror SHALL grow back an Umbral's missing parts, since nothing else can: one at a time, the largest first, one day each (`Building_TenebralPod.RegrowTicks`), while the injuries heal. A missing part is one entry as the health tab lists it: a lost arm is one part. Only Umbrals regrow parts; tenebral pawns get theirs by operation.
+
+- A part the transformation replaces (the phase A list) SHALL come back as its Umbral part, whether the lost part was Umbral already or still natural. An Umbral can so gain such a part without a pact, by losing the natural one first.
+- Any other part (a nose, a finger of a natural hand) SHALL come back as it was.
+- The Umbral SHALL stay inside until nothing is left to heal or regrow. A part still growing when they come out (eject, power cut, another mode) SHALL be lost again and start over next time.
+- While a part grows, the mirror SHALL show it with its progress and the time left, in the inspect text and as a gizmo with a progress bar, and SHALL say how many more parts wait. The pawn card in the pod window SHALL say how many lost parts healing would grow back and how long that takes. Each regrown part sends a message.
+- A pact still replaces a missing phase A part, as before.
+
+#### Scenario: An Umbral arm is shot off
+- WHEN an Umbral who lost an Umbral arm and a nose is sent into the mirror in healing mode
+- THEN the arm grows first and is an Umbral arm again a day later, the nose follows as an ordinary nose, and the mirror puts the Umbral out after the second day
+
 ### Requirement: Genes cannot be extracted
 A gene extractor SHALL refuse Umbral and Orientis pawns. Umbral genes SHALL NOT appear in generated genepacks.
 

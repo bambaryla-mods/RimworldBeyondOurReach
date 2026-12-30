@@ -57,6 +57,10 @@ public class GameComponent_SkipGateSelfTest : GameComponent
         {
             UmbralResearchSelfTest.Add(this, ExpectActive, stage);
         }
+        else if (Requested && GenCommandLine.TryGetCommandLineArg("borselftestonly", out only) && only == "mirror")
+        {
+            MirrorHealingSelfTest.Add(this, stage);
+        }
         else if (Requested)
         {
             SkipGateSelfTestSteps.Add(this, ExpectActive, stage);

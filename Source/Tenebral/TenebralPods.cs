@@ -68,11 +68,14 @@ public enum TenebralPodMode
 // The dark mirror's class (its pact comp and tab come from the def): bionic installator, healing pod, stasis pod and
 // Umbral transformation chamber in one. In transformation mode a
 // half-crystallized pawn is held for (100 - crystallized%)% of a year and released as an Umbral; there is no early exit.
+// In healing mode an Umbral's lost parts grow back as well, since an Umbral takes no surgery.
 public partial class Building_TenebralPod : Building_TenebralCasket
 {
     private const int HealInterval = 60;
     private const float HealingMultiplier = 10f;
     private const float NaturalHealPerDay = 8f;
+    // A day for each lost part: the Orientis pod's two days, halved as the mirror heals twice as fast (10x to its 5x).
+    public const int RegrowTicks = GenDate.TicksPerDay;
 
     private TenebralPodMode mode = TenebralPodMode.None;
     private ThingOwner<Thing> ingredients;
@@ -81,6 +84,8 @@ public partial class Building_TenebralPod : Building_TenebralCasket
     private BodyPartRecord? operationPart;
     private float operationProgress;
     private int releaseTick = -1;
+    private BodyPartRecord? regrowPart;
+    private int regrowTicksDone;
 
     public Building_TenebralPod()
     {
@@ -116,6 +121,13 @@ public partial class Building_TenebralPod : Building_TenebralCasket
     public RecipeDef? Operation => operation;
 
     public bool Transforming => releaseTick >= 0;
+
+    // The part growing back right now, if any.
+    public BodyPartRecord? Regrowing => mode == TenebralPodMode.Healing && Occupant != null ? regrowPart : null;
+
+    public float RegrowFraction => Mathf.Clamp01((float)regrowTicksDone / RegrowTicks);
+
+    public int RegrowTicksLeft => Mathf.Max(0, RegrowTicks - regrowTicksDone);
 
     // Releases the hold without making an Umbral, so the occupant can be ejected before the pod is destroyed.
     public void AbortTransformation() => releaseTick = -1;
@@ -331,6 +343,10 @@ public partial class Building_TenebralPod : Building_TenebralCasket
         {
             return;
         }
+        if (mode != newMode)
+        {
+            ResetRegrowth();
+        }
         mode = newMode;
         if (newMode != TenebralPodMode.Operating)
         {
@@ -399,25 +415,78 @@ public partial class Building_TenebralPod : Building_TenebralCasket
         }
     }
 
-    // Each injury heals at ten times the natural rate, so more injuries heal more in total; the pod opens when done.
-    private void Heal(Pawn pawn)
+    private static List<Hediff_Injury> Injuries(Pawn pawn)
     {
         List<Hediff_Injury> injuries = new();
         pawn.health.hediffSet.GetHediffs(ref injuries, h => h.CanHealNaturally() || h.Bleeding);
-        if (injuries.Count == 0)
-        {
-            EjectContents();
-            return;
-        }
+        return injuries;
+    }
+
+    // Whether healing mode still has something to do for the pawn: an injury to close or, for an Umbral, a part to regrow.
+    public static bool NeedsHealing(Pawn pawn) => Injuries(pawn).Count > 0 || Umbral.LostParts(pawn).Any();
+
+    // Each injury heals at ten times the natural rate, so more injuries heal more in total, and an Umbral's lost parts
+    // grow back; the pod opens when nothing is left to do.
+    private void Heal(Pawn pawn)
+    {
         float amount = NaturalHealPerDay * HealingMultiplier * pawn.GetStatValue(StatDefOf.InjuryHealingFactor) * HealInterval / GenDate.TicksPerDay;
-        foreach (Hediff_Injury injury in injuries)
+        foreach (Hediff_Injury injury in Injuries(pawn))
         {
             if (!injury.IsTended())
             {
                 injury.Tended(1f, 1f);
             }
             injury.Heal(amount);
+            // The pawn does not tick in the pod, so its own health tick never clears an injury healed to nothing.
+            if (injury.ShouldRemove)
+            {
+                pawn.health.RemoveHediff(injury);
+            }
         }
+        // A fresh stump is no injury, but it would bleed again outside.
+        foreach (Hediff_MissingPart stump in pawn.health.hediffSet.GetMissingPartsCommonAncestors().ToList())
+        {
+            if (stump.IsFresh)
+            {
+                stump.Tended(1f, 1f);
+            }
+        }
+        Regrow(pawn);
+        if (!NeedsHealing(pawn))
+        {
+            EjectContents();
+        }
+    }
+
+    // One lost part at a time, the largest first.
+    private void Regrow(Pawn pawn)
+    {
+        if (regrowPart == null || !pawn.health.hediffSet.PartIsMissing(regrowPart))
+        {
+            regrowPart = Umbral.LostParts(pawn).FirstOrDefault();
+            regrowTicksDone = 0;
+        }
+        if (regrowPart == null)
+        {
+            return;
+        }
+        regrowTicksDone += HealInterval;
+        if (regrowTicksDone < RegrowTicks)
+        {
+            return;
+        }
+        BodyPartRecord part = regrowPart;
+        ResetRegrowth();
+        Umbral.Regrow(pawn, part);
+        Messages.Message("BOR_MirrorRegrown".Translate(pawn.LabelShortCap, part.Label), this, MessageTypeDefOf.PositiveEvent);
+    }
+
+    // Growth is not kept for later: a part still growing when the pawn comes out, or the mode changes, starts over.
+    // It also keeps one pawn's part from being taken for the next pawn's, who has the same body.
+    private void ResetRegrowth()
+    {
+        regrowPart = null;
+        regrowTicksDone = 0;
     }
 
     private void Install(Pawn pawn)
@@ -485,6 +554,19 @@ public partial class Building_TenebralPod : Building_TenebralCasket
             open.Disable("BOR_TenebralPodTransforming".Translate());
         }
         yield return open;
+        if (Regrowing is BodyPartRecord regrowing)
+        {
+            yield return new Gizmo_MirrorRegrowth(this, regrowing);
+        }
+        if (DebugSettings.godMode && Regrowing != null)
+        {
+            yield return new Command_Action
+            {
+                defaultLabel = "DEV: finish regrowing part",
+                defaultDesc = "God mode only. The part growing back in the mirror is done on the next healing step.",
+                action = () => regrowTicksDone = RegrowTicks
+            };
+        }
         if (DebugSettings.godMode && Transforming)
         {
             yield return new Command_Action
@@ -517,6 +599,7 @@ public partial class Building_TenebralPod : Building_TenebralCasket
         List<Pawn> pawns = innerContainer.OfType<Pawn>().ToList();
         base.EjectContents();
         operationProgress = 0f;
+        ResetRegrowth();
         if (mode != TenebralPodMode.Stasis)
         {
             foreach (Pawn pawn in pawns)
@@ -598,6 +681,15 @@ public partial class Building_TenebralPod : Building_TenebralCasket
         {
             text += "\n" + "BOR_UmbralPodRemaining".Translate((releaseTick - Find.TickManager.TicksGame).ToStringTicksToPeriod());
         }
+        if (Occupant is Pawn patient && Regrowing is BodyPartRecord regrowing)
+        {
+            text += "\n" + "BOR_MirrorRegrowing".Translate(regrowing.LabelCap, RegrowFraction.ToStringPercent(), RegrowTicksLeft.ToStringTicksToPeriod());
+            int waiting = Umbral.LostParts(patient).Count() - 1;
+            if (waiting > 0)
+            {
+                text += "\n" + "BOR_MirrorRegrowQueue".Translate(waiting);
+            }
+        }
         if (operation != null && operationPart != null)
         {
             text += "\n" + "BOR_TenebralPodOperation".Translate(operation.LabelCap, operationPart.LabelCap,
@@ -629,8 +721,50 @@ public partial class Building_TenebralPod : Building_TenebralCasket
         Scribe_BodyParts.Look(ref operationPart, "operationPart");
         Scribe_Values.Look(ref operationProgress, "operationProgress");
         Scribe_Values.Look(ref releaseTick, "releaseTick", -1);
+        Scribe_BodyParts.Look(ref regrowPart, "regrowPart");
+        Scribe_Values.Look(ref regrowTicksDone, "regrowTicksDone");
         ExposeGeneForge();
         ingredients ??= new ThingOwner<Thing>(this);
+    }
+}
+
+// Shown on the mirror while an Umbral's lost part grows back: the part, and a bar with how far along it is.
+public class Gizmo_MirrorRegrowth : Gizmo
+{
+    private const float Width = 212f;
+
+    private readonly Building_TenebralPod pod;
+    private readonly BodyPartRecord part;
+
+    public Gizmo_MirrorRegrowth(Building_TenebralPod pod, BodyPartRecord part)
+    {
+        this.pod = pod;
+        this.part = part;
+        Order = -100f;
+    }
+
+    public override float GetWidth(float maxWidth) => Width;
+
+    public override GizmoResult GizmoOnGUI(Vector2 topLeft, float maxWidth, GizmoRenderParms parms)
+    {
+        Rect rect = new(topLeft.x, topLeft.y, Width, Height);
+        Widgets.DrawWindowBackground(rect);
+        Rect inner = rect.ContractedBy(6f);
+        Text.Font = GameFont.Small;
+        Text.Anchor = TextAnchor.UpperLeft;
+        string title = "BOR_MirrorRegrowGizmo".Translate(part.LabelCap);
+        Widgets.Label(new Rect(inner.x, inner.y, inner.width, 24f), title.Truncate(inner.width));
+        Rect bar = new(inner.x, inner.yMax - 28f, inner.width, 28f);
+        Widgets.FillableBar(bar, pod.RegrowFraction);
+        Text.Anchor = TextAnchor.MiddleCenter;
+        Widgets.Label(bar, pod.RegrowFraction.ToStringPercent() + " · " + pod.RegrowTicksLeft.ToStringTicksToPeriod());
+        Text.Anchor = TextAnchor.UpperLeft;
+        if (pod.Occupant is Pawn patient)
+        {
+            TooltipHandler.TipRegion(rect, "BOR_MirrorRegrowGizmoTip".Translate(patient.LabelShortCap, part.Label,
+                Umbral.LostParts(patient).Count(), Building_TenebralPod.RegrowTicks.ToStringTicksToPeriod()));
+        }
+        return new GizmoResult(GizmoState.Clear);
     }
 }
 

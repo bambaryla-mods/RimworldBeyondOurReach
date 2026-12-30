@@ -28,7 +28,7 @@ public static class DarknessSelfTest
     // Static: names survive the reload in the middle, pawns do not.
     private const string Late = "Late", Old = "Oldsave";
 
-    private static Pawn Make(Predicate<Pawn> fits, string? name = null, DevelopmentalStage age = DevelopmentalStage.Adult, bool colonist = true, TraitDef? trait = null)
+    internal static Pawn Make(Predicate<Pawn> fits, string? name = null, DevelopmentalStage age = DevelopmentalStage.Adult, bool colonist = true, TraitDef? trait = null)
     {
         for (int i = 0; i < 300; i++)
         {
@@ -49,12 +49,12 @@ public static class DarknessSelfTest
         throw new InvalidOperationException("no pawn fits");
     }
 
-    private static bool Ordinary(Pawn p) => !p.WorkTagIsDisabled(WorkTags.Violent) && p.GetStatValue(StatDefOf.PainShockThreshold) > 0.7f;
+    internal static bool Ordinary(Pawn p) => !p.WorkTagIsDisabled(WorkTags.Violent) && p.GetStatValue(StatDefOf.PainShockThreshold) > 0.7f;
 
     private static Pawn Named(string name) => Find.CurrentMap.mapPawns.FreeColonistsSpawned.First(p => p.Name.ToStringShort == name);
 
     // Puts in the first tenebral limb that fits, as the pod does: through AddHediff with the recipe's hediff.
-    private static BodyPartRecord Install(Pawn pawn)
+    internal static BodyPartRecord Install(Pawn pawn)
     {
         foreach (RecipeDef recipe in Building_TenebralPod.Operations.Where(r => typeof(Hediff_AddedPart).IsAssignableFrom(r.addsHediff.hediffClass)))
         {

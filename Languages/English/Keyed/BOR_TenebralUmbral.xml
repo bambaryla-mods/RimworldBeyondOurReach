@@ -48,6 +48,11 @@
   <BOR_TenebralPodNoMode>choose a mode in the mirror's pod controls first</BOR_TenebralPodNoMode>
   <BOR_TenebralPodLocked>Needs {0}.</BOR_TenebralPodLocked>
   <BOR_MirrorPowerLost>The dark mirror lost power and put {0} out.</BOR_MirrorPowerLost>
+  <BOR_MirrorRegrowing>Regrowing: {0} ({1}), {2} left</BOR_MirrorRegrowing>
+  <BOR_MirrorRegrowQueue>Lost parts still waiting: {0}</BOR_MirrorRegrowQueue>
+  <BOR_MirrorRegrown>{0}'s {1} has grown back in the dark mirror.</BOR_MirrorRegrown>
+  <BOR_MirrorRegrowGizmo>Regrowing: {0}</BOR_MirrorRegrowGizmo>
+  <BOR_MirrorRegrowGizmoTip>The dark mirror is growing back {0}'s {1}. Each lost part takes {3}, one at a time, the largest first. Lost parts left, this one included: {2}.\n\nA part still growing when {0} comes out is lost again, and starts over next time.</BOR_MirrorRegrowGizmoTip>
   <BOR_PodOrderRefused>{0} can't take the order right now.</BOR_PodOrderRefused>
   <BOR_TenebralPodNeedsResearch>needs {0}</BOR_TenebralPodNeedsResearch>
   <BOR_TenebralPodReservedFor>this operation is set up for {0}</BOR_TenebralPodReservedFor>
@@ -83,6 +88,7 @@
   <BOR_PodCard_Conditions>Conditions</BOR_PodCard_Conditions>
   <BOR_PodCard_None>none</BOR_PodCard_None>
   <BOR_PodCard_More>and {0} more</BOR_PodCard_More>
+  <BOR_PodCard_Regrow>Healing grows back lost parts: {0} (about {1})</BOR_PodCard_Regrow>
   <BOR_TenebralPodOperation>Operation: {0} on {1} ({2})</BOR_TenebralPodOperation>
   <BOR_TenebralPodMissing>Waiting for: {0}</BOR_TenebralPodMissing>
   <BOR_TenebralPodInstalled>The dark mirror installed {1} in {0}.</BOR_TenebralPodInstalled>

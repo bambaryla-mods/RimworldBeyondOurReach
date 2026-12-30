@@ -38,7 +38,7 @@ Set the dark mirror to transformation and put a half-crystal pawn inside. The pa
 
 A pawn emerges as an Umbral stripped of every bionic, prosthetic and implant; the crystallized brain is already an Umbral brain.
 
-- Umbrals take no surgery, and a lost part can't be replaced. Their genes can't be extracted.
+- Umbrals take no surgery. A lost part grows back only in the dark mirror: in healing mode it regrows an Umbral's lost parts one at a time, the largest first, a day each, with a progress bar on the mirror. A part the transformation replaces comes back as its Umbral part; anything else comes back as it was. Their genes can't be extracted.
 - Becoming an Umbral wipes out every trait and memory. An Umbral feels nothing, and its mood stays at half whatever happens. With Ideology it takes up the Umbrals' own faith.
 - Umbrals no longer hunger for blood, and tenebral psychosis barely touches them. They can't work the dark archotech altar, and Umbral buildings make everything the altar does.
 - Umbral buildings work only for Umbral pawns.

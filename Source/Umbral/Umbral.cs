@@ -66,6 +66,25 @@ public static class Umbral
         }
     }
 
+    // What the dark mirror grows back in healing mode: an Umbral's missing parts as the health tab lists them (only the
+    // topmost of a lost limb), largest first. Nobody else's: tenebral pawns get new parts by operation.
+    public static IEnumerable<BodyPartRecord> LostParts(Pawn pawn) =>
+        IsUmbral(pawn)
+            ? pawn.health.hediffSet.GetMissingPartsCommonAncestors().Select(h => h.Part).OrderByDescending(p => Orientis.MaxHealth(p, pawn))
+            : Enumerable.Empty<BodyPartRecord>();
+
+    // Grows a lost part back. A part the transformation replaces comes back as its Umbral part, whatever it was before;
+    // anything else (a nose, a finger of a natural hand) comes back as it was.
+    public static void Regrow(Pawn pawn, BodyPartRecord part)
+    {
+        pawn.health.RestorePart(part);
+        HediffDef? umbralPart = Settings.replacements.FirstOrDefault(r => r.bodyPart == part.def)?.hediff;
+        if (umbralPart != null)
+        {
+            pawn.health.AddHediff(umbralPart, part);
+        }
+    }
+
     public enum Phase
     {
         A,

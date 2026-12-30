@@ -105,7 +105,9 @@ The pod SHALL run on the mirror's power. Without power (cut, switched off, broke
 
 #### Scenario: Healing mode
 - WHEN a tenebral pawn (tenebral implants or a crystallizing brain) or an Umbral enters the pod in healing mode
-- THEN each of their injuries heals at 10 times the natural rate
+- THEN each of their injuries heals at 10 times the natural rate, and a fresh stump is tended so it does not bleed again outside
+- AND an Umbral's lost parts grow back (see `umbral-rework`, "Lost parts regrow in the dark mirror"); nobody else's do
+- AND the pod puts them out by itself when nothing is left to heal or regrow. A pawn does not tick inside the pod, so the pod itself removes an injury healed to nothing; otherwise the pawn would never be put out
 - WHEN any other pawn is picked for healing
 - THEN the pod refuses them (`BOR_TenebralPodNeedsTenebral`); these are the same pawns dark medicine makes sick
 

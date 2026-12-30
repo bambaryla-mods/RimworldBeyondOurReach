@@ -48,6 +48,11 @@
   <BOR_TenebralPodNoMode>najpierw wybierz tryb w sterowaniu kapsułą lustra</BOR_TenebralPodNoMode>
   <BOR_TenebralPodLocked>Wymaga: {0}.</BOR_TenebralPodLocked>
   <BOR_MirrorPowerLost>Mroczne lustro straciło zasilanie i wyrzuciło: {0}.</BOR_MirrorPowerLost>
+  <BOR_MirrorRegrowing>Odrasta: {0} ({1}), pozostało {2}</BOR_MirrorRegrowing>
+  <BOR_MirrorRegrowQueue>Utracone części, które jeszcze czekają: {0}</BOR_MirrorRegrowQueue>
+  <BOR_MirrorRegrown>{0}: w mrocznym lustrze odrosła część ciała ({1}).</BOR_MirrorRegrown>
+  <BOR_MirrorRegrowGizmo>Odrasta: {0}</BOR_MirrorRegrowGizmo>
+  <BOR_MirrorRegrowGizmoTip>W mrocznym lustrze odrasta utracona część ciała ({1}), pacjent: {0}. Każda utracona część odrasta przez {3}, po jednej naraz, od największej. Utracone części razem z tą: {2}.\n\nCzęść, która nie zdążyła odrosnąć przed wyjściem z lustra, przepada i następnym razem odrasta od początku.</BOR_MirrorRegrowGizmoTip>
   <BOR_PodOrderRefused>{0}: nie może teraz przyjąć tego rozkazu.</BOR_PodOrderRefused>
   <BOR_TenebralPodNeedsResearch>wymaga: {0}</BOR_TenebralPodNeedsResearch>
   <BOR_TenebralPodReservedFor>ta operacja jest przygotowana dla: {0}</BOR_TenebralPodReservedFor>
@@ -83,6 +88,7 @@
   <BOR_PodCard_Conditions>Stany</BOR_PodCard_Conditions>
   <BOR_PodCard_None>brak</BOR_PodCard_None>
   <BOR_PodCard_More>i {0} więcej</BOR_PodCard_More>
+  <BOR_PodCard_Regrow>Leczenie przywraca utracone części: {0} (około {1})</BOR_PodCard_Regrow>
   <BOR_TenebralPodOperation>Operacja: {0}, miejsce: {1} ({2})</BOR_TenebralPodOperation>
   <BOR_TenebralPodMissing>Czeka na: {0}</BOR_TenebralPodMissing>
   <BOR_TenebralPodInstalled>Mroczne lustro wszczepiło: {1} ({0}).</BOR_TenebralPodInstalled>
