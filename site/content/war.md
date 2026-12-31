@@ -54,11 +54,38 @@ A Dark colony fights Orientis crusaders in golden armor, with body parts touched
 
 ### Missions
 
-A new mission comes about every ten days, with at most {{ value(s, d, "missionsAtOnce") }} open at once, and waits {{ value(s, d, "missionLastsDays") }} days for someone to come. Both sides fight over the same things: tenebrite crystals planted near towns, people on the edge of psychosis, captives, and lesser spires. A Light colony also hunts for intel. A mission left undone costs the Dark nothing, but it raises the wrath against the Light.
+A new mission comes about every ten days, with at most {{ value(s, d, "missionsAtOnce") }} open at once, and waits {{ value(s, d, "missionLastsDays") }} days for someone to come. Both sides fight over the same things: tenebrite crystals planted near towns, people on the edge of psychosis, captives, and lesser spires. A Light colony also hunts for intel. A mission left undone costs the Dark nothing, but against the Light it raises the wrath by half of what the mission would have taken off.
+
+| Mission | Chapter | Dark | Light |
+|---|---|---|---|
+| The seeding | {{ value("BeyondOurReach.WarMissionDef", "BOR_War_DarkSeeding", "chapter") }} | plant a tenebrite crystal and guard it for two days against three waves: +{{ value("BeyondOurReach.WarMissionDef", "BOR_War_DarkSeeding", "wrath") }} wrath | destroy the crystal and its guards: {{ value("BeyondOurReach.WarMissionDef", "BOR_War_LightSeeding", "wrath") }} wrath, +{{ value("BeyondOurReach.WarMissionDef", "BOR_War_LightSeeding", "intel") }} intel |
+| The calling | {{ value("BeyondOurReach.WarMissionDef", "BOR_War_DarkCalling", "chapter") }} | find someone in a trance and bring them home alive, half crystal already: +{{ value("BeyondOurReach.WarMissionDef", "BOR_War_DarkCalling", "wrath") }} wrath | reach them before the Umbrals do and bring them home, where the voices leave them: {{ value("BeyondOurReach.WarMissionDef", "BOR_War_LightCalling", "wrath") }} wrath, +{{ value("BeyondOurReach.WarMissionDef", "BOR_War_LightCalling", "intel") }} intel |
+| The harvest | {{ value("BeyondOurReach.WarMissionDef", "BOR_War_DarkHarvest", "chapter") }} | break a crusader escort and bring home at least three of five pilgrims: +{{ value("BeyondOurReach.WarMissionDef", "BOR_War_DarkHarvest", "wrath") }} wrath | free at least three of four captives from an Umbral camp: {{ value("BeyondOurReach.WarMissionDef", "BOR_War_LightHarvest", "wrath") }} wrath, +{{ value("BeyondOurReach.WarMissionDef", "BOR_War_LightHarvest", "intel") }} intel |
+| A lesser spire | {{ value("BeyondOurReach.WarMissionDef", "BOR_War_DarkLesserSpire", "chapter") }} | raise a spire and guard it for two days against three waves: +{{ value("BeyondOurReach.WarMissionDef", "BOR_War_DarkLesserSpire", "wrath") }} wrath | fight your way in and tear it down: {{ value("BeyondOurReach.WarMissionDef", "BOR_War_LightLesserSpire", "wrath") }} wrath, +{{ value("BeyondOurReach.WarMissionDef", "BOR_War_LightLesserSpire", "intel") }} intel |
+
+Three more are for the Light alone, and they are the fastest way to intel:
+
+| Mission | Chapter | What to do | Intel |
+|---|---|---|---|
+| Take one alive | {{ value("BeyondOurReach.WarMissionDef", "BOR_War_TakeAlive", "chapter") }} | capture a Tenebral Vanquisher and question them at home. One you already hold will do | +{{ value("BeyondOurReach.WarMissionDef", "BOR_War_TakeAlive", "intel") }} |
+| The broken mirror | {{ value("BeyondOurReach.WarMissionDef", "BOR_War_BrokenMirror", "chapter") }} | raid a Vanquisher stronghold and bring its cracked mirror home | +{{ value("BeyondOurReach.WarMissionDef", "BOR_War_BrokenMirror", "intel") }} |
+| Follow the harbinger | {{ value("BeyondOurReach.WarMissionDef", "BOR_War_FollowHarbinger", "chapter") }} | search an Umbral landing site, then the place it leads to | +{{ value("BeyondOurReach.WarMissionDef", "BOR_War_FollowHarbinger", "intel") }} |
 
 ### Allies
 
-From chapter {{ value(s, d, "allyChapter") }} on, others can be won over with a mission each. The Light can win the outlanders, the Solar Republics, the Kwazaari and the Empire, the Dark pirates and tribes. Before the last battle you give each ally one of two jobs:
+From chapter {{ value(s, d, "allyChapter") }} on, others can be won over with a mission each. The Light can win the outlanders, the Solar Republics, the Kwazaari and the Empire, the Dark pirates and tribes. These missions wait until you do them, and a failed one can be tried again after {{ value(s, d, "allyRetryDays") }} days.
+
+| Ally | Side | How to win them |
+|---|---|---|
+| Outlanders | Light | stand with one of their towns against three waves of Umbrals |
+| Solar Republics | Light | secure the wreck of a fallen harbinger for them |
+| Kwazaari | Light | take back a stolen data core and bring it home |
+| Empire | Light | save a noble's retinue from three waves of Umbrals. Needs Royalty |
+| Pirates | Dark | take a camp together with them and let them keep the loot |
+| Tribes | Dark | have one of your Umbrals strike the last blow on the beast that hunts them |
+
+The Light's allies can't be hostile to you. The Dark's can, and once won over they stop raiding you while the war runs. 
+Before the last battle you give each ally one of two jobs:
 
 | Ally | One job | Or the other |
 |---|---|---|
@@ -71,13 +98,13 @@ From chapter {{ value(s, d, "allyChapter") }} on, others can be won over with a 
 
 ### The last battle: Dark
 
-At full wrath your colony can build the dark spire. An Umbral lights it, and then it has to stand for {{ value(s, d, "uploadHours") }} hours. The crusade assaults it every {{ value(s, d, "assaultHours") }} hours, each time larger, and its champion leads the last assault.
+At full wrath your colony can build the dark spire. You place it from the war screen, not the Architect menu. It costs {{ value("ThingDef", "BOR_War_DarkSpire", "costList/BOR_Tenebrite") }} tenebrite and {{ value("ThingDef", "BOR_War_DarkSpire", "costList/BOR_ComponentIII") }} crystalline joints, and needs heavy ground and a builder with construction {{ value("ThingDef", "BOR_War_DarkSpire", "constructionSkillPrerequisite") }}. An Umbral lights it, and then it has to stand for {{ value(s, d, "uploadHours") }} hours. The crusade assaults it every {{ value(s, d, "assaultHours") }} hours, each time larger: the first has {{ value(s, d, "assaultFirst", "pct") }} of the strength of an ordinary raid on your colony, the last {{ value(s, d, "assaultLast", "pct") }}. The champion leads the last one. No assault starts in the final {{ value(s, d, "assaultFreeHours") }} hours.
 
 If the spire falls, wrath drops to {{ value(s, d, "fallenWrath") }} and you can build another. The Dark can be set back but never loses the war for good.
 
 ### The last battle: Light
 
-At full intel you know where the dark spire stands, and you can strike it whenever you like. The higher the wrath, the more defenders it has. The Umbral champion guards it, and with Anomaly some of the defenders are that DLC's creatures. More enemies come every {{ value(s, d, "reinforceHours") }} hours until the spire falls. A strike that fails can be tried again, and the spire keeps its damage.
+At full intel you know where the dark spire stands, and you can strike it whenever you like. The higher the wrath, the more defenders it has. The Umbral champion guards it, and with Anomaly some of the defenders are that DLC's creatures. More enemies come every {{ value(s, d, "reinforceHours") }} hours until the spire falls, in turn by road and by harbinger. A strike that fails can be tried again. The spire keeps its damage, about half of the fallen defenders are replaced, and your allies need {{ value(s, d, "allyRestDays") }} days before they can fight again.
 
 If the wrath fills first, the spire is lit whether you are ready or not, and you have {{ value(s, d, "strikeDays") }} days to bring it down. Run out of time and the war is lost for good. The colony lives on and the attacks stop, but this ending is closed.
 
