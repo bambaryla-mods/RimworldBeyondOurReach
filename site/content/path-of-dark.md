@@ -88,3 +88,7 @@ If that's too risky for your taste, turn on **Alternative balance for Umbral** i
 Umbral buildings include the two strongest [forges](materials.html#forges) and the umbral shield. Every pawn under the shield's dome slowly falls to tenebral psychosis, and Orientis pawns can't bear to be near it.
 
 {{ things("BOR_Forge_IV", "BOR_Forge_V", "BOR_UmbralShield") }}
+
+## The war
+
+A colony on the Path of Dark can later be offered [the war](war.html) between the two paths, which is one of [the mod's endings](endings.html).

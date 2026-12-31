@@ -159,3 +159,7 @@ With Combat Extended, Orientis also gets a crusader shield and a pavise.
 {{ apparel_tables("armor", "orientis") }}
 
 {{ screenshot("orientis-crusaders", "Orientis crusaders") }}
+
+## The war
+
+A colony on the Path of Light can later be offered [the war](war.html) between the two paths, which is one of [the mod's endings](endings.html).

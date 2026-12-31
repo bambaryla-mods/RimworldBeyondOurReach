@@ -16,6 +16,8 @@ Each tier brings its own materials, production buildings, weapons, armor, bionic
 
 {{ screenshot("home-colony", "A late-game colony running on Kwazaari technology") }}
 
+The mod also adds [endings of its own](endings.html): a mission for a Solar colony, and a war for one that has walked the Tenebral road to its end.
+
 ## What you need
 
 {{ requirements() }}

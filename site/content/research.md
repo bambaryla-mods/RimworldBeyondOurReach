@@ -26,6 +26,8 @@ Once you have a powered solar fluid simulation array, it starts picking up stran
 
 Not every signal ends well, and how a conversation ends can have consequences later.
 
+The array is also where [the Skip Gate](skip-gate.html), one of [the mod's endings](endings.html), begins.
+
 The sigma-class sagittary autoscope picks up signals of its own, a strange signal and peculiar broadcasts, and they lead to the Tenebral artifacts. Whoever answers them doesn't come to trade. Each one goes quiet once you've analyzed what it leads to.
 
 {{ screenshot("strange-signal", "Investigating a strange signal") }}
