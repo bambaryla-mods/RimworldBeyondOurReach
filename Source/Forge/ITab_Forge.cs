@@ -265,7 +265,9 @@ public class ITab_Forge : BorTab
     // be destroyed. Dragging a schematic OUT of that column is allowed: that is a rescue.
     private void HandleGridDrag(CompForge forge, float startX, float gridTop, float cellSize)
     {
-        if (draggingSlot && !Input.GetMouseButton(0))
+        // The poll says the button is up already on the mouse-up pass itself, so the outside-window check
+        // must not look at that pass, or it would eat every drop.
+        if (draggingSlot && Event.current.type != EventType.MouseUp && !Input.GetMouseButton(0))
         {
             // The button went up outside the tab window; the drag dies quietly.
             draggingSlot = false;
@@ -562,7 +564,8 @@ public class ITab_Forge : BorTab
     // The item being analyzed may be dragged: the analysis is bound to the thing, not to the row.
     private void HandleFooterDrag(CompForge forge, Rect rect, List<Thing> pending, int offset)
     {
-        if (draggingPending && !Input.GetMouseButton(0))
+        // Same as the grid drag: the mouse-up pass itself is the drop, not an outside-window release.
+        if (draggingPending && Event.current.type != EventType.MouseUp && !Input.GetMouseButton(0))
         {
             // The button went up outside the tab window; the drag dies quietly.
             draggingPending = false;
