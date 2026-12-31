@@ -115,7 +115,8 @@
     <comps>
       <li Class="CompProperties_Facility">
         <statOffsets>
-          <WorkTableWorkSpeedFactor>0.2</WorkTableWorkSpeedFactor>
+          <!-- Even More Linkables' 3D printer (0.5, also 1x1, adjacent, two per bench) x sunsteel's 1.5 work speed step -->
+          <WorkTableWorkSpeedFactor>0.75</WorkTableWorkSpeedFactor>
         </statOffsets>
         <maxSimultaneous>2</maxSimultaneous>
         <mustBePlacedAdjacent>true</mustBePlacedAdjacent>

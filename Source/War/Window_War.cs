@@ -66,14 +66,18 @@ public class Window_War : BorWindow
         ? ("BOR_War_Path_" + War.Side).Translate()
         : ("BOR_War_PathYear_" + War.Side).Translate((Find.TickManager.TicksGame - War.StartTick) / GenDate.TicksPerYear + 1);
 
-    // Once the war has been accepted, and also after it is over.
-    public static bool CanOpen => War.Side != WarSide.None && War.State is not (WarState.NotOffered or WarState.Offered);
+    // Once the war has been accepted, and also after it is over. The Dark needs a war console for it.
+    public static bool CanOpen => War.Side != WarSide.None && War.State is not (WarState.NotOffered or WarState.Offered) && !WarConsole.Missing;
 
     // One window at a time.
     public static void Open()
     {
         if (!CanOpen)
         {
+            if (WarConsole.Missing)
+            {
+                Messages.Message("BOR_War_ConsoleMissing".Translate(), MessageTypeDefOf.RejectInput, false);
+            }
             return;
         }
         Find.WindowStack.TryRemove(typeof(Window_War));
@@ -83,8 +87,8 @@ public class Window_War : BorWindow
     public override void WindowUpdate()
     {
         base.WindowUpdate();
-        // The war was forgotten (a dev action) while the window was open.
-        if (War.Side == WarSide.None)
+        // The war was forgotten (a dev action) or the last war console lost while the window was open.
+        if (!CanOpen)
         {
             Close(false);
         }

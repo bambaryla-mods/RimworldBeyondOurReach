@@ -61,6 +61,14 @@ public class GameComponent_SkipGateSelfTest : GameComponent
         {
             MirrorHealingSelfTest.Add(this, stage);
         }
+        else if (Requested && GenCommandLine.TryGetCommandLineArg("borselftestonly", out only) && only == "linkables")
+        {
+            LinkablesSelfTest.Add(this);
+        }
+        else if (Requested && GenCommandLine.TryGetCommandLineArg("borselftestonly", out only) && only == "warconsole")
+        {
+            WarConsoleSelfTest.Add(this);
+        }
         else if (Requested)
         {
             SkipGateSelfTestSteps.Add(this, ExpectActive, stage);

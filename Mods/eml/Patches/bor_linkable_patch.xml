@@ -15,4 +15,67 @@
         </value>
     </Operation>
 
+    <!-- Holotool cabinet: +1 quality, like the laser engraver. A bench counts only one quality linkable, so they don't add up. -->
+    <Operation Class="PatchOperationAdd">
+        <xpath>Defs/ThingDef[defName="BOR_ToolCabinet_I"]/comps</xpath>
+        <value>
+            <li Class="EvenMoreLinkables.CompProperties_QualityOffset">
+                <qualityOffset>1</qualityOffset>
+            </li>
+        </value>
+    </Operation>
+
+    <!-- Tool kwaazbinet: also a robot assistant. The work helper only runs on a building that ticks normally and uses power. -->
+    <Operation Class="PatchOperationAdd">
+        <xpath>Defs/ThingDef[defName="BOR_ToolCabinet_II"]</xpath>
+        <value>
+            <tickerType>Normal</tickerType>
+        </value>
+    </Operation>
+
+    <Operation Class="PatchOperationAdd">
+        <xpath>Defs/ThingDef[defName="BOR_ToolCabinet_II"]/comps</xpath>
+        <value>
+            <li Class="CompProperties_Power">
+                <compClass>CompPowerTrader</compClass>
+                <shortCircuitInRain>true</shortCircuitInRain>
+                <!-- the robot assistant's 850 x 33.3, the step from the machining table (350) to the Kwazaari bench (11667) -->
+                <basePowerConsumption>28333</basePowerConsumption>
+            </li>
+            <li Class="CompProperties_Flickable" />
+            <li Class="Hobbes.MoreLinkablesProduction.CompProperties_WorkHelper">
+                <!-- the robot assistant has radius 5 and removes 100 work; the work is x 2.25, quasar alloy's work speed step -->
+                <radius>6</radius>
+                <tickInterval>2000</tickInterval>
+                <reductionAmt>225</reductionAmt>
+            </li>
+        </value>
+    </Operation>
+
+    <!-- Umbral manufacturer: also a robot assistant, like the kwaazbinet. -->
+    <Operation Class="PatchOperationAdd">
+        <xpath>Defs/ThingDef[defName="BOR_ToolCabinet_IV"]</xpath>
+        <value>
+            <tickerType>Normal</tickerType>
+        </value>
+    </Operation>
+
+    <Operation Class="PatchOperationAdd">
+        <xpath>Defs/ThingDef[defName="BOR_ToolCabinet_IV"]/comps</xpath>
+        <value>
+            <li Class="CompProperties_Power">
+                <compClass>CompPowerTrader</compClass>
+                <shortCircuitInRain>true</shortCircuitInRain>
+                <!-- the robot assistant's 850 x 60, the step from the machining table (350) to the Umbral bench (21000) -->
+                <basePowerConsumption>51000</basePowerConsumption>
+            </li>
+            <li Class="CompProperties_Flickable" />
+            <li Class="Hobbes.MoreLinkablesProduction.CompProperties_WorkHelper">
+                <radius>7</radius>
+                <tickInterval>2000</tickInterval>
+                <reductionAmt>500</reductionAmt>
+            </li>
+        </value>
+    </Operation>
+
 </Patch>

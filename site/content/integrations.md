@@ -44,6 +44,10 @@ The [Umbral harbinger](mechs.html#umbral-harbinger) works as a shuttle that can 
 
 Guns, turrets and armor have hand-set CE stats, and the Solar, Kwazaari, Badzaari and Tenebral guns each have their own ammo. The dark altar makes the Tenebral ammo along with the guns. BOR adds new shells and vehicle ammunition too, and the less-lethal beam weapons only exist with CE. Muzzle Flash is supported as well. The [Weapons](weapons.html), [Turrets](turrets.html) and [Armor](armor.html) pages show the CE numbers when you flip the switch.
 
+The solar ammo assembler stands next to CE's loading bench and makes it work much faster. It doesn't help any other workbench.
+
+{{ things("BOR_AmmoAssembler_I") }}
+
 ## Expeditions
 
 With [Expeditions](https://bambaryla-mods.github.io/rimworldExpeditions/) loaded, squads can go after BOR's things without leaving the colony. Every site waits for its tier's research or for the colony's path, so nothing from a tier reaches a colony below it.

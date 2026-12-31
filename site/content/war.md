@@ -15,6 +15,10 @@ You are asked once. The call comes when the colony has gone far enough down its 
 
 A colony that chose its path long ago gets the call as soon as it qualifies. "Not yet" costs nothing, and the offer then waits in the Pacts tab of the dark mirror or the blessing bench. If you never accept, nothing in your game changes.
 
+A Dark colony follows the war at an umbral war console, which joins the build menu once you accept. Only an Umbral can build it. A Light colony does the same from the Pacts tab of its blessing bench.
+
+{{ things("BOR_War_Console") }}
+
 Accepting is final. The enemy will attack your colony again and again until the war is over, and it can't be called off.
 
 No DLC is needed. Some of the allies and enemies come from Royalty and Anomaly and only appear with them. With the Expeditions mod, you can send a squad on any of the war's missions and stay home yourself. The last battle is always yours to fight.
@@ -98,7 +102,7 @@ Before the last battle you give each ally one of two jobs:
 
 ### The last battle: Dark
 
-At full wrath your colony can build the dark spire. You place it from the war screen, not the Architect menu. It costs {{ value("ThingDef", "BOR_War_DarkSpire", "costList/BOR_Tenebrite") }} tenebrite and {{ value("ThingDef", "BOR_War_DarkSpire", "costList/BOR_ComponentIII") }} crystalline joints, and needs heavy ground and a builder with construction {{ value("ThingDef", "BOR_War_DarkSpire", "constructionSkillPrerequisite") }}. An Umbral lights it, and then it has to stand for {{ value(s, d, "uploadHours") }} hours. The crusade assaults it every {{ value(s, d, "assaultHours") }} hours, each time larger: the first has {{ value(s, d, "assaultFirst", "pct") }} of the strength of an ordinary raid on your colony, the last {{ value(s, d, "assaultLast", "pct") }}. The champion leads the last one. No assault starts in the final {{ value(s, d, "assaultFreeHours") }} hours.
+At full wrath your colony can build the dark spire. You place it from the war console's screen, not the Architect menu. It costs {{ value("ThingDef", "BOR_War_DarkSpire", "costList/BOR_Tenebrite") }} tenebrite and {{ value("ThingDef", "BOR_War_DarkSpire", "costList/BOR_ComponentIII") }} crystalline joints, and needs heavy ground and a builder with construction {{ value("ThingDef", "BOR_War_DarkSpire", "constructionSkillPrerequisite") }}. An Umbral lights it, and then it has to stand for {{ value(s, d, "uploadHours") }} hours. The crusade assaults it every {{ value(s, d, "assaultHours") }} hours, each time larger: the first has {{ value(s, d, "assaultFirst", "pct") }} of the strength of an ordinary raid on your colony, the last {{ value(s, d, "assaultLast", "pct") }}. The champion leads the last one. No assault starts in the final {{ value(s, d, "assaultFreeHours") }} hours.
 
 If the spire falls, wrath drops to {{ value(s, d, "fallenWrath") }} and you can build another. The Dark can be set back but never loses the war for good.
 

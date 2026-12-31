@@ -62,16 +62,16 @@
       <li Class="CompProperties_AffectedByFacilities">
         <linkableFacilities>
           <li>ToolCabinet</li>
-          <li MayRequire="hobbes.bamba.evenmorelinkables">HobbesLink_CNCMachine</li>
-          <li MayRequire="hobbes.bamba.evenmorelinkables">HobbesLink_3DPrinter</li>
-          <li MayRequire="hobbes.bamba.evenmorelinkables">HobbesLink_RobotAssistant</li>
-          <li MayRequire="hobbes.bamba.evenmorelinkables">HobbesLink_Spacer_Lathe</li>
-          <li MayRequire="hobbes.bamba.evenmorelinkables">HobbesLink_Vice</li>
-          <li MayRequire="hobbes.bamba.evenmorelinkables">HobbesLink_ConveyorBelt</li>
-          <li MayRequire="hobbes.bamba.evenmorelinkables">HobbesLink_IndustrialOven</li>
-          <li MayRequire="hobbes.bamba.evenmorelinkables">HobbesLink_Centrifuge</li>
-          <li MayRequire="hobbes.bamba.evenmorelinkables">HobbesLink_LaserEngraver</li>
-          <li MayRequire="hobbes.bamba.evenmorelinkables">HobbesLink_Incinerator</li>
+          <li MayRequire="hobbes.bamba.evenmorelinkables16">HobbesLink_CNCMachine</li>
+          <li MayRequire="hobbes.bamba.evenmorelinkables16">HobbesLink_3DPrinter</li>
+          <li MayRequire="hobbes.bamba.evenmorelinkables16">HobbesLink_RobotAssistant</li>
+          <li MayRequire="hobbes.bamba.evenmorelinkables16">HobbesLink_Spacer_Lathe</li>
+          <li MayRequire="hobbes.bamba.evenmorelinkables16">HobbesLink_Vice</li>
+          <li MayRequire="hobbes.bamba.evenmorelinkables16">HobbesLink_ConveyorBelt</li>
+          <li MayRequire="hobbes.bamba.evenmorelinkables16">HobbesLink_IndustrialOven</li>
+          <li MayRequire="hobbes.bamba.evenmorelinkables16">HobbesLink_Centrifuge</li>
+          <li MayRequire="hobbes.bamba.evenmorelinkables16">HobbesLink_LaserEngraver</li>
+          <li MayRequire="hobbes.bamba.evenmorelinkables16">HobbesLink_Incinerator</li>
         </linkableFacilities>
       </li>
       <li Class="CompProperties_Breakdownable" />
@@ -142,13 +142,14 @@
       <li Class="CompProperties_AffectedByFacilities">
         <linkableFacilities>
           <li>ToolCabinet</li>
-          <li MayRequire="hobbes.bamba.evenmorelinkables">HobbesLink_CNCMachine</li>
-          <li MayRequire="hobbes.bamba.evenmorelinkables">HobbesLink_3DPrinter</li>
-          <li MayRequire="hobbes.bamba.evenmorelinkables">HobbesLink_RobotAssistant</li>
-          <li MayRequire="hobbes.bamba.evenmorelinkables">HobbesLink_Spacer_Lathe</li>
-          <li MayRequire="hobbes.bamba.evenmorelinkables">HobbesLink_Vice</li>
-          <li MayRequire="hobbes.bamba.evenmorelinkables">HobbesLink_ConveyorBelt</li>
-          <li MayRequire="hobbes.bamba.evenmorelinkables">HobbesLink_IndustrialOven</li>
+          <li>BOR_ForgeDissector_IV</li>
+          <li MayRequire="hobbes.bamba.evenmorelinkables16">HobbesLink_CNCMachine</li>
+          <li MayRequire="hobbes.bamba.evenmorelinkables16">HobbesLink_3DPrinter</li>
+          <li MayRequire="hobbes.bamba.evenmorelinkables16">HobbesLink_RobotAssistant</li>
+          <li MayRequire="hobbes.bamba.evenmorelinkables16">HobbesLink_Spacer_Lathe</li>
+          <li MayRequire="hobbes.bamba.evenmorelinkables16">HobbesLink_Vice</li>
+          <li MayRequire="hobbes.bamba.evenmorelinkables16">HobbesLink_ConveyorBelt</li>
+          <li MayRequire="hobbes.bamba.evenmorelinkables16">HobbesLink_IndustrialOven</li>
         </linkableFacilities>
       </li>
       <li Class="CompProperties_Power">
@@ -269,17 +270,17 @@
       <li Class="CompProperties_AffectedByFacilities">
         <linkableFacilities>
           <li>ToolCabinet</li>
-          <li MayRequire="hobbes.bamba.evenmorelinkables">HobbesLink_Centrifuge</li>
-          <li MayRequire="hobbes.bamba.evenmorelinkables">HobbesLink_Incinerator</li>
-          <li MayRequire="hobbes.bamba.evenmorelinkables">HobbesLink_TabletopCentrifuge</li>
-          <li MayRequire="hobbes.bamba.evenmorelinkables">HobbesLink_TabletopStove</li>
-          <li MayRequire="hobbes.bamba.evenmorelinkables">HobbesLink_TabletopLabMachine</li>
-          <li MayRequire="hobbes.bamba.evenmorelinkables">HobbesLink_TabletopOscilloscope</li>
-          <li MayRequire="hobbes.bamba.evenmorelinkables">HobbesLink_TabletopLabScanner</li>
-          <li MayRequire="hobbes.bamba.evenmorelinkables">HobbesLink_TabletopLabTubeRack</li>
-          <li MayRequire="hobbes.bamba.evenmorelinkables">HobbesLink_TabletopLabMicroscope</li>
-          <li MayRequire="hobbes.bamba.evenmorelinkables">HobbesLink_Still</li>
-          <li MayRequire="hobbes.bamba.evenmorelinkables">HobbesLink_Rotovape</li>
+          <li MayRequire="hobbes.bamba.evenmorelinkables16">HobbesLink_Centrifuge</li>
+          <li MayRequire="hobbes.bamba.evenmorelinkables16">HobbesLink_Incinerator</li>
+          <li MayRequire="hobbes.bamba.evenmorelinkables16">HobbesLink_TabletopCentrifuge</li>
+          <li MayRequire="hobbes.bamba.evenmorelinkables16">HobbesLink_TabletopStove</li>
+          <li MayRequire="hobbes.bamba.evenmorelinkables16">HobbesLink_TabletopLabMachine</li>
+          <li MayRequire="hobbes.bamba.evenmorelinkables16">HobbesLink_TabletopOscilloscope</li>
+          <li MayRequire="hobbes.bamba.evenmorelinkables16">HobbesLink_TabletopLabScanner</li>
+          <li MayRequire="hobbes.bamba.evenmorelinkables16">HobbesLink_TabletopLabTubeRack</li>
+          <li MayRequire="hobbes.bamba.evenmorelinkables16">HobbesLink_TabletopLabMicroscope</li>
+          <li MayRequire="hobbes.bamba.evenmorelinkables16">HobbesLink_Still</li>
+          <li MayRequire="hobbes.bamba.evenmorelinkables16">HobbesLink_Rotovape</li>
         </linkableFacilities>
       </li>
       <li Class="CompProperties_Power">

@@ -12,6 +12,7 @@ public static class BOR_ForgeDefOf
     public static JobDef BOR_ForgeOverdrive = null!;
 
     public static StatDef BOR_ForgeAnalysis = null!;
+    public static StatDef BOR_ForgeAnalysisSpeedFactor = null!;
     public static StatDef BOR_QuantumForging = null!;
 
     static BOR_ForgeDefOf()

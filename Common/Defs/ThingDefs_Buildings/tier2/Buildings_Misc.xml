@@ -48,7 +48,8 @@
     <comps>
       <li Class="CompProperties_Facility">
         <statOffsets>
-          <WorkTableWorkSpeedFactor>0.6</WorkTableWorkSpeedFactor>
+          <!-- Even More Linkables' robot assistant (1.0, also one per bench) x quasar alloy's 2.25 work speed step -->
+          <WorkTableWorkSpeedFactor>2.25</WorkTableWorkSpeedFactor>
         </statOffsets>
         <maxSimultaneous>1</maxSimultaneous>
         <maxDistance>20</maxDistance>

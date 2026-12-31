@@ -16,7 +16,7 @@
   <BOR_War_Chapter3>Otwarta wojna</BOR_War_Chapter3>
   <BOR_War_Chapter4>Iglice</BOR_War_Chapter4>
   <BOR_War_Chapter5>Przesył</BOR_War_Chapter5>
-  <BOR_War_Chapter1_Dark>Twoja kolonia jest w stanie wojny ze Światłem.\n\nKażdy pakt dotrzymany przy mrocznym lustrze karmi gniew Mrocznych Archotechów, a lustro oferuje teraz pakt wojenny, który można zawierać raz za razem. Krucjata jeszcze nie wie, gdzie jesteś. Obserwuj niebo.</BOR_War_Chapter1_Dark>
+  <BOR_War_Chapter1_Dark>Twoja kolonia jest w stanie wojny ze Światłem.\n\nKażdy pakt dotrzymany przy mrocznym lustrze karmi gniew Mrocznych Archotechów. Niech Umbral zbuduje umbralną konsolę wojenną: pokazuje, jak stoi wojna, i to przy niej można poprosić o pakt wojenny, raz za razem. Krucjata jeszcze nie wie, gdzie jesteś. Obserwuj niebo.</BOR_War_Chapter1_Dark>
   <BOR_War_Chapter1_Light>Twoja kolonia jest w stanie wojny z Mrokiem.\n\nJego gniew rośnie każdego dnia, w którym zostawiasz go w spokoju. Każdy dotrzymany pakt światła trzyma go w ryzach, a ława błogosławieństw oferuje teraz pakt wojenny, który można zawierać raz za razem. Niektóre pakty uczą też czegoś o tym, dokąd zmierza mrok. Obserwuj niebo.</BOR_War_Chapter1_Light>
   <BOR_War_Chapter2_Dark>Krucjata cię znalazła. Od teraz wysyła łowców: pojedynczych krzyżowców, z których każdy przychodzi po jednego z twoich ludzi i nie spocznie, dopóki ta osoba nie zginie.</BOR_War_Chapter2_Dark>
   <BOR_War_Chapter2_Light>Mrok wie, kto stoi mu na drodze. Od teraz wysyła łowców: pojedyncze Umbrale, z których każdy przychodzi po jednego z twoich ludzi i odchodzi, gdy ta osoba zginie. Każdy zabity łowca trzyma jego gniew w ryzach.</BOR_War_Chapter2_Light>
@@ -24,7 +24,7 @@
   <BOR_War_Chapter3_Light>Umbrale nie przychodzą już w pojedynkę. Ich najazdy uderzą w twoją kolonię, a każdy odparty trzyma gniew w ryzach.</BOR_War_Chapter3_Light>
   <BOR_War_Chapter4_Dark>Gniew jest już dość silny, by przybrać kształt. Krucjata to czuje: im bliżej pełni jest gniew, tym większe i częstsze będą jej ataki.</BOR_War_Chapter4_Dark>
   <BOR_War_Chapter4_Light>Wiesz już dość, by zobaczyć, co buduje mrok: iglice, tu i tam na świecie, a każda z nich to krok bliżej tego, czego chce. Im wyżej sięga gniew, tym większe i częstsze będą jego najazdy.</BOR_War_Chapter4_Light>
-  <BOR_War_Chapter5_Dark>Gniew jest pełny, a Mroczne Archotechy powiedziały, do czego służy.\n\nPotrzebuje jednego miejsca, w którym stanie: mrocznej iglicy, większej niż wszystko, co zbudowała twoja kolonia. Gdy Umbral ją zapali, ściągnie je stamtąd, gdzie są, do tego świata. Nazywają to przesyłem. Trwa trzy dni, a przez ten czas krucjata rzuci na iglicę wszystko, co ma.\n\nWszystko, czego potrzeba do budowy, jest na ekranie wojny.</BOR_War_Chapter5_Dark>
+  <BOR_War_Chapter5_Dark>Gniew jest pełny, a Mroczne Archotechy powiedziały, do czego służy.\n\nPotrzebuje jednego miejsca, w którym stanie: mrocznej iglicy, większej niż wszystko, co zbudowała twoja kolonia. Gdy Umbral ją zapali, ściągnie je stamtąd, gdzie są, do tego świata. Nazywają to przesyłem. Trwa trzy dni, a przez ten czas krucjata rzuci na iglicę wszystko, co ma.\n\nWszystko, czego potrzeba do budowy, jest przy umbralnej konsoli wojennej.</BOR_War_Chapter5_Dark>
   <BOR_War_Chapter5_Light>Znaleźliście to.\n\nWszystkie iglice słuchają jednego miejsca, a stoi tam mroczna iglica, większa od nich wszystkich. Gdy gniew się wypełni, zostanie zapalona i ściągnie do tego świata Mroczne Archotechy. Ich słudzy nazywają to przesyłem. Kto widział plany, nie wierzy, że cokolwiek by potem zostało.\n\nJeszcze nie płonie. Zburzcie ją, zanim to się stanie, kiedy tylko będziecie gotowi. Miejsce jest zaznaczone na mapie świata, a ci, których udało się pozyskać, staną do walki u waszego boku.</BOR_War_Chapter5_Light>
 
   <!-- Light's warning -->
@@ -77,6 +77,10 @@
   <BOR_War_IntelChange>{0} wiedzy</BOR_War_IntelChange>
   <BOR_War_TabOffer>Wezwanie do wojny</BOR_War_TabOffer>
   <BOR_War_TabScreen>Wojna</BOR_War_TabScreen>
+  <BOR_War_TabConsole>Zbuduj umbralną konsolę wojenną, by śledzić wojnę</BOR_War_TabConsole>
+  <BOR_War_ConsoleDesc>Zobacz, jak stoi wojna, co wróg zrobi dalej i co może na to poradzić twoja kolonia.</BOR_War_ConsoleDesc>
+  <BOR_War_ConsoleMissing>Kolonia potrzebuje umbralnej konsoli wojennej, by śledzić wojnę.</BOR_War_ConsoleMissing>
+  <BOR_War_ConsoleResearch>Umbralna konsola wojenna wymaga badań: {0}.</BOR_War_ConsoleResearch>
   <BOR_War_OfferTitle_Dark>Mroczne Archotechy wzywają</BOR_War_OfferTitle_Dark>
   <BOR_War_OfferTitle_Light>Światło wzywa</BOR_War_OfferTitle_Light>
   <BOR_War_OfferWarning>To początek wojny, która potrwa latami.</BOR_War_OfferWarning>

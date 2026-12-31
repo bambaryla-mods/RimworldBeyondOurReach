@@ -22,7 +22,7 @@ A thing SHALL be analyzable only if the forge has a free cell (free cells minus 
 ### Requirement: Analysis work
 A pawn SHALL carry one pending item to the forge and work for `AnalysisTicks`, gaining Intellectual XP (0.08/tick). The item is always destroyed on completion.
 
-- Duration = max(60, BaseWorkTicks x 2 / BOR_ForgeAnalysis stat, floor 0.1).
+- Duration = max(60, BaseWorkTicks x 2 / (the pawn's BOR_ForgeAnalysis stat, floor 0.1, x the forge's `BOR_ForgeAnalysisSpeedFactor`)), set when the work starts. An active linked umbral dissector (`BOR_ForgeDissector_IV`, at most one per forge) raises the factor from 1 to 3. The sunforge, the Kwazaari forge and both umbral forges take one; the holy forge doesn't.
 - Success chance = clamp01(Intellectual level / 25 x (100 + offset)/100). On success the forge learns the def (and the item's stuff if the def is made from stuff) into the first free cell; on failure the item is lost.
 
 #### Scenario: Failed analysis
@@ -106,7 +106,7 @@ The player SHALL be able to wipe a whole grid column. Formatting is queued per c
 - THEN it is removed from the format queue and counters reset
 
 ### Requirement: Automated operation via Robot Assistant
-If EvenMoreLinkables (`Hobbes.MoreLinkablesProduction.CompWorkHelper`) is present and a linked facility is powered, switched on, and in `WORK` state, the forge SHALL operate without a pawn at speed 1.5.
+If EvenMoreLinkables (`Hobbes.MoreLinkablesProduction.CompWorkHelper`) is present and a linked facility is powered, switched on, and in `WORK` state, the forge SHALL operate without a pawn at speed 1.5. With EvenMoreLinkables loaded, the tool kwaazbinet (`BOR_ToolCabinet_II`) and the umbral manufacturer (`BOR_ToolCabinet_IV`) carry the same comp and count as Robot Assistants.
 
 - A pawn reservation by the player faction takes precedence.
 - Automation formats first, idles while analyses are pending, then produces using the same draw, threshold and yield rules (robot ticks = max(30, BaseWorkTicks / (speed x `workSpeedFactor`))).

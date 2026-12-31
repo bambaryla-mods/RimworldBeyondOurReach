@@ -178,6 +178,8 @@
   <BOR_Pistol_Bullet_Autocannon_QaP.label>pocisk autocannona (QaP)</BOR_Pistol_Bullet_Autocannon_QaP.label>
 
 
+  <BOR_AmmoAssembler_I.label>solarowy montażownik amunicji</BOR_AmmoAssembler_I.label>
+  <BOR_AmmoAssembler_I.description>Prasuje, napełnia i sprawdza naboje narzędziami z twardego światła, znacznie zwiększając prędkość pracy stołu do elaboracji amunicji. Nie działa z innymi stołami warsztatowymi. Musi stać bezpośrednio przy tym stole. Jeden stół może korzystać tylko z jednego montażownika.</BOR_AmmoAssembler_I.description>
   <BOR_PowerLinkI.label>pylon mocy solarite</BOR_PowerLinkI.label>
   <BOR_PowerLinkI.description>Zwiększa moc wyjściową reaktora Solarite o 10%. Można podłączyć do 16.</BOR_PowerLinkI.description>
   <BOR_PowerLinkII.label>pylon mocy kwazaari</BOR_PowerLinkII.label>

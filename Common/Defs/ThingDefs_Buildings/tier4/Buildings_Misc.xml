@@ -109,14 +109,71 @@
     <comps>
       <li Class="CompProperties_Facility">
         <statOffsets>
-          <WorkTableWorkSpeedFactor>0.30375</WorkTableWorkSpeedFactor>
+          <!-- A bench's full set of five gives 3.375, tenebrite's work speed step: 1.5 times the kwaazbinet's 2.25, as that is of two holotool cabinets' 1.5. -->
+          <WorkTableWorkSpeedFactor>0.675</WorkTableWorkSpeedFactor>
         </statOffsets>
         <maxSimultaneous>5</maxSimultaneous>
       </li>
-      <li MayRequire="hobbes.bamba.evenmorelinkables" Class="Hobbes.MoreLinkablesProduction.CompProperties_WorkHelper">
-        <radius>7</radius>
-        <tickInterval>2000</tickInterval>
-        <reductionAmt>500</reductionAmt>
+    </comps>
+    <designationHotKey>Misc6</designationHotKey>
+    <placeWorkers>
+      <li>PlaceWorker_ShowFacilitiesConnections</li>
+    </placeWorkers>
+    <modExtensions>
+      <li Class="BeyondOurReach.DefModExtension_UmbralOnly" />
+    </modExtensions>
+  </ThingDef>
+  <ThingDef ParentName="BuildingBase">
+    <defName>BOR_ForgeDissector_IV</defName>
+    <label>umbral dissector</label>
+    <designatorDropdown>BOR_ToolCabinets</designatorDropdown>
+    <description>Peels an item apart layer by layer and reads every one of them, making analysis at a nearby forge three times as fast. It doesn't speed up production or improve the chance of success. One forge can use only one dissector.</description>
+    <graphicData>
+      <texPath>BOR/Things/Building/tier4/forge_dissector</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.3,2.3)</drawSize>
+      <!-- z: the base stands on the cell's lower edge and the top reaches over the cell behind. y: just above the umbral forge's 4. -->
+      <drawOffset>(0,4.1,0.33)</drawOffset>
+    </graphicData>
+    <rotatable>false</rotatable>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <castEdgeShadows>true</castEdgeShadows>
+    <staticSunShadowHeight>0.35</staticSunShadowHeight>
+    <fillPercent>0.5</fillPercent>
+    <canOverlapZones>false</canOverlapZones>
+    <pathCost>32</pathCost>
+    <!-- stats and cost are the umbral manufacturer's -->
+    <statBases>
+      <MaxHitPoints>337</MaxHitPoints>
+      <WorkToBuild>6075</WorkToBuild>
+      <Mass>10</Mass>
+      <Flammability>0.2</Flammability>
+    </statBases>
+    <size>(1,1)</size>
+    <costList>
+      <BOR_Tenebrite>200</BOR_Tenebrite>
+      <BOR_ComponentIII>1</BOR_ComponentIII>
+    </costList>
+    <building>
+      <destroySound>BuildingDestroyed_Metal_Small</destroySound>
+    </building>
+    <researchPrerequisites>
+      <li>BOR_Research_Production_IV</li>
+    </researchPrerequisites>
+    <designationCategory>BOR</designationCategory>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <constructionSkillPrerequisite>9</constructionSkillPrerequisite>
+    <thingCategories>
+      <li>BuildingsMisc</li>
+    </thingCategories>
+    <comps>
+      <li Class="CompProperties_Facility">
+        <statOffsets>
+          <BOR_ForgeAnalysisSpeedFactor>2</BOR_ForgeAnalysisSpeedFactor>
+        </statOffsets>
+        <maxSimultaneous>1</maxSimultaneous>
+        <maxDistance>8</maxDistance>
       </li>
     </comps>
     <designationHotKey>Misc6</designationHotKey>

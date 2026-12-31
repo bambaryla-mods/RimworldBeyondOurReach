@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
+  <BOR_War_Console.label>umbralna konsola wojenna</BOR_War_Console.label>
+  <BOR_War_Console.description>Okno na gniew Mrocznych Archotechów. Pokazuje, jak stoi wojna ze Światłem, co szykuje krucjata i co można na to poradzić, a także pozwala poprosić o pakt wojenny.</BOR_War_Console.description>
   <BOR_War_SeedSpot.label>naznaczona ziemia</BOR_War_SeedSpot.label>
   <BOR_War_SeedSpot.description>Skrawek ziemi wybrany przez Mroczne Archotechy. Jest zimny w dotyku i nie wchodzi na niego żaden owad. Można tu zasadzić kryształ tenebrytu.</BOR_War_SeedSpot.description>
   <BOR_War_SpireSpot.label>miejsce pod iglicę</BOR_War_SpireSpot.label>

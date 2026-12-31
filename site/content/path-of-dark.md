@@ -87,7 +87,9 @@ If that's too risky for your taste, turn on **Alternative balance for Umbral** i
 
 Umbral buildings include the two strongest [forges](materials.html#forges) and the umbral shield. Every pawn under the shield's dome slowly falls to tenebral psychosis, and Orientis pawns can't bear to be near it.
 
-{{ things("BOR_Forge_IV", "BOR_Forge_V", "BOR_UmbralShield") }}
+The umbral dissector makes analysis at a nearby forge three times as fast. It works with the Solar, Kwazaari and Umbral forges, one per forge.
+
+{{ things("BOR_Forge_IV", "BOR_Forge_V", "BOR_ForgeDissector_IV", "BOR_UmbralShield") }}
 
 ## The war
 

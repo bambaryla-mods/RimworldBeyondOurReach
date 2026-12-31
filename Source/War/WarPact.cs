@@ -35,7 +35,7 @@ public class QuestNode_Root_WarPactLight : QuestNode_Root_LightPact
     }
 }
 
-// The war pact: made from the war screen at a dark mirror or a blessing bench, and as often as the colony likes. It shares
+// The war pact: asked for on the war screen, made at a dark mirror or a blessing bench, and as often as the colony likes. It shares
 // the one-pact-at-a-time limit with the ordinary pacts of its side, because it is one of them.
 public static class WarPact
 {

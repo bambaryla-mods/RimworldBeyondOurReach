@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+	<!-- Where a colony of the Dark follows the war. In the build menu only once the war has been accepted. It asks for the
+	     research the war itself asks for (darkResearch in War_Settings.xml), so every colony in the war can build it, and it
+	     needs no power, so nobody loses sight of the war with it. Stats and cost are the umbral manufacturer's. -->
+	<ThingDef ParentName="BuildingBase">
+		<defName>BOR_War_Console</defName>
+		<label>umbral war console</label>
+		<description>A window into the wrath of the Dark Archotechs. It shows how the war against the Light stands, what the crusade is up to and what can be done about it, and war pacts are asked for here.</description>
+		<thingClass>BeyondOurReach.Building_WarConsole</thingClass>
+		<graphicData>
+			<texPath>BOR/Things/Building/tier4/war_console/war_console</texPath>
+			<graphicClass>Graphic_Multi</graphicClass>
+			<drawSize>(4,4)</drawSize>
+			<!-- The foot stands on the lower edge of its cells and the rest reaches over what is behind. -->
+			<drawOffset>(0,4,0.32)</drawOffset>
+			<drawOffsetEast>(0,4,0.4)</drawOffsetEast>
+			<drawOffsetWest>(0,4,0.4)</drawOffsetWest>
+		</graphicData>
+		<uiIconScale>1.3</uiIconScale>
+		<size>(3,1)</size>
+		<rotatable>true</rotatable>
+		<!-- The side with the screen. -->
+		<defaultPlacingRot>North</defaultPlacingRot>
+		<altitudeLayer>Building</altitudeLayer>
+		<passability>PassThroughOnly</passability>
+		<pathCost>32</pathCost>
+		<castEdgeShadows>true</castEdgeShadows>
+		<staticSunShadowHeight>0.35</staticSunShadowHeight>
+		<fillPercent>0.5</fillPercent>
+		<canOverlapZones>false</canOverlapZones>
+		<designationCategory>BOR</designationCategory>
+		<minifiedDef>MinifiedThing</minifiedDef>
+		<thingCategories>
+			<li>BuildingsMisc</li>
+		</thingCategories>
+		<constructionSkillPrerequisite>9</constructionSkillPrerequisite>
+		<statBases>
+			<MaxHitPoints>337</MaxHitPoints>
+			<WorkToBuild>6075</WorkToBuild>
+			<Mass>10</Mass>
+			<Flammability>0.2</Flammability>
+		</statBases>
+		<costList>
+			<BOR_Tenebrite>200</BOR_Tenebrite>
+			<BOR_ComponentIII>1</BOR_ComponentIII>
+		</costList>
+		<building>
+			<destroySound>BuildingDestroyed_Metal_Small</destroySound>
+		</building>
+		<researchPrerequisites>
+			<li>BOR_Research_Gate_IV</li>
+		</researchPrerequisites>
+		<placeWorkers>
+			<li>BeyondOurReach.PlaceWorker_WarConsole</li>
+		</placeWorkers>
+		<modExtensions>
+			<li Class="BeyondOurReach.DefModExtension_UmbralOnly" />
+			<li Class="BeyondOurReach.BorUIScheme"><scheme>BOR_UIScheme_Tenebral</scheme></li>
+		</modExtensions>
+	</ThingDef>
+
+</Defs>

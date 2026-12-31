@@ -44,13 +44,14 @@
 			<li Class="CompProperties_AffectedByFacilities">
 				<linkableFacilities>
 					<li>ToolCabinet</li>
-					<li MayRequire="hobbes.bamba.evenmorelinkables">HobbesLink_CNCMachine</li>
-					<li MayRequire="hobbes.bamba.evenmorelinkables">HobbesLink_3DPrinter</li>
-					<li MayRequire="hobbes.bamba.evenmorelinkables">HobbesLink_RobotAssistant</li>
-					<li MayRequire="hobbes.bamba.evenmorelinkables">HobbesLink_Spacer_Lathe</li>
-					<li MayRequire="hobbes.bamba.evenmorelinkables">HobbesLink_Vice</li>
-					<li MayRequire="hobbes.bamba.evenmorelinkables">HobbesLink_ConveyorBelt</li>
-					<li MayRequire="hobbes.bamba.evenmorelinkables">HobbesLink_IndustrialOven</li>
+					<li>BOR_ForgeDissector_IV</li>
+					<li MayRequire="hobbes.bamba.evenmorelinkables16">HobbesLink_CNCMachine</li>
+					<li MayRequire="hobbes.bamba.evenmorelinkables16">HobbesLink_3DPrinter</li>
+					<li MayRequire="hobbes.bamba.evenmorelinkables16">HobbesLink_RobotAssistant</li>
+					<li MayRequire="hobbes.bamba.evenmorelinkables16">HobbesLink_Spacer_Lathe</li>
+					<li MayRequire="hobbes.bamba.evenmorelinkables16">HobbesLink_Vice</li>
+					<li MayRequire="hobbes.bamba.evenmorelinkables16">HobbesLink_ConveyorBelt</li>
+					<li MayRequire="hobbes.bamba.evenmorelinkables16">HobbesLink_IndustrialOven</li>
 				</linkableFacilities>
 			</li>
 			<li Class="CompProperties_Power">

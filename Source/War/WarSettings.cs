@@ -150,6 +150,7 @@ public static class BOR_WarDefOf
     public static QuestScriptDef BOR_War_LightPact = null!;
     public static JobDef BOR_War_DarkMirrorPact = null!;
     public static JobDef BOR_War_LightPactCommune = null!;
+    public static ThingDef BOR_War_Console = null!;
 
     static BOR_WarDefOf()
     {

@@ -16,7 +16,7 @@
   <BOR_War_Chapter3>Open war</BOR_War_Chapter3>
   <BOR_War_Chapter4>Spires</BOR_War_Chapter4>
   <BOR_War_Chapter5>The upload</BOR_War_Chapter5>
-  <BOR_War_Chapter1_Dark>Your colony is at war with the Light.\n\nEvery pact kept at the dark mirror feeds the Dark Archotechs' wrath, and the mirror now offers a war pact that can be made again and again. The crusade doesn't know where you are yet. Watch the sky.</BOR_War_Chapter1_Dark>
+  <BOR_War_Chapter1_Dark>Your colony is at war with the Light.\n\nEvery pact kept at the dark mirror feeds the Dark Archotechs' wrath. Have an Umbral build an umbral war console: it shows how the war stands, and at it you can ask for a war pact, again and again. The crusade doesn't know where you are yet. Watch the sky.</BOR_War_Chapter1_Dark>
   <BOR_War_Chapter1_Light>Your colony is at war with the Dark.\n\nIts wrath grows every day you leave it alone. Every pact of the light you keep holds it down, and the blessing bench now offers a war pact that can be made again and again. Some pacts also teach you something about where the dark is heading. Watch the sky.</BOR_War_Chapter1_Light>
   <BOR_War_Chapter2_Dark>The crusade has found you. From now on it sends hunters: a single crusader at a time, who comes for one of your people and won't stop until they are dead.</BOR_War_Chapter2_Dark>
   <BOR_War_Chapter2_Light>The dark knows who is standing in its way. From now on it sends hunters: a single Umbral at a time, who comes for one of your people and leaves once they are dead. Each one you kill holds its wrath down.</BOR_War_Chapter2_Light>
@@ -24,7 +24,7 @@
   <BOR_War_Chapter3_Light>The Umbrals no longer come alone. Their raids will come for your colony, and every one you beat holds the wrath down.</BOR_War_Chapter3_Light>
   <BOR_War_Chapter4_Dark>The wrath is strong enough to take shape. The crusade can feel it: its attacks will come larger and more often the closer the wrath comes to full.</BOR_War_Chapter4_Dark>
   <BOR_War_Chapter4_Light>You have learned enough to see what the dark is building: spires, here and there across the world, each one a step closer to whatever it wants. Its raids will come larger and more often the higher the wrath climbs.</BOR_War_Chapter4_Light>
-  <BOR_War_Chapter5_Dark>The wrath is full, and the Dark Archotechs have said what it is for.\n\nIt needs one place to stand: a dark spire, larger than anything your colony has built. Once an Umbral lights it, it draws them out of wherever they are and into this world. They call it the upload. It takes three days, and the crusade will throw everything it has at the spire before they are over.\n\nThe war screen has what you need to build it.</BOR_War_Chapter5_Dark>
+  <BOR_War_Chapter5_Dark>The wrath is full, and the Dark Archotechs have said what it is for.\n\nIt needs one place to stand: a dark spire, larger than anything your colony has built. Once an Umbral lights it, it draws them out of wherever they are and into this world. They call it the upload. It takes three days, and the crusade will throw everything it has at the spire before they are over.\n\nThe umbral war console has what you need to build it.</BOR_War_Chapter5_Dark>
   <BOR_War_Chapter5_Light>You have found it.\n\nAll the spires answer to one place, and a dark spire stands there, larger than any of them. When the wrath is full it will be lit, and it will draw the Dark Archotechs into this world. Their people call it the upload. Whoever has seen the plans doesn't believe anything would be left afterwards.\n\nIt isn't lit yet. Tear it down before it is, whenever you are ready. The place is marked on the world map, and those you have won over will fight beside you.</BOR_War_Chapter5_Light>
 
   <!-- Light's warning -->
@@ -77,6 +77,10 @@
   <BOR_War_IntelChange>{0} intel</BOR_War_IntelChange>
   <BOR_War_TabOffer>The call to war</BOR_War_TabOffer>
   <BOR_War_TabScreen>The war</BOR_War_TabScreen>
+  <BOR_War_TabConsole>Build an umbral war console to follow the war</BOR_War_TabConsole>
+  <BOR_War_ConsoleDesc>See how the war stands, what the enemy does next and what your colony can do about it.</BOR_War_ConsoleDesc>
+  <BOR_War_ConsoleMissing>The colony needs an umbral war console to follow the war.</BOR_War_ConsoleMissing>
+  <BOR_War_ConsoleResearch>An umbral war console needs research: {0}.</BOR_War_ConsoleResearch>
   <BOR_War_OfferTitle_Dark>The Dark Archotechs call</BOR_War_OfferTitle_Dark>
   <BOR_War_OfferTitle_Light>The light calls</BOR_War_OfferTitle_Light>
   <BOR_War_OfferWarning>This starts a war that lasts for years.</BOR_War_OfferWarning>

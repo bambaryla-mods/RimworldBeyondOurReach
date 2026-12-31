@@ -47,7 +47,7 @@ public class JobDriver_ForgeAnalyze : JobDriver
         work.initAction = () =>
         {
             Thing? carried = pawn.carryTracker.CarriedThing;
-            totalTicks = carried == null ? 1 : ForgeMath.AnalysisTicks(carried.def, pawn);
+            totalTicks = carried == null ? 1 : ForgeMath.AnalysisTicks(carried.def, pawn, ForgeThing);
             ticksDone = 0;
         };
         work.tickAction = () =>

@@ -26,7 +26,6 @@
     <exclude>Scripts</exclude>
     <exclude>docs</exclude>
     <exclude>site</exclude>
-    <exclude>UnusedTextures</exclude>
     <exclude>TexturesAbandoned</exclude>
     <exclude>TESTPLAN.md</exclude>
     <exclude>ce_armor_stats_all_tiers.md</exclude>

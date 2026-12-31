@@ -59,9 +59,10 @@ public static class ForgeMath
         return Mathf.Max(30, Mathf.RoundToInt(BaseWorkTicks(def) / speed));
     }
 
-    public static int AnalysisTicks(ThingDef def, Pawn pawn)
+    public static int AnalysisTicks(ThingDef def, Pawn pawn, Thing forge)
     {
-        return Mathf.Max(60, Mathf.RoundToInt(BaseWorkTicks(def) * AnalysisMultiplier / AnalysisSpeed(pawn)));
+        float speed = AnalysisSpeed(pawn) * forge.GetStatValue(BOR_ForgeDefOf.BOR_ForgeAnalysisSpeedFactor);
+        return Mathf.Max(60, Mathf.RoundToInt(BaseWorkTicks(def) * AnalysisMultiplier / speed));
     }
 
     public static float AnalysisSuccessChance(Pawn pawn, float offsetPercent = 0f)

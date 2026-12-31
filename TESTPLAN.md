@@ -618,9 +618,17 @@ What the automated tests (`dotnet test Source/Tests/BeyondOurReach.Tests.csproj`
    in the game's own look, or with UI Rethemed in the side's scheme (Tenebral or Orientis).
 2. Old save where no path was ever chosen: nothing arrives, and **Log the war** says `NotOffered`.
 3. Pick **Not yet**. The Pacts tab of the mirror (or bench) shows **The call to war**; it opens the same letter.
-   Once the offer is accepted the button also shows the chapter.
-4. Pick **Accept the war**. A chapter 1 letter arrives with **Open the war screen**, and the tab button becomes **The war**.
+   Once the offer is accepted, the bench's button opens the war screen and shows the chapter. The mirror's asks for an
+   umbral war console, until one stands.
+4. Pick **Accept the war**. A chapter 1 letter arrives. As the Light it has **Open the war screen**, and the tab button becomes **The war**.
    Accepting is final: there is no way to leave the war, and the offer is never sent again.
+5. As the Dark, the **umbral war console** is in the Architect menu only once the war is accepted *(auto)*. Only an Umbral
+   builds it. Selected, it has **The war**, which opens the screen *(auto)*, and letters have **Open the war screen** while
+   it stands. Take it down with the screen open: the screen closes *(auto)*.
+6. Load a save with a Dark war from before the console: the mirror's Pacts tab asks for one, and a click puts it under
+   the cursor.
+
+*(auto)*: checked in the running game on 2026-12-31 with the Skip Gate self-test and `-borselftestonly=warconsole`.
 
 ## 2. War pacts
 
@@ -850,3 +858,17 @@ Nobody has gone through this list by hand yet. Items marked *(auto)* were checke
 - [ ] While a part grows, cut the mirror's power. The Umbral is put out and the part is still missing.
 - [ ] Save and load while a part grows. The same part is still growing, from where it was.
 - [ ] In Polish, the gizmo, its tooltip, the inspect text, the message and the card line are translated.
+
+# Test plan: linkable buildings
+
+Nobody has gone through this list by hand yet. Items marked *(auto)* were checked in the running game on 2026-12-31, with Combat Extended and Even More Linkables and without either: start the stage 1 self-test of the Skip Gate mission with `-borselftestonly=linkables` added.
+
+- [ ] Build five neutronium recyclers around an epsilon-class reactor. Four link, and the reactor's fuel use is 40%, also in the time left. They link to nothing else. *(auto)*
+- [ ] Load a save from before this update with a fuelled epsilon-class reactor. It keeps its fuel.
+- [ ] An umbral dissector near a sunforge, a Kwazaari forge or an umbral forge cuts the analysis time to a third. A second one doesn't link, and benches take none. *(auto)*
+- [ ] Analyze an item at a forge with a dissector: the job runs to the end and the forge learns the item.
+- [ ] Five umbral manufacturers raise a bench's work speed by 337.5%. A sixth doesn't link. *(auto)*
+- [ ] With Even More Linkables, all three BOR tool cabinets and that mod's robot assistant link to a BOR bench. *(auto)*
+- [ ] With Even More Linkables, craft something at a bench with a holotool cabinet. Its quality is one level higher than the pawn made it.
+- [ ] With Even More Linkables, power a tool kwaazbinet near an unfinished item in Work mode. The work left drops by 225 every 2000 ticks. In Boost mode the bench is faster instead.
+- [ ] With Combat Extended, the solar ammo assembler links to the loading bench and to no other. *(auto)*

@@ -58,6 +58,12 @@ The charge AA turret from Turrets For All Tech Levels counts as BOR anti-air too
 
 {{ things("BOR_PowerLinkI", "BOR_PowerLinkII") }}
 
+It also gives BOR's tool cabinets a second job:
+
+- The holotool cabinet raises the quality of whatever is crafted at its workbench by one level. A second cabinet or a laser engraver on the same bench doesn't raise it further.
+- The tool kwaazbinet doubles as a robot assistant. In Work mode it takes work off unfinished items nearby and runs linked forges without a colonist. In Boost mode it speeds up workbenches as usual. It needs power for either.
+- The umbral manufacturer does the same, with a stronger Work mode.
+
 ## Tech Leveler
 
 [Tech Leveler](https://steamcommunity.com/sharedfiles/filedetails/?id=3828217997) gives your colony a tech level of its own that moves up as you finish key research. With BOR it knows the mod's tiers: Solar sits before Ultra, Kwazaari after it, and Tenebral and Umbral share the archotech band. A colony that has finished the Solar research is actually Solar, not just a vanilla colony with some Solar equipment.

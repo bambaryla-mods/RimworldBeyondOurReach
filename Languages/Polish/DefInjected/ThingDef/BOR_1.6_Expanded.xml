@@ -41,7 +41,7 @@
   <BOR_Research_Unlocker_I.label>solarowa matryca symulacji plynow</BOR_Research_Unlocker_I.label>
   <BOR_Research_Unlocker_I.description>Stol badawczy do projektow badawczych Solarite. Do badan potrzebuje podlaczonego komputera efektu Kylar-Xar. Podlaczona do innych matryc, autoskopow lub mrocznych zwierciadel przyspiesza takze ich badania.</BOR_Research_Unlocker_I.description>
   <BOR_ToolCabinet_I.label>holo-szafka narzedziowa</BOR_ToolCabinet_I.label>
-  <BOR_ToolCabinet_I.description>Zwiększa prędkość pracy przy ustawieniu obok stolu warsztatowego dzieki technologii projekcji twardego swiatla. Jeden stol moze korzystac maksymalnie z trzech holo-szafek.</BOR_ToolCabinet_I.description>
+  <BOR_ToolCabinet_I.description>Zwiększa prędkość pracy stołu warsztatowego dzięki technologii projekcji twardego światła. Musi stać bezpośrednio przy stole. Jeden stół może korzystać maksymalnie z dwóch holo-szafek.</BOR_ToolCabinet_I.description>
   <BOR_SolarGeothermalPowerGenerator.label>solarowy generator geotermalny</BOR_SolarGeothermalPowerGenerator.label>
   <BOR_SolarGeothermalPowerGenerator.description>Ogromne ulepszenie wzgledem klasycznego generatora geotermalnego. Cuda solarstali tworza bardziej wydajne warunki do pozyskiwania energii z ciepla planety.</BOR_SolarGeothermalPowerGenerator.description>
   <BOR_Reactor_I.label>reaktor solarite</BOR_Reactor_I.label>
@@ -59,9 +59,11 @@
   <BOR_Research_Unlocker_II.label>autoskop sagittary klasy sigma</BOR_Research_Unlocker_II.label>
   <BOR_Research_Unlocker_II.description>Stol badawczy do kwazarowych projektow badawczych. Do badan potrzebuje podlaczonego komputera efektu Kylar-Xar i solarowej matrycy symulacji plynow. Podlaczony do innych autoskopow lub mrocznych zwierciadel przyspiesza takze ich badania.</BOR_Research_Unlocker_II.description>
   <BOR_ToolCabinet_II.label>narzedzio-kwazbinet</BOR_ToolCabinet_II.label>
-  <BOR_ToolCabinet_II.description>Znaczaco zwieksza prędkość pracy przy ustawieniu obok stolu warsztatowego. Jeden stol moze korzystac jednoczesnie z maksymalnie czterech kwazbinetow, kupuj kupuj kupuj!.</BOR_ToolCabinet_II.description>
+  <BOR_ToolCabinet_II.description>Znacząco zwiększa prędkość pracy stołów warsztatowych, nawet z daleka. Jeden stół może korzystać naraz tylko z jednego kwazbinetu.</BOR_ToolCabinet_II.description>
   <BOR_Reactor_II.label>reaktor neutronium klasy epsilon</BOR_Reactor_II.label>
   <BOR_Reactor_II.description>Wytwarza energie przez rozszczepianie neutronium na elektrony i protony. Musi byc zasilany przez rurociagi.</BOR_Reactor_II.description>
+  <BOR_NeutroniumRecycler_II.label>kwazaarski recykler neutronium</BOR_NeutroniumRecycler_II.label>
+  <BOR_NeutroniumRecycler_II.description>Wyłapuje neutronium, które przeszło przez reaktor klasy epsilon nierozszczepione, i zawraca je do środka. Zmniejsza zużycie paliwa reaktora o 15%. Działa tylko z reaktorem neutronium klasy epsilon. Jeden reaktor może korzystać maksymalnie z czterech recyklerów.</BOR_NeutroniumRecycler_II.description>
   <BOR_Battery_II.label>bateria kwazarowa</BOR_Battery_II.label>
   <BOR_Battery_II.description>Magazynuje ogromne ilosci energii elektrycznej, wykorzystujac trwalosc i odpornosc stopu kwazarowego na cieplo i wyadowania elektrostatyczne w porownaniu z bardziej zwyklymi materialami. Jedna bateria kwazarowa bywa dolaczana gratis do reaktorow neutronium przy okazaniu odpowiedniego kuponu - powodzenia z jego zdobyciem na tym zadupiu.\n\n Z powodu luznych norm bezpieczenstwa ten wzor baterii kwazarowej produkowany jest bez warstwy hydrofobowej i paneli termoregulacyjnych, wiec trzymaj go z dala od deszczu i ognia.</BOR_Battery_II.description>
   <BOR_Bench_II.label>Kwazifab: wytwornica kwazarowa</BOR_Bench_II.label>
@@ -83,6 +85,8 @@
   <BOR_Research_Unlocker_III.label>mroczne zwierciadlo</BOR_Research_Unlocker_III.label>
   <BOR_ToolCabinet_IV.label>mroczny manufaktor</BOR_ToolCabinet_IV.label>
   <BOR_ToolCabinet_IV.description>Zwiększa prędkość pracy w zatrwazajacym stopniu, jesli stoi przy stole warsztatowym. Jeden stol moze korzystac maksymalnie z pieciu mrocznych manufaktorow.</BOR_ToolCabinet_IV.description>
+  <BOR_ForgeDissector_IV.label>umbralny dysektor</BOR_ForgeDissector_IV.label>
+  <BOR_ForgeDissector_IV.description>Rozbiera przedmiot warstwa po warstwie i odczytuje każdą z nich, dzięki czemu analiza w pobliskiej kuźni trwa trzy razy krócej. Nie przyspiesza produkcji ani nie zwiększa szansy powodzenia. Jedna kuźnia może korzystać tylko z jednego dysektora.</BOR_ForgeDissector_IV.description>
   <BOR_Reactor_IV.label>mroczny reaktor</BOR_Reactor_IV.label>
   <BOR_Reactor_IV.description>Wytwarza energie, odbierajac ped wszechobecnym czastkom nieoddzialujacym - co prostymi slowami oznacza \"darmowa energie\".</BOR_Reactor_IV.description>
   <BOR_UmbralShield.label>tarcza umbralna</BOR_UmbralShield.label>

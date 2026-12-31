@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- A patch and not part of the reactor's def: Even More Linkables gives every generator a link list of its own, and two would clash. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="BOR_Reactor_II"]/comps/li[@Class="CompProperties_AffectedByFacilities"]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="BOR_Reactor_II"]/comps/li[@Class="CompProperties_AffectedByFacilities"]/linkableFacilities</xpath>
+      <value>
+        <li>BOR_NeutroniumRecycler_II</li>
+      </value>
+    </match>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="BOR_Reactor_II"]/comps</xpath>
+      <value>
+        <li Class="CompProperties_AffectedByFacilities">
+          <linkableFacilities>
+            <li>BOR_NeutroniumRecycler_II</li>
+          </linkableFacilities>
+        </li>
+      </value>
+    </nomatch>
+  </Operation>
+</Patch>

@@ -276,7 +276,7 @@ Decided: with Anomaly loaded, its creatures are part of the Umbral defenses a Li
 
 Mockups: https://claude.ai/artifact/85zX76gH7ChNyTGJm2wHkU (private to the user). Approved, with the rule that later phases stay hidden until discovered.
 
-**War screen.** A `BorWindow`, using the Tenebral scheme for Dark and the Orientis scheme for Light. It opens from the mirror, the bench, and every war letter. It shows:
+**War screen.** A `BorWindow`, using the Tenebral scheme for Dark and the Orientis scheme for Light. The Light opens it at the blessing bench. The Dark opens it at the umbral war console, a building only Umbrals can build, in the build menu once the war is accepted; while there is none, the mirror asks for one. War letters open it too, for the Dark only while a console stands. It shows:
 
 - the chapters reached, then one "?" for whatever comes next;
 - wrath, and for Light also intel, which is renamed "Upload site" once found;

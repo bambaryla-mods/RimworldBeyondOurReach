@@ -41,6 +41,7 @@
       </li>
       <li Class="CompProperties_Flickable" />
       <li Class="CompProperties_Refuelable">
+        <compClass>BeyondOurReach.CompRefuelable_Linked</compClass>
         <fuelConsumptionRate>1000.0</fuelConsumptionRate>
         <fuelCapacity>3000.0</fuelCapacity>
         <fuelFilter>
@@ -94,6 +95,68 @@
     </researchPrerequisites>
     <constructionSkillPrerequisite>9</constructionSkillPrerequisite>
     <designatorDropdown>BOR_Reactors</designatorDropdown>
+    <placeWorkers>
+      <li>PlaceWorker_ShowFacilitiesConnections</li>
+    </placeWorkers>
+  </ThingDef>
+
+  <!-- Linked to the reactor by Patches/ReactorLinkPatch.xml -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>BOR_NeutroniumRecycler_II</defName>
+    <label>kwazaari neutronium recycler</label>
+    <description>Catches neutronium that slips through an epsilon-class reactor unsplit and feeds it back in. Reduces the reactor's fuel use by 15%. Only works with the epsilon-class neutronium reactor. One reactor can use up to four recyclers.</description>
+    <graphicData>
+      <texPath>BOR/Things/Building/tier2/forge_linkable</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2,2)</drawSize>
+    </graphicData>
+    <uiIconScale>1.4</uiIconScale>
+    <rotatable>false</rotatable>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <castEdgeShadows>true</castEdgeShadows>
+    <staticSunShadowHeight>0.35</staticSunShadowHeight>
+    <fillPercent>0.5</fillPercent>
+    <canOverlapZones>false</canOverlapZones>
+    <pathCost>32</pathCost>
+    <!-- Work and cost are twice the kwazaari power pylon's: four of these stretch the fuel 2.5 times, about what eight pylons do. -->
+    <statBases>
+      <MaxHitPoints>188</MaxHitPoints>
+      <WorkToBuild>9600</WorkToBuild>
+      <Mass>20</Mass>
+      <Flammability>0.35</Flammability>
+    </statBases>
+    <size>(1,1)</size>
+    <costList>
+      <BOR_QuasarAlloy>150</BOR_QuasarAlloy>
+      <BOR_ComponentII>2</BOR_ComponentII>
+    </costList>
+    <building>
+      <destroySound>BuildingDestroyed_Metal_Small</destroySound>
+    </building>
+    <researchPrerequisites>
+      <li>BOR_Research_Power_II</li>
+      <li>BOR_Research_NSynth_II</li>
+    </researchPrerequisites>
+    <designationCategory>BOR</designationCategory>
+    <designatorDropdown>BOR_Reactors</designatorDropdown>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <constructionSkillPrerequisite>9</constructionSkillPrerequisite>
+    <thingCategories>
+      <li>BuildingsMisc</li>
+    </thingCategories>
+    <comps>
+      <li Class="CompProperties_Facility">
+        <statOffsets>
+          <BOR_FuelConsumptionFactor>-0.15</BOR_FuelConsumptionFactor>
+        </statOffsets>
+        <maxSimultaneous>4</maxSimultaneous>
+        <maxDistance>8</maxDistance>
+      </li>
+    </comps>
+    <placeWorkers>
+      <li>PlaceWorker_ShowFacilitiesConnections</li>
+    </placeWorkers>
   </ThingDef>
 
 
