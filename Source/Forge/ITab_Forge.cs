@@ -45,6 +45,15 @@ public class ITab_Forge : BorTab
     private bool selectingColumn;
     private bool draggingLever;
 
+    // Drag-and-drop of grid cells and pending rows. A press becomes a drag past DragThreshold pixels.
+    // A pending press holds the thing itself, not its row: the queue can change under a drag.
+    private bool draggingSlot;
+    private bool draggingPending;
+    private int pressSlot = -1;
+    private Thing? pressPending;
+    private Vector2 pressPos;
+    private const float DragThreshold = 6f;
+
         public ITab_Forge()
     {
         labelKey = "BOR_TabForge";
@@ -74,6 +83,10 @@ public class ITab_Forge : BorTab
         if (forge == null)
         {
             selectingColumn = false;
+            draggingSlot = false;
+            draggingPending = false;
+            pressSlot = -1;
+            pressPending = null;
             return;
         }
 
@@ -88,19 +101,24 @@ public class ITab_Forge : BorTab
         float gridWidthPx = width * cellSize + (width - 1) * CellSpacing;
         float startX = main.x + (main.width - gridWidthPx) / 2f;
 
+        HandleGridDrag(forge, startX, gridTop, cellSize);
+
         float rowsPx = forge.Props.gridHeight * cellSize + (forge.Props.gridHeight - 1) * CellSpacing;
         int hoverCol = selectingColumn ? HandleColumnSelect(forge, startX, gridTop, rowsPx, cellSize) : -1;
 
         for (int i = 0; i < forge.Capacity; i++)
         {
-            int col = i % width;
-            int row = i / width;
-            Rect cell = new Rect(
-                startX + col * (cellSize + CellSpacing),
-                gridTop + row * (cellSize + CellSpacing),
-                cellSize,
-                cellSize);
-            DrawCell(cell, forge, i);
+            DrawCell(CellRect(forge, i, startX, gridTop, cellSize), forge, i);
+        }
+
+        // The dragged schematic follows the cursor.
+        if (draggingSlot && pressSlot >= 0)
+        {
+            ThingDef? dragged = forge.Slots[pressSlot];
+            if (dragged != null)
+            {
+                Widgets.DefIcon(new Rect(Event.current.mousePosition.x - 16f, Event.current.mousePosition.y - 16f, 32f, 32f), dragged, forge.StuffOf(pressSlot));
+            }
         }
 
         if (hoverCol >= 0 && forge.FilledInColumn(hoverCol) > 0)
@@ -217,6 +235,72 @@ public class ITab_Forge : BorTab
     }
 
     // Returns the hovered column and consumes a click on it (right-click cancels selection).
+    private Rect CellRect(CompForge forge, int index, float startX, float gridTop, float cellSize)
+    {
+        int width = forge.Props.gridWidth;
+        return new Rect(
+            startX + (index % width) * (cellSize + CellSpacing),
+            gridTop + (index / width) * (cellSize + CellSpacing),
+            cellSize,
+            cellSize);
+    }
+
+    private int SlotIndexAtMouse(CompForge forge, float startX, float gridTop, float cellSize)
+    {
+        for (int i = 0; i < forge.Capacity; i++)
+        {
+            if (Mouse.IsOver(CellRect(forge, i, startX, gridTop, cellSize)))
+            {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    // A press on a filled cell becomes a drag past the threshold; a drop swaps the two slots whole.
+    // Runs before the cells are drawn, so a drop's mouse-up is consumed before any cell could turn it into a click.
+    // Cells with a run in progress never take part: a run is bound to its slot, and swapping under it would make
+    // it produce the wrong schematic. Neither does a drop ever land in the column being formatted: its cells are
+    // all idle, but the wipe takes them hour by hour, and it re-reads the slots, so a dragged-in schematic would
+    // be destroyed. Dragging a schematic OUT of that column is allowed: that is a rescue.
+    private void HandleGridDrag(CompForge forge, float startX, float gridTop, float cellSize)
+    {
+        if (draggingSlot && !Input.GetMouseButton(0))
+        {
+            // The button went up outside the tab window; the drag dies quietly.
+            draggingSlot = false;
+            pressSlot = -1;
+        }
+        if (pressSlot >= 0 && !draggingSlot && Event.current.type == EventType.MouseDrag
+            && (Event.current.mousePosition - pressPos).magnitude > DragThreshold)
+        {
+            draggingSlot = true;
+        }
+        if (Event.current.type != EventType.MouseUp)
+        {
+            return;
+        }
+        if (draggingSlot)
+        {
+            int drop = SlotIndexAtMouse(forge, startX, gridTop, cellSize);
+            if (drop >= 0 && drop != pressSlot && forge.Slots[pressSlot] != null
+                && forge.Progress(drop) <= 0f && forge.Progress(pressSlot) <= 0f
+                && (!forge.IsFormatting || drop % forge.Props.gridWidth != forge.FormatColumn))
+            {
+                forge.SwapSlots(pressSlot, drop);
+                SoundDefOf.Tick_High.PlayOneShotOnCamera();
+            }
+            Event.current.Use();
+            draggingSlot = false;
+            pressSlot = -1;
+        }
+        else
+        {
+            // A press that never dragged: the cell's own click handling takes this mouse-up.
+            pressSlot = -1;
+        }
+    }
+
     private int HandleColumnSelect(CompForge forge, float startX, float gridTop, float rowsPx, float cellSize)
     {
         int hover = -1;
@@ -337,11 +421,24 @@ public class ITab_Forge : BorTab
         DrawModeBar(modeBar, mode, AllModes, chosen => forge.SetMode(index, chosen));
 
         skin.Hover(cell);
-        TooltipHandler.TipRegion(cell, () => TooltipFor(def, forge), 7392000 + index);
+        // No tooltips while a drag is in the air; the dragged icon is the focus.
+        if (!draggingSlot)
+        {
+            TooltipHandler.TipRegion(cell, () => TooltipFor(def, forge), 7392000 + index);
+        }
 
         if (Mouse.IsOver(modeBar))
         {
             return;
+        }
+
+        // A left press starts a drag if the mouse then moves; a cell mid-run is never a drag source.
+        if (Event.current.type == EventType.MouseDown && Event.current.button == 0 && Mouse.IsOver(cell)
+            && !draggingSlot && !selectingColumn && forge.Progress(index) <= 0f)
+        {
+            pressSlot = index;
+            pressPos = Event.current.mousePosition;
+            pressPending = null;
         }
 
         bool shift = Event.current.shift;
@@ -354,7 +451,7 @@ public class ITab_Forge : BorTab
             Event.current.Use();
             return;
         }
-        if (Widgets.ButtonInvisible(cell))
+        if (!draggingSlot && Widgets.ButtonInvisible(cell))
         {
             int amount = shift && ctrl ? 50 : ctrl ? 10 : shift ? 5 : 1;
             forge.AddQueued(index, amount);
@@ -425,6 +522,7 @@ public class ITab_Forge : BorTab
                 "BOR_Forge_Formatting".Translate(forge.FormatColumn + 1, forge.FormatDone, total), BorTone.Warn);
             offset = 1;
         }
+        HandleFooterDrag(forge, rect, pending, offset);
         for (int i = 0; i < pending.Count; i++)
         {
             Thing t = pending[i];
@@ -433,11 +531,81 @@ public class ITab_Forge : BorTab
             Rect bar = new Rect(row.x, row.y, row.width - row.height - 4f, row.height);
             float prog = forge.AnalyzingThing == t ? forge.AnalysisProgress : 0f;
             BorSkin.Current.Bar(bar, prog, "BOR_Forge_Analyzing".Translate(t.LabelNoCount), BorTone.Info);
+            if (!draggingPending)
+            {
+                TooltipHandler.TipRegion(bar, "BOR_Forge_PendingTip".Translate());
+            }
+            // A left press on the bar starts a drag if the mouse then moves; the X button stays cancel-only.
+            if (Event.current.type == EventType.MouseDown && Event.current.button == 0 && Mouse.IsOver(bar) && !draggingPending)
+            {
+                pressPending = t;
+                pressPos = Event.current.mousePosition;
+                pressSlot = -1;
+            }
             if (BorSkin.Current.Button(cancel, "X", tone: BorTone.Bad))
             {
                 forge.RemovePendingAnalysis(t);
                 break;
             }
         }
+        // The dragged item follows the cursor.
+        if (draggingPending && pressPending != null)
+        {
+            Rect at = new Rect(Event.current.mousePosition.x, Event.current.mousePosition.y, 220f, PendingRowHeight);
+            Widgets.Label(at, "BOR_Forge_Analyzing".Translate(pressPending.LabelNoCount).Resolve());
+        }
+    }
+
+    // A press on a pending row becomes a drag past the threshold; a drop moves the item to that row.
+    // The press holds the thing itself, not its row: analyses finish and stuck items drop while a drag is
+    // in the air, and an index captured at press time could name a different item by the time of the drop.
+    // The item being analyzed may be dragged: the analysis is bound to the thing, not to the row.
+    private void HandleFooterDrag(CompForge forge, Rect rect, List<Thing> pending, int offset)
+    {
+        if (draggingPending && !Input.GetMouseButton(0))
+        {
+            // The button went up outside the tab window; the drag dies quietly.
+            draggingPending = false;
+            pressPending = null;
+        }
+        if (pressPending != null && !draggingPending && Event.current.type == EventType.MouseDrag
+            && (Event.current.mousePosition - pressPos).magnitude > DragThreshold)
+        {
+            draggingPending = true;
+        }
+        if (Event.current.type != EventType.MouseUp)
+        {
+            return;
+        }
+        if (draggingPending)
+        {
+            // If the grabbed item left the queue mid-drag (analyzed, destroyed, dropped as stuck), the drag is void.
+            int from = pressPending == null ? -1 : pending.IndexOf(pressPending);
+            int target = PendingRowAtMouse(rect, pending.Count, offset);
+            if (from >= 0 && target >= 0 && target != from)
+            {
+                forge.ReorderPendingAnalysis(from, target);
+                SoundDefOf.Tick_High.PlayOneShotOnCamera();
+            }
+            Event.current.Use();
+            draggingPending = false;
+            pressPending = null;
+        }
+        else
+        {
+            // A press that never dragged: the row's own cancel button takes this mouse-up.
+            pressPending = null;
+        }
+    }
+
+    // The pending row the mouse is over. A drop outside the footer cancels the drag: a cursor high over the
+    // grid is not a wish to move an item to the front of the queue.
+    private int PendingRowAtMouse(Rect rect, int count, int offset)
+    {
+        if (count <= 0 || !rect.Contains(Event.current.mousePosition))
+        {
+            return -1;
+        }
+        return Mathf.Clamp(Mathf.FloorToInt((Event.current.mousePosition.y - rect.y) / PendingRowHeight) - offset, 0, count - 1);
     }
 }

@@ -264,6 +264,22 @@ public sealed partial class CompForge : ThingComp, IGlowSource
         }
     }
 
+    // Dragging a cell in the tab swaps the two slots whole: def, stuff, mode, queue and progress all move together.
+    // Cells with a run in progress never get here; the tab locks them.
+    public void SwapSlots(int a, int b)
+    {
+        EnsureSize();
+        if (a == b || a < 0 || b < 0 || a >= slots.Count || b >= slots.Count)
+        {
+            return;
+        }
+        (slots[a], slots[b]) = (slots[b], slots[a]);
+        (slotStuff[a], slotStuff[b]) = (slotStuff[b], slotStuff[a]);
+        (modes[a], modes[b]) = (modes[b], modes[a]);
+        (queued[a], queued[b]) = (queued[b], queued[a]);
+        (progress[a], progress[b]) = (progress[b], progress[a]);
+    }
+
     public ThingDef? StuffOf(int index)
     {
         EnsureSize();

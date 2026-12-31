@@ -9,8 +9,9 @@
   <BOR_Forge_AnalysisFailed>Analysis of {0} failed. The item was lost.</BOR_Forge_AnalysisFailed>
   <BOR_Forge_AnalysisDroppedLabel>Analysis dropped</BOR_Forge_AnalysisDroppedLabel>
   <BOR_Forge_AnalysisDroppedText>No colonist could bring {0} to {1} for an hour, so it was taken off the analysis queue and the forge went back to producing.\n\nThe item may be forbidden, out of reach or no longer on this map. Queue it again once a colonist can get to it.</BOR_Forge_AnalysisDroppedText>
-  <BOR_Forge_CellTip>{0}\nProduces {1} per run.</BOR_Forge_CellTip>
+  <BOR_Forge_CellTip>{0}\nProduces {1} per run.\nDrag it onto another cell to move it.</BOR_Forge_CellTip>
   <BOR_Forge_Analyzing>Analyzing: {0}</BOR_Forge_Analyzing>
+  <BOR_Forge_PendingTip>Drag to change the order of analysis.</BOR_Forge_PendingTip>
   <BOR_Forge_TooComplex>This item is too complex for {0}.</BOR_Forge_TooComplex>
   <BOR_Forge_Mode_DoX>Do X</BOR_Forge_Mode_DoX>
   <BOR_Forge_Mode_DoUntil>Do Until X</BOR_Forge_Mode_DoUntil>

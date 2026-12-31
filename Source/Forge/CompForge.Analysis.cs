@@ -216,4 +216,18 @@ public partial class CompForge
             AnalysisProgress = 0f;
         }
     }
+
+    // Dragging a row in the tab moves its item to the target position in the queue.
+    // A run in progress is untouched: the job and AnalyzingThing are bound to the thing, not the row.
+    public void ReorderPendingAnalysis(int from, int to)
+    {
+        _ = PendingAnalysis;
+        if (from < 0 || from >= pendingAnalysis.Count || to < 0)
+        {
+            return;
+        }
+        Thing item = pendingAnalysis[from];
+        pendingAnalysis.RemoveAt(from);
+        pendingAnalysis.Insert(System.Math.Min(to, pendingAnalysis.Count), item);
+    }
 }
