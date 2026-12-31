@@ -54,6 +54,10 @@ public class ITab_Forge : BorTab
     private Vector2 pressPos;
     private const float DragThreshold = 6f;
 
+    // The frame a drag dropped on; the cell's button click is polled on repaint in the same frame and
+    // must not fire on the release of a drag.
+    private int suppressClickFrame = -1;
+
         public ITab_Forge()
     {
         labelKey = "BOR_TabForge";
@@ -258,48 +262,50 @@ public class ITab_Forge : BorTab
     }
 
     // A press on a filled cell becomes a drag past the threshold; a drop swaps the two slots whole.
-    // Runs before the cells are drawn, so a drop's mouse-up is consumed before any cell could turn it into a click.
-    // Cells with a run in progress never take part: a run is bound to its slot, and swapping under it would make
-    // it produce the wrong schematic. Neither does a drop ever land in the column being formatted: its cells are
-    // all idle, but the wipe takes them hour by hour, and it re-reads the slots, so a dragged-in schematic would
-    // be destroyed. Dragging a schematic OUT of that column is allowed: that is a rescue.
+    // The release is found by polling, never by a MouseUp event: RimWorld's window callbacks never see MouseUp
+    // (button clicks are completed by the IMGUI itself by polling on repaint), so an event-based drop would be
+    // dead code and the drag would die on the next pass's outside-window check. The same polling pattern is
+    // what vanilla's own draggable buttons use. Cells with a run in progress never take part: a run is bound
+    // to its slot, and swapping under it would make it produce the wrong schematic. Neither does a drop ever
+    // land in the column being formatted: its cells are all idle, but the wipe takes them hour by hour, and it
+    // re-reads the slots, so a dragged-in schematic would be destroyed. Dragging OUT of that column stays
+    // allowed: that is a rescue.
     private void HandleGridDrag(CompForge forge, float startX, float gridTop, float cellSize)
     {
-        // The poll says the button is up already on the mouse-up pass itself, so the outside-window check
-        // must not look at that pass, or it would eat every drop.
-        if (draggingSlot && Event.current.type != EventType.MouseUp && !Input.GetMouseButton(0))
-        {
-            // The button went up outside the tab window; the drag dies quietly.
-            draggingSlot = false;
-            pressSlot = -1;
-        }
-        if (pressSlot >= 0 && !draggingSlot && Event.current.type == EventType.MouseDrag
-            && (Event.current.mousePosition - pressPos).magnitude > DragThreshold)
-        {
-            draggingSlot = true;
-        }
-        if (Event.current.type != EventType.MouseUp)
-        {
-            return;
-        }
         if (draggingSlot)
         {
-            int drop = SlotIndexAtMouse(forge, startX, gridTop, cellSize);
-            if (drop >= 0 && drop != pressSlot && forge.Slots[pressSlot] != null
-                && forge.Progress(drop) <= 0f && forge.Progress(pressSlot) <= 0f
-                && (!forge.IsFormatting || drop % forge.Props.gridWidth != forge.FormatColumn))
+            if (Input.GetMouseButtonUp(0))
             {
-                forge.SwapSlots(pressSlot, drop);
-                SoundDefOf.Tick_High.PlayOneShotOnCamera();
+                int drop = SlotIndexAtMouse(forge, startX, gridTop, cellSize);
+                if (drop >= 0 && drop != pressSlot && forge.Slots[pressSlot] != null
+                    && forge.Progress(drop) <= 0f && forge.Progress(pressSlot) <= 0f
+                    && (!forge.IsFormatting || drop % forge.Props.gridWidth != forge.FormatColumn))
+                {
+                    forge.SwapSlots(pressSlot, drop);
+                    SoundDefOf.Tick_High.PlayOneShotOnCamera();
+                }
+                suppressClickFrame = Time.frameCount;
+                draggingSlot = false;
+                pressSlot = -1;
             }
-            Event.current.Use();
-            draggingSlot = false;
-            pressSlot = -1;
+            else if (!Input.GetMouseButton(0))
+            {
+                // The release frame came and went without this window seeing a pass; the drag dies quietly.
+                draggingSlot = false;
+                pressSlot = -1;
+            }
         }
-        else
+        else if (pressSlot >= 0)
         {
-            // A press that never dragged: the cell's own click handling takes this mouse-up.
-            pressSlot = -1;
+            if (Input.GetMouseButton(0) && (Event.current.mousePosition - pressPos).magnitude > DragThreshold)
+            {
+                draggingSlot = true;
+            }
+            else if (Input.GetMouseButtonUp(0))
+            {
+                // A press that never dragged: the cell's own click handling takes this release.
+                pressSlot = -1;
+            }
         }
     }
 
@@ -453,7 +459,7 @@ public class ITab_Forge : BorTab
             Event.current.Use();
             return;
         }
-        if (!draggingSlot && Widgets.ButtonInvisible(cell))
+        if (!draggingSlot && Time.frameCount != suppressClickFrame && Widgets.ButtonInvisible(cell))
         {
             int amount = shift && ctrl ? 50 : ctrl ? 10 : shift ? 5 : 1;
             forge.AddQueued(index, amount);
@@ -559,45 +565,45 @@ public class ITab_Forge : BorTab
     }
 
     // A press on a pending row becomes a drag past the threshold; a drop moves the item to that row.
+    // The release is found by polling, for the same reason as the grid drag: window callbacks never see MouseUp.
     // The press holds the thing itself, not its row: analyses finish and stuck items drop while a drag is
     // in the air, and an index captured at press time could name a different item by the time of the drop.
     // The item being analyzed may be dragged: the analysis is bound to the thing, not to the row.
     private void HandleFooterDrag(CompForge forge, Rect rect, List<Thing> pending, int offset)
     {
-        // Same as the grid drag: the mouse-up pass itself is the drop, not an outside-window release.
-        if (draggingPending && Event.current.type != EventType.MouseUp && !Input.GetMouseButton(0))
-        {
-            // The button went up outside the tab window; the drag dies quietly.
-            draggingPending = false;
-            pressPending = null;
-        }
-        if (pressPending != null && !draggingPending && Event.current.type == EventType.MouseDrag
-            && (Event.current.mousePosition - pressPos).magnitude > DragThreshold)
-        {
-            draggingPending = true;
-        }
-        if (Event.current.type != EventType.MouseUp)
-        {
-            return;
-        }
         if (draggingPending)
         {
-            // If the grabbed item left the queue mid-drag (analyzed, destroyed, dropped as stuck), the drag is void.
-            int from = pressPending == null ? -1 : pending.IndexOf(pressPending);
-            int target = PendingRowAtMouse(rect, pending.Count, offset);
-            if (from >= 0 && target >= 0 && target != from)
+            if (Input.GetMouseButtonUp(0))
             {
-                forge.ReorderPendingAnalysis(from, target);
-                SoundDefOf.Tick_High.PlayOneShotOnCamera();
+                // If the grabbed item left the queue mid-drag (analyzed, destroyed, dropped as stuck), the drag is void.
+                int from = pressPending == null ? -1 : pending.IndexOf(pressPending);
+                int target = PendingRowAtMouse(rect, pending.Count, offset);
+                if (from >= 0 && target >= 0 && target != from)
+                {
+                    forge.ReorderPendingAnalysis(from, target);
+                    SoundDefOf.Tick_High.PlayOneShotOnCamera();
+                }
+                draggingPending = false;
+                pressPending = null;
             }
-            Event.current.Use();
-            draggingPending = false;
-            pressPending = null;
+            else if (!Input.GetMouseButton(0))
+            {
+                // The release frame came and went without this window seeing a pass; the drag dies quietly.
+                draggingPending = false;
+                pressPending = null;
+            }
         }
-        else
+        else if (pressPending != null)
         {
-            // A press that never dragged: the row's own cancel button takes this mouse-up.
-            pressPending = null;
+            if (Input.GetMouseButton(0) && (Event.current.mousePosition - pressPos).magnitude > DragThreshold)
+            {
+                draggingPending = true;
+            }
+            else if (Input.GetMouseButtonUp(0))
+            {
+                // A press that never dragged: the row's own cancel button takes this release.
+                pressPending = null;
+            }
         }
     }
 
