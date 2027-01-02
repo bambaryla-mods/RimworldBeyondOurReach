@@ -649,13 +649,15 @@ public static class LightPactDeeds
         }
     }
 
-    // A dead person laid in one of the colony's graves or sarcophagi.
-    [HarmonyPatch(typeof(Building_Grave), nameof(Building_Grave.TryAcceptThing))]
-    public static class Building_Grave_TryAcceptThing_Patch
+    // A dead person laid in one of the colony's graves or sarcophagi. The burying job never calls TryAcceptThing: it deposits
+    // the corpse with a plain container transfer and then notifies the grave, which is where vanilla itself counts the burying,
+    // so the deed is counted there too. Only a pawn that hauled the body there can fire this.
+    [HarmonyPatch(typeof(Building_Grave), nameof(Building_Grave.Notify_HauledTo))]
+    public static class Building_Grave_NotifyHauledTo_Patch
     {
-        public static void Postfix(Building_Grave __instance, Thing thing, bool __result)
+        public static void Postfix(Building_Grave __instance, Thing thing)
         {
-            if (__result && __instance.Faction == Faction.OfPlayer && thing is Corpse { InnerPawn: not null } corpse && corpse.InnerPawn.RaceProps.Humanlike
+            if (__instance.Faction == Faction.OfPlayer && thing is Corpse { InnerPawn: not null } corpse && corpse.InnerPawn.RaceProps.Humanlike
                 && PactFor(LightPactObjective.BuryDead) is { } pact && !pact.buried.Contains(corpse.InnerPawn.thingIDNumber))
             {
                 pact.buried.Add(corpse.InnerPawn.thingIDNumber);
